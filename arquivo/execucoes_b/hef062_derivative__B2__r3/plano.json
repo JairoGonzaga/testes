@@ -1,0 +1,475 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: derivada de [3,1,2,4,5] é [1,4,12,20]",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     4,
+     12,
+     20
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: derivada de [1,2,3] é [2,6]",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Termo constante é descartado: [5] -> []",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio linear [7,3] -> [3]",
+   "entrada": {
+    "args": [
+     [
+      7,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio quadrático [0,0,1] -> [0,2]",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio x^3 [0,0,0,1] -> [0,0,3]",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Coeficientes todos zero geram derivada zero",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Coeficientes negativos são tratados corretamente: [1,-2,3] -> [-2,6]",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -2,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Coeficientes negativos com termo constante: [-4,-3,-2,-1] -> [-3,-4,-3]",
+   "entrada": {
+    "args": [
+     [
+      -4,
+      -3,
+      -2,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -3,
+     -4,
+     -3
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Coeficientes de grande magnitude: [0,0,1000000] -> [0,2000000]",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      1000000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     2000000
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Coeficientes grandes (10**30) são preservados sem perda",
+   "entrada": {
+    "args": [
+     [
+      0,
+      {
+       "$expr": "10**30"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "10**30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Derivada de [1,1,1,1,1] -> [1,2,3,4]",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio de grau 2 com constante 10: [10,20,30] -> [20,60]",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     20,
+     60
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Coeficientes de ponto flutuante: [1.5, 2.5, 3.0] -> [2.5, 6.0]",
+   "entrada": {
+    "args": [
+     [
+      1.5,
+      2.5,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.5,
+     6.0
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Derivada de x^4 com coeficientes [0,0,0,0,1] -> [0,0,0,4]",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Coeficiente 1 nas posições: [9,1] -> [1]",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor lista não vazia com termo constante: comprimento 1 resulta em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 2 é o menor caso que gera saída não vazia",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: nenhum termo, derivada vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio de grau 5 com coeficientes variados: [2,0,0,0,0,1] -> [0,0,0,0,5]",
+   "entrada": {
+    "args": [
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento da saída é uma unidade menor que a entrada para listas não vazias",
+   "entrada": {
+    "args": [
+     [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     12,
+     21,
+     32,
+     45
+    ]
+   }
+  }
+ ]
+}

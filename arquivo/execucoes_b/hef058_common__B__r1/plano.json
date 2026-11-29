@@ -1,0 +1,259 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: elementos comuns, sem duplicatas, em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      3,
+      34,
+      653,
+      2,
+      5
+     ],
+     [
+      5,
+      7,
+      1,
+      5,
+      9,
+      653,
+      121
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     5,
+     653
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: ordenação crescente do resultado",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      2,
+      8
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas vazias não possuem elementos comuns",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma das listas vazia resulta em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas sem nenhum elemento em comum resultam em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas idênticas retornam os elementos únicos ordenados",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elementos repetidos em ambas as listas aparecem uma única vez no resultado",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um único elemento comum",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números negativos são tratados como os demais elementos e ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -1,
+      0,
+      2
+     ],
+     [
+      0,
+      -1,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem de entrada não afeta o resultado, que é sempre ordenado",
+   "entrada": {
+    "args": [
+     [
+      9,
+      4,
+      7
+     ],
+     [
+      7,
+      9,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     7,
+     9
+    ]
+   }
+  }
+ ]
+}

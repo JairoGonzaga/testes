@@ -1,0 +1,405 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista do exemplo sem pares que somam zero (inclui zero isolado)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com negativo e positivo iguais, mas sem par distinto que some zero (1+1 não conta: elementos devem ser distintos em posição)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      -2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente positiva, sem pares que somem zero",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com par 2 e -2... par (-5, 5) que soma zero entre outros elementos",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      -5,
+      3,
+      5,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento (sem par possível)",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia (nenhum par de elementos distintos)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos que somam zero (menor caso positivo)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos que quase somam zero (soma 1)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos que somam zero um pouco além do limite (soma -1)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois zeros: elementos distintos em posição que somam zero",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero isolado com outros positivos: não há par distinto somando zero",
+   "entrada": {
+    "args": [
+     [
+      0,
+      4,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par que soma zero aparece no fim da lista",
+   "entrada": {
+    "args": [
+     [
+      9,
+      8,
+      7,
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par que soma zero aparece no início da lista",
+   "entrada": {
+    "args": [
+     [
+      -7,
+      9,
+      8,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente negativos, sem par que some zero",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários pares que somam zero na mesma lista",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -1,
+      2,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números repetidos sem par distinto que some zero",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par que soma zero formado por valores grandes porém pequenos o suficiente",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      2,
+      -1000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Elementos não inteiros (strings); regras só definem listas de inteiros",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa de valores em que o par que soma zero está no meio",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30,
+      4,
+      -4,
+      50,
+      60
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  }
+ ]
+}

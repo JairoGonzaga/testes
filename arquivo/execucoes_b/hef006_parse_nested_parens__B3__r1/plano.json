@@ -1,0 +1,412 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com quatro grupos de profundidades distintas",
+   "entrada": {
+    "args": [
+     "(()()) ((())) () ((())()())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 3, 1, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo único com dois níveis de aninhamento",
+   "entrada": {
+    "args": [
+     "(()())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo único com três níveis de aninhamento",
+   "entrada": {
+    "args": [
+     "((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par simples sem aninhamento resulta em profundidade 1",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos sem aninhamento, todos de profundidade 1",
+   "entrada": {
+    "args": [
+     "() () ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 1, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento profundo de quatro níveis em um único grupo",
+   "entrada": {
+    "args": [
+     "(((())))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Profundidade máxima ocorre no meio de um grupo com ramos laterais",
+   "entrada": {
+    "args": [
+     "(()(()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos de profundidades crescentes separados por espaço",
+   "entrada": {
+    "args": [
+     "() (()) ((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos de profundidades decrescentes separados por espaço",
+   "entrada": {
+    "args": [
+     "((())) (()) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários espaços consecutivos entre grupos não alteram o resultado",
+   "entrada": {
+    "args": [
+     "(())  ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: string vazia (sem grupos)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: apenas um espaço, sem grupos",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços no início e no fim não geram grupos extras",
+   "entrada": {
+    "args": [
+     " (()) "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo de profundidade 2 é o limite entre nível raso e nível aninhado",
+   "entrada": {
+    "args": [
+     "(())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Profundidade 1 imediatamente antes de profundidade 2 em grupos separados",
+   "entrada": {
+    "args": [
+     "() (())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Parênteses não balanceados: apenas abertura",
+   "entrada": {
+    "args": [
+     "(("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Parênteses não balanceados: fechamento antes da abertura",
+   "entrada": {
+    "args": [
+     ")("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere estranho dentro de um grupo",
+   "entrada": {
+    "args": [
+     "(a)"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com profundidade 3 seguido de grupo com profundidade 2",
+   "entrada": {
+    "args": [
+     "((())) (())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários grupos de profundidade 1 entre um grupo de profundidade 2",
+   "entrada": {
+    "args": [
+     "() (()) () ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com profundidade 5 para verificar aninhamento além de 4",
+   "entrada": {
+    "args": [
+     "((((()))))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo vazio de parênteses intercalado com grupo aninhado",
+   "entrada": {
+    "args": [
+     "(()) () ((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois grupos idênticos de profundidade 2",
+   "entrada": {
+    "args": [
+     "(()) (())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Fechamento extra depois de grupo balanceado",
+   "entrada": {
+    "args": [
+     "()) "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

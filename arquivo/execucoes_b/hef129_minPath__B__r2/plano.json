@@ -1,0 +1,273 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: grade 3x3 com k=3 deve retornar o caminho lexicograficamente mínimo [1, 2, 1]",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: k=1 deve retornar o menor valor da grade, [1]",
+   "entrada": {
+    "args": [
+     [
+      [
+       5,
+       9,
+       3
+      ],
+      [
+       4,
+       1,
+       6
+      ],
+      [
+       7,
+       8,
+       2
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade mínima 2x2 com k=1 deve retornar o menor valor da grade (1)",
+   "entrada": {
+    "args": [
+     [
+      [
+       4,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade mínima 2x2 com k=2: o menor caminho parte do 1 e vai ao vizinho de menor valor (2), resultando em [1, 2]",
+   "entrada": {
+    "args": [
+     [
+      [
+       4,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caminho de comprimento k deve conter exatamente k valores (verificado com k=4 em grade 3x3)",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Células podem ser revisitadas: o caminho mínimo de comprimento k pode repetir valores, como [1,2,1] no exemplo",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     1,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 com o valor 1 num canto e k=2: caminho começa em 1 e segue para o vizinho de menor valor",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       9,
+       8
+      ],
+      [
+       7,
+       6,
+       5
+      ],
+      [
+       4,
+       3,
+       2
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Com k=1 o resultado é sempre o menor valor da grade, mesmo quando ele não está no canto",
+   "entrada": {
+    "args": [
+     [
+      [
+       9,
+       8,
+       7
+      ],
+      [
+       6,
+       1,
+       5
+      ],
+      [
+       4,
+       3,
+       2
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  }
+ ]
+}

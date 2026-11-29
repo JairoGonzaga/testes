@@ -1,0 +1,150 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: prefixos de 'abc' do menor para o maior",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab",
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui prefixos não vazios; retorna lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único caractere retorna apenas ele mesmo",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixos de string com dois caracteres, ordenados do menor para o maior",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixos de string com caracteres repetidos mantêm a ordem por comprimento",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "aa",
+     "aaa"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixos de string com espaços são preservados, incluindo o espaço",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "a ",
+     "a b"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixos de string com caracteres não ASCII (acentuados)",
+   "entrada": {
+    "args": [
+     "áb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "á",
+     "áb"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de prefixos retornados é igual ao comprimento da string de entrada",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "h",
+     "he",
+     "hel",
+     "hell",
+     "hello"
+    ]
+   }
+  }
+ ]
+}

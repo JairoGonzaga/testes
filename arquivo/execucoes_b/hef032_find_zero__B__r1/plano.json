@@ -1,0 +1,120 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio de grau 1: f(x) = 1 + 2x tem raiz em -0.5 (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "-0.5"
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio de grau 3 com raízes 1, 2 e 3; deve retornar uma delas (exemplo da docstring, arredondado para 1.0)",
+   "entrada": {
+    "args": [
+     [
+      -6,
+      11,
+      -6,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "1.0"
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorna um único ponto de zero: o valor devolvido satisfaz poly(x) ≈ 0 (verificação via poly, função auxiliar do módulo)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "-0.5"
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com número ímpar de coeficientes não é aceita, pois a função só aceita listas com número par de coeficientes",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia não é um polinômio válido (número de coeficientes é zero, não aceito)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor lista com número par de coeficientes válido (dois coeficientes) com coeficiente líder não nulo",
+   "entrada": {
+    "args": [
+     [
+      4,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2.0"
+    }
+   }
+  }
+ ]
+}

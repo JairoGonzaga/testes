@@ -1,0 +1,349 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 30 = 2*3*5 retorna True",
+   "entrada": {
+    "args": [
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de três primos distintos 2*3*7=42 retorna True",
+   "entrada": {
+    "args": [
+     42
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de três primos 2*2*2=8 (primos repetidos) retorna True",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de três primos 3*3*3=27 retorna True",
+   "entrada": {
+    "args": [
+     27
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de três primos 2*2*3=12 retorna True",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de três primos 2*5*7=70 retorna True",
+   "entrada": {
+    "args": [
+     70
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de três primos 3*3*11=99 (maior valor válido) retorna True",
+   "entrada": {
+    "args": [
+     99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primo simples 7 não é produto de três primos, retorna False",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de dois primos 2*3=6 retorna False",
+   "entrada": {
+    "args": [
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de quatro primos 2*2*2*2=16 retorna False",
+   "entrada": {
+    "args": [
+     16
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de quatro primos 2*3*5*7=210 excede o limite, mas é produto de quatro primos; avalia-se como False",
+   "entrada": {
+    "args": [
+     210
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número composto 4 (2*2) não é produto de três primos, retorna False",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número composto 9 (3*3) não é produto de três primos, retorna False",
+   "entrada": {
+    "args": [
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 15 = 3*5 é produto de dois primos, retorna False",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 49 = 7*7 é produto de dois primos, retorna False",
+   "entrada": {
+    "args": [
+     49
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: 1 não é produto de três primos, retorna False",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 0 fora do domínio natural, não é produto de três primos, retorna False",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo abaixo do limite superior: 98 = 2*7*7 é produto de três primos, retorna True",
+   "entrada": {
+    "args": [
+     98
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: 100 não é menor que 100, entrada fora do domínio especificado",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Valor acima do limite (a < 100) deve ser rejeitado",
+   "entrada": {
+    "args": [
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Valor muito acima do limite (a < 100) deve ser rejeitado",
+   "entrada": {
+    "args": [
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Número negativo está fora do domínio de inteiros positivos",
+   "entrada": {
+    "args": [
+     -30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Tipo de entrada não numérico (string) deve ser rejeitado",
+   "entrada": {
+    "args": [
+     "30"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

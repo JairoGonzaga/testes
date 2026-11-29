@@ -1,0 +1,400 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidades 8 e 2 geram 16",
+   "entrada": {
+    "args": [
+     148,
+     412
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "16",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidades 9 e 8 geram 72",
+   "entrada": {
+    "args": [
+     19,
+     28
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "72",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidade 0 em um dos operandos resulta em 0",
+   "entrada": {
+    "args": [
+     2020,
+     1851
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com operando negativo: unidades 4 e 5 geram 20",
+   "entrada": {
+    "args": [
+     14,
+     -15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "20",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os números com um único dígito",
+   "entrada": {
+    "args": [
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "12",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os números são zero",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeiro operando zero, segundo com unidade não nula",
+   "entrada": {
+    "args": [
+     0,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segundo operando zero, primeiro com unidade não nula",
+   "entrada": {
+    "args": [
+     9,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidades 1 e 1: produto 1 (elemento neutro)",
+   "entrada": {
+    "args": [
+     11,
+     21
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidades 9 e 9: produto 81, verificando que o resultado pode ter dois dígitos",
+   "entrada": {
+    "args": [
+     9,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "81",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes cujas unidades são 3 e 7, gerando 21",
+   "entrada": {
+    "args": [
+     1234,
+     5677
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "28",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os operandos negativos com unidades 2 e 3, gerando 6",
+   "entrada": {
+    "args": [
+     -12,
+     -13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "6",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeiro negativo, segundo positivo com unidades 6 e 4, gerando 24",
+   "entrada": {
+    "args": [
+     -6,
+     14
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "24",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Unidade 9 contra unidade 0 do outro operando, confirmando o zero",
+   "entrada": {
+    "args": [
+     19,
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dezena 0 e unidade 1 contra dezena 9 e unidade 1 (somente a unidade importa)",
+   "entrada": {
+    "args": [
+     1,
+     91
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Unidade 0 com operando negativo, produto deve ser 0",
+   "entrada": {
+    "args": [
+     -20,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números de um dígito com unidades 1 e 9 (limite inferior e superior do dígito)",
+   "entrada": {
+    "args": [
+     1,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "9",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número 10 (unidade 0) contra número 5, produto 0",
+   "entrada": {
+    "args": [
+     10,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Unidades 5 e 5 geram 25, unidade final 5",
+   "entrada": {
+    "args": [
+     15,
+     25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "25",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Negativo com unidade 1 contra negativo com unidade 1",
+   "entrada": {
+    "args": [
+     -1,
+     -11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de três dígitos com unidades 4 e 6, gerando 24",
+   "entrada": {
+    "args": [
+     204,
+     316
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "24",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada muito grande com unidades 7 e 8, gerando 56",
+   "entrada": {
+    "args": [
+     1000000007,
+     98765438
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "56",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

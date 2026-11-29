@@ -1,0 +1,395 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 8 = 2*2*2 com fator repetido por multiplicidade",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 25 = 5*5, fator primo repetido",
+   "entrada": {
+    "args": [
+     25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 70 = 2*5*7, fatores distintos em ordem crescente",
+   "entrada": {
+    "args": [
+     70
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 5, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número primo pequeno: fatoração é o próprio número",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Potência de 2 com expoente maior que 1",
+   "entrada": {
+    "args": [
+     16
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2, 2, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fatores primos com multiplicidades mistas e ordem crescente",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com vários fatores repetidos de primos diferentes",
+   "entrada": {
+    "args": [
+     360
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2, 2, 3, 3, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de dois primos distintos, verifica ordem crescente",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Potência de 3 com expoente 3",
+   "entrada": {
+    "args": [
+     27
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 3, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número composto possível (2*2), limite inferior da fatoração não trivial",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor primo ímpar, fronteira entre primos pequenos",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada 2, menor primo: lista com um único elemento",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada 1, limite do domínio: produto vazio de fatores",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Quadrado de primo logo acima do limite de 2 para 4 e 9",
+   "entrada": {
+    "args": [
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número com fator primo grande no fim da lista (ordem crescente)",
+   "entrada": {
+    "args": [
+     46
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 23]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com muitas repetições de 2 seguido de primo maior",
+   "entrada": {
+    "args": [
+     40
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2, 2, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primo de dois dígitos, fatoração trivial",
+   "entrada": {
+    "args": [
+     97
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[97]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com fator 5 repetido e fator 2 repetido",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2, 5, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto de três primos distintos em ordem",
+   "entrada": {
+    "args": [
+     105
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 5, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número moderado com fatores repetidos de 3 e 2",
+   "entrada": {
+    "args": [
+     72
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2, 2, 3, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com fator 7 repetido e fator menor",
+   "entrada": {
+    "args": [
+     98
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 7, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo abaixo de potência de 2 para verificar multiplicidade exata",
+   "entrada": {
+    "args": [
+     31
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[31]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima de potência de 2 para verificar multiplicidade exata",
+   "entrada": {
+    "args": [
+     33
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 11]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: inteiros primos entre si retornam 1",
+   "entrada": {
+    "args": [
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: MDC de 25 e 15 é 5",
+   "entrada": {
+    "args": [
+     25,
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesmo par com ordem invertida deve retornar o mesmo MDC",
+   "entrada": {
+    "args": [
+     15,
+     25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 48 e 18 é 6",
+   "entrada": {
+    "args": [
+     48,
+     18
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 17 e 13 (ambos primos distintos) é 1",
+   "entrada": {
+    "args": [
+     17,
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 100 e 75 é 25",
+   "entrada": {
+    "args": [
+     100,
+     75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 25
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 270 e 192 é 6",
+   "entrada": {
+    "args": [
+     270,
+     192
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 1071 e 462 é 21",
+   "entrada": {
+    "args": [
+     1071,
+     462
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um número é múltiplo do outro: MDC de 7 e 49 é 7",
+   "entrada": {
+    "args": [
+     7,
+     49
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 49 e 7 (ordem invertida do caso anterior) é 7",
+   "entrada": {
+    "args": [
+     49,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de um número com ele mesmo é o próprio número",
+   "entrada": {
+    "args": [
+     36,
+     36
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 36
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de números grandes com fator comum conhecido",
+   "entrada": {
+    "args": [
+     123456,
+     7890
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como primeiro argumento: MDC(0, b) é b",
+   "entrada": {
+    "args": [
+     0,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como segundo argumento: MDC(a, 0) é a",
+   "entrada": {
+    "args": [
+     14,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 14
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambos zero: MDC(0, 0) é 0",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor unitário com número grande: MDC(1, n) é 1",
+   "entrada": {
+    "args": [
+     1,
+     999983
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par de inteiros 1 e 1 retorna 1",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiros muito grandes (acima de 10**30) com MDC conhecido",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     },
+     {
+      "$expr": "10**20"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**20"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com MDC 1 em potências: MDC(8, 9) é 1",
+   "entrada": {
+    "args": [
+     8,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 2 e 4 é 2",
+   "entrada": {
+    "args": [
+     2,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 56 e 98 é 14",
+   "entrada": {
+    "args": [
+     56,
+     98
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 14
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de 81 e 153 é 9",
+   "entrada": {
+    "args": [
+     81,
+     153
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  }
+ ]
+}

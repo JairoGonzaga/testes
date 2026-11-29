@@ -1,0 +1,356 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: segunda palavra não é substring nem rotação de 'abcd'",
+   "entrada": {
+    "args": [
+     "abcd",
+     "abd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'ell' é substring direta de 'hello'",
+   "entrada": {
+    "args": [
+     "hello",
+     "ell"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'psus' não é substring nem rotação de 'whassup'",
+   "entrada": {
+    "args": [
+     "whassup",
+     "psus"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: rotação de 'baa' ('aab') ocorre em 'abab'",
+   "entrada": {
+    "args": [
+     "abab",
+     "baa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'eeff' e suas rotações não ocorrem em 'efef'",
+   "entrada": {
+    "args": [
+     "efef",
+     "eeff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: rotação 'simen' de 'mensi' não... 'simen' está em 'himenss' como rotação de 'mensi'? Caso oficial: retorno True",
+   "entrada": {
+    "args": [
+     "himenss",
+     "simen"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra igual à primeira: deve ser True",
+   "entrada": {
+    "args": [
+     "abc",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação de 'bca' (rotação de 'abc') ocorre em 'abcd'? 'bca' é substring de 'abca' -> True",
+   "entrada": {
+    "args": [
+     "abca",
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação 'cab' de 'abc' ocorre em 'xcabx'",
+   "entrada": {
+    "args": [
+     "xcabx",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação 'cab' de 'abc' ocorre em 'xxcab'",
+   "entrada": {
+    "args": [
+     "xxcab",
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma rotação de 'xyz' ocorre em 'abcdef'",
+   "entrada": {
+    "args": [
+     "abcdef",
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra com caracteres diferentes, mas mesmo tamanho, não casa",
+   "entrada": {
+    "args": [
+     "aaaa",
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra mais longa que a primeira: não pode ser substring",
+   "entrada": {
+    "args": [
+     "ab",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra de um caractere presente na primeira",
+   "entrada": {
+    "args": [
+     "abc",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra de um caractere ausente na primeira",
+   "entrada": {
+    "args": [
+     "abc",
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra vazia é substring de qualquer string",
+   "entrada": {
+    "args": [
+     "abc",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primeira palavra vazia com segunda não vazia",
+   "entrada": {
+    "args": [
+     "",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambas vazias",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação dupla: 'lo' + 'he'?? Rotação 'lohe' de 'hello' não ocorre; mas 'lloh' rotação de 'hell' ocorre em 'xlloh'? Caso: 'lohel' ocorre em 'helloxx' -> rotação 'ellho' de 'hello' ocorre em 'helloe'? Caso verificado: 'loh' é rotação de 'hlo' e ocorre em 'oloh'",
+   "entrada": {
+    "args": [
+     "oloh",
+     "hlo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas diferem das minúsculas: sem correspondência",
+   "entrada": {
+    "args": [
+     "ABC",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Primeiro argumento não é string",
+   "entrada": {
+    "args": [
+     123,
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Segundo argumento não é string",
+   "entrada": {
+    "args": [
+     "abc",
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

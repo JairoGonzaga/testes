@@ -1,0 +1,371 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único string de dígitos com 7 dígitos, sendo 4 ímpares (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      "1234567"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 4n the str4ng 4 of the 4nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings: '3' (1 ímpar) e '11111111' (8 ímpares), exemplo da docstring",
+   "entrada": {
+    "args": [
+     [
+      "3",
+      "11111111"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 1n the str1ng 1 of the 1nput.', 'the number of odd elements 8n the str8ng 8 of the 8nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com apenas dígitos pares: nenhum ímpar",
+   "entrada": {
+    "args": [
+     [
+      "2468"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 0n the str0ng 0 of the 0nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com todos os dígitos ímpares de um único dígito",
+   "entrada": {
+    "args": [
+     [
+      "5"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 1n the str1ng 1 of the 1nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única string com dígitos alternando par/ímpar",
+   "entrada": {
+    "args": [
+     [
+      "1020304050"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 3n the str3ng 3 of the 3nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com três strings de tamanhos variados",
+   "entrada": {
+    "args": [
+     [
+      "13",
+      "24",
+      "97531"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 2n the str2ng 2 of the 2nput.', 'the number of odd elements 0n the str0ng 0 of the 0nput.', 'the number of odd elements 5n the str5ng 5 of the 5nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings iguais produzem duas saídas idênticas e independentes",
+   "entrada": {
+    "args": [
+     [
+      "111",
+      "111"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 3n the str3ng 3 of the 3nput.', 'the number of odd elements 3n the str3ng 3 of the 3nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva a ordem: strings com contagens diferentes em ordem inversa",
+   "entrada": {
+    "args": [
+     [
+      "9",
+      "2",
+      "357"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 1n the str1ng 1 of the 1nput.', 'the number of odd elements 0n the str0ng 0 of the 0nput.', 'the number of odd elements 3n the str3ng 3 of the 3nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero é par: string '0' não tem ímpares",
+   "entrada": {
+    "args": [
+     [
+      "0"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 0n the str0ng 0 of the 0nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com dígito repetido ímpar em posições diversas",
+   "entrada": {
+    "args": [
+     [
+      "3131"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 4n the str4ng 4 of the 4nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: nenhuma string, saída vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de um único dígito ímpar (menor caso com ímpar)",
+   "entrada": {
+    "args": [
+     [
+      "1"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 1n the str1ng 1 of the 1nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de um único dígito par (menor caso sem ímpar)",
+   "entrada": {
+    "args": [
+     [
+      "8"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 0n the str0ng 0 of the 0nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma string vazia: sem dígitos, zero ímpares",
+   "entrada": {
+    "args": [
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 0n the str0ng 0 of the 0nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite entre ímpar e par: '9' (ímpar) versus '0' (par) na mesma lista",
+   "entrada": {
+    "args": [
+     [
+      "9",
+      "0"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 1n the str1ng 1 of the 1nput.', 'the number of odd elements 0n the str0ng 0 of the 0nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígitos 1 e 2 na fronteira ímpar/par dentro da mesma string",
+   "entrada": {
+    "args": [
+     [
+      "12"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 1n the str1ng 1 of the 1nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com string vazia misturada a string não vazia",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "7"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 0n the str0ng 0 of the 0nput.', 'the number of odd elements 1n the str1ng 1 of the 1nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número de ímpares igual ao número de pares na string",
+   "entrada": {
+    "args": [
+     [
+      "1122"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 2n the str2ng 2 of the 2nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "String com caractere não dígito, fora do domínio",
+   "entrada": {
+    "args": [
+     [
+      "1a3"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['the number of odd elements 2n the str2ng 2 of the 2nput.']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

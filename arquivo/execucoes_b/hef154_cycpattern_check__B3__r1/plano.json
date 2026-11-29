@@ -1,0 +1,400 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: segunda palavra não aparece em nenhuma rotação dentro da primeira",
+   "entrada": {
+    "args": [
+     "abcd",
+     "abd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: substring direta presente na primeira palavra",
+   "entrada": {
+    "args": [
+     "hello",
+     "ell"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhuma rotação de 'psus' ocorre em 'whassup'",
+   "entrada": {
+    "args": [
+     "whassup",
+     "psus"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: rotação de 'baa' ('aab') aparece em 'abab' via cruzamento da fronteira",
+   "entrada": {
+    "args": [
+     "abab",
+     "baa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'eeff' e suas rotações não ocorrem em 'efef'",
+   "entrada": {
+    "args": [
+     "efef",
+     "eeff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: rotação 'simen' de 'mensi' presente em 'himenss'",
+   "entrada": {
+    "args": [
+     "himenss",
+     "simen"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra idêntica à primeira deve ser encontrada como substring",
+   "entrada": {
+    "args": [
+     "abc",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação de 1 posição (último caractere movido para frente) encontrada no meio da primeira palavra",
+   "entrada": {
+    "args": [
+     "xcab",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação de 2 posições encontrada na primeira palavra",
+   "entrada": {
+    "args": [
+     "zzcabz",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'b' de um único caractere presente em 'a' seguido de 'b'",
+   "entrada": {
+    "args": [
+     "ab",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracter único ausente da primeira palavra deve retornar False",
+   "entrada": {
+    "args": [
+     "abc",
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra mais longa que a primeira não pode ser substring",
+   "entrada": {
+    "args": [
+     "ab",
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra com tamanho igual à primeira, mas diferente, e sem rotação compatível",
+   "entrada": {
+    "args": [
+     "abc",
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primeira palavra vazia com segunda não vazia deve retornar False",
+   "entrada": {
+    "args": [
+     "",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra vazia é substring trivial de qualquer palavra",
+   "entrada": {
+    "args": [
+     "abc",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambas as palavras vazias",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Rotação que ocorre exatamente no final da primeira palavra",
+   "entrada": {
+    "args": [
+     "xxxbca",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Rotação que ocorre exatamente no início da primeira palavra",
+   "entrada": {
+    "args": [
+     "cabxxx",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de tamanho 1 idêntica à primeira palavra de tamanho 1",
+   "entrada": {
+    "args": [
+     "a",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de tamanho 1 diferente da primeira de tamanho 1",
+   "entrada": {
+    "args": [
+     "a",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com caracteres repetidos onde a rotação aparece somente em trecho intermediário",
+   "entrada": {
+    "args": [
+     "aabbaa",
+     "baa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra com dois caracteres iguais e rotações sem ocorrência",
+   "entrada": {
+    "args": [
+     "abcdef",
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  }
+ ]
+}

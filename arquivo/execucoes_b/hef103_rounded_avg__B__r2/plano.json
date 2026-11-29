@@ -1,0 +1,228 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 1 a 5 é 3, em binário '0b11' (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     1,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b11"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 10 a 20 é 15, em binário '0b1111' (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b1111"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 20 a 33 é 26,5, arredondada para 26 (arredondamento para o par mais próximo), em binário '0b11010' (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     20,
+     33
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b11010"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo de um único elemento: n == m, média é o próprio valor (5 -> '0b101')",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b101"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor entrada positiva com n == m: média 1 -> '0b1'",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b1"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo de dois elementos consecutivos: média 1,5 arredondada para 2 -> '0b10'",
+   "entrada": {
+    "args": [
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b10"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 1 a 10 é 5,5, arredondada para 6 (arredondamento para o par mais próximo) -> '0b110'",
+   "entrada": {
+    "args": [
+     1,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b110"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 1 a 4 é 2,5, arredondada para 2 (arredondamento para o par mais próximo) -> '0b10'",
+   "entrada": {
+    "args": [
+     1,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b10"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entradas grandes: média de 1 a 1000 é 500,5, arredondada para 500 -> '0b111110100'",
+   "entrada": {
+    "args": [
+     1,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b111110100"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 100 a 100 (n == m com valor maior) -> '0b1100100'",
+   "entrada": {
+    "args": [
+     100,
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b1100100"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 2 a 4 é 3 -> '0b11'",
+   "entrada": {
+    "args": [
+     2,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b11"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n maior que m deve retornar -1 (exemplo da docstring: 7 > 5)",
+   "entrada": {
+    "args": [
+     7,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n é imediatamente maior que m (n = m + 1) deve retornar -1",
+   "entrada": {
+    "args": [
+     2,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n muito maior que m deve retornar -1",
+   "entrada": {
+    "args": [
+     100,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  }
+ ]
+}

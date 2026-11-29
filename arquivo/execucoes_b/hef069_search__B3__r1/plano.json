@@ -1,0 +1,551 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2 aparece 2 vezes (>= 2) e é o maior inteiro válido",
+   "entrada": {
+    "args": [
+     [
+      4,
+      1,
+      2,
+      2,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 3 aparece 3 vezes (>= 3) e é o maior válido",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhum inteiro satisfaz frequência >= valor, retorna -1",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento 1: frequência 1 >= 1, retorna 1",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento 2: frequência 1 < 2, retorna -1",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários candidatos válidos (1 e 3); deve retornar o maior, 3",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      3,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas o 1 é válido (frequência 4), retorna 1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos distintos todos com frequência 1: só o 1 é válido, retorna 1",
+   "entrada": {
+    "args": [
+     [
+      3,
+      5,
+      7,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos distintos sem nenhum com frequência >= valor, retorna -1",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior candidato aparece exatamente no limite (frequência = valor = 4), outros menores também válidos",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 2 com frequência 1 (abaixo do limite) e valor 1 com frequência 1 (no limite): retorna 1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 2 com frequência exatamente 2 (no limite) retorna 2",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 2 com frequência 1 (um abaixo do limite) não é válido: retorna -1",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 3 com frequência 2 (um abaixo do limite) não é válido; 2 com frequência 2 é válido, retorna 2",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 3 com frequência exatamente 3 no limite, retorna 3",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 1 com frequência 1 entre elementos de frequência menor; retorna 1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos elementos não deve importar: mesmo conjunto do exemplo 1 embaralhado",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      2,
+      1,
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com maior valor com frequência válida no meio da lista, retorna 4",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Candidatos 1 e 2 válidos, 3 inválido; retorna 2",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa de repetições do 1 com outros elementos inválidos; retorna 1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      6,
+      7,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores grandes sem repetições suficientes, retorna -1",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos até o limite para vários inteiros; maior válido é 5",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois valores iguais e grandes, ambos inválidos; retorna -1",
+   "entrada": {
+    "args": [
+     [
+      6,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Maior valor válido exatamente igual ao tamanho da lista (frequência 2 para valor 2), com outros elementos menores",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

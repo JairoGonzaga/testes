@@ -1,0 +1,454 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: filtra strings que contêm 'a'",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bacd",
+      "cde",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc', 'bacd', 'array']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma string contém a substring, retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "xyz",
+      "qwe",
+      "rty"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings contêm a substring, todas são retornadas",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "ba",
+      "aa"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'ba', 'aa']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring com múltiplos caracteres",
+   "entrada": {
+    "args": [
+     [
+      "hello",
+      "help",
+      "world",
+      "shell"
+     ],
+     "he"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['hello', 'help', 'shell']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Distinção entre maiúsculas e minúsculas: 'A' não casa com 'a'",
+   "entrada": {
+    "args": [
+     [
+      "Abc",
+      "abc",
+      "ABC"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva a ordem original dos elementos filtrados",
+   "entrada": {
+    "args": [
+     [
+      "zaz",
+      "b",
+      "ma",
+      "a"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['zaz', 'ma', 'a']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring no meio da string",
+   "entrada": {
+    "args": [
+     [
+      "xabx",
+      "xyz",
+      "bab"
+     ],
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['xabx', 'bab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring no início e no fim da string",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "xcdab",
+      "mmm"
+     ],
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abcd', 'xcdab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento que casa",
+   "entrada": {
+    "args": [
+     [
+      "banana"
+     ],
+     "nan"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['banana']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento que não casa",
+   "entrada": {
+    "args": [
+     [
+      "banana"
+     ],
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos duplicados são mantidos quando casam",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "aa",
+      "b"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa', 'aa']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring vazia: toda string contém a substring vazia",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "",
+      "x"
+     ],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc', '', 'x']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia dentro da lista não contém substring não vazia",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a",
+      "ba"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'ba']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring mais longa que a string não casa",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "abcdef"
+     ],
+     "abcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abcdef']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring igual à string inteira casa",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "abd"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia com substring vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings de um caractere: casamento exato versus não casamento",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres especiais tratados literalmente (ponto não é curinga)",
+   "entrada": {
+    "args": [
+     [
+      "a.c",
+      "abc"
+     ],
+     "."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a.c']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços fazem parte da substring",
+   "entrada": {
+    "args": [
+     [
+      "a b",
+      "ab",
+      "a  b"
+     ],
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com strings unicode",
+   "entrada": {
+    "args": [
+     [
+      "çã",
+      "ção",
+      "xyz"
+     ],
+     "çã"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['çã', 'ção']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

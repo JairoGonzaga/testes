@@ -1,0 +1,342 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Hello' tem 5 caracteres (primo), deve retornar True",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'abcdcba' tem 7 caracteres (primo), deve retornar True",
+   "entrada": {
+    "args": [
+     "abcdcba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'kittens' tem 7 caracteres (primo), deve retornar True",
+   "entrada": {
+    "args": [
+     "kittens"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'orange' tem 6 caracteres (composto), deve retornar False",
+   "entrada": {
+    "args": [
+     "orange"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 0 não é primo, deve retornar False",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 1 não é primo, deve retornar False",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 2 é o menor primo, deve retornar True",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 3 é primo, deve retornar True",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 4 é composto (2*2), deve retornar False",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 5 é primo, deve retornar True",
+   "entrada": {
+    "args": [
+     "abcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 6 é composto (2*3), deve retornar False",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 8 é composto (2*4), deve retornar False",
+   "entrada": {
+    "args": [
+     "abcdefgh"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 9 é composto (3*3), deve retornar False",
+   "entrada": {
+    "args": [
+     "abcdefghi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 11 é primo, deve retornar True",
+   "entrada": {
+    "args": [
+     "abcdefghijk"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 13 é primo, deve retornar True",
+   "entrada": {
+    "args": [
+     "abcdefghijklm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 15 é composto (3*5), deve retornar False",
+   "entrada": {
+    "args": [
+     "abcdefghijklmno"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 97 é primo, deve retornar True",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 100 é composto, deve retornar False",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "'x' * 100"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 101 é primo, deve retornar True",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "'x' * 101"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 1000 é composto, deve retornar False",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "'x' * 1000"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 997 é primo, deve retornar True",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "'x' * 997"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com espaços e pontuação, comprimento 7 é primo, deve retornar True",
+   "entrada": {
+    "args": [
+     "Olá, ok!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

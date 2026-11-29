@@ -1,0 +1,382 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: deslocamento de 1 dígito em 12 gera '21'",
+   "entrada": {
+    "args": [
+     12,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'21'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: deslocamento de 2 dígitos em 12 (igual ao número de dígitos) gera '12' após inversão",
+   "entrada": {
+    "args": [
+     12,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'12'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 1 dígito em número de 3 dígitos",
+   "entrada": {
+    "args": [
+     123,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'312'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 2 dígitos em número de 3 dígitos",
+   "entrada": {
+    "args": [
+     123,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'231'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 3 dígitos (igual ao número de dígitos) em número de 3 dígitos",
+   "entrada": {
+    "args": [
+     123,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'123'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um único dígito com deslocamento 1",
+   "entrada": {
+    "args": [
+     7,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'7'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de 4 dígitos com deslocamento 1",
+   "entrada": {
+    "args": [
+     1234,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'4123'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de 4 dígitos com deslocamento 3",
+   "entrada": {
+    "args": [
+     1234,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'2341'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígitos repetidos e deslocamento 1",
+   "entrada": {
+    "args": [
+     1100,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0110'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como entrada com deslocamento 1",
+   "entrada": {
+    "args": [
+     0,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento 0 (nenhuma rotação) em número de 2 dígitos",
+   "entrada": {
+    "args": [
+     12,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'12'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento 0 em número de 3 dígitos",
+   "entrada": {
+    "args": [
+     456,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'456'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento igual ao número de dígitos em número de 4 dígitos (limite inferior do caso 'shift > dígitos' )",
+   "entrada": {
+    "args": [
+     1234,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1234'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento exatamente uma unidade acima do número de dígitos em número de 2 dígitos (shift > dígitos: inverter)",
+   "entrada": {
+    "args": [
+     12,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'21'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento muito maior que o número de dígitos em número de 3 dígitos",
+   "entrada": {
+    "args": [
+     123,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'321'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número de um dígito com deslocamento igual ao número de dígitos (1)",
+   "entrada": {
+    "args": [
+     5,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'5'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número de um dígito com deslocamento maior que 1 (shift > dígitos: inverter, resultado igual ao original)",
+   "entrada": {
+    "args": [
+     5,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'5'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Argumentos passados como kwargs com deslocamento 1",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "x": 12,
+     "shift": 1
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "'21'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Deslocamento negativo: as regras não definem o resultado, portanto o caso só verifica entrada fora do domínio",
+   "entrada": {
+    "args": [
+     12,
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'21'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada x não inteira (float): fora do domínio da assinatura 'inteiro x'",
+   "entrada": {
+    "args": [
+     12.5,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'512.'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada x negativa: a docstring fala em dígitos de um inteiro, não define tratamento de sinal",
+   "entrada": {
+    "args": [
+     -12,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'2-1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

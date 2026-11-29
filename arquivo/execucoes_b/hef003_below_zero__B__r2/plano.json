@@ -1,0 +1,150 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente depósitos positivos: o saldo nunca fica abaixo de zero, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Saldo cai abaixo de zero após um saque maior que o saldo acumulado, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      -4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia: a conta começa com saldo zero e nenhuma operação ocorre, deve retornar False",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Saldo chega exatamente a zero, sem ficar abaixo de zero, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      5,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Saldo fica em -1 (imediatamente abaixo de zero) após a primeira operação, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Saldo passa por zero e volta a positivo sem nunca ficar abaixo de zero, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -3,
+      2,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Saldo fica abaixo de zero no meio da sequência e depois se recupera; a regra exige retornar True assim que ocorrer a primeira queda abaixo de zero",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -2,
+      5,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única operação de saque de valor negativo isolado a partir de saldo zero, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

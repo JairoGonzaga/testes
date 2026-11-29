@@ -1,0 +1,310 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único parêntese de abertura não tem fechamento correspondente",
+   "entrada": {
+    "args": [
+     "("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par simples de parênteses balanceado",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parênteses aninhados e sequenciais balanceados",
+   "entrada": {
+    "args": [
+     "(()())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento aparece antes da abertura, mesmo com quantidade igual",
+   "entrada": {
+    "args": [
+     ")("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Abertura ao final sem fechamento, com um par válido antes",
+   "entrada": {
+    "args": [
+     ")(()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único parêntese de fechamento sem abertura",
+   "entrada": {
+    "args": [
+     ")"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois parênteses de abertura sem fechamento",
+   "entrada": {
+    "args": [
+     "(("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois pares em sequência, balanceados",
+   "entrada": {
+    "args": [
+     "()()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento profundo balanceado de três níveis",
+   "entrada": {
+    "args": [
+     "((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento em que um fechamento extra aparece no meio e quebra o balanço",
+   "entrada": {
+    "args": [
+     "(()))("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par interno fechado mas par externo não fechado",
+   "entrada": {
+    "args": [
+     "(()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de fechamentos seguida de abertura, sem balanço",
+   "entrada": {
+    "args": [
+     "))(("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par de fechamento seguido de par de abertura, balanceado por partes",
+   "entrada": {
+    "args": [
+     "(())()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia: não há abertura sem fechamento, deve ser balanceada",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada com um par válido seguido de um par inválido invertido",
+   "entrada": {
+    "args": [
+     "())("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada com um par válido seguido de uma abertura pendente",
+   "entrada": {
+    "args": [
+     "()("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere fora do alfabeto '(' e ')' — comportamento não definido pelas regras, mantido fora",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par duplo aninhado com fechamento correto, mais longo",
+   "entrada": {
+    "args": [
+     "(()(()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  }
+ ]
+}

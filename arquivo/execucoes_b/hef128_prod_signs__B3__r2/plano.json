@@ -1,0 +1,452 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma das magnitudes multiplicada pelo produto dos sinais, com um negativo resulta em valor negativo",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-9",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com zero: produto dos sinais é 0, resultado deve ser 0",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Array vazio: a regra exige retornar None",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "None",
+    "retorno_tipo": "NoneType",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Único elemento positivo: sinal +1, resultado é a própria magnitude",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Único elemento negativo: sinal -1, resultado é o oposto da magnitude",
+   "entrada": {
+    "args": [
+     [
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Único elemento zero: resultado 0",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois negativos: produto dos sinais é positivo, resultado positivo",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três negativos: produto dos sinais é negativo",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-6",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos positivos com magnitudes diferentes",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "6",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de positivos e negativos sem zero, número par de negativos",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -1,
+      2,
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero no meio de negativos: produto dos sinais é zero, resultado 0",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      0,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários zeros e positivos: resultado 0",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira de sinal: valor 1 e valor -1 em conjunto",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira de magnitude: elementos repetidos em módulo com sinais opostos",
+   "entrada": {
+    "args": [
+     [
+      2,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par de negativos com magnitude 1 nos dois lados",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como único elemento de um array com negativos e positivos",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -7,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quatro negativos: número par de sinais negativos, resultado positivo",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -1,
+      -1,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Magnitudes maiores com um negativo, verificando soma de magnitudes",
+   "entrada": {
+    "args": [
+     [
+      10,
+      -20,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-60",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com um único elemento negativo de magnitude 1",
+   "entrada": {
+    "args": [
+     [
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com apenas positivos e um zero no final",
+   "entrada": {
+    "args": [
+     [
+      4,
+      5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira de tamanho: array com dois elementos, ambos zero",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos elementos não altera o resultado: negativo no início",
+   "entrada": {
+    "args": [
+     [
+      -4,
+      2,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-9",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

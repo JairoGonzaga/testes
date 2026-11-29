@@ -1,0 +1,412 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de tamanho 1 não é feliz (tamanho < 3)",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de tamanho 2 não é feliz (tamanho < 3)",
+   "entrada": {
+    "args": [
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não é feliz (tamanho 0 < 3)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com três letras distintas é feliz (limite inferior do tamanho)",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com primeira e segunda letras iguais não é feliz",
+   "entrada": {
+    "args": [
+     "aab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com primeira e terceira letras iguais não é feliz",
+   "entrada": {
+    "args": [
+     "aba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com segunda e terceira letras iguais não é feliz",
+   "entrada": {
+    "args": [
+     "abb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com as três letras iguais não é feliz",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: adb é feliz",
+   "entrada": {
+    "args": [
+     "adb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: xyy não é feliz",
+   "entrada": {
+    "args": [
+     "xyy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: abcd é feliz (todas as janelas de 3 são distintas)",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: aabb não é feliz (janela 'aab' com repetição)",
+   "entrada": {
+    "args": [
+     "aabb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String longa com todas as janelas de 3 distintas é feliz",
+   "entrada": {
+    "args": [
+     "abcabc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Repetição de letra separada por uma posição (aba) em string maior: 'abab' não é feliz pois 'aba' repete",
+   "entrada": {
+    "args": [
+     "abab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única janela inválida no fim invalida a string: 'abcdd' não é feliz (janela 'cdd')",
+   "entrada": {
+    "args": [
+     "abcdd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única janela inválida no início invalida a string: 'aabcd' não é feliz (janela 'aab')",
+   "entrada": {
+    "args": [
+     "aabcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única janela inválida no meio invalida a string: 'abccd' não é feliz (janela 'bcc')",
+   "entrada": {
+    "args": [
+     "abccd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras distintas repetidas à distância maior que 2 não tornam a string infeliz: 'abcdeabcde' é feliz",
+   "entrada": {
+    "args": [
+     "abcdeabcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos com janelas distintas: '123' é feliz",
+   "entrada": {
+    "args": [
+     "123"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos com janela repetida: '1215' não é feliz (janela '121')",
+   "entrada": {
+    "args": [
+     "1215"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com maiúsculas e minúsculas tratadas como letras distintas: 'aAa' é feliz",
+   "entrada": {
+    "args": [
+     "aAa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de tamanho 4 com janelas distintas mas primeira e última iguais: 'abca' é feliz",
+   "entrada": {
+    "args": [
+     "abca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras repetidas em posições não consecutivas dentro de janela de 3 não ocorre aqui; 'abcbd' não é feliz por 'bcb'",
+   "entrada": {
+    "args": [
+     "abcbd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de tamanho 5 com janelas distintas: 'abcde' é feliz",
+   "entrada": {
+    "args": [
+     "abcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  }
+ ]
+}

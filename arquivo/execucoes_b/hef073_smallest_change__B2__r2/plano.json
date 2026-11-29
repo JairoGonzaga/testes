@@ -1,0 +1,474 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: array não palindrômico com 4 trocas necessárias",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      5,
+      4,
+      7,
+      9,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: uma única troca torna o array palindrômico",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: array já palindrômico retorna 0",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array de tamanho par já palindrômico retorna 0",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array de tamanho par com um único par de elementos diferentes precisa de 1 troca",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array de tamanho par com dois pares desiguais (1 2 2 3)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array de tamanho par com dois pares desiguais espelhados (1 2 3 4 5 6) requer 3 trocas",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com elementos iguais em todas as posições retorna 0",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com números negativos palindrômico retorna 0",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      5,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com números negativos não palindrômico requer 1 troca",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      0,
+      4,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com zeros e valores mistos, uma troca necessária",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array cujo espelhamento exige apenas uma troca no meio de elementos distintos (1 2 9 3 1)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      9,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array de tamanho 6 com uma diferença em um par",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1,
+      2,
+      2,
+      1,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array palindrômico longo com valores repetidos retorna 0",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      4,
+      1,
+      5,
+      9,
+      5,
+      1,
+      4,
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com todos os elementos distintos de tamanho ímpar: cada par externo diferente conta uma troca",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array em que a troca de um único elemento central não é necessária e o resultado é 0 por já ser palindrômico (lado a lado iguais)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      8,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com dois pares desiguais e um par igual no centro",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      5,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com valores grandes e um par desigual",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      2000,
+      3000,
+      1000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de um elemento é trivialmente palindrômico e retorna 0",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de dois elementos iguais é palindrômico e retorna 0",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de dois elementos diferentes requer exatamente 1 troca",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array vazio é trivialmente palindrômico e retorna 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de três elementos com extremos diferentes requer 1 troca",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  }
+ ]
+}

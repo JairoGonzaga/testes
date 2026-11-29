@@ -1,0 +1,179 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array rotacionado de forma que, com 2 right shifts, fica ordenado: deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      4,
+      5,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array sem possibilidade de ordenação por right shifts (exemplo da docstring): deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      5,
+      4,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array já ordenado (zero right shifts necessários): deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array vazio: a especificação define que deve retornar True",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array com um único elemento: já está ordenado, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array com dois elementos em ordem decrescente: uma rotação à direita o ordena, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação de um único passo (1 right shift) de um array ordenado: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com elementos de sequência circular quebrada (dois pontos de descida): deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação de array com valores negativos e positivos: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      2,
+      -5,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

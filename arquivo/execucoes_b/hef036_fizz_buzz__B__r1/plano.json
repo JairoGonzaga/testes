@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhum número menor que 50 divisível por 11 ou 13 contém o dígito 7",
+   "entrada": {
+    "args": [
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: múltiplos de 11 ou 13 abaixo de 78 contendo o dígito 7 (65 e 70 não se aplicam; 77 e 70 contam conforme a regra, resultado esperado 2)",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: inclui o caso em que o número 78 (menor que 79) é contabilizado na contagem de ocorrências do dígito 7",
+   "entrada": {
+    "args": [
+     79
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: n=0 não possui inteiros positivos menores que n, logo a contagem é zero",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=1: único candidato seria 0, que não contém o dígito 7; retorno zero",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=8: o menor número com dígito 7 divisível por 11 ou 13 é 77 (>8), portanto nenhuma ocorrência",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=78 exclui o próprio 78 (estritamente menor), e 77 entra na contagem: 77 contém dois dígitos 7; resultado da docstring é 2",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: n=79 inclui 78 mas não 79; o valor 3 comprova a contagem de dígitos 7 em todos os múltiplos elegíveis menores que n",
+   "entrada": {
+    "args": [
+     79
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor negativo: não há inteiros positivos menores que n negativo que satisfaçam a regra; retorno zero",
+   "entrada": {
+    "args": [
+     -10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada grande: a contagem deve continuar consistente com a regra para n elevado",
+   "entrada": {
+    "args": [
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  }
+ ]
+}

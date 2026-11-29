@@ -1,0 +1,484 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove os elementos que ocorrem mais de uma vez e mantém a ordem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 3, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem nenhuma duplicata deve permanecer igual",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais: nenhum deve sobrar",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único elemento sem repetição deve ser mantido",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicata no início da lista: ambas as ocorrências são removidas",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicata no fim da lista: ambas as ocorrências são removidas",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem de primeira aparição preservada entre os elementos restantes",
+   "entrada": {
+    "args": [
+     [
+      4,
+      2,
+      4,
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos únicos intercalados com elementos repetidos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      1,
+      3,
+      2,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos repetidos devem ser removidos",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      2,
+      -1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero repetido deve ser removido e zero único mantido",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par de elementos iguais consecutivos seguido de um elemento único",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos não consecutivos separados por outros únicos",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: resultado deve ser lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois elementos iguais: ambos removidos, resultado vazio",
+   "entrada": {
+    "args": [
+     [
+      8,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois elementos distintos: ambos mantidos na ordem",
+   "entrada": {
+    "args": [
+     [
+      8,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[8, 9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ocorrência tripla de um elemento: todas removidas, outro único mantido",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento que aparece exatamente duas vezes é removido (limite de 'mais de uma vez')",
+   "entrada": {
+    "args": [
+     [
+      4,
+      6,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento que aparece exatamente uma vez é mantido (limite inferior)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      6,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 6, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com números grandes repetidos e únicos",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      2000,
+      1000,
+      3000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2000, 3000]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada invertida em relação à ordem de primeira aparição, com repetição",
+   "entrada": {
+    "args": [
+     [
+      5,
+      4,
+      3,
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de negativos, zero e positivos com duplicatas",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      0,
+      2,
+      -2,
+      0,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa de pequenos valores alternando repetições",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      1,
+      2,
+      3,
+      4,
+      3,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

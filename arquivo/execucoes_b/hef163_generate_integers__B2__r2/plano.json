@@ -1,0 +1,403 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo crescente com dígitos pares 2,4,6,8 retorna os quatro em ordem crescente",
+   "entrada": {
+    "args": [
+     2,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Argumentos invertidos (a > b) produzem o mesmo resultado, em ordem crescente",
+   "entrada": {
+    "args": [
+     8,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo sem dígitos pares (10 a 14) retorna lista vazia, pois 10..14 contém apenas 10,11,12,13,14 e os dígitos 0..9 não são considerados após 10 — conforme exemplo da docstring",
+   "entrada": {
+    "args": [
+     10,
+     14
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo de um único inteiro par dentro de 0..9 retorna esse dígito",
+   "entrada": {
+    "args": [
+     4,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo de um único inteiro ímpar retorna lista vazia",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 1 a 9 retorna apenas os dígitos pares 2,4,6,8",
+   "entrada": {
+    "args": [
+     1,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 1 a 3 retorna apenas o dígito par 2",
+   "entrada": {
+    "args": [
+     1,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 3 a 7 retorna pares 4 e 6",
+   "entrada": {
+    "args": [
+     3,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Invertido 7 a 3 retorna pares 4 e 6 em ordem crescente",
+   "entrada": {
+    "args": [
+     7,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 2 a 2 com dígito par retorna o próprio valor",
+   "entrada": {
+    "args": [
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 1 a 1 (ímpar) retorna lista vazia",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 6 a 8 retorna 6 e 8",
+   "entrada": {
+    "args": [
+     6,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 8 a 8 retorna [8]",
+   "entrada": {
+    "args": [
+     8,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 5 a 9 retorna pares 6 e 8",
+   "entrada": {
+    "args": [
+     5,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 1 a 2 retorna [2]",
+   "entrada": {
+    "args": [
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 9 a 9 (ímpar) retorna lista vazia",
+   "entrada": {
+    "args": [
+     9,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 3 a 3 (ímpar) retorna lista vazia",
+   "entrada": {
+    "args": [
+     3,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 4 a 5 retorna [4]",
+   "entrada": {
+    "args": [
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 7 a 8 retorna [8]",
+   "entrada": {
+    "args": [
+     7,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 12 a 20 não contém dígitos pares no conjunto 0..9, retorna lista vazia",
+   "entrada": {
+    "args": [
+     12,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 0 a 4 retorna pares 0, 2 e 4 em ordem crescente",
+   "entrada": {
+    "args": [
+     0,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 0 a 0 retorna [0]",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: mistura de negativos e positivos",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      2,
+      -4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: zero é removido, positivos repetidos são mantidos na ordem",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      -5,
+      2,
+      -3,
+      3,
+      9,
+      0,
+      123,
+      1,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     3,
+     2,
+     3,
+     9,
+     123,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com positivos é devolvida inteira e na mesma ordem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com negativos resulta em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia resulta em lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero isolado não é positivo e não deve ser incluído",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número positivo inteiro (1) é incluído",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "-1 (imediatamente abaixo de zero) é excluído",
+   "entrada": {
+    "args": [
+     [
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zeros entre positivos e negativos são todos removidos, positivos mantidos",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      4,
+      0,
+      -4,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Positivos repetidos são todos mantidos",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     7,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem original é preservada (não ordenar)",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1,
+      5,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     1,
+     5,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo como primeiro e último elemento é removido, positivos do meio mantidos",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      2,
+      3,
+      -6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Positivo como único elemento depois de vários negativos",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -2,
+      -1,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista alternando positivo e negativo",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -1,
+      2,
+      -2,
+      3,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho 1 com negativo",
+   "entrada": {
+    "args": [
+     [
+      -100
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes positivos são mantidos",
+   "entrada": {
+    "args": [
+     [
+      10,
+      1000000,
+      999999999
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10,
+     1000000,
+     999999999
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números decimais positivos são incluídos e decimais negativos excluídos",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      -0.5,
+      2.25,
+      -3.75
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.5,
+     2.25
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número positivo muito pequeno (0.0001) é considerado positivo",
+   "entrada": {
+    "args": [
+     [
+      0.0001,
+      -0.0001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0001
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Infinito positivo é considerado positivo",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "float('inf')"
+      },
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "float('inf')"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Infinito negativo é excluído",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "float('-inf')"
+      },
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro muito grande positivo é mantido e negativo grande excluído",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      {
+       "$expr": "-10**30"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "10**30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho grande com padrão misto mantém apenas positivos na ordem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -1,
+      2,
+      -2,
+      3,
+      -3,
+      4,
+      -4,
+      5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  }
+ ]
+}

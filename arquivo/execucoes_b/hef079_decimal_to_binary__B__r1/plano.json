@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 15 em decimal converte para binário 1111 com prefixo e sufixo 'db'",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1111db"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 32 em decimal converte para binário 100000 com prefixo e sufixo 'db'",
+   "entrada": {
+    "args": [
+     32
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db100000db"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero é representado como '0' binário, envolvido por 'db'",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db0db"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "O valor 1 em binário é '1', com o formato 'db' nas extremidades",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1db"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Potência de dois (2) gera '10' em binário",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db10db"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor 7 gera '111' em binário, todos os caracteres são '0' ou '1'",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db111db"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor 8 gera '1000' em binário",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1000db"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor grande 1023 gera '1111111111' em binário",
+   "entrada": {
+    "args": [
+     1023
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1111111111db"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor 255 gera oito dígitos '1' em binário",
+   "entrada": {
+    "args": [
+     255
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db11111111db"
+   }
+  }
+ ]
+}

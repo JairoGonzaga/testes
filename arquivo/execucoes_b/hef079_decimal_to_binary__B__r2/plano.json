@@ -1,0 +1,143 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 15 em binário é 1111, com prefixo e sufixo 'db'",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1111db"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 32 em binário é 100000, com prefixo e sufixo 'db'",
+   "entrada": {
+    "args": [
+     32
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db100000db"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero deve ser representado como '0' entre os delimitadores",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db0db"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número positivo: 1 em binário é '1'",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1db"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Potência de dois: 2 em binário é '10'",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db10db"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com todos os bits em 1: 7 é '111'",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db111db"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor maior que um byte: 255 é '11111111'",
+   "entrada": {
+    "args": [
+     255
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db11111111db"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor 10 em binário é '1010'",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1010db"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grande valor inteiro é convertido sem perda de precisão",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "2**40"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'db' + '1' + '0'*40 + 'db'"
+    }
+   }
+  }
+ ]
+}

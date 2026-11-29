@@ -1,0 +1,426 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: mistura de todas as figuras",
+   "entrada": {
+    "args": [
+     "o o| .| o| o| .| .| .| .| o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única figura 'o' (semibreve) produz 4 tempos",
+   "entrada": {
+    "args": [
+     "o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única figura 'o|' (mínima) produz 2 tempos",
+   "entrada": {
+    "args": [
+     "o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única figura '.|' (semínima) produz 1 tempo",
+   "entrada": {
+    "args": [
+     ".|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente semibreves consecutivas",
+   "entrada": {
+    "args": [
+     "o o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente mínimas consecutivas",
+   "entrada": {
+    "args": [
+     "o| o| o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente semínimas consecutivas",
+   "entrada": {
+    "args": [
+     ".| .| .| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência alternando semibreve e semínima",
+   "entrada": {
+    "args": [
+     "o .| o .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     1,
+     4,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência alternando mínima e semínima",
+   "entrada": {
+    "args": [
+     "o| .| o| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     1,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem preservada: semínima antes de semibreve",
+   "entrada": {
+    "args": [
+     ".| o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem preservada: mínima antes de semínima",
+   "entrada": {
+    "args": [
+     "o| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem preservada com as três figuras em sequência",
+   "entrada": {
+    "args": [
+     ".| o| o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência com todas as figuras repetidas em ordem variada",
+   "entrada": {
+    "args": [
+     "o| o o| .| o .| o| o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     2,
+     1,
+     4,
+     1,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços múltiplos entre figuras não alteram o resultado",
+   "entrada": {
+    "args": [
+     "o   o|    .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia produz lista vazia (nenhuma figura)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada somente com espaços produz lista vazia",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor de cada figura no limite inferior (semínima, 1 tempo) em sequência longa",
+   "entrada": {
+    "args": [
+     ".| .| .| .| .| .| .| .| .| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença de um tempo entre mínima e semínima: 'o|' não é confundida com '.|'",
+   "entrada": {
+    "args": [
+     "o| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "'o' sem barra é semibreve (4), e não é confundida com 'o|' (2) quando seguida de espaço",
+   "entrada": {
+    "args": [
+     "o o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sequência longa de semibreves no limite de tamanho do exemplo (10 figuras)",
+   "entrada": {
+    "args": [
+     "o o o o o o o o o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Símbolo que não pertence à legenda deve gerar erro",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Figura desconhecida no meio da sequência deve gerar erro",
+   "entrada": {
+    "args": [
+     "o x| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

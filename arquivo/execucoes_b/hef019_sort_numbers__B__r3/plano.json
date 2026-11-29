@@ -1,0 +1,124 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena três números por extenso do menor para o maior",
+   "entrada": {
+    "args": [
+     "three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one three five"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordena todos os dígitos de zero a nove a partir de entrada embaralhada",
+   "entrada": {
+    "args": [
+     "nine eight seven six five four three two one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada já ordenada permanece inalterada",
+   "entrada": {
+    "args": [
+     "zero one two three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras repetidas são mantidas e ordenadas adjacentes",
+   "entrada": {
+    "args": [
+     "five zero five one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero zero one five five"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada com um único número é devolvida sem alteração",
+   "entrada": {
+    "args": [
+     "seven"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "seven"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor e maior valores válidos (zero e nine) são ordenados corretamente nas extremidades",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero nine"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Cadeia vazia produz cadeia vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação ocorre pelo valor numérico e não pela ordem alfabética das palavras (eight deve vir antes de nine e five antes de four somente pela ordem numérica)",
+   "entrada": {
+    "args": [
+     "nine four eight zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero four eight nine"
+   }
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com número negativo: -12 tem 1 par (2) e 1 ímpar (1)",
+   "entrada": {
+    "args": [
+     -12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 123 tem 1 par (2) e 2 ímpares (1, 3)",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 2)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único dígito par",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 0)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único dígito ímpar",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos pares",
+   "entrada": {
+    "args": [
+     248
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(3, 0)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos ímpares",
+   "entrada": {
+    "args": [
+     135
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0, 3)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo com todos dígitos pares",
+   "entrada": {
+    "args": [
+     -246
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(3, 0)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo com todos dígitos ímpares",
+   "entrada": {
+    "args": [
+     -31
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0, 2)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos repetidos pares e ímpares misturados",
+   "entrada": {
+    "args": [
+     1122
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(2, 2)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como dígito par (único dígito 0)",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 0)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero no meio de um número contando como par",
+   "entrada": {
+    "args": [
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 2)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número de dois dígitos, limite inferior de dois dígitos",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número de dois dígitos, valor 99 (todos ímpares)",
+   "entrada": {
+    "args": [
+     99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0, 2)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de um para dois dígitos: 9 (ímpar) versus 10 testado em C12",
+   "entrada": {
+    "args": [
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de dígitos: número de três dígitos 100 com zeros pares",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(2, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Negativo de um dígito ímpar",
+   "entrada": {
+    "args": [
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Negativo de um dígito par",
+   "entrada": {
+    "args": [
+     -2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 0)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com muitos dígitos (sete dígitos)",
+   "entrada": {
+    "args": [
+     1234567
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(3, 4)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número longo com dígitos pares e ímpares alternados",
+   "entrada": {
+    "args": [
+     2468135
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(4, 3)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo com zeros e dígitos ímpares",
+   "entrada": {
+    "args": [
+     -1907
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 3)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não inteira (float): as regras não definem o comportamento, então o caso verifica apenas que não há retorno válido sem exceção não documentada",
+   "entrada": {
+    "args": [
+     12.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada do tipo string, fora do domínio inteiro",
+   "entrada": {
+    "args": [
+     "123"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1, 2)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  }
+ ]
+}

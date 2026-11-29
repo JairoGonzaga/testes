@@ -1,0 +1,327 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string vazia não tem brackets abertos nem fechados, deve ser balanceada",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "um único bracket de abertura sem fechamento (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "<"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "um único bracket de fechamento sem abertura",
+   "entrada": {
+    "args": [
+     ">"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "par simples correto (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "fechamento antes da abertura, mesmo com a contagem igual (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "><"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "pares aninhados e sequenciais balanceados (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "<<><>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "fechamento inicial inválido seguido de pares válidos (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "><<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "dois pares sequenciais simples",
+   "entrada": {
+    "args": [
+     "<><>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "dois pares aninhados simples",
+   "entrada": {
+    "args": [
+     "<<>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "aberturas em excesso no fim, com mesma quantidade de fechamentos total",
+   "entrada": {
+    "args": [
+     "<>><"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "duas aberturas seguidas sem fechamento suficiente",
+   "entrada": {
+    "args": [
+     "<<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "dois fechamentos seguidos sem abertura correspondente",
+   "entrada": {
+    "args": [
+     ">>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "contagens iguais de abertura e fechamento mas ordem inválida no início",
+   "entrada": {
+    "args": [
+     "><><"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "uma abertura a mais que fechamentos, no final de uma sequência balanceada",
+   "entrada": {
+    "args": [
+     "<<>><<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "uma abertura a menos, imediatamente após um par balanceado",
+   "entrada": {
+    "args": [
+     "<><>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "caractere fora do conjunto '<' e '>' dentro da string; regras não definem o resultado, então entrada inválida apenas ilustrativa",
+   "entrada": {
+    "args": [
+     "<a>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "padrão profundo balanceado com vários níveis de aninhamento",
+   "entrada": {
+    "args": [
+     "<<<>>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "padrão profundo com um fechamento a menos no meio",
+   "entrada": {
+    "args": [
+     "<<<>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "sequência de pares alternados balanceada",
+   "entrada": {
+    "args": [
+     "<><><>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  }
+ ]
+}

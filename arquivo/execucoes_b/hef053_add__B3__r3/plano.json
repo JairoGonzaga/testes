@@ -1,0 +1,365 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2 + 3",
+   "entrada": {
+    "args": [
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 5 + 7",
+   "entrada": {
+    "args": [
+     5,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "12",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os operandos zero",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como primeiro operando",
+   "entrada": {
+    "args": [
+     0,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como segundo operando",
+   "entrada": {
+    "args": [
+     4,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de dois inteiros positivos pequenos",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro negativo somado a positivo, resultado positivo",
+   "entrada": {
+    "args": [
+     -2,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro positivo somado a negativo, resultado negativo",
+   "entrada": {
+    "args": [
+     3,
+     -8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois inteiros negativos",
+   "entrada": {
+    "args": [
+     -4,
+     -6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-10",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma cancelando-se: x + (-x)",
+   "entrada": {
+    "args": [
+     7,
+     -7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Operandos iguais",
+   "entrada": {
+    "args": [
+     9,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "18",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Operandos passados como argumentos nomeados",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "x": 10,
+     "y": 15
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "25",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um argumento posicional e outro nomeado",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {
+     "y": 4
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "7",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro com um dígito e valor um como limite inferior de positivos",
+   "entrada": {
+    "args": [
+     1,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite -1 com 1 produzindo zero",
+   "entrada": {
+    "args": [
+     -1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Cruzamento do zero: -1 + 0",
+   "entrada": {
+    "args": [
+     -1,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Cruzamento do zero: 0 + 1",
+   "entrada": {
+    "args": [
+     0,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores grandes porém pequenos para aritmética",
+   "entrada": {
+    "args": [
+     1000,
+     2000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3000",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de grandes negativos",
+   "entrada": {
+    "args": [
+     -1000,
+     -2500
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-3500",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada fora do tipo int como y: float não é inteiro segundo a assinatura",
+   "entrada": {
+    "args": [
+     2,
+     1.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista desbalanceada com soma abaixo do peso máximo deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista balanceada com soma acima do peso máximo deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista balanceada com soma abaixo do peso máximo deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento (palíndromo) dentro do peso deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia é palíndromo com soma zero; peso máximo não negativo deve retornar True",
+   "entrada": {
+    "args": [
+     [],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma exatamente igual ao peso máximo (lado de igualdade) em lista balanceada deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma uma unidade acima do peso máximo em lista balanceada deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um elemento com soma igual ao peso máximo deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um elemento com soma uma unidade acima do peso máximo deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palíndromo de par de elementos iguais dentro do peso deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com mesmos elementos porém fora de ordem (não palíndromo) deve retornar False mesmo com soma baixa",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palíndromo de cinco elementos dentro do peso deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      1
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palíndromo de cinco elementos com soma acima do peso deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      1
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista não palíndroma cuja soma excede o peso deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palíndromo com elementos zero e peso zero (soma igual ao limite) deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palíndromo com soma de um elemento maior que o peso deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      6,
+      6
+     ],
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos diferentes com soma abaixo do peso deve retornar False (desbalanceada)",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  }
+ ]
+}

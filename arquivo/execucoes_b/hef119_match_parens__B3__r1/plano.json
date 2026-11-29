@@ -1,0 +1,364 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: '()(' + ')' forma '()()' balanceada",
+   "entrada": {
+    "args": [
+     [
+      "()(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ')' + ')' nunca balanceia",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'No'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings vazias concatenam em string vazia, considerada balanceada",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma string vazia e uma balanceada resultam em balanceada",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par '(' + ')' em ordem direta",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem inversa ')' + '(' só funciona se a ordem for trocada",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas aberturas não fecham nunca",
+   "entrada": {
+    "args": [
+     [
+      "((",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'No'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas aberturas e duas fechaduras em strings separadas",
+   "entrada": {
+    "args": [
+     [
+      "((",
+      "))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento antes de abertura em ambas as ordens: ')(' + ')('",
+   "entrada": {
+    "args": [
+     [
+      ")(",
+      ")("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'No'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma string ')' e outra '(()' : concatenação '(()' + ')' gera '(())' balanceada",
+   "entrada": {
+    "args": [
+     [
+      "(()",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com '())' que não é balanceada, mas precedida de '(' é possível",
+   "entrada": {
+    "args": [
+     [
+      "())",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com parênteses aninhados que precisam de reordenação",
+   "entrada": {
+    "args": [
+     [
+      "))",
+      "(("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambas balanceadas e concatenáveis em qualquer ordem",
+   "entrada": {
+    "args": [
+     [
+      "()",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma abertura e uma fechadura em strings de tamanho diferente",
+   "entrada": {
+    "args": [
+     [
+      "(((",
+      ")))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Yes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com contagem ímpar de parênteses no total: impossível balancear",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'No'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite mínimo: uma única abertura e uma única fechadura numa única string",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'No'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única fechadura em uma string vazia: nunca balanceada",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'No'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas aberturas em uma string e duas fechaduras em outra com tamanhos mínimos",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      "))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'No'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

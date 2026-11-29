@@ -1,0 +1,428 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: apenas o índice ímpar 1 (valor 2) é par",
+   "entrada": {
+    "args": [
+     [
+      4,
+      2,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento: não há índice ímpar",
+   "entrada": {
+    "args": [
+     [
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos pares; apenas o do índice 1 deve ser somado",
+   "entrada": {
+    "args": [
+     [
+      3,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "8",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índices ímpares todos ímpares: nenhum elemento par deve ser somado",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1,
+      4,
+      3,
+      6,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índices ímpares todos pares: todos são somados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "12",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pares em índices pares devem ser ignorados mesmo se houver ímpares em índices ímpares",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com apenas dois elementos ímpares",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos pares em índices ímpares devem ser somados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -2,
+      3,
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-6",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero é par e está em índice ímpar, deve ser somado (resultado 0)",
+   "entrada": {
+    "args": [
+     [
+      5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero em índice ímpar combinado com outro par ímpar",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      1,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "6",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho 3 com elemento par no índice 1",
+   "entrada": {
+    "args": [
+     [
+      9,
+      10,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho 5 com pares em índices ímpares 1 e 3",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "6",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos pares em índices ímpares devem ser somados cada um",
+   "entrada": {
+    "args": [
+     [
+      0,
+      4,
+      0,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "8",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: lista com um único elemento par (índice 0, não ímpar)",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: lista com dois elementos onde o índice ímpar é o último",
+   "entrada": {
+    "args": [
+     [
+      7,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: lista com dois elementos onde o índice 0 é par e o índice 1 é ímpar",
+   "entrada": {
+    "args": [
+     [
+      2,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: lista de tamanho par onde o último índice (ímpar) contém par",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "8",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: lista de tamanho ímpar onde o último índice (par) contém par, que não deve ser somado",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de magnitude: grandes inteiros pares em índices ímpares",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1000000,
+      0,
+      2000000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3000000",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada inválida: lista vazia (a regra exige lista não vazia; comportamento não definido, apenas registrado)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

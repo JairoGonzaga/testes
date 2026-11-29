@@ -1,0 +1,385 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com mais caracteres únicos vence (\"string\" tem 6 únicos, \"name\" 4, \"of\" 2)",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "of",
+      "string"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "string"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate em caracteres únicos: retorna a primeira em ordem lexicográfica (\"enam\" < \"game\" < \"name\")",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "enam",
+      "game"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "enam"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com caracteres repetidos perde para palavra com mais caracteres únicos, mesmo sendo a primeira",
+   "entrada": {
+    "args": [
+     [
+      "aaaaaaa",
+      "bb",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaaaaa"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única palavra retorna essa palavra",
+   "entrada": {
+    "args": [
+     [
+      "hello"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem considera caracteres únicos e não o tamanho da string: \"abcd\" (4 únicos) vence \"aabbccdd\" (4 únicos, empate) pela ordem lexicográfica? \"aabbccdd\" < \"abcd\", logo deve vencer \"aabbccdd\"",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "aabbccdd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aabbccdd"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra mais longa com menos caracteres únicos não vence palavra curta com mais únicos",
+   "entrada": {
+    "args": [
+     [
+      "aaaaaaaaaa",
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Desempate lexicográfico com maiúscula precedendo minúscula conforme ordem ASCII (\"Abc\" < \"abc\")",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "Abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Abc"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Desempate lexicográfico entre palavras de mesmo número de únicos com prefixos diferentes (\"ab\" < \"ac\")",
+   "entrada": {
+    "args": [
+     [
+      "ac",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixo vem antes na ordem lexicográfica: \"ab\" < \"abc\", ambas com 2 únicos ('ab' tem 2, 'abc' tem 3) — teste de empate real com mesma contagem: \"abb\" e \"ab\" têm 2 únicos cada, \"ab\" é prefixo e deve vencer",
+   "entrada": {
+    "args": [
+     [
+      "abb",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários candidatos com o mesmo máximo: escolhe a menor lexicograficamente entre todos",
+   "entrada": {
+    "args": [
+     [
+      "zxy",
+      "abc",
+      "mno",
+      "bca"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Máximo único no meio da lista é retornado independentemente da posição",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "abcd",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcd"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras com um único caractere distinto: retorna a menor lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "bbb",
+      "aaa",
+      "ccc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaa"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos contam como caracteres únicos",
+   "entrada": {
+    "args": [
+     [
+      "a1b2",
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a1b2"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com caracteres de espaço/pontuação: '!' e '?' são únicos distintos; \"a!?\" tem 3 únicos e vence \"abc\"? Não: ambos têm 3, desempate lexicográfico: \"a!?\" < \"abc\" pois '!' (33) < 'b'",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "a!?"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a!?"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de tamanhos muito diferentes com o mesmo número de únicos: desempate lexicográfico ignora tamanho",
+   "entrada": {
+    "args": [
+     [
+      "abcdefgh",
+      "abcdefghijk"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijk"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas palavras com exatamente 1 caractere único cada, desempate lexicográfico",
+   "entrada": {
+    "args": [
+     [
+      "b",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra vazia tem 0 caracteres únicos e perde para qualquer palavra não vazia",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista composta apenas de palavras vazias retorna string vazia",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra vazia com único candidato não vazio na mesma lista, em posição final",
+   "entrada": {
+    "args": [
+     [
+      "xy",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xy"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de diferença de uma unidade em caracteres únicos: 'abc' (3) vence 'abb' (2) mesmo sendo lexicograficamente posterior",
+   "entrada": {
+    "args": [
+     [
+      "abb",
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia não possui palavra para retornar; a especificação não define o comportamento, portanto não há expectativa de exceção definida pelas regras",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

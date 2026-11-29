@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma string de dígitos mistos: conta os dígitos ímpares (1,3,5,7 -> 4) e substitui todos os 'i' do template pelo número de ímpares",
+   "entrada": {
+    "args": [
+     [
+      "1234567"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 4n the str4ng 4 of the 4nput."
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com duas strings: a saída deve ter um elemento por string de entrada, na mesma ordem, cada um com sua própria contagem de ímpares",
+   "entrada": {
+    "args": [
+     [
+      "3",
+      "11111111"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput.",
+     "the number of odd elements 8n the str8ng 8 of the 8nput."
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: sem strings de entrada, a saída deve ser uma lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com apenas dígitos pares: nenhum ímpar, então a contagem é 0 e todos os 'i' são substituídos por 0",
+   "entrada": {
+    "args": [
+     [
+      "24680"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único dígito ímpar: contagem igual a 1",
+   "entrada": {
+    "args": [
+     [
+      "7"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput."
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único dígito par: contagem igual a 0",
+   "entrada": {
+    "args": [
+     [
+      "8"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia como elemento: não contém dígitos ímpares, a contagem é 0",
+   "entrada": {
+    "args": [
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Contagem com dois dígitos (acima de 9): a substituição de todos os 'i' deve usar o número completo",
+   "entrada": {
+    "args": [
+     [
+      "1111111111"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 10n the str10ng 10 of the 10nput."
+    ]
+   }
+  }
+ ]
+}

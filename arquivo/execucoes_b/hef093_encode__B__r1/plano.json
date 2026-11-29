@@ -1,0 +1,184 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'test' inverte maiúsculas/minúsculas e troca vogais por 2 posições à frente (e->g, e->g)",
+   "entrada": {
+    "args": [
+     "test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "TGST"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com espaços e múltiplas palavras: espaços preservados, letras invertidas e vogais substituídas",
+   "entrada": {
+    "args": [
+     "This is a message"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tHKS KS C MGSSCGG"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma vogal minúscula 'a' deve ser trocada por 'c' (a+2) e a caixa invertida para maiúscula",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "C"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Consoante minúscula apenas troca de caixa, sem substituição",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "B"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Consoante maiúscula apenas troca de caixa para minúscula",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula 'A' vira minúscula e é substituída pela letra 2 posições à frente ('C' -> 'c')",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "c"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'u' avança duas posições e passa por 'z' sem envolver; 'u' -> 'w' e caixa invertida para 'W'",
+   "entrada": {
+    "args": [
+     "u"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "W"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'o' tem substituto 'q' (o+2) e caixa invertida para 'Q'",
+   "entrada": {
+    "args": [
+     "o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Q"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Consoante 'y' (não é vogal) somente troca caixa, sem deslocamento",
+   "entrada": {
+    "args": [
+     "y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Y"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogais maiúsculas e minúsculas são todas substituídas por suas letras deslocadas e com caixa invertida ('AEIOUaeiou')",
+   "entrada": {
+    "args": [
+     "AEIOUaeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "caegiqcegiq"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Mensagem somente com vogais em caixa mista 'eE' produz resultado com caixa invertida e substituição",
+   "entrada": {
+    "args": [
+     "eE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Gg"
+   }
+  }
+ ]
+}

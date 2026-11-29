@@ -1,0 +1,358 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 da string 'Hello world' conforme exemplo da docstring",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "3e25960a79dbc69b674cd4ec67a72c62"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 da string 'abc' (valor conhecido de MD5)",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "900150983cd24fb0d6963f7d28e17f72"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 da string 'a' (um único caractere)",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0cc175b9c0f1b6a831c399e269772661"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 da string 'message digest' (valor conhecido da RFC 1321)",
+   "entrada": {
+    "args": [
+     "message digest"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "f96b697d7cb7938d525a2f31aaf161d0"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 da string 'The quick brown fox jumps over the lazy dog' (valor conhecido de MD5)",
+   "entrada": {
+    "args": [
+     "The quick brown fox jumps over the lazy dog"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "9e107d9d372bb6826bd81d3542a419d6"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de string com espaço em branco único",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7215ee9c7d9dc229d2921a40e899ec5f"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de string com caracteres numéricos",
+   "entrada": {
+    "args": [
+     "123456"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e10adc3949ba59abbe56e057f20f883e"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de string com caracteres acentuados em UTF-8",
+   "entrada": {
+    "args": [
+     "ação"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'ação'"
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de string com caracteres especiais e pontuação",
+   "entrada": {
+    "args": [
+     "!@#$%^&*()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'!@#$%^&*()'"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de string com quebra de linha",
+   "entrada": {
+    "args": [
+     "linha1\nlinha2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'linha1\\nlinha2'"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado deve ser string hexadecimal de 32 caracteres (comprimento MD5)",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'3e25960a79dbc69b674cd4ec67a72c62'"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings diferentes produzem hashes diferentes (mesmo tamanho de entrada, 'ab' vs 'ba')",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'ab'"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 é sensível a maiúsculas e minúsculas ('Hello world' vs 'hello world')",
+   "entrada": {
+    "args": [
+     "hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'hello world'"
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de tamanho mínimo não vazio (um caractere) — limite inferior da regra de string vazia",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'x'"
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String contendo apenas espaços não é vazia e deve retornar hash",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'   '"
+    }
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String longa (1000 caracteres) deve retornar hash de 32 caracteres hexadecimais",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "'a' * 1000"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'a' * 1000"
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: string vazia retorna None (lado vazio da fronteira)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: um caractere após o vazio já produz hash (lado não vazio da fronteira)",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7215ee9c7d9dc229d2921a40e899ec5f"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de string com tabulação e espaços",
+   "entrada": {
+    "args": [
+     "\t \t"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'\\t \\t'"
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de palavra em português com acento e cedilha, validado contra hashlib",
+   "entrada": {
+    "args": [
+     "coração"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'coração'"
+    }
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é string; a função não define retorno para esse caso, então deve levantar exceção",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada inteira não é string e deve levantar TypeError",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string codificada com encode_shift: 'fghij' (encode de 'abcde') deve voltar para 'abcde'",
+   "entrada": {
+    "args": [
+     "fghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inverte a operação de encode_shift para uma palavra comum",
+   "entrada": {
+    "args": [
+     "mjqqt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres codificados por wrap-around no fim do alfabeto (vwxyz) decodificam para 'qrstu'",
+   "entrada": {
+    "args": [
+     "vwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "qrstu"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres 'a' a 'e' codificados por wrap-around (v a z) decodificam corretamente",
+   "entrada": {
+    "args": [
+     "abcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "vwxyz"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia decodifica para string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único caractere codificado é decodificado corretamente",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Round-trip: decodificar o valor codificado de 'python' (literal 'udymts') retorna 'python'",
+   "entrada": {
+    "args": [
+     "udymts"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "python"
+   }
+  }
+ ]
+}

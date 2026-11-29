@@ -1,0 +1,472 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordenar, inverter e converter dígitos 1-9 para nomes",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1,
+      1,
+      4,
+      5,
+      8,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Eight",
+     "Five",
+     "Four",
+     "Three",
+     "Two",
+     "Two",
+     "One",
+     "One"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números estranhos (negativos e >9) são ignorados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -1,
+      55
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "One"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com valores fora do intervalo 1-9 retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      0,
+      10,
+      100
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Único elemento válido 1 retorna ['One']",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "One"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Único elemento válido 9 retorna ['Nine']",
+   "entrada": {
+    "args": [
+     [
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Nine"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos de 1 a 9 em ordem embaralhada, ordenados, invertidos e convertidos",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      9,
+      1,
+      7,
+      2,
+      8,
+      4,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Nine",
+     "Eight",
+     "Seven",
+     "Six",
+     "Five",
+     "Four",
+     "Three",
+     "Two",
+     "One"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos são mantidos e convertidos",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Three",
+     "Three",
+     "Three"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada decrescente: resultado é a ordem crescente convertida",
+   "entrada": {
+    "args": [
+     [
+      9,
+      8,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Nine",
+     "Eight",
+     "Seven"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada crescente é invertida após ordenação",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Three",
+     "Two",
+     "One"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores válidos misturados com inválidos: apenas os válidos aparecem",
+   "entrada": {
+    "args": [
+     [
+      10,
+      4,
+      0,
+      7,
+      -2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Seven",
+     "Four",
+     "Two"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: 0 é ignorado, 1 é aceito",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "One"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: 9 é aceito, 10 é ignorado",
+   "entrada": {
+    "args": [
+     [
+      9,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Nine"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo abaixo do limite inferior (0) é ignorado",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima do limite superior (10) é ignorado",
+   "entrada": {
+    "args": [
+     [
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limites 1 e 9 juntos com inválidos 0 e 10 ao redor",
+   "entrada": {
+    "args": [
+     [
+      0,
+      9,
+      10,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Nine",
+     "One"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo imediatamente abaixo de 1 é ignorado",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Two"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes fora do intervalo são ignorados",
+   "entrada": {
+    "args": [
+     [
+      100,
+      2,
+      1000,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Eight",
+     "Two"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação e inversão com dígitos variados e repetidos",
+   "entrada": {
+    "args": [
+     [
+      6,
+      6,
+      2,
+      9,
+      1,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Nine",
+     "Six",
+     "Six",
+     "Six",
+     "Two",
+     "One"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente um valor inválido grande retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      55
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência com todos os nove dígitos repetidos duas vezes",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Four",
+     "Four",
+     "Two",
+     "Two"
+    ]
+   }
+  }
+ ]
+}

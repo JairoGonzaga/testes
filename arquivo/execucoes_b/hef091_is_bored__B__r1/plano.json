@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto sem nenhuma frase iniciada por 'I' deve retornar 0 (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma frase iniciada por 'I' após frases delimitadas por '.' deve contar 1 (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "The sky is blue. The sun is shining. I love this weather"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase iniciada por 'I' após delimitador '?' deve ser contada",
+   "entrada": {
+    "args": [
+     "Is it raining? I think so"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase iniciada por 'I' após delimitador '!' deve ser contada",
+   "entrada": {
+    "args": [
+     "Wow! I am tired"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frases iniciadas por 'I' separadas por delimitadores diferentes devem ser todas contadas",
+   "entrada": {
+    "args": [
+     "I like it. I hate it! I wonder? I am done"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'I' ocorrendo no meio de uma frase (não no início) não deve ser contada",
+   "entrada": {
+    "args": [
+     "Today I went home"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto vazio não contém frases iniciadas por 'I', deve retornar 0",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas a palavra 'I' como frase única, sem delimitador final, deve contar 1",
+   "entrada": {
+    "args": [
+     "I"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra começando com 'I' mas não sendo a palavra 'I' (ex.: 'Indeed') não deve ser contada",
+   "entrada": {
+    "args": [
+     "Indeed it is late. Itself is fine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

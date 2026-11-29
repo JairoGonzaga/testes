@@ -1,0 +1,212 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: o maior par no intervalo [12, 15] é 14",
+   "entrada": {
+    "args": [
+     12,
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 14
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: x > y, sem intervalo válido, retorna -1",
+   "entrada": {
+    "args": [
+     13,
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo com um único inteiro par deve retornar esse par",
+   "entrada": {
+    "args": [
+     4,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo com um único inteiro ímpar não contém par, retorna -1",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo de dois ímpares consecutivos sem par no meio, retorna -1",
+   "entrada": {
+    "args": [
+     7,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo apenas com ímpares: [3, 5] contém 4, que é par, então retorna 4",
+   "entrada": {
+    "args": [
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo onde o maior par é o limite superior",
+   "entrada": {
+    "args": [
+     2,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior é par e limite superior é ímpar: retorna o maior par, que é o limite superior menos um",
+   "entrada": {
+    "args": [
+     10,
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambos os limites ímpares e consecutivos, sem par no intervalo fechado, retorna -1",
+   "entrada": {
+    "args": [
+     9,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo inclusivo: limite superior par é incluído no resultado",
+   "entrada": {
+    "args": [
+     1,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo inclusivo: limite inferior par é incluído quando é o único par",
+   "entrada": {
+    "args": [
+     6,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como limite inferior de intervalo com par válido",
+   "entrada": {
+    "args": [
+     0,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes: maior par no intervalo",
+   "entrada": {
+    "args": [
+     100,
+     1001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1000
+   }
+  }
+ ]
+}

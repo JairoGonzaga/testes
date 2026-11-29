@@ -1,0 +1,385 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com espaço separa palavras por whitespace, mantendo pontuação",
+   "entrada": {
+    "args": [
+     "Hello world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vírgula sem espaço não é separador quando há whitespace; split por whitespace usado",
+   "entrada": {
+    "args": [
+     "Hello,world! again"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello,world!",
+     "again"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem whitespace, separa por vírgula",
+   "entrada": {
+    "args": [
+     "Hello,world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem whitespace, várias vírgulas geram várias partes",
+   "entrada": {
+    "args": [
+     "a,b,c,d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplos espaços consecutivos são tratados como um único separador",
+   "entrada": {
+    "args": [
+     "one   two\tthree"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "one",
+     "two",
+     "three"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tabulação e quebra de linha contam como whitespace",
+   "entrada": {
+    "args": [
+     "alpha\tbeta\ngamma"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "alpha",
+     "beta",
+     "gamma"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Whitespace tem prioridade sobre vírgula quando ambos existem",
+   "entrada": {
+    "args": [
+     "a,b c,d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a,b",
+     "c,d"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem whitespace nem vírgula, abcdef: letras minúsculas de ordem ímpar (b, d, f) = 3",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem de letras de ordem ímpar: 'abc' -> apenas 'b' (1)",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem para o alfabeto completo: ímpares em ord-'a' são 13 letras",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 13
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'a' (ord 0, par) não conta; apenas 'a' sozinho resulta em 0",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'z' (ord 25, ímpar) conta como 1",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'b' (ord 1, ímpar) conta como 1",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas não são contadas como letras minúsculas",
+   "entrada": {
+    "args": [
+     "ABCDEF"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas letras minúsculas de ordem ímpar são contadas em texto misto (sem espaço/vírgula)",
+   "entrada": {
+    "args": [
+     "aBcDeF!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos e símbolos não contam na contagem de letras",
+   "entrada": {
+    "args": [
+     "1b2d3f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vírgula no início: split por vírgula gera string vazia como primeiro elemento",
+   "entrada": {
+    "args": [
+     ",abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaço no início e no fim gera apenas as palavras, sem vazios",
+   "entrada": {
+    "args": [
+     "  hi there  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hi",
+     "there"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única palavra sem separadores retorna lista com um elemento",
+   "entrada": {
+    "args": [
+     "Hello!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello!"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra minúscula de ordem ímpar sem separadores = 1",
+   "entrada": {
+    "args": [
+     "h"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vírgula isolada sem whitespace resulta em duas strings vazias",
+   "entrada": {
+    "args": [
+     ","
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada vazia sem whitespace nem vírgula: contagem de letras é 0",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Tipo não-string como entrada deve gerar erro",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

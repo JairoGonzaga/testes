@@ -1,0 +1,395 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'test' com vogais e consoantes minúsculas",
+   "entrada": {
+    "args": [
+     "test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'TGST'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com espaços e múltiplas palavras",
+   "entrada": {
+    "args": [
+     "This is a message"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'tHKS KS C MGSSCGG'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mensagem com apenas uma vogal minúscula 'a' (a->c, troca de caixa para maiúscula)",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'C'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula 'A' deve trocar caixa para minúscula e ser substituída por 'C'",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'c'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'e' deve virar 'G' (dois passos à frente) em caixa maiúscula",
+   "entrada": {
+    "args": [
+     "e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'G'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'i' deve virar 'K' após troca de caixa",
+   "entrada": {
+    "args": [
+     "i"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'K'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'o' deve virar 'Q' após troca de caixa",
+   "entrada": {
+    "args": [
+     "o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Q'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'u' deve virar 'W' após troca de caixa",
+   "entrada": {
+    "args": [
+     "u"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'W'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Consoante 'y' não é vogal: só troca de caixa (Y)",
+   "entrada": {
+    "args": [
+     "y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Y'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'z' (último caractere do alfabeto) só troca de caixa",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Z'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'u' é a última vogal, cujo deslocamento de dois passos ultrapassa o fim do alfabeto (w)",
+   "entrada": {
+    "args": [
+     "U"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'w'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as cinco vogais minúsculas em sequência",
+   "entrada": {
+    "args": [
+     "aeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'CGKQW'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as cinco vogais maiúsculas em sequência",
+   "entrada": {
+    "args": [
+     "AEIOU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'cgkqw'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente consoantes: deve apenas inverter a caixa de cada letra",
+   "entrada": {
+    "args": [
+     "bcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'BCD'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de caixa com vogais e consoantes",
+   "entrada": {
+    "args": [
+     "HeLLo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'hGllQ'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: nenhuma letra, resultado deve ser vazio",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Mensagem de um único caractere consoante",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'B'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com vogais repetidas consecutivas",
+   "entrada": {
+    "args": [
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'CC'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra curta em maiúsculas com vogais e consoantes",
+   "entrada": {
+    "args": [
+     "ABC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'cbc'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mensagem com espaços e pontuação ausente, apenas letras e espaço entre palavras",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'C B C'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'hello' com vogais em posições variadas",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'HGLLQ'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'xyz' sem vogais, apenas troca de caixa",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'XYZ'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'o' minúscula isolada em palavra com consoantes",
+   "entrada": {
+    "args": [
+     "mov"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'MQV'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

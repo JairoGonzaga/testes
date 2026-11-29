@@ -1,0 +1,227 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dos números é igual à soma dos outros dois (z = x + y), todos inteiros; retorna True",
+   "entrada": {
+    "args": [
+     5,
+     2,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum número é igual à soma dos outros dois, todos inteiros; retorna False",
+   "entrada": {
+    "args": [
+     3,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um número negativo que é soma dos outros dois (3 = 2 + 1 com um negativo como entrada); retorna True",
+   "entrada": {
+    "args": [
+     3,
+     -2,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dos números é float não inteiro, mesmo que a soma coincida; retorna False",
+   "entrada": {
+    "args": [
+     3.6,
+     -2.2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma igual à do primeiro argumento (x = y + z) com zero envolvido; retorna True",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "x é a soma de y e z (posição do argumento x como resultado); retorna True",
+   "entrada": {
+    "args": [
+     7,
+     2,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "y é a soma de x e z (posição do argumento y como resultado); retorna True",
+   "entrada": {
+    "args": [
+     2,
+     7,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma quase válida, diferença de 1 unidade; retorna False",
+   "entrada": {
+    "args": [
+     5,
+     2,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os números negativos, nenhum é soma dos outros dois; retorna False",
+   "entrada": {
+    "args": [
+     -1,
+     -2,
+     -3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiros grandes com um deles igual à soma dos outros; retorna True",
+   "entrada": {
+    "args": [
+     10,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um float com valor inteiro (2.0) não é considerado inteiro pela regra; retorna False",
+   "entrada": {
+    "args": [
+     5.0,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não numérica (string) em um dos argumentos; retorna False conforme 'em qualquer outro caso'",
+   "entrada": {
+    "args": [
+     5,
+     "2",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Infinito não é inteiro; retorna False",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "float('inf')"
+     },
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

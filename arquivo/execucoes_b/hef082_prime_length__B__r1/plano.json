@@ -1,0 +1,214 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de comprimento 5 (primo) retorna True; exemplo 'Hello' da docstring",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de comprimento 7 (primo) retorna True; exemplo 'abcdcba' da docstring",
+   "entrada": {
+    "args": [
+     "abcdcba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de comprimento 7 (primo) retorna True; exemplo 'kittens' da docstring",
+   "entrada": {
+    "args": [
+     "kittens"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de comprimento 6 (composto) retorna False; exemplo 'orange' da docstring",
+   "entrada": {
+    "args": [
+     "orange"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 0 não é primo e retorna False",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 1 não é primo e retorna False",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 2 é o menor primo e retorna True",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 3 é primo e retorna True",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 4 é composto (quadrado de 2) e retorna False",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 9 é composto (3 x 3) e retorna False",
+   "entrada": {
+    "args": [
+     "abcdefghi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 11 é primo e retorna True",
+   "entrada": {
+    "args": [
+     "abcdefghijk"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 13 é primo e retorna True",
+   "entrada": {
+    "args": [
+     "abcdefghijklm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 15 é composto (3 x 5) e retorna False",
+   "entrada": {
+    "args": [
+     "abcdefghijklmno"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com espaços contam como caracteres; comprimento 5 é primo e retorna True",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

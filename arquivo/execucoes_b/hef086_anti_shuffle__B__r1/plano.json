@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de uma letra permanece inalterada",
+   "entrada": {
+    "args": [
+     "Hi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Hi"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com letras fora de ordem alfabética é reordenada pelo valor ASCII",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ehllo"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cada palavra é ordenada independentemente, pontuação incluída, e a ordem das palavras e espaços é mantida",
+   "entrada": {
+    "args": [
+     "Hello World!!!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Hello !!!Wdlor"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços consecutivos são preservados na mesma posição",
+   "entrada": {
+    "args": [
+     "ba  dc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab  cd"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços no início e no fim da string são preservados",
+   "entrada": {
+    "args": [
+     " cba "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": " abc "
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação por valor ASCII: letras maiúsculas (65-90) vêm antes das minúsculas (97-122)",
+   "entrada": {
+    "args": [
+     "bA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Ab"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres repetidos são agrupados em ordem crescente",
+   "entrada": {
+    "args": [
+     "banana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaabnn"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra já ordenada permanece inalterada",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String composta apenas por espaços permanece igual",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "   "
+   }
+  }
+ ]
+}

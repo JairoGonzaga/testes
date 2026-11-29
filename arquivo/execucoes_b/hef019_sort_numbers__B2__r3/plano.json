@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena três números por valor crescente",
+   "entrada": {
+    "args": [
+     "three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one three five"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordena todos os dígitos de zero a nove, partindo da ordem inversa",
+   "entrada": {
+    "args": [
+     "nine eight seven six five four three two one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada já ordenada deve permanecer inalterada",
+   "entrada": {
+    "args": [
+     "zero one two three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra única retorna a própria palavra",
+   "entrada": {
+    "args": [
+     "seven"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "seven"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas palavras fora de ordem são ordenadas",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero nine"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números repetidos são mantidos e ordenados juntos",
+   "entrada": {
+    "args": [
+     "five one five one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one one five five"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra repetida em todas as posições",
+   "entrada": {
+    "args": [
+     "four four four"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "four four four"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação por valor numérico, não alfabética ('eight' vem antes de 'five' e 'zero' antes de 'one')",
+   "entrada": {
+    "args": [
+     "eight zero five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero five eight"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação alfabética enganaria: 'nine' e 'one' com 'eight' e 'seven' misturados",
+   "entrada": {
+    "args": [
+     "nine seven one eight"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one seven eight nine"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários elementos iguais com um diferente no meio",
+   "entrada": {
+    "args": [
+     "two two one two"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one two two two"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par zero e nove no início e fim de uma sequência desordenada",
+   "entrada": {
+    "args": [
+     "nine four six zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero four six nine"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência com todos os dez valores válidos em ordem embaralhada e repetidos",
+   "entrada": {
+    "args": [
+     "six three nine zero one eight two seven four five zero nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero zero one two three four five six seven eight nine nine"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: 'zero' é o menor valor e deve vir primeiro",
+   "entrada": {
+    "args": [
+     "one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: 'nine' é o maior valor e deve vir por último",
+   "entrada": {
+    "args": [
+     "nine eight"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "eight nine"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extremos zero e nove isolados, ambos na ordem invertida",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero nine"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par de valores vizinhos no limite (eight e nine) já em ordem",
+   "entrada": {
+    "args": [
+     "eight nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "eight nine"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia: nenhuma palavra a ordenar, retorno vazio",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Palavra fora do conjunto válido ('ten') deve gerar erro",
+   "entrada": {
+    "args": [
+     "three ten one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Dígito escrito em numeral ('3') não é palavra válida",
+   "entrada": {
+    "args": [
+     "3 one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Palavra com letra maiúscula não pertence ao conjunto válido",
+   "entrada": {
+    "args": [
+     "Three one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

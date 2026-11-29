@@ -1,0 +1,435 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: [1,2,3] -> índice 0 é múltiplo de 3 (1^2=1), índices 1 e 2 não são alterados; soma 1+2+3=6",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista vazia retorna 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com negativos: [-1,-5,2,-1,-5] -> índice 0 quadrado (1), índice 3 quadrado (1), índice 4 cubo (-125), índices 1 e 2 inalterados; soma -126",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -5,
+      2,
+      -1,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -126
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 0 é múltiplo de 3 e de 4: deve ser elevado ao quadrado, não ao cubo",
+   "entrada": {
+    "args": [
+     [
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elemento negativo em índice 0: o quadrado é positivo",
+   "entrada": {
+    "args": [
+     [
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 16
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 1 (não múltiplo de 3 nem de 4) permanece inalterado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 2 (não múltiplo de 3 nem de 4) permanece inalterado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 3 é múltiplo de 3 e não de 4: elevado ao quadrado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 4 é múltiplo de 4 e não de 3: elevado ao cubo",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 6 é múltiplo de 3 e não de 4: elevado ao quadrado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 8 é múltiplo de 4 e não de 3: elevado ao cubo",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 12 é múltiplo de 3 e de 4: prevalece o quadrado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todos os valores zero resultam em soma zero",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 1 com valor 1 em índice 0",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 3: apenas índice 0 é elevado ao quadrado; índices 1 e 2 permanecem. [2,3,4] -> 4+3+4=11",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 11
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 4: índices 0 e 3 são quadrados, índices 1 e 2 permanecem. [2,2,2,2] -> 4+2+2+4=12",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 5: índice 4 é cubo; demais índices seguem a regra. [1,1,1,1,2] -> 1+1+1+1+8=12",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de 10 elementos positivos com quadrados (índices 0,3,6,9) e cubos (índices 4,8). [1..10] -> 1+2+3+64+5+36+7+512+81+10=721",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 721
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de 7 negativos iguais a -2: quadrados nos índices 0,3,6 e cubo no índice 4. Soma: 4-2-2+4-8-2+4=-2",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -2
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é lista (inteiro) deve gerar erro ao iterar",
+   "entrada": {
+    "args": [
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista contendo string em posição de elevação deve gerar erro",
+   "entrada": {
+    "args": [
+     [
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

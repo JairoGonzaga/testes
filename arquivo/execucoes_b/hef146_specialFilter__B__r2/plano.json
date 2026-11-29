@@ -1,0 +1,306 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: apenas 15 atende (>10, primeiro e último dígitos ímpares); -73 tem 7 e 3 ímpares mas o número é 73>10 — ver nota; 14 e -15 não atendem",
+   "entrada": {
+    "args": [
+     [
+      15,
+      -73,
+      14,
+      -15
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: 33 e 45 atendem (>10, extremos ímpares); -2, -3, 21 e 109 não atendem",
+   "entrada": {
+    "args": [
+     [
+      33,
+      -2,
+      -3,
+      45,
+      21,
+      109
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia não tem elementos que atendam à condição",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de dois dígitos com primeiro e último ímpares (11) é contado",
+   "entrada": {
+    "args": [
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de dois dígitos com último dígito par (12) não é contado",
+   "entrada": {
+    "args": [
+     [
+      12
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um dígito não atende a condição de ser maior que 10",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de três dígitos com extremos ímpares (135) é contado",
+   "entrada": {
+    "args": [
+     [
+      135
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo cujo módulo tem extremos ímpares e é maior que 10 (-19 -> 19) é contado",
+   "entrada": {
+    "args": [
+     [
+      -19
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 10 não é maior que 10 e não é contado, mesmo com extremos ímpares ausentes",
+   "entrada": {
+    "args": [
+     [
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 11 é o menor positivo maior que 10 com extremos ímpares e é contado",
+   "entrada": {
+    "args": [
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 9 tem extremos ímpares mas não é maior que 10, portanto não é contado",
+   "entrada": {
+    "args": [
+     [
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 1 não é maior que 10 e não é contado",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número 99 tem extremos ímpares e é maior que 10, portanto é contado",
+   "entrada": {
+    "args": [
+     [
+      99
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos repetidos que atendem a condição: cada ocorrência é contada",
+   "entrada": {
+    "args": [
+     [
+      11,
+      11,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em que nenhum elemento atende a condição retorna zero",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      6,
+      8,
+      10,
+      20
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em que todos os elementos atendem a condição",
+   "entrada": {
+    "args": [
+     [
+      13,
+      35,
+      97
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma lista de números e deve gerar erro",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring sem nenhuma frase iniciada por 'I' (texto simples sem pontuação)",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com uma frase iniciada por 'I' após frases em terceira pessoa",
+   "entrada": {
+    "args": [
+     "The sky is blue. The sun is shining. I love this weather"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única frase iniciada por 'I' terminada em ponto",
+   "entrada": {
+    "args": [
+     "I am bored."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas frases iniciadas por 'I' separadas por ponto",
+   "entrada": {
+    "args": [
+     "I am bored. I want to sleep."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase iniciada por 'I' delimitada por '?'",
+   "entrada": {
+    "args": [
+     "Are you there? I think so?"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase iniciada por 'I' delimitada por '!'",
+   "entrada": {
+    "args": [
+     "Wow! I am so happy!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de delimitadores '.', '?' e '!' com uma frase iniciada por 'I'",
+   "entrada": {
+    "args": [
+     "You win. Did I? Yes! I did."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'I' dentro da frase (não no início) não deve contar",
+   "entrada": {
+    "args": [
+     "Today I went out. Yesterday it rained."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra que apenas começa com 'I' (ex.: 'Island') não deve ser contada como boredom",
+   "entrada": {
+    "args": [
+     "Island is nice. Ideas flow."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frases iniciadas por 'I' em sequência com 'I' no meio de outras frases",
+   "entrada": {
+    "args": [
+     "I like cats. Dogs are fine. I hate rain. Snow is cold."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: nenhuma frase, resultado zero",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente a palavra 'I' sem delimitador final",
+   "entrada": {
+    "args": [
+     "I"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente o delimitador '.' sem palavras",
+   "entrada": {
+    "args": [
+     "."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Frase iniciada por 'I' sem nenhum delimitador final no fim da string",
+   "entrada": {
+    "args": [
+     "The sun is up. I am awake"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Frase começando com 'I' precedida de espaços iniciais",
+   "entrada": {
+    "args": [
+     "   I am here."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Delimitadores consecutivos (frase vazia entre eles) não devem produzir contagem extra",
+   "entrada": {
+    "args": [
+     "Hi.. I am ok."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra 'i' minúscula no início da frase não é a palavra 'I'",
+   "entrada": {
+    "args": [
+     "i am bored. The end."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Frase iniciada por 'I' seguida apenas de espaços antes do delimitador",
+   "entrada": {
+    "args": [
+     "I . Nothing else."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente delimitadores sem texto: nenhuma boredom",
+   "entrada": {
+    "args": [
+     "?!?!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto longo com muitas frases e apenas a última iniciada por 'I'",
+   "entrada": {
+    "args": [
+     "A. B. C. D. E. F. G. I end."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

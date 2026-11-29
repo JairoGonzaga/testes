@@ -1,0 +1,385 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 31,
+ "n_validos": 31,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_empty_list_returns_empty_list": "passed",
+  "test_gerado.py::test_r1_docstring_example_filters_by_substring": "passed",
+  "test_gerado.py::test_r1_preserves_original_order": "passed",
+  "test_gerado.py::test_r1_preserves_duplicates": "passed",
+  "test_gerado.py::test_r1_no_match_returns_empty_list": "passed",
+  "test_gerado.py::test_r1_all_match_returns_full_copy": "passed",
+  "test_gerado.py::test_r1_does_not_mutate_input_list": "passed",
+  "test_gerado.py::test_r1_returns_new_list_object": "passed",
+  "test_gerado.py::test_r1_substring_matches_anywhere_prefix_middle_suffix": "passed",
+  "test_gerado.py::test_r1_multi_character_substring": "passed",
+  "test_gerado.py::test_r1_substring_equal_to_whole_string_matches": "passed",
+  "test_gerado.py::test_r1_substring_longer_than_string_does_not_match": "passed",
+  "test_gerado.py::test_r1_empty_string_substring_matches_all_strings": "passed",
+  "test_gerado.py::test_r1_empty_string_substring_on_empty_list": "passed",
+  "test_gerado.py::test_r1_empty_string_element_only_matches_empty_substring": "passed",
+  "test_gerado.py::test_r1_match_is_case_sensitive": "passed",
+  "test_gerado.py::test_r1_match_is_exact_no_whitespace_normalization": "passed",
+  "test_gerado.py::test_r1_unicode_substring_matching": "passed",
+  "test_gerado.py::test_r1_list_with_single_element_match": "passed",
+  "test_gerado.py::test_r1_list_with_single_element_no_match": "passed",
+  "test_gerado.py::test_r1_mixed_matches_and_non_matches_keep_order": "passed",
+  "test_gerado.py::test_r1_special_regex_characters_treated_literally": "passed",
+  "test_gerado.py::test_r1_whitespace_only_substring": "passed",
+  "test_gerado.py::test_r1_invalid_strings_argument_raises_type_error[None]": "passed",
+  "test_gerado.py::test_r1_invalid_strings_argument_raises_type_error[123]": "passed",
+  "test_gerado.py::test_r1_string_argument_iterates_characters": "passed",
+  "test_gerado.py::test_r1_none_substring_raises_type_error_when_list_nonempty": "passed",
+  "test_gerado.py::test_r1_none_substring_on_empty_list_does_not_raise": "passed",
+  "test_gerado.py::test_r1_non_string_element_raises_type_error": "passed",
+  "test_gerado.py::test_r1_non_string_element_with_non_string_substring_raises_type_error": "passed",
+  "test_gerado.py::test_r1_none_element_raises_type_error": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_empty_list_returns_empty_list": [
+   {
+    "strings": [],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_docstring_example_filters_by_substring": [
+   {
+    "strings": [
+     "abc",
+     "bacd",
+     "cde",
+     "array"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_preserves_original_order": [
+   {
+    "strings": [
+     "zeta",
+     "alpha",
+     "beta",
+     "gamma"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_preserves_duplicates": [
+   {
+    "strings": [
+     "a",
+     "a",
+     "b",
+     "a"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_no_match_returns_empty_list": [
+   {
+    "strings": [
+     "abc",
+     "def"
+    ],
+    "substring": "z"
+   }
+  ],
+  "test_gerado.py::test_r1_all_match_returns_full_copy": [
+   {
+    "strings": [
+     "xa",
+     "ax",
+     "xax"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_does_not_mutate_input_list": [
+   {
+    "strings": [
+     "abc",
+     "def",
+     "cab"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_returns_new_list_object": [
+   {
+    "strings": [
+     "abc"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_matches_anywhere_prefix_middle_suffix": [
+   {
+    "strings": [
+     "abc",
+     "cab",
+     "bac",
+     "xyz"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_multi_character_substring": [
+   {
+    "strings": [
+     "hello world",
+     "help",
+     "world",
+     "hell"
+    ],
+    "substring": "hel"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_equal_to_whole_string_matches": [
+   {
+    "strings": [
+     "abc",
+     "abd"
+    ],
+    "substring": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_longer_than_string_does_not_match": [
+   {
+    "strings": [
+     "ab",
+     "abc"
+    ],
+    "substring": "abcd"
+   }
+  ],
+  "test_gerado.py::test_r1_empty_string_substring_matches_all_strings": [
+   {
+    "strings": [
+     "abc",
+     "",
+     "xyz"
+    ],
+    "substring": ""
+   }
+  ],
+  "test_gerado.py::test_r1_empty_string_substring_on_empty_list": [
+   {
+    "strings": [],
+    "substring": ""
+   }
+  ],
+  "test_gerado.py::test_r1_empty_string_element_only_matches_empty_substring": [
+   {
+    "strings": [
+     ""
+    ],
+    "substring": "a"
+   },
+   {
+    "strings": [
+     ""
+    ],
+    "substring": ""
+   }
+  ],
+  "test_gerado.py::test_r1_match_is_case_sensitive": [
+   {
+    "strings": [
+     "ABC",
+     "abc"
+    ],
+    "substring": "a"
+   },
+   {
+    "strings": [
+     "ABC",
+     "abc"
+    ],
+    "substring": "A"
+   }
+  ],
+  "test_gerado.py::test_r1_match_is_exact_no_whitespace_normalization": [
+   {
+    "strings": [
+     "a b",
+     "ab"
+    ],
+    "substring": "a b"
+   },
+   {
+    "strings": [
+     "ab"
+    ],
+    "substring": "a b"
+   }
+  ],
+  "test_gerado.py::test_r1_unicode_substring_matching": [
+   {
+    "strings": [
+     "café",
+     "cafe",
+     "naïve",
+     "naive"
+    ],
+    "substring": "é"
+   },
+   {
+    "strings": [
+     "café",
+     "cafe",
+     "naïve",
+     "naive"
+    ],
+    "substring": "ï"
+   }
+  ],
+  "test_gerado.py::test_r1_list_with_single_element_match": [
+   {
+    "strings": [
+     "banana"
+    ],
+    "substring": "nan"
+   }
+  ],
+  "test_gerado.py::test_r1_list_with_single_element_no_match": [
+   {
+    "strings": [
+     "banana"
+    ],
+    "substring": "xyz"
+   }
+  ],
+  "test_gerado.py::test_r1_mixed_matches_and_non_matches_keep_order": [
+   {
+    "strings": [
+     "b",
+     "a",
+     "c",
+     "ab",
+     "d",
+     "ba"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_special_regex_characters_treated_literally": [
+   {
+    "strings": [
+     "a.b",
+     "axb",
+     "a*b",
+     "a+b"
+    ],
+    "substring": "."
+   },
+   {
+    "strings": [
+     "a.b",
+     "axb",
+     "a*b",
+     "a+b"
+    ],
+    "substring": "*"
+   },
+   {
+    "strings": [
+     "a.b",
+     "axb",
+     "a*b",
+     "a+b"
+    ],
+    "substring": "+"
+   }
+  ],
+  "test_gerado.py::test_r1_whitespace_only_substring": [
+   {
+    "strings": [
+     "a b",
+     "ab",
+     "   "
+    ],
+    "substring": " "
+   }
+  ],
+  "test_gerado.py::test_r1_invalid_strings_argument_raises_type_error[None]": [
+   {
+    "strings": null,
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_invalid_strings_argument_raises_type_error[123]": [
+   {
+    "strings": 123,
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_string_argument_iterates_characters": [
+   {
+    "strings": "abc",
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_none_substring_raises_type_error_when_list_nonempty": [
+   {
+    "strings": [
+     "abc"
+    ],
+    "substring": null
+   }
+  ],
+  "test_gerado.py::test_r1_none_substring_on_empty_list_does_not_raise": [
+   {
+    "strings": [],
+    "substring": null
+   }
+  ],
+  "test_gerado.py::test_r1_non_string_element_raises_type_error": [
+   {
+    "strings": [
+     "abc",
+     123
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_non_string_element_with_non_string_substring_raises_type_error": [
+   {
+    "strings": [
+     123
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_none_element_raises_type_error": [
+   {
+    "strings": [
+     null
+    ],
+    "substring": "a"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 1,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

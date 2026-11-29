@@ -1,0 +1,327 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhum inteiro menor que 50 divisível por 11 ou 13 contém o dígito 7",
+   "entrada": {
+    "args": [
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 77 (divisível por 11) e 70 (divisível por 13? não; 70 não é múltiplo de 11 ou 13) — conta ocorrências do dígito 7 até 78",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: inclui o 79, que contribui com mais uma ocorrência",
+   "entrada": {
+    "args": [
+     79
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 0: não há inteiros positivos menores que 0 para considerar",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 1: apenas o 0 é menor que 1; 0 é divisível por 11 e contém o dígito 0, não o 7",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 8: o único candidato relevante é 7? 7 não é divisível por 11 ou 13, portanto não conta",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 12: candidatos divisíveis por 11 ou 13 abaixo de 12 incluem 0 e 11, nenhum com dígito 7",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 14: inclui 13 (divisível por 13), sem dígito 7",
+   "entrada": {
+    "args": [
+     14
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 7 (sem o 7 incluído): verifica exclusão do próprio limite, nenhum candidato com dígito 7",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplo de 13 contendo 7: 91 não é < 91; testa 92 (inclui 91, que tem um 9 e um 1, sem 7 — 91 não conta)",
+   "entrada": {
+    "args": [
+     92
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 70 é múltiplo de 7 e 10, não de 11 ou 13: não deve ser contado. Intervalo até 71",
+   "entrada": {
+    "args": [
+     71
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplo de 11 com dígito 7: 77 é o primeiro com dois 7; intervalo até 100",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplo de 13 com dígito 7: 65 não tem 7; 117 é 9×13, testa até 118",
+   "entrada": {
+    "args": [
+     118
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo maior com vários múltiplos de 11 e 13 contendo 7",
+   "entrada": {
+    "args": [
+     150
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor de n que resulta em zero contagens após um intervalo com múltiplos sem 7",
+   "entrada": {
+    "args": [
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n pequeno e típico: 30",
+   "entrada": {
+    "args": [
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 200, intervalo moderado com diversos casos de contagem",
+   "entrada": {
+    "args": [
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "6",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada negativa: as regras não definem o comportamento; apenas verifica que a chamada é tratada (sem especificar retorno)",
+   "entrada": {
+    "args": [
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Passagem do argumento como keyword, mesma semântica do exemplo da docstring",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "n": 79
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

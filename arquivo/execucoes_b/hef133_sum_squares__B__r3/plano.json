@@ -1,0 +1,201 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: [1,2,3] -> arredonda para cima (ceil) e soma os quadrados: 1+4+9 = 14",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 14
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: [1,4,9] -> 1+16+81 = 98",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 98
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: [1,3,5,7] -> 1+9+25+49 = 84",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 84
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: [1.4,4.2,0] -> ceil gera [2,5,0]; 4+25+0 = 29",
+   "entrada": {
+    "args": [
+     [
+      1.4,
+      4.2,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 29
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: [-2.4,1,1] -> ceil gera [-2,1,1]; 4+1+1 = 6, confirmando que o arredondamento é para o inteiro superior (ceiling) e não para zero",
+   "entrada": {
+    "args": [
+     [
+      -2.4,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: soma de nenhum elemento é 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento único inteiro positivo: 3 -> 9",
+   "entrada": {
+    "args": [
+     [
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor fracionário pequeno positivo 0.1 arredonda para 1 -> quadrado 1",
+   "entrada": {
+    "args": [
+     [
+      0.1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor fracionário negativo pequeno -0.1 arredonda para 0 (ceiling) -> quadrado 0",
+   "entrada": {
+    "args": [
+     [
+      -0.1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro já exato não é alterado pelo ceiling: [2.0] -> 4",
+   "entrada": {
+    "args": [
+     [
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zeros: [0,0] -> 0",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

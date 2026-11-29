@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "String de tamanho 1 não atinge o comprimento mínimo de 3, logo não é feliz (exemplo 'a')",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "String de tamanho 2 não atinge o comprimento mínimo de 3 (exemplo 'aa')",
+   "entrada": {
+    "args": [
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia tem comprimento 0, abaixo do mínimo de 3",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento exatamente 3 com três letras distintas é feliz (limite inferior válido)",
+   "entrada": {
+    "args": [
+     "adb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 4 com todas as letras distintas é feliz (exemplo 'abcd')",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento maior com todas as letras distintas é feliz",
+   "entrada": {
+    "args": [
+     "abcdefghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três letras iguais consecutivas violam a regra de distinção (exemplo 'aaa')",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par de letras iguais no início da janela de 3 viola a regra (exemplo 'xyy' com 'y' repetido nas posições 2 e 3)",
+   "entrada": {
+    "args": [
+     "xyy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Repetição de letras não consecutivas em janelas de 3 viola a regra ('aba' tem 'a' e 'a' na mesma janela)",
+   "entrada": {
+    "args": [
+     "aba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par repetido no meio viola a regra: 'abba' tem 'b' 'b' consecutivos na janela 'abb'",
+   "entrada": {
+    "args": [
+     "abba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Repetição de letras em janelas de 3 viola a regra (exemplo 'aabb')",
+   "entrada": {
+    "args": [
+     "aabb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra repetida separada por exatamente duas posições (janela de 3 distinta) mantém feliz: 'abca' tem janelas 'abc' e 'bca', todas distintas",
+   "entrada": {
+    "args": [
+     "abca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra repetida na posição 1 e 4 (distância 3) não está na mesma janela de 3 e portanto é feliz: 'abcda'",
+   "entrada": {
+    "args": [
+     "abcda"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única janela de 3 com todas distintas, string de comprimento 3 com letras distintas, é feliz com caracteres variados",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Violação apenas na última janela deve torná-la infeliz: 'abcdcc'",
+   "entrada": {
+    "args": [
+     "abcdcc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Violação apenas na primeira janela deve torná-la infeliz: 'aabcd'",
+   "entrada": {
+    "args": [
+     "aabcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Padrão de repetição com distância 2 em toda a string ('ababab') viola a regra porque cada janela contém repetição",
+   "entrada": {
+    "args": [
+     "ababab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de letras distintas com violação no meio deve ser infeliz: 'abcdeffghi'",
+   "entrada": {
+    "args": [
+     "abcdeffghi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos são tratados como letras para fins de distinção: '1 2' com espaço distinto e sem repetição na janela",
+   "entrada": {
+    "args": [
+     "1 2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos repetidos em janela de 3 violam a regra ('1_1' tem '1' repetido)",
+   "entrada": {
+    "args": [
+     "1_1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas e minúsculas são caracteres distintos: 'aAa' com 'a' repetido nas posições 1 e 3 viola a regra",
+   "entrada": {
+    "args": [
+     "aAa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Case-sensitivity: 'aAb' tem todas as letras distintas entre maiúsculas e minúsculas e é feliz",
+   "entrada": {
+    "args": [
+     "aAb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

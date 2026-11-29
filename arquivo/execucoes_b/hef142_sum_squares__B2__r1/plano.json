@@ -1,0 +1,478 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: [1,2,3] -> índice 0 é múltiplo de 3 (1^2=1), índice 1 e 2 não alterados (2+3); soma = 1+2+3 = 6",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista vazia retorna 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com negativos: [-1,-5,2,-1,-5] -> índice 0: (-1)^2=1; índice 3 (múltiplo de 3, não de 4... 3%4!=0 e 3%3==0): (-1)^2=1; índice 4 (múltiplo de 4, não de 3): (-5)^3=-125; índice 1 e 2 inalterados (-5+2). Soma = 1-5+2+1-125 = -126",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -5,
+      2,
+      -1,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -126
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento: índice 0 é múltiplo de 3, logo elevado ao quadrado",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 25
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento negativo: quadrado é positivo",
+   "entrada": {
+    "args": [
+     [
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 16
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas índice 0 é múltiplo de 3 e 4 simultaneamente; deve ser elevado ao quadrado (regra de 3 tem precedência), não ao cubo",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 1 (não múltiplo de 3 nem 4) não é alterado; elemento único em posição 1 com lista de dois elementos [0,7]: índice 0 -> 0^2=0, índice 1 inalterado -> soma 7",
+   "entrada": {
+    "args": [
+     [
+      0,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 2 (não múltiplo de 3 nem 4) não é alterado; [0,0,3] -> soma 3",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 3 é múltiplo de 3 (e não de 4): deve ser elevado ao quadrado; [0,0,0,2] -> 2^2=4",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 4 é múltiplo de 4 e não de 3: deve ser elevado ao cubo; [0,0,0,0,2] -> 2^3=8",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 8 é múltiplo de 4 e não de 3: cubo; [0]*8 + [3] -> 27",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 27
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 6 é múltiplo de 3 (e não de 4): quadrado; [0]*6 + [3] -> 9",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 12 é múltiplo de 3 e de 4: deve ser elevado ao quadrado (prevalece regra de 3); [0]*12 + [3] -> 9",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 5 não é múltiplo de 3 nem 4: inalterado; [0]*5 + [7] -> 7",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Combinação: [1,2,3,4,5,6,7,8] -> índices 0,3,6 elevados ao quadrado (1,16,49), índice 4 ao cubo (125), demais inalterados (2,3,5? não: índices 1,2,5,7 -> 2,3,6,8); soma = 1+2+3+16+125+6+49+8 = 210",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 210
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zeros em todas as posições produzem soma zero independentemente das potências",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo no índice múltiplo de 4 (não de 3): cubo preserva sinal; [0,0,0,0,-2] -> -8",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -8
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo no índice múltiplo de 3: quadrado é positivo; [-3,0,0] -> 9",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos: índice 0 ao quadrado, índice 1 inalterado; [3,4] -> 9+4 = 13",
+   "entrada": {
+    "args": [
+     [
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 13
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira entre índice 3 (quadrado) e índice 4 (cubo): [0,0,0,1,1] -> 1 + 1 = 2",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira em torno do índice 4 com valor 2: cubo=8 e índice 5 inalterado; [0,0,0,0,2,2] -> 8+2 = 10",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes: quadrado de 10^6 no índice 0 e cubo de 10^3 no índice 4",
+   "entrada": {
+    "args": [
+     [
+      1000000,
+      0,
+      0,
+      0,
+      1000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**12 + 10**9"
+    }
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é lista: a função espera uma lista de inteiros; passar None deve falhar ao iterar",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

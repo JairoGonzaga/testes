@@ -1,0 +1,497 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: mistura de negativos e positivos, k igual ao tamanho do array",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -4,
+      5
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-4, -3, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: valores repetidos no topo",
+   "entrada": {
+    "args": [
+     [
+      4,
+      -4,
+      4
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 3 da docstring: k=1 retorna o maior elemento, com duplicata presente",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      2,
+      1,
+      2,
+      -1,
+      -2,
+      1
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array desordenado com k intermediário, verifica seleção dos k maiores",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1,
+      9,
+      3,
+      7
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 7, 9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array já ordenado crescente, k=2 deve pegar os dois últimos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array ordenado decrescente, k=2 deve pegar os dois maiores",
+   "entrada": {
+    "args": [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos negativos, verifica escolha dos menos negativos",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -20,
+      -5,
+      -1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-5, -1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais, k=3",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      7
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7, 7, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com zeros e valores positivos e negativos, k=2",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -1,
+      3,
+      0,
+      2
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com um único elemento e k=1",
+   "entrada": {
+    "args": [
+     [
+      42
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[42]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores extremos do domínio -1000 e 1000 juntos",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      1000,
+      0
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1000]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k=0 (limite inferior de k); retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k igual a len(arr) (limite superior de k); retorna o array ordenado",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k = len(arr) - 1, um a menos que o limite superior",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2,
+      5
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 3, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k = 1 com array de um elemento (k e tamanho mínimos)",
+   "entrada": {
+    "args": [
+     [
+      -8
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-8]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de tamanho 2 com k=1, menor caso não trivial",
+   "entrada": {
+    "args": [
+     [
+      9,
+      4
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor mínimo permitido -1000 presente junto a outros, k=1 não o escolhe",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      -999
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-999]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor máximo permitido 1000 com duplicatas, k=2",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      1000,
+      -1000
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1000, 1000]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Passagem por kwargs dos argumentos arr e k",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "arr": [
+      2,
+      8,
+      4
+     ],
+     "k": 2
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 8]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elementos repetidos com k menor que o número de repetições do máximo",
+   "entrada": {
+    "args": [
+     [
+      6,
+      6,
+      6,
+      1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[6, 6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k maior que len(arr), fora do intervalo 0 <= k <= len(arr)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k negativo, fora do intervalo 0 <= k <= len(arr)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

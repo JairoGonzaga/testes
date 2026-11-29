@@ -1,0 +1,307 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: elementos comuns, sem repetição, em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      3,
+      34,
+      653,
+      2,
+      5
+     ],
+     [
+      5,
+      7,
+      1,
+      5,
+      9,
+      653,
+      121
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     5,
+     653
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: ordenação crescente do resultado",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      2,
+      8
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum elemento em comum retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia como primeiro argumento retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia como segundo argumento retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambas as listas vazias retornam lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas idênticas retornam os elementos únicos ordenados",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos em ambas as listas aparecem uma única vez no resultado",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2,
+      5
+     ],
+     [
+      2,
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elemento presente em apenas uma das listas não aparece no resultado",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      9
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento em comum",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação crescente com números negativos",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      0,
+      3,
+      -1
+     ],
+     [
+      3,
+      -5,
+      -1,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -5,
+     -1,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação crescente de strings em comum",
+   "entrada": {
+    "args": [
+     [
+      "pear",
+      "apple",
+      "fig"
+     ],
+     [
+      "fig",
+      "pear",
+      "kiwi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "fig",
+     "pear"
+    ]
+   }
+  }
+ ]
+}

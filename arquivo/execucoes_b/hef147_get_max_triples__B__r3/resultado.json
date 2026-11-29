@@ -1,0 +1,83 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 8,
+ "n_validos": 6,
+ "falsos_alarmes": 0.25,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] n=6: contagem de triplos com soma múltipla de 3 para o array gerado a partir de i*i-i+1, valor calculado pela regra\n>       assert get_max_triples(6) == 2\nE       assert 4 == 2\nE        +  where 4 = get_max_triples(6)\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/normal] n=100: caso de entrada maior, verifica consistência da contagem combinatória pela regra\n>       assert get_max_triples(100) == 432120\nE       assert 53361 == 432120\nE        +  where 53361 = get_max_triples(100)\n\ntest_gerado.py:47: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "n": 10
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "n": 100
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 18,
+  "equivalentes": 3,
+  "mortos": 15,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

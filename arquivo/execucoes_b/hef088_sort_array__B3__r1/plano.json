@@ -1,0 +1,458 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento retorna o mesmo elemento",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma primeiro+último ímpar (2+5=7) gera ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      3,
+      0,
+      1,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1, 2, 3, 4, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma primeiro+último par (2+6=8) gera ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      3,
+      0,
+      1,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[6, 5, 4, 3, 2, 1, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos, soma ímpar (1+2=3) -> crescente",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos, soma par (1+1=2) -> decrescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma zero (0+0=0, par) -> decrescente, com zeros",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 0, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma primeiro+último = 1 (ímpar) com primeiro 0 e último 1 -> crescente",
+   "entrada": {
+    "args": [
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada crescente com soma par -> deve retornar decrescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada decrescente com soma ímpar -> deve retornar crescente",
+   "entrada": {
+    "args": [
+     [
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos com soma ímpar (3+1=4? não: 3+2=5) -> crescente",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      3,
+      2,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 1, 2, 2, 3, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos com soma par (2+2=4) -> decrescente",
+   "entrada": {
+    "args": [
+     [
+      2,
+      5,
+      2,
+      5,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 5, 2, 2, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho ímpar com soma ímpar -> crescente",
+   "entrada": {
+    "args": [
+     [
+      7,
+      9,
+      1,
+      4,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 4, 7, 9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho par com soma par -> decrescente",
+   "entrada": {
+    "args": [
+     [
+      8,
+      3,
+      6,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 3, 6, 8]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais com soma par -> mesma lista",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 4, 4, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais com soma ímpar -> mesma lista",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 3, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valor grande mas pequena o suficiente para conferência",
+   "entrada": {
+    "args": [
+     [
+      100,
+      2,
+      50,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 50, 100]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com zeros e valores positivos, soma ímpar",
+   "entrada": {
+    "args": [
+     [
+      0,
+      9,
+      0,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9, 4, 0, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho 3 com soma par -> decrescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      5,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 3, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho 3 com soma ímpar -> crescente",
+   "entrada": {
+    "args": [
+     [
+      2,
+      9,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9, 4, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Não deve alterar a lista original (cópia), lista com soma ímpar",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

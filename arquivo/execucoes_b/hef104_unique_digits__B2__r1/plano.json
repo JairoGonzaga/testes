@@ -1,0 +1,486 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove elementos com algum dígito par e ordena crescentemente",
+   "entrada": {
+    "args": [
+     [
+      15,
+      33,
+      1422,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     15,
+     33
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos os elementos possuem dígito par, resultado vazio",
+   "entrada": {
+    "args": [
+     [
+      152,
+      323,
+      1422,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia de entrada devolve lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único inteiro sem dígito par é devolvida",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único inteiro com dígito par é descartada",
+   "entrada": {
+    "args": [
+     [
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos sem dígitos pares: devolve todos ordenados",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1,
+      3,
+      11,
+      555
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     9,
+     11,
+     555
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação crescente numérica (não lexicográfica): 10 não tem dígito par? 10 tem 0, logo descartado; verifica ordem com 111, 13, 35",
+   "entrada": {
+    "args": [
+     [
+      111,
+      13,
+      35,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     13,
+     35,
+     111
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos sem dígito par são mantidos na saída ordenada",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos com dígito par são todos descartados",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista desordenada com mistura de elementos válidos e inválidos",
+   "entrada": {
+    "args": [
+     [
+      99,
+      20,
+      7,
+      40,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     7,
+     99
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígito par apenas no meio é descartado",
+   "entrada": {
+    "args": [
+     [
+      1218
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígito par apenas no final é descartado",
+   "entrada": {
+    "args": [
+     [
+      135,
+      137,
+      1351,
+      1350
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     135,
+     137,
+     1351
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como dígito par faz o número ser descartado",
+   "entrada": {
+    "args": [
+     [
+      101,
+      303,
+      505
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     303,
+     505
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número 1 (menor inteiro positivo, sem dígito par) é mantido",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito 2 é o menor dígito par positivo: 2 é descartado enquanto 3 é mantido",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito 9 (maior dígito ímpar) é mantido, 8 é descartado",
+   "entrada": {
+    "args": [
+     [
+      9,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número muito grande só com dígitos ímpares é mantido",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "int('1' * 40)"
+      },
+      {
+       "$expr": "int('9' * 40)"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "int('1' * 40)"
+     },
+     {
+      "$expr": "int('9' * 40)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número muito grande com um dígito par no final é descartado",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "int('1' * 40 + '2')"
+      },
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com apenas elementos de um dígito ímpar é ordenada",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1,
+      7,
+      3,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     5,
+     7,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho maior com mistura, verifica remoção e ordenação completa",
+   "entrada": {
+    "args": [
+     [
+      246,
+      135,
+      7,
+      80,
+      91,
+      13,
+      4,
+      333,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     7,
+     13,
+     91,
+     135,
+     333
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é lista (inteiro) deve levantar exceção",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None deve levantar exceção",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

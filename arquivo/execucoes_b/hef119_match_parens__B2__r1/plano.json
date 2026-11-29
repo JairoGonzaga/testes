@@ -1,0 +1,418 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: '()(' + ')' forma '()()' balanceada",
+   "entrada": {
+    "args": [
+     [
+      "()(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ')' + ')' nunca pode ser balanceada",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambas as strings vazias: a concatenação '' é boa",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma string vazia e uma balanceada: '()' é boa",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings '(' e ')' : a ordem ')(' não serve mas '()' serve",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings '(' : nenhuma ordem fecha os parênteses",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings ')' : nenhuma ordem abre antes de fechar",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'(())' + '()' concatenado diretamente é boa",
+   "entrada": {
+    "args": [
+     [
+      "(())",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'())' + '(' : a ordem '(' + '())' resulta em '(())' balanceada",
+   "entrada": {
+    "args": [
+     [
+      "())",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'())' + '())' : contagem de abertas insuficiente, nenhuma ordem serve",
+   "entrada": {
+    "args": [
+     [
+      "())",
+      "())"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'((' + '))' : concatenação '(())' é balanceada",
+   "entrada": {
+    "args": [
+     [
+      "((",
+      "))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "')(' + '()' : ')(' inicia por fechamento, mas '()' + ')(' = '())(' falha e ')(' + '()' falha; nenhuma ordem é boa",
+   "entrada": {
+    "args": [
+     [
+      ")(",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'(()' + ')' : concatenação '(())' é boa",
+   "entrada": {
+    "args": [
+     [
+      "(()",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'()()' + '(((' : qualquer ordem deixa abertas sem fechar",
+   "entrada": {
+    "args": [
+     [
+      "()()",
+      "((("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem importa: ')' + '(' falha, mas '(' + ')' é boa, deve retornar Yes",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings grandes balanceadas em conjunto: '((((' + '))))' é boa",
+   "entrada": {
+    "args": [
+     [
+      "((((",
+      "))))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings '())' e ')' : total de abertas 0 e fechadas 3, nenhuma ordem serve",
+   "entrada": {
+    "args": [
+     [
+      "())",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de saldo zero no meio: '())(' + '(' ... caso ')(' + ')(' ; nenhuma ordem fica balanceada com saldo nunca negativo",
+   "entrada": {
+    "args": [
+     [
+      ")(",
+      ")("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Saldo nunca pode ficar negativo: ')' + '()' falha, mas '()' + ')' é boa",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única parêntese de cada tipo com a outra vazia: '(' + '' não é balanceada",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único ')' com string vazia: nenhuma ordem balanceia",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Saldo final zero exatamente: '(()' + '())' com total 3 abertas e 3 fechadas é boa",
+   "entrada": {
+    "args": [
+     [
+      "(()",
+      "())"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Saldo final uma unidade acima de zero: '((' + ')))' nunca balanceia",
+   "entrada": {
+    "args": [
+     [
+      "((",
+      ")))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  }
+ ]
+}

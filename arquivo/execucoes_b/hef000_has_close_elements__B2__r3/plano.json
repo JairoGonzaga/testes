@@ -1,0 +1,476 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: nenhum par de números está mais próximo que o limiar",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: existe par (2.8, 3.0) com distância 0.2 < 0.3",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.8,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ],
+     0.3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia não possui pares, portanto nenhum par está próximo",
+   "entrada": {
+    "args": [
+     [],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento não possui pares",
+   "entrada": {
+    "args": [
+     [
+      1.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois números idênticos têm distância 0, logo estão mais próximos que qualquer limiar positivo",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      2.0
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par próximo localizado no início da lista",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.05,
+      10.0,
+      20.0
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par próximo localizado no final da lista",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      10.0,
+      20.0,
+      30.0,
+      30.05
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números em ordem decrescente com par próximo",
+   "entrada": {
+    "args": [
+     [
+      9.0,
+      5.0,
+      5.1,
+      1.0
+     ],
+     0.2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números em ordem decrescente sem par próximo",
+   "entrada": {
+    "args": [
+     [
+      9.0,
+      5.0,
+      2.0,
+      1.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos com par próximo",
+   "entrada": {
+    "args": [
+     [
+      -5.0,
+      -4.95,
+      3.0
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos sem par próximo",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      -5.0,
+      -1.0
+     ],
+     1.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par próximo cruzando zero (-0.05 e 0.05) com distância 0.1 menor que limiar 0.2",
+   "entrada": {
+    "args": [
+     [
+      -0.05,
+      0.05,
+      3.0
+     ],
+     0.2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com vários pares e todos distantes entre si acima do limiar",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0
+     ],
+     1.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Distância exatamente igual ao limiar (0.5): 'mais próximos que' é estrito, logo deve ser False",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.5
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Distância logo abaixo do limiar (0.4 < 0.5): deve ser True",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.4
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Distância logo acima do limiar (0.6 > 0.5): deve ser False",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.6
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limiar zero: nenhuma distância é estritamente menor que 0, mesmo para números idênticos",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      2.0
+     ],
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limiar negativo: nenhuma distância (não negativa) é menor que um limiar negativo",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      2.0
+     ],
+     -1.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limiar zero com lista de elementos distintos: False",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ],
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com parte fracionária: par (1.25, 1.3) com distância 0.05 < 0.1",
+   "entrada": {
+    "args": [
+     [
+      1.25,
+      1.3,
+      7.7
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números fracionários sem par próximo abaixo do limiar",
+   "entrada": {
+    "args": [
+     [
+      0.1,
+      0.5,
+      0.9
+     ],
+     0.3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Limiar não numérico deve gerar TypeError ao comparar distância",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0
+     ],
+     "0.5"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista contendo valor não numérico deve gerar TypeError na subtração",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      "a"
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Argumento numbers não iterável (inteiro) deve gerar TypeError",
+   "entrada": {
+    "args": [
+     5,
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

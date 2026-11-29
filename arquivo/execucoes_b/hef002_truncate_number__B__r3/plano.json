@@ -1,0 +1,109 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: a parte decimal de 3.5 é 0.5",
+   "entrada": {
+    "args": [
+     3.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte decimal menor que 1 (1.25) devolve apenas a parte decimal 0.25",
+   "entrada": {
+    "args": [
+     1.25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.25
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira maior (12.75) devolve a parte decimal 0.75",
+   "entrada": {
+    "args": [
+     12.75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.75
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número inteiro positivo (7.0) não possui parte decimal, retorna 0.0",
+   "entrada": {
+    "args": [
+     7.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero: a parte inteira e a decimal são ambas zero, retorna 0.0",
+   "entrada": {
+    "args": [
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número menor que 1 positivo (0.8): a parte inteira é 0 e a parte decimal é o próprio número",
+   "entrada": {
+    "args": [
+     0.8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.8
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Parte decimal sempre menor que 1: resultado para 99.999 é menor que 1",
+   "entrada": {
+    "args": [
+     99.999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.999
+   }
+  }
+ ]
+}

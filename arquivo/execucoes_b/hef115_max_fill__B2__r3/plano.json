@@ -1,0 +1,675 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: capacidade 1 esvazia a grade em 6 descidas",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: capacidade 2 esvazia a grade em 5 descidas",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 3 da docstring: grade sem água resulta em 0 descidas",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única célula com água e capacidade 1 exige uma descida",
+   "entrada": {
+    "args": [
+     [
+      [
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única célula vazia não exige descida",
+   "entrada": {
+    "args": [
+     [
+      [
+       0
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma linha com quatro unidades e capacidade 4 esvazia em uma descida",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma linha com quatro unidades e capacidade 3 exige duas descidas (arredondamento para cima)",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Poços com quantidades diferentes: linhas de 3 e 1 unidades, capacidade 2, dão 2 + 1 = 3 descidas",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas linhas completas de 10 unidades com capacidade 10: uma descida por poço",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Capacidade maior que a quantidade de água do poço ainda resulta em uma descida por poço não vazio",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de descidas de vários poços com capacidade 3: linhas com 4, 3 e 0 unidades dão 2 + 1 + 0 = 3",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade de uma coluna com três linhas de uma unidade cada e capacidade 2",
+   "entrada": {
+    "args": [
+     [
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade de uma coluna com água em algumas linhas e capacidade 1",
+   "entrada": {
+    "args": [
+     [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Capacidade 1 com grade cheia 2x2: uma descida por unidade de água",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Capacidade 5 com poço de 6 unidades exige duas descidas",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor grade possível (1 linha, 1 coluna) com capacidade mínima 1 e célula vazia",
+   "entrada": {
+    "args": [
+     [
+      [
+       0
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Capacidade mínima 1 com grade de vários poços com uma unidade cada",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Capacidade máxima 10 com poço de exatamente 10 unidades esvazia em uma descida",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Capacidade máxima 10 com poço de 11 unidades exige duas descidas",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Capacidade 9 com poço de 10 unidades exige duas descidas (um lado do limite de múltiplo)",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Capacidade 9 com poço de 9 unidades exige uma descida (outro lado do limite)",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade de 100 linhas com uma unidade cada e capacidade 1 (limite superior de linhas)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[[1]]*100"
+     },
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 100
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade de 100 linhas e 100 colunas toda vazia (limite superior de dimensões)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[[0]*100]*100"
+     },
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Capacidade zero viola a restrição 1 <= capacity",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1
+      ]
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "Exception"
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Capacidade acima de 10 viola a restrição capacity <= 10",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       1
+      ]
+     ],
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "Exception"
+   }
+  }
+ ]
+}

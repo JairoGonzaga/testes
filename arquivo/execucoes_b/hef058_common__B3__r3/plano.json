@@ -1,0 +1,568 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: elementos comuns com duplicatas e ordem desordenada",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      3,
+      34,
+      653,
+      2,
+      5
+     ],
+     [
+      5,
+      7,
+      1,
+      5,
+      9,
+      653,
+      121
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 5, 653]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: ordenação crescente do resultado",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      2,
+      8
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas sem nenhum elemento em comum deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas idênticas: todos os elementos são comuns, sem repetição",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elemento repetido em ambas as listas deve aparecer uma única vez",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único elemento comum entre listas maiores",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30
+     ],
+     [
+      40,
+      30,
+      50
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[30]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos entre os elementos comuns devem ser ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -1,
+      0,
+      4
+     ],
+     [
+      4,
+      -1,
+      -3,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-3, -1, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comuns em ordem reversa nas duas listas: resultado deve sair ordenado",
+   "entrada": {
+    "args": [
+     [
+      9,
+      7,
+      5
+     ],
+     [
+      5,
+      7,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 7, 9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings como elementos comuns, ordenação lexicográfica",
+   "entrada": {
+    "args": [
+     [
+      "b",
+      "a",
+      "c"
+     ],
+     [
+      "c",
+      "b",
+      "d"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['b', 'c']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma das listas com elemento comum único e a outra com muitos elementos",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primeira lista vazia: não há elementos comuns",
+   "entrada": {
+    "args": [
+     [],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda lista vazia: não há elementos comuns",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambas as listas vazias",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas com um único elemento cada, iguais",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas com um único elemento cada, diferentes",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     [
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como elemento comum (valor limite entre negativos e positivos)",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas duplicatas do mesmo valor em ambos os lados",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4
+     ],
+     [
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todos os elementos de l2 aparecem em l1 (subconjunto)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todos os elementos de l1 aparecem em l2 (subconjunto invertido)",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com elementos de tipos mistos sem tipo comum (fora do domínio esperado para listas comparáveis)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      "a"
+     ],
+     [
+      "a",
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa com muitas duplicatas e poucos comuns",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      9
+     ],
+     [
+      3,
+      3,
+      9,
+      9,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comuns espalhados em posições iniciais, médias e finais",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5,
+      10,
+      15,
+      20
+     ],
+     [
+      20,
+      12,
+      5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 5, 20]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

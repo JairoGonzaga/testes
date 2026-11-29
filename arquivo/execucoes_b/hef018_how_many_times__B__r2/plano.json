@@ -1,0 +1,164 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia nunca contém a substring não vazia, retorna 0",
+   "entrada": {
+    "args": [
+     "",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring de um caractere repetido três vezes conta três ocorrências",
+   "entrada": {
+    "args": [
+     "aaa",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem com sobreposição: 'aa' em 'aaaa' ocorre 3 vezes (posições 0, 1 e 2)",
+   "entrada": {
+    "args": [
+     "aaaa",
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring que não aparece na string retorna 0",
+   "entrada": {
+    "args": [
+     "abc",
+     "d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring igual à string inteira ocorre uma vez",
+   "entrada": {
+    "args": [
+     "abc",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ocorrências não sobrepostas e distintas são contadas corretamente",
+   "entrada": {
+    "args": [
+     "abcabcabc",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring mais longa que a string não pode ocorrer, retorna 0",
+   "entrada": {
+    "args": [
+     "ab",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring com um caractere em string de um caractere igual a ele, retorna 1",
+   "entrada": {
+    "args": [
+     "a",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sobreposição máxima com substring de dois caracteres em string de três caracteres idênticos",
+   "entrada": {
+    "args": [
+     "aaa",
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferença entre maiúsculas e minúsculas é respeitada na contagem",
+   "entrada": {
+    "args": [
+     "aAaA",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar 0 (nenhum caractere maiúsculo)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma dos códigos ASCII apenas das letras maiúsculas (A=65, B=66 -> 131), ignorando minúsculas",
+   "entrada": {
+    "args": [
+     "abAB"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 131
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma maiúscula (C=67) entre minúsculas",
+   "entrada": {
+    "args": [
+     "abcCd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 67
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúscula ao final da string (E=69)",
+   "entrada": {
+    "args": [
+     "helloE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 69
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas maiúsculas (A=65, B=66) em meio a minúsculas",
+   "entrada": {
+    "args": [
+     "woArBld"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 131
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplas ocorrências de maiúsculas (A=65, A=65, X=88 -> 218? conforme exemplo: 153)",
+   "entrada": {
+    "args": [
+     "aAaaaXa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 153
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String somente com minúsculas deve retornar 0",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String somente com uma maiúscula 'Z' (90) deve retornar 90",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 90
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres não alfabéticos não são maiúsculas e não devem contribuir para a soma",
+   "entrada": {
+    "args": [
+     "1 2 3!@#"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

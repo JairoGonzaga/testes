@@ -1,0 +1,356 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: XOR bit a bit de '010' e '110' resulta em '100'",
+   "entrada": {
+    "args": [
+     "010",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "100"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois zeros resultam em zero em cada posição",
+   "entrada": {
+    "args": [
+     "0000",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0000"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois uns resultam em zero em cada posição",
+   "entrada": {
+    "args": [
+     "1111",
+     "1111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0000"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um com zero resulta em um, e zero com um resulta em um",
+   "entrada": {
+    "args": [
+     "1010",
+     "0101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1111"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR de uma string com ela mesma resulta em zeros",
+   "entrada": {
+    "args": [
+     "101101",
+     "101101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "000000"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com string composta só de zeros devolve a outra string inalterada",
+   "entrada": {
+    "args": [
+     "1011",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1011"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com string composta só de uns inverte todos os bits",
+   "entrada": {
+    "args": [
+     "1011",
+     "1111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0100"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comutatividade: a XOR b é igual a b XOR a",
+   "entrada": {
+    "args": [
+     "110010",
+     "011101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "101111"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem invertida dos mesmos operandos do caso C8 produz o mesmo resultado",
+   "entrada": {
+    "args": [
+     "011101",
+     "110010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "101111"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com um único bit, ambos zero",
+   "entrada": {
+    "args": [
+     "0",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com um único bit, um e zero",
+   "entrada": {
+    "args": [
+     "1",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com um único bit, um e um",
+   "entrada": {
+    "args": [
+     "1",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de tamanhos iguais com bits alternados mantêm o padrão da posição",
+   "entrada": {
+    "args": [
+     "10101010",
+     "11110000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "01011010"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado preserva zeros à esquerda quando as entradas têm zeros à esquerda",
+   "entrada": {
+    "args": [
+     "0011",
+     "0001"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0010"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado tem o mesmo comprimento das entradas de tamanho igual",
+   "entrada": {
+    "args": [
+     "000111000",
+     "111000111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "111111111"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cadeia longa de bits alternados com padrão complementar",
+   "entrada": {
+    "args": [
+     "0101010101010101",
+     "1010101010101010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1111111111111111"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas de tamanho zero: a string vazia XOR a string vazia",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de tamanho 1 com resultado zero",
+   "entrada": {
+    "args": [
+     "1",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de tamanho 1 com resultado um",
+   "entrada": {
+    "args": [
+     "0",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere fora do conjunto {0,1} na primeira entrada não é tratado pelas regras de XOR binário; a regra só define entradas compostas de 1s e 0s",
+   "entrada": {
+    "args": [
+     "012",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere fora do conjunto {0,1} na segunda entrada",
+   "entrada": {
+    "args": [
+     "010",
+     "120"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entradas com letras não formam bits binários válidos",
+   "entrada": {
+    "args": [
+     "abc",
+     "101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

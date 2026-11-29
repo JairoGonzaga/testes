@@ -1,0 +1,161 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras todas distintas, cada uma com contagem 1; devem aparecer todas no resultado",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1,
+     "b": 1,
+     "c": 1
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre duas letras com a maior ocorrência; ambas devem ser retornadas",
+   "entrada": {
+    "args": [
+     "a b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre letras de maior ocorrência, com outra letra de menor frequência excluída do resultado",
+   "entrada": {
+    "args": [
+     "a b c a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única letra com maior ocorrência estritamente superior às demais",
+   "entrada": {
+    "args": [
+     "b b b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "b": 4
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar dicionário vazio",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {}
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra aparecendo uma vez",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra repetida várias vezes deve retornar apenas ela com a contagem total",
+   "entrada": {
+    "args": [
+     "z z z z z z z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "z": 7
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três letras empatadas com a maior ocorrência; todas devem ser retornadas, excluindo as de menor contagem",
+   "entrada": {
+    "args": [
+     "x x y y z w w w"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "w": 3
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três letras empatadas com a mesma maior ocorrência, com outra de contagem menor excluída",
+   "entrada": {
+    "args": [
+     "a a b b c c d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2,
+     "c": 2
+    }
+   }
+  }
+ ]
+}

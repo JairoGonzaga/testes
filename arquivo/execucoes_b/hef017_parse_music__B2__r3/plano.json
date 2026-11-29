@@ -1,0 +1,428 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: mistura de todas as figuras",
+   "entrada": {
+    "args": [
+     "o o| .| o| o| .| .| .| .| o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única nota inteira 'o' vale quatro batidas",
+   "entrada": {
+    "args": [
+     "o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única meia nota 'o|' vale duas batidas",
+   "entrada": {
+    "args": [
+     "o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única semínima '.|' vale uma batida",
+   "entrada": {
+    "args": [
+     ".|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente notas inteiras consecutivas",
+   "entrada": {
+    "args": [
+     "o o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente meias notas consecutivas",
+   "entrada": {
+    "args": [
+     "o| o| o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente semínimas consecutivas",
+   "entrada": {
+    "args": [
+     ".| .| .| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem das figuras é preservada na saída (semínima antes de inteira)",
+   "entrada": {
+    "args": [
+     ".| o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem preservada com meia nota antes de semínima",
+   "entrada": {
+    "args": [
+     "o| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alternância de inteira e semínima",
+   "entrada": {
+    "args": [
+     "o .| o .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     1,
+     4,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alternância de meia nota e inteira",
+   "entrada": {
+    "args": [
+     "o| o o| o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência com as três figuras e repetições",
+   "entrada": {
+    "args": [
+     ".| o| o .| o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     4,
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Início e fim com figuras diferentes do meio",
+   "entrada": {
+    "args": [
+     ".| o| o o| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     4,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas figuras separadas por espaço múltiplo ou não",
+   "entrada": {
+    "args": [
+     "o|o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém notas e deve resultar em lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas espaços não contém notas e deve resultar em lista vazia",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços extras no início e no fim são ignorados",
+   "entrada": {
+    "args": [
+     "  o o|  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços múltiplos entre notas não alteram o resultado",
+   "entrada": {
+    "args": [
+     "o    .|   o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença de um caractere: 'o|' (meia) não pode ser lido como inteira seguida de barra",
+   "entrada": {
+    "args": [
+     "o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Longa sequência mista com muitas repetições",
+   "entrada": {
+    "args": [
+     "o o| .| o| o| .| .| .| .| o o o| .| o .| o o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     4,
+     4,
+     2,
+     1,
+     4,
+     1,
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada apenas com meias e semínimas alternadas",
+   "entrada": {
+    "args": [
+     ".| o| .| o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Símbolo não reconhecido na string deve gerar erro",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

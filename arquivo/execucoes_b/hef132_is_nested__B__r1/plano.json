@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Colchetes aninhados válidos ('[[]]') devem retornar True",
+   "entrada": {
+    "args": [
+     "[[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência com colchetes simples sem aninhamento ('[][]') deve retornar False",
+   "entrada": {
+    "args": [
+     "[][]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único par de colchetes ('[]') não possui aninhamento e deve retornar False",
+   "entrada": {
+    "args": [
+     "[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento ocorrendo em uma subsequência válida mesmo com outro par adjacente ('[[][]]') deve retornar True",
+   "entrada": {
+    "args": [
+     "[[][]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Subsequência válida aninhada seguida de colchete de abertura sem fechamento ('[[]][[') deve retornar True, pois existe subsequência válida com aninhamento",
+   "entrada": {
+    "args": [
+     "[[]][["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Excesso de fechamentos com colchetes sem subsequência aninhada válida ('[]]]]]]][[[[[]') deve retornar False",
+   "entrada": {
+    "args": [
+     "[]]]]]]][[[[[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém subsequência válida com aninhamento e deve retornar False",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas um colchete de abertura não forma subsequência válida e deve retornar False",
+   "entrada": {
+    "args": [
+     "["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas um colchete de fechamento não forma subsequência válida e deve retornar False",
+   "entrada": {
+    "args": [
+     "]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par aninhado mínimo com dois pares sobrepostos ('[[]]' já coberto); aninhamento dentro de sequência com apenas aberturas antes do fechamento ('[[]') deve retornar True",
+   "entrada": {
+    "args": [
+     "[[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

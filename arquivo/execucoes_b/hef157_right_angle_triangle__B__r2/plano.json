@@ -1,0 +1,261 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo clássico 3-4-5 (ordem crescente) deve retornar True",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo que não é retângulo (1, 2, 3 é degenerado e não forma triângulo retângulo) deve retornar False",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com hipotenusa não sendo o último argumento (4, 5, 3) deve retornar True, pois a ordem dos lados não importa",
+   "entrada": {
+    "args": [
+     4,
+     5,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com hipotenusa no primeiro argumento (5, 3, 4) deve retornar True",
+   "entrada": {
+    "args": [
+     5,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo equilátero (3, 3, 3) não tem ângulo de 90 graus e deve retornar False",
+   "entrada": {
+    "args": [
+     3,
+     3,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo acutângulo (lados 4, 5, 6) não possui ângulo reto e deve retornar False",
+   "entrada": {
+    "args": [
+     4,
+     5,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo obtusângulo (lados 2, 3, 4) não possui ângulo reto e deve retornar False",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com lados 5, 12, 13 deve retornar True",
+   "entrada": {
+    "args": [
+     5,
+     12,
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com lados não inteiros 0.6, 0.8, 1.0 deve retornar True",
+   "entrada": {
+    "args": [
+     0.6,
+     0.8,
+     1.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Triângulo retângulo isósceles com catetos 1, 1 e hipotenusa sqrt(2) aproximada em ponto flutuante deve retornar True",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     {
+      "$expr": "1.4142135623730951"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lados que satisfazem a desigualdade triangular apenas no limite (1, 1, 2) são degenerados e não formam triângulo retângulo, deve retornar False",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lado zero não forma triângulo, logo não pode ser retângulo: (0, 3, 4) deve retornar False",
+   "entrada": {
+    "args": [
+     0,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado negativo não forma triângulo: (-3, 4, 5) deve retornar False",
+   "entrada": {
+    "args": [
+     -3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Todos os lados nulos não formam triângulo: (0, 0, 0) deve retornar False",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lados com valores grandes mantendo proporção pitagórica (3e10, 4e10, 5e10) deve retornar True",
+   "entrada": {
+    "args": [
+     30000000000,
+     40000000000,
+     50000000000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

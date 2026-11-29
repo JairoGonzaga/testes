@@ -1,0 +1,106 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 9,
+ "n_validos": 8,
+ "falsos_alarmes": 0.1111111111111111,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_hello_world_hash_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_caractere_unico_retorna_hash_md5": "passed",
+  "test_gerado.py::test_r1_resultado_tem_32_caracteres_hexadecimais": "passed",
+  "test_gerado.py::test_r1_mesma_entrada_produz_mesmo_hash": "passed",
+  "test_gerado.py::test_r1_entradas_diferentes_produzem_hashes_diferentes": "passed",
+  "test_gerado.py::test_r1_espacos_fazem_parte_da_entrada": "passed",
+  "test_gerado.py::test_r1_caracteres_nao_ascii_produzem_hash_valido": "failed",
+  "test_gerado.py::test_r1_string_apenas_com_espacos_nao_retorna_none": "passed",
+  "test_gerado.py::test_r1_string_vazia_retorna_none": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_caracteres_nao_ascii_produzem_hash_valido": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = 'ação'\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^^^^^^^^^^\nE       UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)\n\nalvo.py:11: UnicodeEncodeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_hello_world_hash_exemplo_da_docstring": [
+   {
+    "text": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_r1_caractere_unico_retorna_hash_md5": [
+   {
+    "text": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_tem_32_caracteres_hexadecimais": [
+   {
+    "text": "qualquer texto"
+   }
+  ],
+  "test_gerado.py::test_r1_mesma_entrada_produz_mesmo_hash": [
+   {
+    "text": "Hello world"
+   },
+   {
+    "text": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_r1_entradas_diferentes_produzem_hashes_diferentes": [
+   {
+    "text": "Hello world"
+   },
+   {
+    "text": "Hello World"
+   }
+  ],
+  "test_gerado.py::test_r1_espacos_fazem_parte_da_entrada": [
+   {
+    "text": " "
+   },
+   {
+    "text": " "
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "a b"
+   },
+   {
+    "text": "ab"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_nao_ascii_produzem_hash_valido": [
+   {
+    "text": "ação"
+   }
+  ],
+  "test_gerado.py::test_r1_string_apenas_com_espacos_nao_retorna_none": [
+   {
+    "text": "   "
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_retorna_none": [
+   {
+    "text": ""
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 1,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

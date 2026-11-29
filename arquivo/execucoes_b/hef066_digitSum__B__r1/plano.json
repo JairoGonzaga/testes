@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém caracteres maiúsculos, soma deve ser 0",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma dos códigos ASCII apenas das letras maiúsculas 'A' (65) e 'B' (66) em 'abAB'",
+   "entrada": {
+    "args": [
+     "abAB"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 131
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas a maiúscula 'C' (67) é somada em 'abcCd'; minúsculas são ignoradas",
+   "entrada": {
+    "args": [
+     "abcCd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 67
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas a maiúscula 'E' (69) é somada em 'helloE'",
+   "entrada": {
+    "args": [
+     "helloE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 69
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas 'A' (65) e 'B' (66) em 'woArBld' somam 131",
+   "entrada": {
+    "args": [
+     "woArBld"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 131
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas 'A' (65) e 'X' (88) em 'aAaaaXa' somam 153",
+   "entrada": {
+    "args": [
+     "aAaaaXa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 153
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String somente com minúsculas não possui maiúsculas, soma deve ser 0",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra maiúscula 'Z' (90) deve ser somada isoladamente",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 90
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente maiúsculas 'A' (65) e 'Z' (90) nos extremos do intervalo, soma 155",
+   "entrada": {
+    "args": [
+     "AZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 155
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres não alfabéticos (dígitos e símbolos) não são maiúsculas e são ignorados, soma 0",
+   "entrada": {
+    "args": [
+     "123!@#"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: elementos repetidos removidos e lista ordenada",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      5,
+      2,
+      3,
+      3,
+      9,
+      0,
+      123
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 2, 3, 5, 9, 123]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já sem repetições e já ordenada deve permanecer igual",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem repetições em ordem decrescente deve ser ordenada em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais devem resultar em um único elemento",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos e positivos misturados, com repetições",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      3,
+      -1,
+      0,
+      3,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-5, -1, 0, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Repetições intercaladas em ordem não monotônica",
+   "entrada": {
+    "args": [
+     [
+      4,
+      1,
+      4,
+      2,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com repetições devem ser deduplicadas e ordenadas lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "b",
+      "a",
+      "b",
+      "c",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b', 'c']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Floats com repetições devem ser deduplicados e ordenados",
+   "entrada": {
+    "args": [
+     [
+      2.5,
+      1.0,
+      2.5,
+      0.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.5, 1.0, 2.5]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como valor repetido e presente junto de outros inteiros",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor grande repetido deve aparecer uma única vez no fim da lista ordenada",
+   "entrada": {
+    "args": [
+     [
+      10,
+      1000,
+      10,
+      1000,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 10, 1000]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: nenhum elemento a retornar",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[42]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos iguais (menor caso com repetição)",
+   "entrada": {
+    "args": [
+     [
+      9,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos distintos em ordem inversa",
+   "entrada": {
+    "args": [
+     [
+      8,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 8]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores-limite de inteiros pequenos negativos e zero, sem repetição",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-1, 0, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas strings vazias e uma não vazia: string vazia também é elemento único",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['', 'a']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um elemento repetido exatamente duas vezes entre elementos únicos",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois valores que diferem apenas em 1 não devem ser mesclados",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

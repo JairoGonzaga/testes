@@ -1,0 +1,327 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhum inteiro menor que 50 divisível por 11 ou 13 contém o dígito 7",
+   "entrada": {
+    "args": [
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 77 (divisível por 11) e 70 (divisível por 13? não, 70 não é múltiplo de 13; 70 é múltiplo de 7 mas não de 11/13) — conta a ocorrência do dígito 7 em múltiplos de 11 ou 13 abaixo de 78",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: inclui 77 e 78 (não 79), verificando contagem acumulada de 7s",
+   "entrada": {
+    "args": [
+     79
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 0: nenhum inteiro menor que 0 é considerado, resultado zero",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 1: apenas o 0 está no intervalo considerado; 0 é divisível por 11, mas não contém o dígito 7",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 7 (limite inferior do dígito 7): 0 a 6 não contêm 7",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 8: inclui o 7 isolado, mas 7 não é divisível por 11 nem 13, logo não conta",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 11: o 0 é divisível por 11 e não contém 7; resultado zero",
+   "entrada": {
+    "args": [
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 12: o 11 é divisível por 11 mas não contém 7; resultado zero",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 13: o 13 não tem o dígito 7; 0 e 11 também não; resultado zero",
+   "entrada": {
+    "args": [
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 14: inclui 13 (divisível por 13, sem dígito 7) e 11 e 0; resultado zero",
+   "entrada": {
+    "args": [
+     14
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 17: nenhum múltiplo de 11 ou 13 abaixo de 17 contém 7 (13 é o único candidato com dígito 1)",
+   "entrada": {
+    "args": [
+     17
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 18 cruza o 17 que não é múltiplo; verifica que 17 não é contado pois não é divisível por 11 ou 13",
+   "entrada": {
+    "args": [
+     18
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 30: múltiplos de 11/13 abaixo de 30 (0,11,13,22,26) sem dígito 7; resultado zero",
+   "entrada": {
+    "args": [
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 71: inclui 70? (não é múltiplo de 11/13) e 65 (múltiplo de 13, sem 7) e 66, 52; verifica que 7 isolado em dezena não é contado indevidamente",
+   "entrada": {
+    "args": [
+     71
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 100: múltiplos de 11 ou 13 abaixo de 100 contendo dígito 7, como 77 e 91; verifica contagem",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 27: múltiplos de 13 com dígito 7 (sem 27 incluído, pois 27 não é menor que 27) — verifica limite estrito 'menor que n'",
+   "entrada": {
+    "args": [
+     27
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 77: 77 é excluído (estritamente menor que n), e apenas números anteriores são considerados",
+   "entrada": {
+    "args": [
+     77
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada negativa: fora do domínio descrito, regras não definem comportamento; caso omitido por não ter especificação",
+   "entrada": {
+    "args": [
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

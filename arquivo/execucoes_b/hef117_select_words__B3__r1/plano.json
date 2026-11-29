@@ -1,0 +1,454 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: uma única palavra com 4 consoantes ('little')",
+   "entrada": {
+    "args": [
+     "Mary had a little lamb",
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['little']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: múltiplas palavras com 3 consoantes, preservando a ordem ('Mary', 'lamb')",
+   "entrada": {
+    "args": [
+     "Mary had a little lamb",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['Mary', 'lamb']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhuma palavra com 2 consoantes resulta em lista vazia",
+   "entrada": {
+    "args": [
+     "simple white space",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'world' tem 4 consoantes",
+   "entrada": {
+    "args": [
+     "Hello world",
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['world']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Uncle' tem 3 consoantes (sensível a maiúsculas/minúsculas no início)",
+   "entrada": {
+    "args": [
+     "Uncle sam",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['Uncle']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     "",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra única com exatamente n consoantes deve ser retornada",
+   "entrada": {
+    "args": [
+     "cat",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['cat']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra formada apenas por vogais tem 0 consoantes e deve ser selecionada com n=0",
+   "entrada": {
+    "args": [
+     "aei ou",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aei', 'ou']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais maiúsculas também não contam como consoantes",
+   "entrada": {
+    "args": [
+     "AEIOU",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['AEIOU']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras Y/y são consoantes ou não? Caso coberto apenas se a regra exige; aqui testa palavra com todas as consoantes",
+   "entrada": {
+    "args": [
+     "strength",
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Várias palavras com o mesmo número de consoantes mantêm a ordem de aparição",
+   "entrada": {
+    "args": [
+     "bat cat rat",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['bat', 'cat', 'rat']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma palavra com o número pedido de consoantes retorna lista vazia",
+   "entrada": {
+    "args": [
+     "aaa eee",
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: n=0 com palavra contendo consoante não deve ser selecionada",
+   "entrada": {
+    "args": [
+     "bcd",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: n=0 seleciona palavras sem consoantes",
+   "entrada": {
+    "args": [
+     "ai bcd",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ai']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um a menos que o número de consoantes da palavra: não deve ser selecionada",
+   "entrada": {
+    "args": [
+     "strong",
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['strong']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente o número de consoantes da palavra: deve ser selecionada",
+   "entrada": {
+    "args": [
+     "strong",
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um a mais que o número de consoantes da palavra: não deve ser selecionada",
+   "entrada": {
+    "args": [
+     "strong",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços múltiplos entre palavras não geram palavras vazias na saída",
+   "entrada": {
+    "args": [
+     "cat    dog",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['cat', 'dog']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaço no início e no fim da string não gera palavras vazias",
+   "entrada": {
+    "args": [
+     " cat ",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['cat']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String só com espaços não contém palavras",
+   "entrada": {
+    "args": [
+     "   ",
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de uma única letra consoante com n=1",
+   "entrada": {
+    "args": [
+     "b",
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de uma única vogal com n=1 não deve ser selecionada",
+   "entrada": {
+    "args": [
+     "a",
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n maior que qualquer contagem possível de consoantes resulta em lista vazia",
+   "entrada": {
+    "args": [
+     "Mary had a little lamb",
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n negativo está fora do domínio (número natural); regra não define comportamento, apenas verifica entrada inválida",
+   "entrada": {
+    "args": [
+     "Mary had a little lamb",
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "s vazia com n=0 ainda retorna lista vazia",
+   "entrada": {
+    "args": [
+     "",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

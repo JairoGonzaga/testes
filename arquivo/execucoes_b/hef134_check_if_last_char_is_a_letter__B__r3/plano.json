@@ -1,0 +1,124 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Última caractere é letra isolada (não faz parte de palavra) — deve retornar True",
+   "entrada": {
+    "args": [
+     "apple pi e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Última caractere é letra que faz parte de uma palavra ('pie') — deve retornar False",
+   "entrada": {
+    "args": [
+     "apple pie"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Último caractere é espaço após letra isolada — deve retornar False",
+   "entrada": {
+    "args": [
+     "apple pi e "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia — deve retornar False",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único caractere letra (sem espaço, portanto faz parte de palavra de tamanho 1 — considerada isolada) — deve retornar True",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Último caractere é dígito, não letra alfabética — deve retornar False",
+   "entrada": {
+    "args": [
+     "apple pi 1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Último caractere é pontuação, não letra alfabética — deve retornar False",
+   "entrada": {
+    "args": [
+     "apple pi e."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas um espaço — último caractere não é letra — deve retornar False",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

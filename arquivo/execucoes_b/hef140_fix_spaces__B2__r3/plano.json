@@ -1,0 +1,319 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem espaços é devolvida inalterada",
+   "entrada": {
+    "args": [
+     "Example"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único espaço no meio é substituído por underscore",
+   "entrada": {
+    "args": [
+     "Example 1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example_1"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço no início é substituído por underscore",
+   "entrada": {
+    "args": [
+     " Example 2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_Example_2"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três espaços consecutivos no meio viram um único hífen",
+   "entrada": {
+    "args": [
+     " Example   3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_Example-3"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia é devolvida como string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas um espaço vira underscore",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois espaços consecutivos viram dois underscores (não atingem o limite de mais de 2)",
+   "entrada": {
+    "args": [
+     "a  b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente 2 espaços consecutivos no início: substituídos por underscores",
+   "entrada": {
+    "args": [
+     "  abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "__abc"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente 3 espaços consecutivos (acima do limite de 2) viram hífen",
+   "entrada": {
+    "args": [
+     "a   b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quatro espaços consecutivos viram um hífen",
+   "entrada": {
+    "args": [
+     "a    b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cinco espaços consecutivos viram um hífen",
+   "entrada": {
+    "args": [
+     "a     b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de espaços (10) no meio vira um único hífen",
+   "entrada": {
+    "args": [
+     "a          b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de 3+ espaços no início vira hífen",
+   "entrada": {
+    "args": [
+     "   abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "-abc"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de 3+ espaços no final vira hífen",
+   "entrada": {
+    "args": [
+     "abc   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc-"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplas sequências, uma com 2 e outra com 3+ espaços, são tratadas separadamente",
+   "entrada": {
+    "args": [
+     "a  b   c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b-c"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas sequências de 3+ espaços viram dois hífens",
+   "entrada": {
+    "args": [
+     "a   b   c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b-c"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços simples separados por caracteres são todos substituídos por underscore",
+   "entrada": {
+    "args": [
+     "a b c d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a_b_c_d"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas espaços (3) viram hífen",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "-"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas dois espaços viram dois underscores",
+   "entrada": {
+    "args": [
+     "  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "__"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não-espaço (pontuação e dígitos) permanecem inalterados",
+   "entrada": {
+    "args": [
+     "a-b_c.1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b_c.1"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tabulações/quebras de linha não são espaços e permanecem inalteradas",
+   "entrada": {
+    "args": [
+     "a\tb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a\tb"
+   }
+  }
+ ]
+}

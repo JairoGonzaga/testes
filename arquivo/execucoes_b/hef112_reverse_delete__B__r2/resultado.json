@@ -1,0 +1,142 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 13,
+ "n_validos": 0,
+ "falsos_alarmes": 1.0,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "failed",
+  "test_gerado.py::test_c2_r1": "failed",
+  "test_gerado.py::test_c3_r1": "failed",
+  "test_gerado.py::test_c4_r1": "failed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "failed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "failed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c1_r1": "def test_c1_r1():\n        # [R1/normal] Exemplo da docstring: remove 'a' e 'e' de 'abcde' resultando em 'bcd', que não é palíndromo\n>       assert reverse_delete('abcde', 'ae') == ['bcd', False]\nE       AssertionError: assert ('bcd', False) == ['bcd', False]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:12: AssertionError",
+  "test_gerado.py::test_c2_r1": "def test_c2_r1():\n        # [R1/normal] Exemplo da docstring: remove 'b' de 'abcdef' resultando em 'acdef', que não é palíndromo\n>       assert reverse_delete('abcdef', 'b') == ['acdef', False]\nE       AssertionError: assert ('acdef', False) == ['acdef', False]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:17: AssertionError",
+  "test_gerado.py::test_c3_r1": "def test_c3_r1():\n        # [R1/normal] Exemplo da docstring: remove 'a' e 'b' de 'abcdedcba' resultando em 'cdedc', que é palíndromo\n>       assert reverse_delete('abcdedcba', 'ab') == ['cdedc', True]\nE       AssertionError: assert ('cdedc', True) == ['cdedc', True]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:22: AssertionError",
+  "test_gerado.py::test_c4_r1": "def test_c4_r1():\n        # [R1/fronteira] Nenhum caractere de s pertence a c: resultado é a própria string s, verificando se ela é palíndromo\n>       assert reverse_delete('abc', 'xyz') == ['abc', False]\nE       AssertionError: assert ('abc', False) == ['abc', False]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:27: AssertionError",
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/fronteira] Todos os caracteres de s são removidos: resultado é string vazia, que é palíndromo\n>       assert reverse_delete('abc', 'abc') == ['', True]\nE       AssertionError: assert ('', True) == ['', True]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/fronteira] String s vazia: resultado vazio, que é palíndromo\n>       assert reverse_delete('', 'abc') == ['', True]\nE       AssertionError: assert ('', True) == ['', True]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/fronteira] c vazia: nenhum caractere é removido, e s='aba' é palíndromo\n>       assert reverse_delete('aba', '') == ['aba', True]\nE       AssertionError: assert ('aba', True) == ['aba', True]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/fronteira] Caractere único em s, sem remoção: palíndromo trivial\n>       assert reverse_delete('a', 'b') == ['a', True]\nE       AssertionError: assert ('a', True) == ['a', True]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/fronteira] Caractere único em s removido por c: resultado vazio, palíndromo\n>       assert reverse_delete('a', 'a') == ['', True]\nE       AssertionError: assert ('', True) == ['', True]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:52: AssertionError",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/normal] Remoção de todas as ocorrências repetidas de um caractere, mantendo a ordem original\n>       assert reverse_delete('aabbaa', 'a') == ['bb', True]\nE       AssertionError: assert ('bb', True) == ['bb', True]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/normal] Resultado com comprimento ímpar que é palíndromo\n>       assert reverse_delete('xaymyx', 'am') == ['xyx', True]\nE       AssertionError: assert ('xyyx', True) == ['xyx', True]\nE         \nE         At index 0 diff: 'xyyx' != 'xyx'\nE         Use -v to get more diff\n\ntest_gerado.py:62: AssertionError",
+  "test_gerado.py::test_c12_r1": "def test_c12_r1():\n        # [R1/normal] Resultado com comprimento par que não é palíndromo\n>       assert reverse_delete('abcd', 'x') == ['abcd', False]\nE       AssertionError: assert ('abcd', False) == ['abcd', False]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:67: AssertionError",
+  "test_gerado.py::test_c13_r1": "def test_c13_r1():\n        # [R1/normal] Diferença entre maiúsculas e minúsculas: 'A' não é removido por 'a', resultado 'AbA' é palíndromo\n>       assert reverse_delete('AbAa', 'a') == ['AbA', True]\nE       AssertionError: assert ('AbA', True) == ['AbA', True]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:72: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "s": "abcde",
+    "c": "ae"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "s": "abcdef",
+    "c": "b"
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "s": "abcdedcba",
+    "c": "ab"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "s": "abc",
+    "c": "xyz"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "s": "abc",
+    "c": "abc"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "s": "",
+    "c": "abc"
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "s": "aba",
+    "c": ""
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "s": "a",
+    "c": "b"
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "s": "a",
+    "c": "a"
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "s": "aabbaa",
+    "c": "a"
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "s": "xaymyx",
+    "c": "am"
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "s": "abcd",
+    "c": "x"
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "s": "AbAa",
+    "c": "a"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": null,
+ "defeitos": {
+  "d1_humanevalfix": false
+ },
+ "deteccao_defeitos": 0.0,
+ "mutantes": {
+  "total": 4,
+  "equivalentes": 0,
+  "mortos": 0,
+  "sobreviventes": [
+   "m001",
+   "m002",
+   "m003",
+   "m004"
+  ]
+ },
+ "mutation_score": 0.0
+}

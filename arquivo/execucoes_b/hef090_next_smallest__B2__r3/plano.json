@@ -1,0 +1,431 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista crescente: retorna o 2º menor elemento (exemplo da regra)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista desordenada: o 2º menor é determinado pela ordenação, não pela posição (exemplo da regra)",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1,
+      4,
+      3,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia não tem elemento: retorna None (exemplo da regra)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos iguais: não há 2º menor distinto, retorna None (exemplo da regra)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas um elemento: não existe 2º menor, retorna None",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos distintos: retorna o maior deles, que é o 2º menor",
+   "entrada": {
+    "args": [
+     [
+      10,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com dois elementos distintos em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      3,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com números negativos: o 2º menor é determinado corretamente",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -1,
+      -3,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -3
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com números negativos e positivos misturados",
+   "entrada": {
+    "args": [
+     [
+      4,
+      -2,
+      7,
+      0,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com zeros: o 2º menor é zero quando há um valor negativo",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -1,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas do menor valor: o 2º menor distinto é retornado, não o duplicado",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas do menor valor com mais elementos distintos",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2,
+      5,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com todos os elementos iguais e tamanho maior que dois: não há 2º menor, retorna None",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      9,
+      8,
+      7,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com repetições espalhadas, o 2º menor distinto aparece no meio",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      5,
+      3,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com apenas dois valores distintos repetidos: retorna o maior",
+   "entrada": {
+    "args": [
+     [
+      2,
+      8,
+      2,
+      8,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos grandes",
+   "entrada": {
+    "args": [
+     [
+      1000000,
+      999999,
+      500000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 999999
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único valor não repetido seguido de dois valores iguais maiores",
+   "entrada": {
+    "args": [
+     [
+      1,
+      9,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com o 2º menor no início da lista",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1,
+      6,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com o 2º menor no fim da lista",
+   "entrada": {
+    "args": [
+     [
+      6,
+      8,
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valor mínimo repetido em posições não adjacentes e outros valores",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None no lugar da lista: não é uma lista de inteiros válida",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

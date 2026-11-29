@@ -1,0 +1,194 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove duplicatas e ordena os elementos",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      5,
+      2,
+      3,
+      3,
+      9,
+      0,
+      123
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     2,
+     3,
+     5,
+     9,
+     123
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento retorna a própria lista",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem duplicatas já ordenada permanece igual",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem duplicatas em ordem inversa é ordenada crescentemente",
+   "entrada": {
+    "args": [
+     [
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todos os elementos iguais retorna um único elemento",
+   "entrada": {
+    "args": [
+     [
+      6,
+      6,
+      6,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos são tratados como os positivos, com ordenação correta",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      2,
+      -3,
+      0,
+      2,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -10,
+     -3,
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings são deduplicadas e ordenadas lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "b",
+      "a",
+      "b",
+      "c",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  }
+ ]
+}

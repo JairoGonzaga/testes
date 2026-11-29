@@ -1,0 +1,455 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: par mais próximo é (2.0, 2.2) em lista com elementos variados",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(2.0, 2.2)"
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com valores repetidos: par mais próximo é (2.0, 2.0) (distância zero)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(2.0, 2.0)"
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de exatamente dois elementos: devolve ambos em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(1.0, 2.0)"
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos fora de ordem: a saída deve ser (menor, maior)",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(1.0, 5.0)"
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo está no final da lista, não no início",
+   "entrada": {
+    "args": [
+     [
+      10.0,
+      0.0,
+      50.0,
+      49.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(49.5, 50.0)"
+    }
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo está no início da lista",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.1,
+      9.0,
+      20.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(1.0, 1.1)"
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo no meio da lista, com números negativos",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      -3.0,
+      7.0,
+      -2.5,
+      15.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-3.0, -2.5)"
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo atravessa zero (um negativo e um positivo)",
+   "entrada": {
+    "args": [
+     [
+      -0.4,
+      3.0,
+      0.3,
+      8.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-0.4, 0.3)"
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números decimais pequenos com diferença mínima clara",
+   "entrada": {
+    "args": [
+     [
+      0.001,
+      0.5,
+      0.0035,
+      0.9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(0.001, 0.0035)"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todos os elementos iguais: qualquer par tem distância zero, devolve (x, x)",
+   "entrada": {
+    "args": [
+     [
+      4.0,
+      4.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(4.0, 4.0)"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista desordenada com inteiros em float: par mais próximo é (100.0, 101.0)",
+   "entrada": {
+    "args": [
+     [
+      100.0,
+      200.0,
+      300.0,
+      101.0,
+      400.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(100.0, 101.0)"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem de entrada invertida no par vencedor deve ser normalizada para (menor, maior)",
+   "entrada": {
+    "args": [
+     [
+      9.0,
+      2.2,
+      2.0,
+      7.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(2.0, 2.2)"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: lista com exatamente dois elementos iguais",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(3.0, 3.0)"
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: lista com exatamente dois elementos negativos",
+   "entrada": {
+    "args": [
+     [
+      -8.0,
+      -2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-8.0, -2.0)"
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença mínima entre pares competidores: o par com menor distância (0.01) vence um par de distância 0.02",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.02,
+      5.0,
+      5.01
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(5.0, 5.01)"
+    }
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada com valores grandes e distância pequena entre eles",
+   "entrada": {
+    "args": [
+     [
+      1000000.0,
+      3000000.0,
+      1000000.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(1000000.0, 1000000.5)"
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos elementos: par mais próximo está entre os extremos",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      33.3,
+      70.0,
+      80.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(30.0, 33.3)"
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos com valores decimais de sinais opostos",
+   "entrada": {
+    "args": [
+     [
+      -1.5,
+      1.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-1.5, 1.5)"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par vencedor é o de menor distância mesmo com um par de valores idênticos mais adiante",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      9.0,
+      5.0,
+      5.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(5.0, 5.0)"
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia viola a pré-condição de comprimento mínimo dois",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com um único elemento viola a pré-condição de comprimento mínimo dois",
+   "entrada": {
+    "args": [
+     [
+      7.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

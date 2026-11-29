@@ -1,0 +1,170 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente depósitos positivos nunca deixam o saldo abaixo de zero; deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Saldo cai abaixo de zero após um saque maior que o saldo acumulado; deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      -4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia: saldo inicial é zero e nunca fica abaixo de zero; deve retornar False",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Saldo chega exatamente a zero sem ficar abaixo; deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Saldo fica em -1, o menor valor abaixo de zero; deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primeira operação é um saque que deixa o saldo negativo imediatamente; deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Saldo fica negativo temporariamente e volta a ficar positivo ao final; a regra exige retornar True assim que o saldo cair abaixo de zero em qualquer ponto",
+   "entrada": {
+    "args": [
+     [
+      5,
+      -6,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Saldo permanece sempre não negativo com vários depósitos e saques que não ultrapassam o saldo; deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      10,
+      -3,
+      -3,
+      2,
+      -6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Operação de valor zero não altera o saldo, que permanece em zero; deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

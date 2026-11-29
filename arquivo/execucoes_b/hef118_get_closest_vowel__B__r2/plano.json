@@ -1,0 +1,259 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'yogurt' tem a vogal 'u' entre consoantes 'g' e 'r', a mais à direita que satisfaz a condição",
+   "entrada": {
+    "args": [
+     "yogurt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'FULL' tem a vogal maiúscula 'U' entre 'F' e 'L', e a comparação é sensível a maiúsculas",
+   "entrada": {
+    "args": [
+     "FULL"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "U"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'quick' não possui vogal entre duas consoantes (a 'u' é seguida de 'i', que é vogal), retornando string vazia",
+   "entrada": {
+    "args": [
+     "quick"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'ab' tem apenas duas letras, sem consoante em ambos os lados de qualquer vogal, retornando string vazia",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal no início da palavra não conta; 'a' seguida de consoantes não deve ser retornada",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal no final da palavra não conta; 'e' final não deve ser retornada",
+   "entrada": {
+    "args": [
+     "bce"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal única entre duas consoantes deve ser retornada",
+   "entrada": {
+    "args": [
+     "bab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de apenas uma vogal entre consoantes em uma palavra de três letras",
+   "entrada": {
+    "args": [
+     "bob"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "o"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra formada somente por vogais não possui consoantes, retornando string vazia",
+   "entrada": {
+    "args": [
+     "aeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra formada somente por consoantes não possui vogais, retornando string vazia",
+   "entrada": {
+    "args": [
+     "bcdfg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entre vogais consecutivas, a vogal considerada deve estar entre duas consoantes; 'ea' em 'bread' não serve, mas 'e' não tem consoante à esquerda imediata válida, logo retorna string vazia",
+   "entrada": {
+    "args": [
+     "bread"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas vogais separadas por consoante: deve ser retornada a mais à direita que está entre consoantes",
+   "entrada": {
+    "args": [
+     "ancestor"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "o"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula entre consoantes minúsculas é reconhecida como vogal",
+   "entrada": {
+    "args": [
+     "bAd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal minúscula entre consoantes maiúsculas é reconhecida como vogal, mantendo o caso original",
+   "entrada": {
+    "args": [
+     "BaD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui vogais, retornando string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de uma única letra, que é vogal no início e no fim, não conta",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de uma única consoante não possui vogal",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  }
+ ]
+}

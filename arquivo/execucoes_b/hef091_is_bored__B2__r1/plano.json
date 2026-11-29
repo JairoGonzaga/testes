@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhuma frase começa com 'I' (string sem sentenças iniciadas por I)",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: uma frase iniciada por 'I' após frases delimitadas por '.'",
+   "entrada": {
+    "args": [
+     "The sky is blue. The sun is shining. I love this weather"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única frase começando com 'I' sem delimitador final",
+   "entrada": {
+    "args": [
+     "I am bored"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas frases começando com 'I' delimitadas por '.'",
+   "entrada": {
+    "args": [
+     "I like cats. I like dogs."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Delimitador '?' separa frases; frase iniciada por 'I' após '?'",
+   "entrada": {
+    "args": [
+     "Are you ok? I am not"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Delimitador '!' separa frases; frase iniciada por 'I' após '!'",
+   "entrada": {
+    "args": [
+     "Wow! I cannot believe it"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura dos três delimitadores com duas frases iniciadas por 'I'",
+   "entrada": {
+    "args": [
+     "I am here! Is it? I think so. I know"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'I' no meio de uma frase não conta como boredom",
+   "entrada": {
+    "args": [
+     "Today I went out. Nothing happened."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra começando com 'I' (ex.: 'Ice') não é a palavra 'I' e não conta",
+   "entrada": {
+    "args": [
+     "Ice is cold. Interesting stuff here."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'I' em minúscula não deve contar como início de frase",
+   "entrada": {
+    "args": [
+     "i think this is wrong. it is fine."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase começando com 'I' seguida de vários espaços antes da próxima frase",
+   "entrada": {
+    "args": [
+     "It rains.   I stay home.   I read."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as frases começam com 'I'",
+   "entrada": {
+    "args": [
+     "I run. I jump. I swim. I sleep."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma frase começa com 'I' em um texto longo com vários delimitadores",
+   "entrada": {
+    "args": [
+     "You are great. They are fine! We are here? She is there."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com apenas a palavra 'I'",
+   "entrada": {
+    "args": [
+     "I"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui frases com boredom",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas delimitadores, sem palavras",
+   "entrada": {
+    "args": [
+     "...?!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "'I' imediatamente após delimitador sem espaço ainda inicia frase",
+   "entrada": {
+    "args": [
+     "Done.I am next"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Frase começando com 'I' seguida de pontuação diferente (vírgula) não é delimitador: 'I' não inicia nova frase",
+   "entrada": {
+    "args": [
+     "Yes, I think, so"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma string de palavras",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada numérica não é uma string",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

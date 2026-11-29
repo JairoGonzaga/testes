@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: letras maiúsculas e minúsculas contam como o mesmo caractere (xyzXYZ tem 3 distintos)",
+   "entrada": {
+    "args": [
+     "xyzXYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Jerry' tem J, e, r, y (r aparece duas vezes)",
+   "entrada": {
+    "args": [
+     "Jerry"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui caracteres, resultado zero",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere resulta em 1",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere maiúsculo resulta em 1",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os caracteres repetidos iguais resultam em 1",
+   "entrada": {
+    "args": [
+     "aaaaaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres todos distintos e minúsculos",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres todos distintos com mistura de maiúsculas e minúsculas do mesmo conjunto",
+   "entrada": {
+    "args": [
+     "AbCdEf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesma letra em caixa alta e baixa conta como um só caractere",
+   "entrada": {
+    "args": [
+     "aA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplas repetições com diferentes capitalizações da mesma letra",
+   "entrada": {
+    "args": [
+     "aAaAbBbB"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com letras repetidas em caixas diferentes",
+   "entrada": {
+    "args": [
+     "Mississippi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres numéricos são contados como distintos",
+   "entrada": {
+    "args": [
+     "1122334455"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos e letras contam juntos como caracteres distintos",
+   "entrada": {
+    "args": [
+     "a1a1b2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço é um caractere e conta como distinto",
+   "entrada": {
+    "args": [
+     "a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pontuação é contada como caractere distinto",
+   "entrada": {
+    "args": [
+     "a,b.c!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres acentuados em minúscula e maiúscula contam como o mesmo",
+   "entrada": {
+    "args": [
+     "éÉ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços repetidos contam como um único caractere distinto",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alfabeto completo em minúsculas resulta em 26",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 26
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alfabeto completo em maiúsculas resulta em 26",
+   "entrada": {
+    "args": [
+     "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 26
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alfabeto em minúsculas e maiúsculas juntos ainda resulta em 26",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 26
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é string (inteiro) deve gerar exceção de tipo",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None deve gerar exceção de tipo",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

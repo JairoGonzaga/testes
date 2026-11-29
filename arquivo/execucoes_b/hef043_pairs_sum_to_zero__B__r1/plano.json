@@ -1,0 +1,232 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com dois elementos distintos que somam zero (positivo e negativo) deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      -5,
+      3,
+      5,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem nenhum par que some zero deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valor negativo que casa com duplicata positiva, mas sem par distinto que some zero, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      -2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com valores positivos crescentes, sem par que some zero, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas um elemento não possui dois elementos distintos, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia não possui dois elementos distintos, deve retornar False",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos que somam zero (x e -x) deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      5,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com zero repetido: dois zeros são elementos distintos (posições diferentes) somando zero, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único zero não forma par distinto consigo mesmo, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um valor isolado igual a zero junto de outros valores sem par oposto deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par que soma zero no fim da lista deve ser detectado, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30,
+      -30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par que soma zero com elementos grandes deve ser detectado, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      {
+       "$expr": "-(10**30)"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

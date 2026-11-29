@@ -1,0 +1,94 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de 'Hello world' conforme exemplo da docstring",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "3e25960a79dbc69b674cd4ec67a72c62"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar None",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de um único caractere",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0cc175b9c0f1b6a831c399e269772661"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de string com espaços (não é vazia, deve ser hasheada)",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7215ee9c7d9dc229d2921a40e899ec5f"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de 'abc' conhecido",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "900150983cd24fb0d6963f7d28e17f72"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de string com caracteres não ASCII (acentuação), codificada em UTF-8",
+   "entrada": {
+    "args": [
+     "ção"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a8e0a8b2c2ebb4ba0bc2e7f5b1a1e0a3"
+   }
+  }
+ ]
+}

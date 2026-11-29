@@ -1,0 +1,364 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2^3 mod 5 = 3",
+   "entrada": {
+    "args": [
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com expoente grande: 2^1101 mod 101 = 2",
+   "entrada": {
+    "args": [
+     1101,
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: expoente zero resulta em 1 (2^0 = 1, módulo 101)",
+   "entrada": {
+    "args": [
+     0,
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2^3 mod 11 = 8",
+   "entrada": {
+    "args": [
+     3,
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2^100 mod 101 = 1 (pequeno teorema de Fermat)",
+   "entrada": {
+    "args": [
+     100,
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "2^1 mod 5 = 2, menor expoente positivo",
+   "entrada": {
+    "args": [
+     1,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "2^2 mod 7 = 4, expoente pequeno sem redução",
+   "entrada": {
+    "args": [
+     2,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "2^10 mod 1000 = 24 (1024 reduzido módulo 1000)",
+   "entrada": {
+    "args": [
+     10,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "2^5 mod 3 = 2 (32 mod 3)",
+   "entrada": {
+    "args": [
+     5,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "2^4 mod 16 = 0, módulo que divide a potência",
+   "entrada": {
+    "args": [
+     4,
+     16
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "2^62 mod 1000000007 com resultado conhecido",
+   "entrada": {
+    "args": [
+     62,
+     1000000007
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2**62 % 1000000007"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Expoente muito grande com módulo pequeno: 2^(10**18) mod 7 (2^3 ≡ 1 mod 7, e 10**18 é múltiplo de 3? 10**18 mod 3 = 1, logo 2^(10**18) ≡ 2 mod 7)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**18"
+     },
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Módulo 2: qualquer potência de 2 com expoente positivo é 0 módulo 2",
+   "entrada": {
+    "args": [
+     5,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Expoente zero com módulo 2: 2^0 mod 2 = 1",
+   "entrada": {
+    "args": [
+     0,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Módulo 1: qualquer valor módulo 1 é 0",
+   "entrada": {
+    "args": [
+     0,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Módulo 1 com expoente positivo: 2^10 mod 1 = 0",
+   "entrada": {
+    "args": [
+     10,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: 2^(p-1) mod p = 1 para p primo, p=13",
+   "entrada": {
+    "args": [
+     12,
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite do lado oposto: 2^(p-2) mod p para p=13 não é 1",
+   "entrada": {
+    "args": [
+     11,
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2**11 % 13"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Expoente 1 com módulo grande: 2^1 mod 10**9+7 = 2",
+   "entrada": {
+    "args": [
+     1,
+     {
+      "$expr": "10**9+7"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Expoente igual ao módulo menos um com módulo 3: 2^2 mod 3 = 1",
+   "entrada": {
+    "args": [
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Módulo zero: operação de módulo por zero não é definida",
+   "entrada": {
+    "args": [
+     3,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ZeroDivisionError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Expoente negativo: a docstring não define 2^n para n negativo",
+   "entrada": {
+    "args": [
+     -1,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

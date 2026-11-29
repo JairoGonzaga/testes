@@ -1,0 +1,378 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 3.5 deve retornar 0.5",
+   "entrada": {
+    "args": [
+     3.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 1 e fração 0.25",
+   "entrada": {
+    "args": [
+     1.25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.25",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 10 e fração 0.75",
+   "entrada": {
+    "args": [
+     10.75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.75",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 100 e fração 0.125",
+   "entrada": {
+    "args": [
+     100.125
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.125",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com fração de três casas decimais",
+   "entrada": {
+    "args": [
+     2.345
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.3450000000000002",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com fração de um décimo",
+   "entrada": {
+    "args": [
+     7.9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.9000000000000004",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 5 e fração 0.5",
+   "entrada": {
+    "args": [
+     5.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 42 e fração 0.01",
+   "entrada": {
+    "args": [
+     42.01
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.00999999999999801",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 0 e fração 0.9",
+   "entrada": {
+    "args": [
+     0.9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.9",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 3 e fração 0.999",
+   "entrada": {
+    "args": [
+     3.999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.9990000000000001",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: zero, sem parte inteira nem decimal",
+   "entrada": {
+    "args": [
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número inteiro (parte decimal nula)",
+   "entrada": {
+    "args": [
+     4.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número muito próximo de um inteiro por baixo",
+   "entrada": {
+    "args": [
+     2.999999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.9999989999999999",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número muito pequeno positivo, parte inteira zero",
+   "entrada": {
+    "args": [
+     0.001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.001",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima de um inteiro: fração pequena",
+   "entrada": {
+    "args": [
+     6.001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.001000000000000334",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com fração exata em binário (0.5) e parte inteira maior",
+   "entrada": {
+    "args": [
+     123.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número pequeno com parte inteira 1 e fração 0.75",
+   "entrada": {
+    "args": [
+     1.75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.75",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 9 e fração 0.2",
+   "entrada": {
+    "args": [
+     9.2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.1999999999999993",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 20 e fração 0.4",
+   "entrada": {
+    "args": [
+     20.4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.3999999999999986",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 15 e fração 0.6",
+   "entrada": {
+    "args": [
+     15.6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5999999999999996",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 7 e fração 0.333",
+   "entrada": {
+    "args": [
+     7.333
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.3330000000000002",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número grande com fração simples",
+   "entrada": {
+    "args": [
+     1000.25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.25",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  }
+ ]
+}

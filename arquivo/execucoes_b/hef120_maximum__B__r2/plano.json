@@ -1,0 +1,239 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: retorna os k maiores valores em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -4,
+      5
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -4,
+     -3,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: valores repetidos são mantidos na contagem dos k maiores",
+   "entrada": {
+    "args": [
+     [
+      4,
+      -4,
+      4
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 3 da docstring: k=1 retorna apenas o maior elemento como lista de tamanho 1",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      2,
+      1,
+      2,
+      -1,
+      -2,
+      1
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k igual a zero (limite inferior de R1 nota 3) deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k igual a len(arr) (limite superior de R1 nota 3) deve retornar o array inteiro ordenado",
+   "entrada": {
+    "args": [
+     [
+      5,
+      -1,
+      3
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1,
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de tamanho mínimo (1 elemento) com k=1 retorna o próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elementos nos limites do domínio [-1000, 1000] são tratados corretamente",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      1000,
+      0
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais: retorna k cópias do valor",
+   "entrada": {
+    "args": [
+     [
+      9,
+      9,
+      9,
+      9
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     9,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com todos os valores negativos: os k maiores (menos negativos) são retornados ordenados",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -20,
+      -5,
+      -1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -5,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "A ordem original do array não altera o resultado, que deve ser sempre ordenado crescentemente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      5,
+      2,
+      4,
+      3
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     4,
+     5
+    ]
+   }
+  }
+ ]
+}

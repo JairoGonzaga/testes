@@ -1,0 +1,293 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: mistura de todas as figuras de nota",
+   "entrada": {
+    "args": [
+     "o o| .| o| o| .| .| .| .| o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma semibreve ('o') deve resultar em 4 tempos",
+   "entrada": {
+    "args": [
+     "o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma mínima ('o|') deve resultar em 2 tempos",
+   "entrada": {
+    "args": [
+     "o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma semínima ('.|') deve resultar em 1 tempo",
+   "entrada": {
+    "args": [
+     ".|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência somente de semibreves separadas por espaço",
+   "entrada": {
+    "args": [
+     "o o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 4, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência somente de mínimas",
+   "entrada": {
+    "args": [
+     "o| o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência somente de semínimas",
+   "entrada": {
+    "args": [
+     ".| .| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 1, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem alternada entre semibreve e semínima, verificando preservação da ordem",
+   "entrada": {
+    "args": [
+     "o .| o| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 1, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mínima seguida de semínima, verificando que 'o|' não é confundido com 'o' seguido de '|'",
+   "entrada": {
+    "args": [
+     "o| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaçamento simples entre notas com uma única semínima após semibreve",
+   "entrada": {
+    "args": [
+     "o .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: nenhuma nota, lista de tempos vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas espaços: nenhuma nota presente",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Semibreve no início e no fim da sequência (bordas da string)",
+   "entrada": {
+    "args": [
+     "o .| o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 1, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços múltiplos entre notas não devem gerar tempos extras",
+   "entrada": {
+    "args": [
+     "o  .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaço à esquerda e à direita da sequência é tolerado",
+   "entrada": {
+    "args": [
+     " o| .| "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de notas variadas para verificar consistência do resultado",
+   "entrada": {
+    "args": [
+     "o| o| o| o| .| .| .| .| o o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2, 2, 2, 1, 1, 1, 1, 4, 4, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Padrão repetido de semínima e mínima, validando o acúmulo correto",
+   "entrada": {
+    "args": [
+     ".| o| .| o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

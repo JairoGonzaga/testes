@@ -1,0 +1,422 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'SErviNGSliCes' tem CAP=8 e SM=6 (força 2)? Aqui a força correta é CAP-SM; o caso verifica a escolha do mais forte com os exemplos da docstring",
+   "entrada": {
+    "args": [
+     "Slices",
+     [
+      "SErviNGSliCes",
+      "Cheese",
+      "StuFfed"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Slices.SErviNGSliCes"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com a classe 'my_class' e extensões ['AA', 'Be', 'CC']: 'AA' e 'CC' têm força 2 e 'Be' tem força -1; deve ser escolhida a primeira com força 2",
+   "entrada": {
+    "args": [
+     "my_class",
+     [
+      "AA",
+      "Be",
+      "CC"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "my_class.AA"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão com apenas maiúsculas tem a maior força possível entre extensões de mesmo comprimento",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "abc",
+      "XYZ",
+      "mNo"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.XYZ"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão apenas com minúsculas tem força negativa e perde para uma extensão com pelo menos uma maiúscula",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "abcdef",
+      "A"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.A"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão com maiúsculas e minúsculas misturadas: a força é CAP - SM e deve ser comparada corretamente",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "AbCdEfG",
+      "ABcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.ABcd"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "A força é CAP - SM e não apenas CAP: extensão com mais maiúsculas mas muito mais minúsculas perde",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "ABcdefgh",
+      "ABC"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.ABC"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão com mais minúsculas que maiúsculas pode ser a mais forte se as demais forem ainda piores",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "abcD",
+      "xxxxxY"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.abcD"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única extensão deve retornar essa extensão",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "Única"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.Única"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão mais forte no fim da lista é escolhida",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "abc",
+      "de",
+      "FGHI"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.FGHI"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão mais forte no meio da lista é escolhida",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "ab",
+      "CDE",
+      "xyz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.CDE"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nome da classe é concatenado com ponto e o nome da extensão sem alteração de caixa",
+   "entrada": {
+    "args": [
+     "MinhaClasse",
+     [
+      "aBc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "MinhaClasse.aBc"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força entre duas extensões: deve ser escolhida a que vem primeiro na lista",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "AB",
+      "CD"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.AB"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força entre extensões de comprimentos diferentes: prevalece a primeira na lista",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "Ab",
+      "CDEF"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.Ab"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate entre três extensões de força igual: escolhe a primeira",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "X",
+      "Y",
+      "Z"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.X"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Força zero (CAP = SM) empatada com outra de força zero: a primeira é escolhida",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "Ab",
+      "aB"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.Ab"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Força zero versus força -1: a de força zero é mais forte",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "ab",
+      "Ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.Ab"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Força exatamente -1 versus -2: -1 é mais forte, independentemente da posição",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "abc",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.ab"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão vazia (força 0) versus extensão só com minúsculas (força negativa): a vazia vence",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "abc",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base."
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão de uma única maiúscula (força 1) versus extensão com duas maiúsculas e uma minúscula (força 1): empate, vence a primeira",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "A",
+      "ABa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.A"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (dígitos e underscore) não contam como maiúsculas nem minúsculas",
+   "entrada": {
+    "args": [
+     "Base",
+     [
+      "A1_2",
+      "AB"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Base.AB"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Classe com nome vazio ainda produz a concatenação com ponto",
+   "entrada": {
+    "args": [
+     "",
+     [
+      "AB"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ".AB"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista de extensões vazia não define extensão mais forte",
+   "entrada": {
+    "args": [
+     "Base",
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

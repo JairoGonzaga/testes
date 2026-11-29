@@ -1,0 +1,176 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 23,
+ "n_validos": 18,
+ "falsos_alarmes": 0.21739130434782608,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "failed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "failed",
+  "test_gerado.py::test_c22_r1": "passed",
+  "test_gerado.py::test_c23_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] Tabulação e quebra de linha contam como whitespace\n>       assert split_words('alpha\\tbeta\\ngamma') == ['alpha', 'beta', 'gamma']\nE       AssertionError: assert 5 == ['alpha', 'beta', 'gamma']\nE        +  where 5 = split_words('alpha\\tbeta\\ngamma')\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c17_r1": "def test_c17_r1():\n        # [R1/fronteira] Vírgula no início: split por vírgula gera string vazia como primeiro elemento\n>       assert split_words(',abc') == ['', 'abc']\nE       AssertionError: assert ['abc'] == ['', 'abc']\nE         \nE         At index 0 diff: 'abc' != ''\nE         Right contains one more item: 'abc'\nE         Use -v to get more diff\n\ntest_gerado.py:92: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/fronteira] Única palavra sem separadores retorna lista com um elemento\n>       assert split_words('Hello!') == ['Hello!']\nE       AssertionError: assert 2 == ['Hello!']\nE        +  where 2 = split_words('Hello!')\n\ntest_gerado.py:102: AssertionError",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/fronteira] Única letra minúscula de ordem ímpar sem separadores = 1\n>       assert split_words('h') == 0\nE       AssertionError: assert 1 == 0\nE        +  where 1 = split_words('h')\n\ntest_gerado.py:107: AssertionError",
+  "test_gerado.py::test_c21_r1": "def test_c21_r1():\n        # [R1/fronteira] Vírgula isolada sem whitespace resulta em duas strings vazias\n>       assert split_words(',') == ['', '']\nE       AssertionError: assert [] == ['', '']\nE         \nE         Right contains 2 more items, first extra item: ''\nE         Use -v to get more diff\n\ntest_gerado.py:112: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "txt": "Hello world!"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "txt": "Hello,world! again"
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "txt": "Hello,world!"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "txt": "a,b,c,d"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "txt": "one   two\tthree"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "txt": "alpha\tbeta\ngamma"
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "txt": "a,b c,d"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "txt": "abcdef"
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "txt": "abc"
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "txt": "abcdefghijklmnopqrstuvwxyz"
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "txt": "a"
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "txt": "z"
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "txt": "b"
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "txt": "ABCDEF"
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "txt": "aBcDeF!"
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "txt": "1b2d3f"
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "txt": ",abc"
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "txt": "  hi there  "
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "txt": "Hello!"
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "txt": "h"
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "txt": ","
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "txt": ""
+   }
+  ],
+  "test_gerado.py::test_c23_r1": [
+   {
+    "txt": 123
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 11,
+  "equivalentes": 0,
+  "mortos": 11,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

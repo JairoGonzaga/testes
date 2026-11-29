@@ -1,0 +1,550 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: lista já ordenada nos índices múltiplos de 3 permanece igual",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: índices 0,3,6 (valores 5,4,2) ordenados para 2,4,5; demais posições inalteradas",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      3,
+      4,
+      8,
+      9,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     6,
+     3,
+     4,
+     8,
+     9,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento: o índice 0 é múltiplo de 3, o resultado é o próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos: apenas o índice 0 é múltiplo de 3, nada muda",
+   "entrada": {
+    "args": [
+     [
+      9,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com três elementos: índices 0 e 3 não existem para o terceiro; apenas o índice 0 é múltiplo de 3, nada muda",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com quatro elementos: índices 0 e 3 são ordenados entre si; valores 4 e 1 trocam de lugar",
+   "entrada": {
+    "args": [
+     [
+      4,
+      2,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índices múltiplos de 3 já em ordem crescente permanecem iguais, demais índices intactos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      9,
+      9,
+      2,
+      9,
+      9,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     9,
+     9,
+     2,
+     9,
+     9,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índices múltiplos de 3 em ordem decrescente são reordenados em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1,
+      1,
+      6,
+      1,
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     1,
+     1,
+     6,
+     1,
+     1,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos nos índices múltiplos de 3 são ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      5,
+      0,
+      0,
+      5,
+      0,
+      0,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     0,
+     0,
+     5,
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos nos índices múltiplos de 3 são ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      10,
+      20,
+      -5,
+      30,
+      40,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -5,
+     10,
+     20,
+     -1,
+     30,
+     40,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números reais nos índices múltiplos de 3 são ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      2.5,
+      1.0,
+      3.0,
+      0.5,
+      4.0,
+      5.0,
+      1.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.5,
+     1.0,
+     3.0,
+     1.5,
+     4.0,
+     5.0,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todos os elementos iguais permanece inalterada",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índices não múltiplos de 3 mantêm seus valores originais mesmo quando desordenados",
+   "entrada": {
+    "args": [
+     [
+      3,
+      9,
+      1,
+      2,
+      8,
+      7,
+      1,
+      6,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     9,
+     1,
+     2,
+     8,
+     7,
+     3,
+     6,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa: índices 0,3,6,9 (valores 9,8,7,6) ordenados para 6,7,8,9",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1,
+      2,
+      8,
+      3,
+      4,
+      7,
+      5,
+      6,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6,
+     1,
+     2,
+     7,
+     3,
+     4,
+     8,
+     5,
+     6,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com strings nos índices múltiplos de 3 é ordenada lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "c",
+      "x",
+      "y",
+      "a",
+      "z",
+      "w",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "x",
+     "y",
+     "b",
+     "z",
+     "w",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista original não deve ser alterada: verificação indireta pelo resultado com entrada de mesmo conteúdo",
+   "entrada": {
+    "args": [
+     [
+      8,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     1,
+     1,
+     8,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente seis elementos: índices 0 e 3 são os únicos múltiplos de 3",
+   "entrada": {
+    "args": [
+     [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     5,
+     4,
+     6,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com cinco elementos: índices 0 e 3 ordenados, índice 4 não é múltiplo de 3 e permanece",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1,
+      1,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     1,
+     1,
+     5,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é lista (inteiro) não é suportada pela função",
+   "entrada": {
+    "args": [
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

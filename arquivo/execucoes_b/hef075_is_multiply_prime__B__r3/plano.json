@@ -1,0 +1,199 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 30 = 2 * 3 * 5, produto de 3 primos, deve retornar True",
+   "entrada": {
+    "args": [
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "8 = 2 * 2 * 2 é produto de 3 primos (com repetição), deve retornar True",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "12 = 2 * 2 * 3, produto de 3 primos com repetição, deve retornar True",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "27 = 3 * 3 * 3, produto de 3 primos iguais, deve retornar True",
+   "entrada": {
+    "args": [
+     27
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "60 = 2 * 2 * 3 * 5 tem 4 fatores primos, não é produto de exatamente 3 primos, deve retornar False",
+   "entrada": {
+    "args": [
+     60
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "7 é primo e não é produto de 3 primos, deve retornar False",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "6 = 2 * 3 é produto de apenas 2 primos, deve retornar False",
+   "entrada": {
+    "args": [
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "10 = 2 * 5 é produto de apenas 2 primos, deve retornar False",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número possível de produto de 3 primos: 8 (2*2*2) já coberto; aqui 1 não é produto de primos, deve retornar False",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 0 não é produto de primos, deve retornar False",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Maior valor abaixo de 100 que é produto de 3 primos: 99 = 3 * 3 * 11, deve retornar True",
+   "entrada": {
+    "args": [
+     99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "98 = 2 * 7 * 7, produto de 3 primos, deve retornar True",
+   "entrada": {
+    "args": [
+     98
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: 100 não é menor que 100, fora do domínio especificado; a regra não define comportamento, por isso o caso é omitido",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

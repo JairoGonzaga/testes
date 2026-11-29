@@ -1,0 +1,258 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 36,
+ "n_validos": 35,
+ "falsos_alarmes": 0.027777777777777776,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_sem_tedio": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_com_tedio": "passed",
+  "test_gerado.py::test_r1_string_vazia_retorna_zero": "passed",
+  "test_gerado.py::test_r1_apenas_espacos_retorna_zero": "passed",
+  "test_gerado.py::test_r1_apenas_delimitadores_retorna_zero": "passed",
+  "test_gerado.py::test_r1_I_sozinho_sem_espaco_nao_conta": "passed",
+  "test_gerado.py::test_r1_I_seguido_de_espaco_no_final_conta": "passed",
+  "test_gerado.py::test_r1_I_seguido_de_palavra_conta": "passed",
+  "test_gerado.py::test_r1_I_sem_espaco_colado_em_palavra_nao_conta": "passed",
+  "test_gerado.py::test_r1_I_com_tab_nao_conta": "passed",
+  "test_gerado.py::test_r1_I_com_newline_nao_conta": "passed",
+  "test_gerado.py::test_r1_minuscula_i_nao_conta": "passed",
+  "test_gerado.py::test_r1_palavra_comecando_com_I_mas_nao_I_sozinho": "passed",
+  "test_gerado.py::test_r1_I_no_meio_da_frase_nao_conta": "passed",
+  "test_gerado.py::test_r1_delimitador_ponto_separa_frases": "passed",
+  "test_gerado.py::test_r1_delimitador_interrogacao_separa_frases": "passed",
+  "test_gerado.py::test_r1_delimitador_exclamacao_separa_frases": "passed",
+  "test_gerado.py::test_r1_delimitador_sem_espaco_depois_ainda_separa": "passed",
+  "test_gerado.py::test_r1_delimitador_com_multiplos_espacos_separa": "passed",
+  "test_gerado.py::test_r1_delimitador_com_newline_depois_separa": "passed",
+  "test_gerado.py::test_r1_virgula_nao_separa_frases": "passed",
+  "test_gerado.py::test_r1_ponto_virgula_nao_separa_frases": "passed",
+  "test_gerado.py::test_r1_I_logo_apos_inicio_sem_delimitador_conta": "passed",
+  "test_gerado.py::test_r1_I_apos_multiplos_delimitadores_mistos": "passed",
+  "test_gerado.py::test_r1_conta_multiplas_frases_com_I": "passed",
+  "test_gerado.py::test_r1_conta_apenas_frases_com_I_no_inicio": "passed",
+  "test_gerado.py::test_r1_mistura_de_frases_com_e_sem_I": "passed",
+  "test_gerado.py::test_r1_frase_final_sem_delimitador_com_I_conta": "passed",
+  "test_gerado.py::test_r1_varias_frases_I_consecutivas_sem_espaco_extra": "passed",
+  "test_gerado.py::test_r1_varias_frases_I_consecutivas_com_espaco": "failed",
+  "test_gerado.py::test_r1_unicode_nao_afeta_contagem": "passed",
+  "test_gerado.py::test_r1_string_com_apenas_I_e_delimitadores_com_espaco": "passed",
+  "test_gerado.py::test_r1_none_levanta_TypeError": "passed",
+  "test_gerado.py::test_r1_inteiro_levanta_TypeError": "passed",
+  "test_gerado.py::test_r1_lista_levanta_TypeError": "passed",
+  "test_gerado.py::test_r1_bytes_levanta_TypeError": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_varias_frases_I_consecutivas_com_espaco": "def test_r1_varias_frases_I_consecutivas_com_espaco():\n>       assert is_bored(\"I. I. I.\") == 3\nE       AssertionError: assert 0 == 3\nE        +  where 0 = is_bored('I. I. I.')\n\ntest_gerado.py:155: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_sem_tedio": [
+   {
+    "S": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_com_tedio": [
+   {
+    "S": "The sky is blue. The sun is shining. I love this weather"
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_retorna_zero": [
+   {
+    "S": ""
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_espacos_retorna_zero": [
+   {
+    "S": "   "
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_delimitadores_retorna_zero": [
+   {
+    "S": "..."
+   },
+   {
+    "S": "???"
+   },
+   {
+    "S": "!!!"
+   }
+  ],
+  "test_gerado.py::test_r1_I_sozinho_sem_espaco_nao_conta": [
+   {
+    "S": "I"
+   }
+  ],
+  "test_gerado.py::test_r1_I_seguido_de_espaco_no_final_conta": [
+   {
+    "S": "I "
+   }
+  ],
+  "test_gerado.py::test_r1_I_seguido_de_palavra_conta": [
+   {
+    "S": "I am here"
+   }
+  ],
+  "test_gerado.py::test_r1_I_sem_espaco_colado_em_palavra_nao_conta": [
+   {
+    "S": "Iam here"
+   }
+  ],
+  "test_gerado.py::test_r1_I_com_tab_nao_conta": [
+   {
+    "S": "I\there"
+   }
+  ],
+  "test_gerado.py::test_r1_I_com_newline_nao_conta": [
+   {
+    "S": "I\nhere"
+   }
+  ],
+  "test_gerado.py::test_r1_minuscula_i_nao_conta": [
+   {
+    "S": "i am here"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_comecando_com_I_mas_nao_I_sozinho": [
+   {
+    "S": "In the morning"
+   }
+  ],
+  "test_gerado.py::test_r1_I_no_meio_da_frase_nao_conta": [
+   {
+    "S": "Yesterday I went out"
+   }
+  ],
+  "test_gerado.py::test_r1_delimitador_ponto_separa_frases": [
+   {
+    "S": "Hi. I am bored"
+   }
+  ],
+  "test_gerado.py::test_r1_delimitador_interrogacao_separa_frases": [
+   {
+    "S": "Hi? I am bored"
+   }
+  ],
+  "test_gerado.py::test_r1_delimitador_exclamacao_separa_frases": [
+   {
+    "S": "Hi! I am bored"
+   }
+  ],
+  "test_gerado.py::test_r1_delimitador_sem_espaco_depois_ainda_separa": [
+   {
+    "S": "Hi.I am bored"
+   }
+  ],
+  "test_gerado.py::test_r1_delimitador_com_multiplos_espacos_separa": [
+   {
+    "S": "Hi.    I am bored"
+   }
+  ],
+  "test_gerado.py::test_r1_delimitador_com_newline_depois_separa": [
+   {
+    "S": "Hi.\nI am bored"
+   }
+  ],
+  "test_gerado.py::test_r1_virgula_nao_separa_frases": [
+   {
+    "S": "Hi, I am bored"
+   }
+  ],
+  "test_gerado.py::test_r1_ponto_virgula_nao_separa_frases": [
+   {
+    "S": "Hi; I am bored"
+   }
+  ],
+  "test_gerado.py::test_r1_I_logo_apos_inicio_sem_delimitador_conta": [
+   {
+    "S": "I am bored. Really."
+   }
+  ],
+  "test_gerado.py::test_r1_I_apos_multiplos_delimitadores_mistos": [
+   {
+    "S": "Hi!? I bored"
+   }
+  ],
+  "test_gerado.py::test_r1_conta_multiplas_frases_com_I": [
+   {
+    "S": "I am bored. I am tired. I want to sleep!"
+   }
+  ],
+  "test_gerado.py::test_r1_conta_apenas_frases_com_I_no_inicio": [
+   {
+    "S": "I am bored. You are not. I agree? We do!"
+   }
+  ],
+  "test_gerado.py::test_r1_mistura_de_frases_com_e_sem_I": [
+   {
+    "S": "The sky is blue. I love it! Why? I do. Nothing else."
+   }
+  ],
+  "test_gerado.py::test_r1_frase_final_sem_delimitador_com_I_conta": [
+   {
+    "S": "The sky is blue. I love this weather"
+   }
+  ],
+  "test_gerado.py::test_r1_varias_frases_I_consecutivas_sem_espaco_extra": [
+   {
+    "S": "I.I.I."
+   }
+  ],
+  "test_gerado.py::test_r1_varias_frases_I_consecutivas_com_espaco": [
+   {
+    "S": "I. I. I."
+   }
+  ],
+  "test_gerado.py::test_r1_unicode_nao_afeta_contagem": [
+   {
+    "S": "Olá mundo. I am bored. Café?"
+   }
+  ],
+  "test_gerado.py::test_r1_string_com_apenas_I_e_delimitadores_com_espaco": [
+   {
+    "S": "I ! I ? I ."
+   }
+  ],
+  "test_gerado.py::test_r1_none_levanta_TypeError": [
+   {
+    "S": null
+   }
+  ],
+  "test_gerado.py::test_r1_inteiro_levanta_TypeError": [
+   {
+    "S": 123
+   }
+  ],
+  "test_gerado.py::test_r1_lista_levanta_TypeError": [
+   {
+    "S": [
+     "I am bored"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_bytes_levanta_TypeError": [
+   {
+    "S": "b'I am bored'"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 5,
+  "equivalentes": 0,
+  "mortos": 5,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

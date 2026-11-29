@@ -1,0 +1,211 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da especificação: n=3 deve retornar (1 par, 2 ímpares) considerando palíndromos 1, 2, 3",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da especificação: n=12 deve retornar (4 pares, 6 ímpares) considerando palíndromos 1..9 e 11",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor valor permitido n=1: único palíndromo é 1, que é ímpar",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=2 inclui palíndromos 1 e 2: um par e um ímpar",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo inclui o limite superior: n=11 deve contar o palíndromo 11 (ímpar)",
+   "entrada": {
+    "args": [
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=10 não inclui 11 e mantém a contagem de n=9 (pares 4, ímpares 5)",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior da nota 1 (n=1000): contagem total para o intervalo máximo",
+   "entrada": {
+    "args": [
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     99
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=121 inclui o palíndromo 121 (ímpar) além de 1..9 e 11, 22, ..., 99, 101, 111",
+   "entrada": {
+    "args": [
+     121
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     19
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=22 inclui palíndromos de dois dígitos pares (22) e ímpares (11)",
+   "entrada": {
+    "args": [
+     22
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n=0 está fora do intervalo 1 <= n <= 10^3",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n negativo está fora do intervalo 1 <= n <= 10^3",
+   "entrada": {
+    "args": [
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n=1001 está acima do limite superior 10^3",
+   "entrada": {
+    "args": [
+     1001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

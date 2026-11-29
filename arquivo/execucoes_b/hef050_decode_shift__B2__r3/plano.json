@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica uma palavra simples codificada com encode_shift (round-trip de 'hello')",
+   "entrada": {
+    "args": [
+     "mjqqt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'abcde' a partir de sua codificação 'fghij'",
+   "entrada": {
+    "args": [
+     "fghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica uma palavra longa codificada",
+   "entrada": {
+    "args": [
+     "ymjwfsjfxnsl"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "textodecodifica"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'python' codificada",
+   "entrada": {
+    "args": [
+     "udymts"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "python"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica uma única letra codificada",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica letras do início do alfabeto codificadas (wrap-around)",
+   "entrada": {
+    "args": [
+     "vwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "qrstu"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'a' codificada como 'f' decodifica para 'a'",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'z' codificada como 'e' decodifica para 'z' (limite superior do alfabeto)",
+   "entrada": {
+    "args": [
+     "e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'e' codificada como 'j' decodifica para 'e'",
+   "entrada": {
+    "args": [
+     "j"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'v' (imediatamente antes do wrap) codificada como 'a' decodifica para 'v'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "v"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'w' codificada como 'b' decodifica para 'w' (primeiro caractere após o wrap)",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "w"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string vazia decodifica para string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodificação de todas as 26 letras do alfabeto codificadas",
+   "entrada": {
+    "args": [
+     "fghijklmnopqrstuvwxyzabcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijklmnopqrstuvwxyz"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica a sequência 'zyx' codificada",
+   "entrada": {
+    "args": [
+     "eDC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zyx"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica palavra codificada com letras de meio de alfabeto",
+   "entrada": {
+    "args": [
+     "ymnx"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "teste"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'abc' codificada como 'fgh'",
+   "entrada": {
+    "args": [
+     "fgh"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'xyz' codificada como 'cde'",
+   "entrada": {
+    "args": [
+     "cde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica palavra com repetição de letras",
+   "entrada": {
+    "args": [
+     "ffff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaa"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica string codificada de 'banana'",
+   "entrada": {
+    "args": [
+     "gfsfsf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "banana"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'programacao' a partir de sua codificação literal (round-trip com encode_shift)",
+   "entrada": {
+    "args": [
+     "udymtsfsnsf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "programacao"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'xyzwv' a partir de sua codificação literal (round-trip com encode_shift)",
+   "entrada": {
+    "args": [
+     "cdeba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyzwv"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica palavra curta de duas letras",
+   "entrada": {
+    "args": [
+     "ij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ef"
+   }
+  }
+ ]
+}

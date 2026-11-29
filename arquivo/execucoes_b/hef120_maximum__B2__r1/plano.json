@@ -1,0 +1,565 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: k igual ao tamanho do array, retorna todos os elementos ordenados",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -4,
+      5
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -4,
+     -3,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: valores repetidos devem ser preservados",
+   "entrada": {
+    "args": [
+     [
+      4,
+      -4,
+      4
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 3 da docstring: k=1 retorna o maior elemento como lista de tamanho 1",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      2,
+      1,
+      2,
+      -1,
+      -2,
+      1
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Os k maiores de um array desordenado devem sair em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      10,
+      1,
+      7,
+      3,
+      9,
+      2
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array já ordenado em ordem crescente, k menor que o tamanho",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array em ordem decrescente, k menor que o tamanho",
+   "entrada": {
+    "args": [
+     [
+      9,
+      7,
+      5,
+      3,
+      1
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     7,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos negativos: os k maiores (menos negativos) são retornados",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -5,
+      -20,
+      -1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -5,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de negativos e positivos com k=2",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      500,
+      -3,
+      0,
+      1000
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     500,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais, k menor que o tamanho",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      7
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos na faixa dos k maiores devem aparecer múltiplas vezes",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1,
+      5,
+      3,
+      5,
+      2
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com um único elemento e k=1",
+   "entrada": {
+    "args": [
+     [
+      42
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     42
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos nos extremos do intervalo permitido [-1000, 1000]",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      1000,
+      0
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "k igual ao tamanho com array desordenado contendo negativos",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -2,
+      0,
+      -7
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -7,
+     -2,
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira inferior de k: k=0 retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira superior de k: k=len(arr) com array de tamanho 1",
+   "entrada": {
+    "args": [
+     [
+      -5
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -5
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima da fronteira inferior: k=1 com array de tamanho 2",
+   "entrada": {
+    "args": [
+     [
+      8,
+      3
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo abaixo da fronteira superior: k=len(arr)-1",
+   "entrada": {
+    "args": [
+     [
+      4,
+      1,
+      9,
+      2
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k=0 com array de elementos negativos ainda retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      -1
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array em ordem decrescente com k menor que o tamanho, verificando a ordenação crescente do resultado",
+   "entrada": {
+    "args": [
+     [
+      6,
+      4,
+      2
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira inferior de k com array de tamanho 1: k=0 retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      15
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array com todos os elementos no limite inferior -1000, k=len(arr)",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      -1000,
+      -1000
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1000,
+     -1000,
+     -1000
+    ]
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array com todos os elementos no limite superior 1000, k menor que o tamanho",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      1000,
+      1000,
+      1000
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1000
+    ]
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas que ocupam a fronteira entre os k maiores e os demais: apenas o valor repetido é selecionado",
+   "entrada": {
+    "args": [
+     [
+      2,
+      9,
+      9,
+      5,
+      9,
+      1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C26",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array de tamanho 2 com k=2 e elementos de sinais opostos",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

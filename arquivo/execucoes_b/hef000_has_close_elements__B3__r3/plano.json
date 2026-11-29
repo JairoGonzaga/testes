@@ -1,0 +1,480 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring sem pares próximos (resultado esperado False)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com par próximo (resultado esperado True)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.8,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ],
+     0.3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia, sem pares",
+   "entrada": {
+    "args": [
+     [],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento, sem pares",
+   "entrada": {
+    "args": [
+     [
+      1.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois elementos próximos, diferença menor que o limiar",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.1
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois elementos distantes, diferença maior que o limiar",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      3.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos iguais (diferença zero) com limiar positivo",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      2.0
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par próximo na ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      1.0,
+      1.05
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par próximo não adjacente na lista",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      5.0,
+      1.05,
+      9.0
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos próximos",
+   "entrada": {
+    "args": [
+     [
+      -3.0,
+      -1.0,
+      -2.9
+     ],
+     0.2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos e positivos sem pares próximos",
+   "entrada": {
+    "args": [
+     [
+      -2.0,
+      0.0,
+      2.0
+     ],
+     1.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores decimais pequenos com par próximo",
+   "entrada": {
+    "args": [
+     [
+      0.001,
+      0.0015,
+      0.5
+     ],
+     0.001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença exatamente igual ao limiar (limite inferior da comparação estrita)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.5
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença um pouco menor que o limiar",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.4
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença um pouco maior que o limiar",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.6
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limiar zero com elementos distintos (nenhum par é mais próximo que zero)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0
+     ],
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limiar zero com elementos iguais (diferença zero não é menor que zero)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0
+     ],
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com três elementos onde só o último par é próximo",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      4.0,
+      4.05
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limiar muito grande, todos os pares são mais próximos que o limiar",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      10.0,
+      100.0
+     ],
+     1000.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos elementos sem nenhum par próximo",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0
+     ],
+     5.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com repetição de um valor que cria par próximo",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      2.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Limiar negativo (fora do domínio esperado, sem regra que defina o resultado; caso de robustez)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0
+     ],
+     -0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  }
+ ]
+}

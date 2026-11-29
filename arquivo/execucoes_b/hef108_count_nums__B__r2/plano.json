@@ -1,0 +1,200 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia retorna 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: -1 soma -1 (não conta), 11 soma 2 (conta), -11 soma -2 (não conta) -> 1",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      11,
+      -11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos com soma de dígitos > 0 -> 3",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da especificação: -123 tem dígitos com sinal -1, 2, 3, soma 4 > 0 (conta); 123 soma 6 (conta) -> 2",
+   "entrada": {
+    "args": [
+     [
+      -123,
+      123
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero tem soma de dígitos 0, não é > 0, não conta",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "-19 tem dígitos -1 e 9, soma 8 (conta); -10 tem dígitos -1 e 0, soma -1 (não conta) -> 1",
+   "entrada": {
+    "args": [
+     [
+      -19,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Negativos com soma com sinal <= 0 não contam: -20 (soma -2), -1 (soma -1), -10 (soma -1) -> 0",
+   "entrada": {
+    "args": [
+     [
+      -20,
+      -1,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "-55 tem dígitos -5 e -5 (soma -10, não conta); -28 tem -2 e 8 (soma 6, conta) -> 1",
+   "entrada": {
+    "args": [
+     [
+      -28,
+      -55
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com negativos cuja soma com sinal é <= 0 -> 0",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro positivo muito grande com soma de dígitos > 0 conta",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[10**30]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo muito grande -(10**30) tem primeiro dígito com sinal -1 e demais zeros: soma com sinal -1, não conta -> 0",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[-(10**30)]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,514 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista crescente uniforme vira 0.0, 0.25, 0.5, 0.75, 1.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Menor valor vira 0 e maior vira 1 em lista de dois elementos",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos já em ordem inversa: menor vira 0 e maior vira 1",
+   "entrada": {
+    "args": [
+     [
+      10.0,
+      -10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos: a transformação linear leva o mínimo a 0 e o máximo a 1",
+   "entrada": {
+    "args": [
+     [
+      -5.0,
+      -3.0,
+      -1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista com negativos e positivos",
+   "entrada": {
+    "args": [
+     [
+      -1.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores não ordenados: a posição de cada elemento é preservada na saída",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     0.0,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores repetidos, incluindo mínimo e máximo repetidos",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0,
+      3.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores fracionários com resultado exato determinado pela transformação linear",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.3333333333333333,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos inteiros em JSON; resultado deve ser de ponto flutuante normalizado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Escala grande: mínimo 0 e máximo 1000 com valores intermediários",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      250.0,
+      500.0,
+      1000.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.25,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento: lista com mínimo não nulo é deslocada e escalada para [0,1]",
+   "entrada": {
+    "args": [
+     [
+      100.0,
+      150.0,
+      200.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos elementos crescentes uniformes",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira mínima: exatamente dois elementos iguais não é caso válido pela regra de intervalo; aqui testa-se dois elementos distintos próximos",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.000001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: dois elementos, o mínimo deve ser 0 e o máximo 1 independentemente da ordem",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: mínimo e máximo ocupam as duas extremidades, com valores intermediários exatos",
+   "entrada": {
+    "args": [
+     [
+      -2.0,
+      0.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores próximos de zero com sinal misto",
+   "entrada": {
+    "args": [
+     [
+      -0.5,
+      0.0,
+      0.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários valores intermediários com proporções exatas de 1/3 e 2/3",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      3.0,
+      6.0,
+      9.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com grandes magnitudes e mínimo negativo",
+   "entrada": {
+    "args": [
+     [
+      -1000.0,
+      0.0,
+      1000.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem aleatória com quatro elementos distintos",
+   "entrada": {
+    "args": [
+     [
+      7.0,
+      2.0,
+      9.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.2,
+     0.0,
+     1.0,
+     0.4
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos com valores negativos",
+   "entrada": {
+    "args": [
+     [
+      -4.0,
+      -2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia viola a pré-condição de ter pelo menos dois elementos",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com apenas um elemento viola a pré-condição de ter pelo menos dois elementos",
+   "entrada": {
+    "args": [
+     [
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 1..5 é 3, binário '0b11'",
+   "entrada": {
+    "args": [
+     1,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b11"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 10..20 é 15, binário '0b1111'",
+   "entrada": {
+    "args": [
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b1111"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 20..33 é 26,5, arredondada para 26 (arredondamento para par), binário '0b11010'",
+   "entrada": {
+    "args": [
+     20,
+     33
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b11010"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo de um único elemento: média é o próprio n, binário de n",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b1"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo de um único elemento com valor maior que 1",
+   "entrada": {
+    "args": [
+     7,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b111"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 1..2 é 1,5, arredondada para 2 (arredondamento para par), binário '0b10'",
+   "entrada": {
+    "args": [
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b10"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Média de 1..4 é 2,5, arredondada para 2 (arredondamento para par), binário '0b10'",
+   "entrada": {
+    "args": [
+     1,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b10"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo de dois elementos consecutivos com média inteira",
+   "entrada": {
+    "args": [
+     5,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b1011"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo com média inteira grande: 100..200 média 150, binário '0b10010110'",
+   "entrada": {
+    "args": [
+     100,
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b10010110"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Quando n é maior que m, deve retornar -1",
+   "entrada": {
+    "args": [
+     7,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n exatamente um a mais que m: n é maior que m, retorna -1",
+   "entrada": {
+    "args": [
+     6,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n igual a m não é n maior que m: deve calcular normalmente",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0b101"
+   }
+  }
+ ]
+}

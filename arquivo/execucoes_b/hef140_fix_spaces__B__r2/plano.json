@@ -1,0 +1,169 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem espaços é retornada inalterada",
+   "entrada": {
+    "args": [
+     "Example"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único espaço interno é substituído por underscore",
+   "entrada": {
+    "args": [
+     "Example 1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example_1"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço no início é substituído por underscore",
+   "entrada": {
+    "args": [
+     " Example 2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_Example_2"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três espaços consecutivos (mais de 2) são substituídos por um único hífen",
+   "entrada": {
+    "args": [
+     " Example   3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_Example-3"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente dois espaços consecutivos não atingem o limite de 'mais de 2' e são substituídos por dois underscores",
+   "entrada": {
+    "args": [
+     "a  b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente três espaços consecutivos (primeiro valor acima do limite) são substituídos por hífen",
+   "entrada": {
+    "args": [
+     "a   b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de espaços consecutivos é substituída por um único hífen",
+   "entrada": {
+    "args": [
+     "a     b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Várias sequências independentes: uma com mais de 2 espaços (hífen) e outra com 1 espaço (underscore)",
+   "entrada": {
+    "args": [
+     "a  b   c d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b-c_d"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui espaços e é retornada vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String composta apenas por um espaço é substituída por underscore",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String composta apenas por três espaços consecutivos é substituída por hífen",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "-"
+   }
+  }
+ ]
+}

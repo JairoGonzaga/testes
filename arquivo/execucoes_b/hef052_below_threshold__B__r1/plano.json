@@ -1,0 +1,202 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os números da lista estão abaixo do limite (exemplo da docstring), deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      4,
+      10
+     ],
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dos números (20) é maior ou igual ao limite (5), deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      20,
+      4,
+      10
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento exatamente igual ao limite não está abaixo dele, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      5,
+      3
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento imediatamente abaixo do limite (4 < 5) com todos os demais abaixo, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      4,
+      3,
+      2
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: não há elementos que violem a condição, deve retornar True (quantificador universal sobre conjunto vazio)",
+   "entrada": {
+    "args": [
+     [],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento igual ao limite, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      10
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos abaixo do limite positivo, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -10,
+      -1
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Limite negativo com elemento acima dele, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -3
+     ],
+     -4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elemento muito acima do limite em lista de um único item, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      100
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números grandes (acima de 10**18) com limite também grande, todos abaixo, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**18"
+      },
+      {
+       "$expr": "10**18 - 1"
+      }
+     ],
+     {
+      "$expr": "10**19"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

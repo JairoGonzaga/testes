@@ -1,0 +1,276 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: três números fora de ordem",
+   "entrada": {
+    "args": [
+     "three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one three five'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação completa de todos os dígitos em ordem crescente, a partir do zero",
+   "entrada": {
+    "args": [
+     "zero one two three four five six seven eight nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero one two three four five six seven eight nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação completa de todos os dígitos em ordem decrescente",
+   "entrada": {
+    "args": [
+     "nine eight seven six five four three two one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero one two three four five six seven eight nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com um único número, sem nada a reordenar",
+   "entrada": {
+    "args": [
+     "four"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'four'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par de números já na ordem correta",
+   "entrada": {
+    "args": [
+     "zero nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par de números fora de ordem",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números repetidos devem ser mantidos e agrupados na ordenação",
+   "entrada": {
+    "args": [
+     "two one two one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one one two two'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários números iguais consecutivos",
+   "entrada": {
+    "args": [
+     "five five five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'five five five'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação de números mistos com repetições",
+   "entrada": {
+    "args": [
+     "eight three eight one three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one three three eight eight'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação envolvendo o menor e o maior dígito juntos com outros",
+   "entrada": {
+    "args": [
+     "nine five zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero five nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com distância de um para o próximo no sentido crescente",
+   "entrada": {
+    "args": [
+     "four three two one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one two three four'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: menor dígito 'zero' isolado na entrada",
+   "entrada": {
+    "args": [
+     "zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: maior dígito 'nine' isolado na entrada",
+   "entrada": {
+    "args": [
+     "nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia: nenhuma palavra a ordenar",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígitos adjacentes no limite inferior da ordem (zero e one)",
+   "entrada": {
+    "args": [
+     "one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero one'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígitos adjacentes no limite superior da ordem (eight e nine)",
+   "entrada": {
+    "args": [
+     "nine eight"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'eight nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

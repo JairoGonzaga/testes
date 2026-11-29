@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com apenas um colchete de abertura não tem fechamento correspondente",
+   "entrada": {
+    "args": [
+     "<"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par simples de abertura seguido de fechamento",
+   "entrada": {
+    "args": [
+     "<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pares aninhados e sequenciais balanceados",
+   "entrada": {
+    "args": [
+     "<<><>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento antes da abertura torna a sequência incorreta mesmo com mesma quantidade",
+   "entrada": {
+    "args": [
+     "><<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui brackets, logo todo (zero) abertura tem fechamento correspondente",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas um colchete de fechamento não tem abertura correspondente",
+   "entrada": {
+    "args": [
+     ">"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois fechamentos sem nenhuma abertura",
+   "entrada": {
+    "args": [
+     ">>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas aberturas sem fechamento",
+   "entrada": {
+    "args": [
+     "<<"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois pares sequenciais independentes",
+   "entrada": {
+    "args": [
+     "<><>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pares aninhados simples balanceados",
+   "entrada": {
+    "args": [
+     "<<>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento de três níveis balanceado",
+   "entrada": {
+    "args": [
+     "<<<>>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três aberturas e apenas dois fechamentos deixam uma abertura sem correspondente",
+   "entrada": {
+    "args": [
+     "<<><"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento inicial inválido seguido de par balanceado",
+   "entrada": {
+    "args": [
+     "><>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Abertura seguida de fechamento e depois fechamento extra",
+   "entrada": {
+    "args": [
+     "<>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Abertura extra no final após um par válido",
+   "entrada": {
+    "args": [
+     "<><"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de pares aninhados balanceados",
+   "entrada": {
+    "args": [
+     "<<<<>>>><<>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa com um fechamento a mais no final",
+   "entrada": {
+    "args": [
+     "<<<<>>>><<>>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento antes da abertura em estrutura aninhada",
+   "entrada": {
+    "args": [
+     "<><>>><"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único par de colchetes é a menor sequência balanceada não vazia",
+   "entrada": {
+    "args": [
+     "<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par aninhado dentro de par sequencial seguido de fechamento extra",
+   "entrada": {
+    "args": [
+     "<<>><>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

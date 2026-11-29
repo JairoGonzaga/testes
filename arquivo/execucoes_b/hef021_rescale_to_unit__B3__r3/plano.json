@@ -1,0 +1,393 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista crescente uniforme, resultado esperado [0.0, 0.25, 0.5, 0.75, 1.0]",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.25, 0.5, 0.75, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com exatamente dois elementos (menor caso válido): mínimo vira 0 e máximo vira 1",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      7.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente: o menor deve virar 0 e o maior 1 independentemente da posição",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      4.0,
+      3.0,
+      2.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1.0, 0.75, 0.5, 0.25, 0.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores desordenados: a transformação depende de min e max, não da ordem original",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      9.0,
+      4.0,
+      6.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0, 0.2857142857142857, 0.5714285714285714]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos misturados com positivos",
+   "entrada": {
+    "args": [
+     [
+      -4.0,
+      -2.0,
+      0.0,
+      2.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.25, 0.5, 0.75, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os valores negativos",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      -5.0,
+      -1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5555555555555556, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números decimais pequenos com resultado conferível",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      1.0,
+      1.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior valor aparece no meio da lista",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      10.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0, 0.2222222222222222]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros como float: transformação linear aplicada normalmente",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.3333333333333333, 0.6666666666666666, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois elementos iguais no mínimo: min e max coincidem com o valor do mínimo, resultado mínimo",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      2.0,
+      8.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.0, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois elementos iguais no máximo",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      6.0,
+      6.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos muito próximos (diferença pequena) para verificar precisão da escala",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores em escala grande: verifica a linearidade sem overflow",
+   "entrada": {
+    "args": [
+     [
+      1000.0,
+      2000.0,
+      3000.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como mínimo com valores positivos",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      5.0,
+      10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como máximo com valores negativos",
+   "entrada": {
+    "args": [
+     [
+      -3.0,
+      -1.0,
+      0.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.6666666666666666, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 3 com mínimo no início e máximo no fim",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      0.5,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho maior com valores variados para verificar a fórmula geral",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      1.0,
+      4.0,
+      1.0,
+      5.0,
+      9.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.25, 0.0, 0.375, 0.0, 0.5, 1.0, 0.125]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores fracionários com mínimo e máximo não inteiros",
+   "entrada": {
+    "args": [
+     [
+      0.25,
+      0.75,
+      1.25,
+      2.25
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.25, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma dos ímpares em posições pares (índices 0 e 2) de [5, 8, 7, 1] -> 5 + 7 = 12",
+   "entrada": {
+    "args": [
+     [
+      5,
+      8,
+      7,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos os elementos são ímpares e estão em posições pares nos índices 0, 2 e 4 -> 3 + 3 + 3 = 9",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhum elemento ímpar está em posição par ([30, 13, 24, 321] -> 13 e 321 estão em posições ímpares) -> 0",
+   "entrada": {
+    "args": [
+     [
+      30,
+      13,
+      24,
+      321
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento ímpar, que está na posição 0 (par) -> o próprio valor",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento par, na posição 0 -> nenhum ímpar em posição par -> 0",
+   "entrada": {
+    "args": [
+     [
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos, ambos ímpares: apenas o de índice 0 conta -> 1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com elementos pares e ímpares alternados, ímpar apenas em posição par (índice 0) -> 5",
+   "entrada": {
+    "args": [
+     [
+      5,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos ímpares em posições pares devem ser somados -> -3 + -5 = -8",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      2,
+      -5,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -8
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero é par, não deve ser somado mesmo em posição par; índices pares contendo zeros resultam em 0",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de comprimento par com ímpares apenas em posições ímpares -> 0",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1,
+      4,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

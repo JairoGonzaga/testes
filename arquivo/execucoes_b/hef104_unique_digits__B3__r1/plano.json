@@ -1,0 +1,468 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: mistura de números com e sem dígitos pares, deve retornar apenas os sem dígito par, ordenados",
+   "entrada": {
+    "args": [
+     [
+      15,
+      33,
+      1422,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 15, 33]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos os números contêm algum dígito par, resultado deve ser lista vazia",
+   "entrada": {
+    "args": [
+     [
+      152,
+      323,
+      1422,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único número sem dígito par",
+   "entrada": {
+    "args": [
+     [
+      13
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[13]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único número com dígito par",
+   "entrada": {
+    "args": [
+     [
+      24
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os números sem dígito par, em ordem decrescente na entrada; saída deve estar em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      97,
+      31,
+      5,
+      13
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 13, 31, 97]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números repetidos sem dígito par devem aparecer na saída",
+   "entrada": {
+    "args": [
+     [
+      11,
+      11,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 3, 11, 11]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com números de vários tamanhos, apenas os ímpares-de-dígitos sobrevivem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7,
+      9,
+      91,
+      135
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 3, 5, 7, 9, 91, 135]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígito par no meio (ex.: 519 contém 1, 5, 9 — todos ímpares, deve ser aceito) versus número com 0 no meio (deve ser rejeitado)",
+   "entrada": {
+    "args": [
+     [
+      519,
+      505,
+      911
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[519, 911]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes com apenas dígitos ímpares e outro com um dígito par",
+   "entrada": {
+    "args": [
+     [
+      13579,
+      13572
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[13579]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação numérica (não lexicográfica): 10 e 9 com 1 e 9 ímpares, comparar 1 e 11, 3 e 13",
+   "entrada": {
+    "args": [
+     [
+      13,
+      1,
+      11,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 3, 11, 13]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor entrada positiva possível: 1, sem dígito par",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número com dígito par: 2 (limite logo abaixo do válido 1)",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero contém dígito par (0), deve ser excluído; ao lado de 1 que deve permanecer",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite entre 9 (ímpar, aceito) e 10 (contém 0, rejeitado)",
+   "entrada": {
+    "args": [
+     [
+      9,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite entre 11 (aceito) e 12 (rejeitado por conter 2)",
+   "entrada": {
+    "args": [
+     [
+      12,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[11]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: nenhum elemento, retorno deve ser lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todos os elementos com dígito par: resultado vazio",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      6,
+      8,
+      20
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito par apenas na dezena (ex.: 21 ímpar-ímpar? não: 21 tem 2 — rejeitado) versus 13 aceito; mistura de limites de dígitos",
+   "entrada": {
+    "args": [
+     [
+      21,
+      13,
+      31,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[13, 31]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com grande quantidade de números sem dígito par, fora de ordem",
+   "entrada": {
+    "args": [
+     [
+      99,
+      1,
+      77,
+      3,
+      55,
+      5,
+      33,
+      7,
+      11,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 3, 5, 7, 9, 11, 33, 55, 77, 99]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada com um elemento que é o maior dígito ímpar isolado (9) e um com 8 (rejeitado)",
+   "entrada": {
+    "args": [
+     [
+      8,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com inteiro negativo: fora do domínio (positivos), regras não definem o comportamento, não se deve assumir resultado",
+   "entrada": {
+    "args": [
+     [
+      -13,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-13, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de dígitos ímpares que aparecem com diferentes tamanhos, ordenação final crescente",
+   "entrada": {
+    "args": [
+     [
+      111,
+      1,
+      11,
+      111111
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 11, 111, 111111]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

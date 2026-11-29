@@ -1,0 +1,320 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: n=4 gives 4!*3!*2!*1! = 24*6*2*1 = 288",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 288
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor valor válido n=1: 1! = 1",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=2: 2!*1! = 2",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=3: 3!*2!*1! = 6*2*1 = 12",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=5: 5!*4!*3!*2!*1! = 120*24*6*2*1 = 34560",
+   "entrada": {
+    "args": [
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 34560
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=6: 6!*5!*4!*3!*2!*1! = 720*120*24*6*2*1 = 24883200",
+   "entrada": {
+    "args": [
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24883200
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=7: produto de k! para k de 1 a 7 = 125411328000",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 125411328000
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=10 (valor moderado): produto de k! para k de 1 a 10",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "1*2*6*24*120*720*5040*40320*362880*3628800"
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Confirma que a fórmula multiplica fatoriais decrescentes (não apenas n!): n=4 difere de 4! = 24",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "24*6*2*1"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado para n grande deve ser inteiro exato (sem perda de precisão)",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "1*2*6*24*120*720*5040*40320*362880*3628800*39916800*479001600*6227020800*87178291200*1307674368000"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Verifica que o retorno é inteiro, não float, para n=4",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "288"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=8: produto de k! para k de 1 a 8",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "1*2*6*24*120*720*5040*40320"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=9: produto de k! para k de 1 a 9",
+   "entrada": {
+    "args": [
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "1*2*6*24*120*720*5040*40320*362880"
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=20: produto de k! para k de 1 a 20",
+   "entrada": {
+    "args": [
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "1*2*6*24*120*720*5040*40320*362880*3628800*39916800*479001600*6227020800*87178291200*1307674368000*20922789888000*355687428096000*6402373705728000*121645100408832000*2432902008176640000"
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n=0 está fora da regra n > 0",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n negativo está fora da regra n > 0",
+   "entrada": {
+    "args": [
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n negativo maior em módulo está fora da regra n > 0",
+   "entrada": {
+    "args": [
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: n=0 é excluído (fronteira à esquerda de n > 0)",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima do limite: n=1 é o primeiro valor válido",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=12: produto de k! para k de 1 a 12, valor exato",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "1*2*6*24*120*720*5040*40320*362880*3628800*39916800*479001600"
+    }
+   }
+  }
+ ]
+}

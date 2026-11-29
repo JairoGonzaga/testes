@@ -1,0 +1,390 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 59,
+ "n_validos": 59,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_string_vazia_retorna_string_vazia": "passed",
+  "test_gerado.py::test_r1_exemplo_quebra_de_linha_preservada": "passed",
+  "test_gerado.py::test_r1_remove_vogais_minusculas_de_palavra_simples": "passed",
+  "test_gerado.py::test_r1_string_somente_vogais_retorna_vazia": "passed",
+  "test_gerado.py::test_r1_vogais_maiusculas_e_minusculas_removidas_consoante_maiuscula_mantida": "passed",
+  "test_gerado.py::test_r1_string_sem_vogais_permanece_inalterada": "passed",
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[a]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[e]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[i]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[o]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[u]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[A]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[E]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[I]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[O]": "passed",
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[U]": "passed",
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[a]": "passed",
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[e]": "passed",
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[i]": "passed",
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[o]": "passed",
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[u]": "passed",
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[A]": "passed",
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[E]": "passed",
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[I]": "passed",
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[O]": "passed",
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[U]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[b]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[c]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[d]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[f]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[y]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[z]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[B]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[Y]": "passed",
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[Z]": "passed",
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[`]": "passed",
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[{]": "passed",
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[@]": "passed",
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[[]": "passed",
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[/]": "passed",
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[:]": "passed",
+  "test_gerado.py::test_r1_caracteres_nao_alfabeticos_sao_mantidos": "passed",
+  "test_gerado.py::test_r1_espacos_e_tabs_sao_mantidos": "passed",
+  "test_gerado.py::test_r1_quebras_de_linha_multiplas_sao_mantidas": "passed",
+  "test_gerado.py::test_r1_vogais_acentuadas_nao_sao_removidas": "passed",
+  "test_gerado.py::test_r1_unicode_nao_ascii_sem_vogais_ascii_preservado": "passed",
+  "test_gerado.py::test_r1_entrada_com_um_unico_caractere_nao_vogal": "passed",
+  "test_gerado.py::test_r1_entrada_com_um_unico_caractere_vogal": "passed",
+  "test_gerado.py::test_r1_vogais_consecutivas_de_tipos_misturados_todas_removidas": "passed",
+  "test_gerado.py::test_r1_consoantes_intercaladas_com_vogais_maiusculas_e_minusculas": "passed",
+  "test_gerado.py::test_r1_texto_longo_sem_vogais_permanece_identico": "passed",
+  "test_gerado.py::test_r1_texto_longo_so_com_vogais_resulta_em_vazio": "passed",
+  "test_gerado.py::test_r1_string_com_espacos_somente_preservada": "passed",
+  "test_gerado.py::test_r1_string_com_apenas_quebra_de_linha_preservada": "passed",
+  "test_gerado.py::test_r1_entrada_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_entrada_inteiro_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_entrada_float_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_lista_vazia_retorna_string_vazia": "passed",
+  "test_gerado.py::test_r1_tupla_com_caracteres_remove_vogais_e_junta_como_string": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_string_vazia_retorna_string_vazia": [
+   {
+    "text": ""
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_quebra_de_linha_preservada": [
+   {
+    "text": "abcdef\nghijklm"
+   }
+  ],
+  "test_gerado.py::test_r1_remove_vogais_minusculas_de_palavra_simples": [
+   {
+    "text": "abcdef"
+   }
+  ],
+  "test_gerado.py::test_r1_string_somente_vogais_retorna_vazia": [
+   {
+    "text": "aaaaa"
+   }
+  ],
+  "test_gerado.py::test_r1_vogais_maiusculas_e_minusculas_removidas_consoante_maiuscula_mantida": [
+   {
+    "text": "aaBAA"
+   }
+  ],
+  "test_gerado.py::test_r1_string_sem_vogais_permanece_inalterada": [
+   {
+    "text": "zbcd"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[a]": [
+   {
+    "text": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[e]": [
+   {
+    "text": "e"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[i]": [
+   {
+    "text": "i"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[o]": [
+   {
+    "text": "o"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_minuscula_individual_e_removida[u]": [
+   {
+    "text": "u"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[A]": [
+   {
+    "text": "A"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[E]": [
+   {
+    "text": "E"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[I]": [
+   {
+    "text": "I"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[O]": [
+   {
+    "text": "O"
+   }
+  ],
+  "test_gerado.py::test_r1_cada_vogal_maiuscula_individual_e_removida[U]": [
+   {
+    "text": "U"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[a]": [
+   {
+    "text": "bad"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[e]": [
+   {
+    "text": "bed"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[i]": [
+   {
+    "text": "bid"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[o]": [
+   {
+    "text": "bod"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_minuscula_removida_mesmo_em_meio_a_consoantes[u]": [
+   {
+    "text": "bud"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[A]": [
+   {
+    "text": "bAd"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[E]": [
+   {
+    "text": "bEd"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[I]": [
+   {
+    "text": "bId"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[O]": [
+   {
+    "text": "bOd"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_maiuscula_removida_mesmo_em_meio_a_consoantes[U]": [
+   {
+    "text": "bUd"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[b]": [
+   {
+    "text": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[c]": [
+   {
+    "text": "c"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[d]": [
+   {
+    "text": "d"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[f]": [
+   {
+    "text": "f"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[y]": [
+   {
+    "text": "y"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[z]": [
+   {
+    "text": "z"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[B]": [
+   {
+    "text": "B"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[Y]": [
+   {
+    "text": "Y"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_minusculas_e_maiusculas_sao_mantidas[Z]": [
+   {
+    "text": "Z"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[`]": [
+   {
+    "text": "`"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[{]": [
+   {
+    "text": "{"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[@]": [
+   {
+    "text": "@"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[[]": [
+   {
+    "text": "["
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[/]": [
+   {
+    "text": "/"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_vizinhos_de_vogais_na_tabela_ascii_sao_mantidos[:]": [
+   {
+    "text": ":"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_nao_alfabeticos_sao_mantidos": [
+   {
+    "text": "1 2 3 !?.,;:-_()[]{}"
+   }
+  ],
+  "test_gerado.py::test_r1_espacos_e_tabs_sao_mantidos": [
+   {
+    "text": "a b\te\tc"
+   }
+  ],
+  "test_gerado.py::test_r1_quebras_de_linha_multiplas_sao_mantidas": [
+   {
+    "text": "a\n\ne\n"
+   }
+  ],
+  "test_gerado.py::test_r1_vogais_acentuadas_nao_sao_removidas": [
+   {
+    "text": "áéíóúàèìòùâêîôûãõ"
+   }
+  ],
+  "test_gerado.py::test_r1_unicode_nao_ascii_sem_vogais_ascii_preservado": [
+   {
+    "text": "çñß"
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_com_um_unico_caractere_nao_vogal": [
+   {
+    "text": "x"
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_com_um_unico_caractere_vogal": [
+   {
+    "text": "A"
+   }
+  ],
+  "test_gerado.py::test_r1_vogais_consecutivas_de_tipos_misturados_todas_removidas": [
+   {
+    "text": "AeIoUaEiOu"
+   }
+  ],
+  "test_gerado.py::test_r1_consoantes_intercaladas_com_vogais_maiusculas_e_minusculas": [
+   {
+    "text": "BaCeDiFoGu"
+   }
+  ],
+  "test_gerado.py::test_r1_texto_longo_sem_vogais_permanece_identico": [
+   {
+    "text": "bcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyzbcdfghjklmnpqrstvwxyz"
+   }
+  ],
+  "test_gerado.py::test_r1_texto_longo_so_com_vogais_resulta_em_vazio": [
+   {
+    "text": "aeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOUaeiouAEIOU"
+   }
+  ],
+  "test_gerado.py::test_r1_string_com_espacos_somente_preservada": [
+   {
+    "text": "   "
+   }
+  ],
+  "test_gerado.py::test_r1_string_com_apenas_quebra_de_linha_preservada": [
+   {
+    "text": "\n"
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_none_levanta_type_error": [
+   {
+    "text": null
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_inteiro_levanta_type_error": [
+   {
+    "text": 123
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_float_levanta_type_error": [
+   {
+    "text": 1.5
+   }
+  ],
+  "test_gerado.py::test_r1_lista_vazia_retorna_string_vazia": [
+   {
+    "text": []
+   }
+  ],
+  "test_gerado.py::test_r1_tupla_com_caracteres_remove_vogais_e_junta_como_string": [
+   {
+    "text": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 7,
+  "equivalentes": 1,
+  "mortos": 6,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

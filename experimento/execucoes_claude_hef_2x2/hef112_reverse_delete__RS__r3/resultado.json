@@ -1,0 +1,308 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 38,
+ "n_validos": 37,
+ "falsos_alarmes": 0.02631578947368421,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_abcde_ae": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_abcdef_b": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_abcdedcba_ab": "passed",
+  "test_gerado.py::test_r1_remove_um_unico_caractere_do_inicio": "passed",
+  "test_gerado.py::test_r1_remove_caractere_do_fim": "passed",
+  "test_gerado.py::test_r1_remove_todas_ocorrencias_de_um_caractere": "passed",
+  "test_gerado.py::test_r1_remove_varias_ocorrencias_de_caracteres_diferentes": "passed",
+  "test_gerado.py::test_r1_c_sem_nenhum_caractere_em_comum_mantem_s": "passed",
+  "test_gerado.py::test_r1_c_sem_caractere_em_comum_com_palindromo_mantem_palindromo": "passed",
+  "test_gerado.py::test_r1_s_vazio_c_vazio": "passed",
+  "test_gerado.py::test_r1_s_vazio_c_nao_vazio": "passed",
+  "test_gerado.py::test_r1_s_nao_vazio_c_vazio_nao_remove_nada": "passed",
+  "test_gerado.py::test_r1_s_nao_vazio_c_vazio_palindromo": "passed",
+  "test_gerado.py::test_r1_s_um_caractere_removido": "passed",
+  "test_gerado.py::test_r1_s_um_caractere_nao_removido": "passed",
+  "test_gerado.py::test_r1_c_um_caractere_igual_ao_de_s": "passed",
+  "test_gerado.py::test_r1_resultado_palindromo_tamanho_impar": "passed",
+  "test_gerado.py::test_r1_resultado_palindromo_tamanho_par": "passed",
+  "test_gerado.py::test_r1_resultado_nao_palindromo_tamanho_par": "passed",
+  "test_gerado.py::test_r1_resultado_nao_palindromo_tamanho_impar": "passed",
+  "test_gerado.py::test_r1_resultado_palindromo_apos_remocao_que_nao_era_palindromo": "passed",
+  "test_gerado.py::test_r1_resultado_deixa_de_ser_palindromo_apos_remocao": "passed",
+  "test_gerado.py::test_r1_diferencia_maiusculas_de_minusculas": "passed",
+  "test_gerado.py::test_r1_maiuscula_em_c_nao_remove_minuscula_em_s": "passed",
+  "test_gerado.py::test_r1_remove_espacos_quando_presentes_em_c": "passed",
+  "test_gerado.py::test_r1_remove_digitos": "passed",
+  "test_gerado.py::test_r1_caracteres_unicode_preservados_quando_nao_em_c": "passed",
+  "test_gerado.py::test_r1_remove_caractere_unicode_presente_em_c": "failed",
+  "test_gerado.py::test_r1_ordem_dos_caracteres_em_c_nao_importa": "passed",
+  "test_gerado.py::test_r1_c_com_caracteres_repetidos_equivale_a_c_unico": "passed",
+  "test_gerado.py::test_r1_retorno_e_tupla_de_dois_elementos": "passed",
+  "test_gerado.py::test_r1_segundo_elemento_e_booleano": "passed",
+  "test_gerado.py::test_r1_primeiro_elemento_e_string": "passed",
+  "test_gerado.py::test_r1_s_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_c_none_levanta_type_error_quando_s_nao_vazio": "passed",
+  "test_gerado.py::test_r1_s_inteiro_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_c_inteiro_levanta_type_error_quando_s_nao_vazio": "passed",
+  "test_gerado.py::test_r1_s_lista_de_caracteres_retorna_string_resultante": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_remove_caractere_unicode_presente_em_c": "def test_r1_remove_caractere_unicode_presente_em_c():\n>       assert reverse_delete(\"açaí\", \"ç\") == (\"aai\", True)\nE       AssertionError: assert ('aaí', False) == ('aai', True)\nE         \nE         At index 0 diff: 'aaí' != 'aai'\nE         Use -v to get more diff\n\ntest_gerado.py:135: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_abcde_ae": [
+   {
+    "s": "abcde",
+    "c": "ae"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_abcdef_b": [
+   {
+    "s": "abcdef",
+    "c": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_abcdedcba_ab": [
+   {
+    "s": "abcdedcba",
+    "c": "ab"
+   }
+  ],
+  "test_gerado.py::test_r1_remove_um_unico_caractere_do_inicio": [
+   {
+    "s": "xabc",
+    "c": "x"
+   }
+  ],
+  "test_gerado.py::test_r1_remove_caractere_do_fim": [
+   {
+    "s": "abcx",
+    "c": "x"
+   }
+  ],
+  "test_gerado.py::test_r1_remove_todas_ocorrencias_de_um_caractere": [
+   {
+    "s": "aabbaa",
+    "c": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_remove_varias_ocorrencias_de_caracteres_diferentes": [
+   {
+    "s": "abababab",
+    "c": "ab"
+   }
+  ],
+  "test_gerado.py::test_r1_c_sem_nenhum_caractere_em_comum_mantem_s": [
+   {
+    "s": "abc",
+    "c": "xyz"
+   }
+  ],
+  "test_gerado.py::test_r1_c_sem_caractere_em_comum_com_palindromo_mantem_palindromo": [
+   {
+    "s": "racecar",
+    "c": "z"
+   }
+  ],
+  "test_gerado.py::test_r1_s_vazio_c_vazio": [
+   {
+    "s": "",
+    "c": ""
+   }
+  ],
+  "test_gerado.py::test_r1_s_vazio_c_nao_vazio": [
+   {
+    "s": "",
+    "c": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_s_nao_vazio_c_vazio_nao_remove_nada": [
+   {
+    "s": "abc",
+    "c": ""
+   }
+  ],
+  "test_gerado.py::test_r1_s_nao_vazio_c_vazio_palindromo": [
+   {
+    "s": "aba",
+    "c": ""
+   }
+  ],
+  "test_gerado.py::test_r1_s_um_caractere_removido": [
+   {
+    "s": "a",
+    "c": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_s_um_caractere_nao_removido": [
+   {
+    "s": "a",
+    "c": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_c_um_caractere_igual_ao_de_s": [
+   {
+    "s": "b",
+    "c": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_palindromo_tamanho_impar": [
+   {
+    "s": "abcba",
+    "c": "z"
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_palindromo_tamanho_par": [
+   {
+    "s": "abba",
+    "c": "z"
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_nao_palindromo_tamanho_par": [
+   {
+    "s": "abcd",
+    "c": "z"
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_nao_palindromo_tamanho_impar": [
+   {
+    "s": "abcde",
+    "c": "z"
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_palindromo_apos_remocao_que_nao_era_palindromo": [
+   {
+    "s": "abxba",
+    "c": "x"
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_deixa_de_ser_palindromo_apos_remocao": [
+   {
+    "s": "abcd",
+    "c": "d"
+   }
+  ],
+  "test_gerado.py::test_r1_diferencia_maiusculas_de_minusculas": [
+   {
+    "s": "aA",
+    "c": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_maiuscula_em_c_nao_remove_minuscula_em_s": [
+   {
+    "s": "abc",
+    "c": "A"
+   }
+  ],
+  "test_gerado.py::test_r1_remove_espacos_quando_presentes_em_c": [
+   {
+    "s": "a b c",
+    "c": " "
+   }
+  ],
+  "test_gerado.py::test_r1_remove_digitos": [
+   {
+    "s": "a1b2c3",
+    "c": "123"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_unicode_preservados_quando_nao_em_c": [
+   {
+    "s": "ação",
+    "c": "x"
+   }
+  ],
+  "test_gerado.py::test_r1_remove_caractere_unicode_presente_em_c": [
+   {
+    "s": "açaí",
+    "c": "ç"
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_dos_caracteres_em_c_nao_importa": [
+   {
+    "s": "abcde",
+    "c": "ea"
+   },
+   {
+    "s": "abcde",
+    "c": "ae"
+   }
+  ],
+  "test_gerado.py::test_r1_c_com_caracteres_repetidos_equivale_a_c_unico": [
+   {
+    "s": "abcde",
+    "c": "aaee"
+   }
+  ],
+  "test_gerado.py::test_r1_retorno_e_tupla_de_dois_elementos": [
+   {
+    "s": "abc",
+    "c": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_segundo_elemento_e_booleano": [
+   {
+    "s": "abc",
+    "c": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_elemento_e_string": [
+   {
+    "s": "abc",
+    "c": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_s_none_levanta_type_error": [
+   {
+    "s": null,
+    "c": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_c_none_levanta_type_error_quando_s_nao_vazio": [
+   {
+    "s": "abc",
+    "c": null
+   }
+  ],
+  "test_gerado.py::test_r1_s_inteiro_levanta_type_error": [
+   {
+    "s": 123,
+    "c": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_c_inteiro_levanta_type_error_quando_s_nao_vazio": [
+   {
+    "s": "abc",
+    "c": 1
+   }
+  ],
+  "test_gerado.py::test_r1_s_lista_de_caracteres_retorna_string_resultante": [
+   {
+    "s": [
+     "a",
+     "b",
+     "c"
+    ],
+    "c": "b"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 4,
+  "equivalentes": 0,
+  "mortos": 4,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

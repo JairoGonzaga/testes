@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhuma frase começa com 'I' (string sem delimitadores)",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: uma frase final começa com 'I' após delimitadores '.'",
+   "entrada": {
+    "args": [
+     "The sky is blue. The sun is shining. I love this weather"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase iniciada por 'I' delimitada por '.' e seguida de outra frase iniciada por 'I'",
+   "entrada": {
+    "args": [
+     "I am here. I am there."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase iniciada por 'I' delimitada por '?'",
+   "entrada": {
+    "args": [
+     "Is it? I think so."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase iniciada por 'I' delimitada por '!'",
+   "entrada": {
+    "args": [
+     "Wow! I cannot believe it!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Os três delimitadores ('.', '?', '!') juntos, alternando frases com e sem 'I'",
+   "entrada": {
+    "args": [
+     "I go. You stay? I run! She sleeps."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'I' apenas como primeira palavra da frase, não no meio dela",
+   "entrada": {
+    "args": [
+     "Today I went out. Then we ate."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra começando com 'I' (ex.: 'It') não deve contar como 'I'",
+   "entrada": {
+    "args": [
+     "It is raining. Ice melts."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase começando com 'I' seguida de vírgula não é a palavra 'I' isolada? Caso omitido por ambiguidade",
+   "entrada": {
+    "args": [
+     "It is good."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Várias frases consecutivas todas iniciadas por 'I'",
+   "entrada": {
+    "args": [
+     "I eat. I sleep. I dream. I wake."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma frase iniciada por 'I' em um texto longo com vários delimitadores",
+   "entrada": {
+    "args": [
+     "We walk. You talk! They run? She sings."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase iniciada por 'I' sem delimitador final (última frase do texto)",
+   "entrada": {
+    "args": [
+     "The day ends. I rest"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única palavra 'I' como texto inteiro",
+   "entrada": {
+    "args": [
+     "I"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única palavra que não é 'I' como texto inteiro",
+   "entrada": {
+    "args": [
+     "You"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto vazio não possui frases, portanto zero tédios",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas delimitadores, sem palavras",
+   "entrada": {
+    "args": [
+     "..."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Delimitador seguido imediatamente de 'I' sem espaço",
+   "entrada": {
+    "args": [
+     "Go.I stay."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços à frente da palavra 'I' após delimitador",
+   "entrada": {
+    "args": [
+     "Go.   I stay."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra 'i' minúscula não é a palavra 'I' iniciando a frase",
+   "entrada": {
+    "args": [
+     "i am here. go away."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Delimitadores repetidos ('!!!') não geram frases vazias que contem como tédio",
+   "entrada": {
+    "args": [
+     "I stop!!! I go."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma string",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada numérica não é uma string",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

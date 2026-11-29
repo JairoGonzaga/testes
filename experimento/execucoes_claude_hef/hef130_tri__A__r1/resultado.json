@@ -1,0 +1,153 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 19,
+ "n_validos": 15,
+ "falsos_alarmes": 0.21052631578947367,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_n3": "passed",
+  "test_gerado.py::test_r1_tri1_valor_base": "passed",
+  "test_gerado.py::test_r1_termo_par_tri2": "passed",
+  "test_gerado.py::test_r1_termo_par_tri4": "passed",
+  "test_gerado.py::test_r1_termo_impar_recorrencia_tri3": "failed",
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[1]": "passed",
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[2]": "passed",
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[3]": "passed",
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[4]": "passed",
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[5]": "passed",
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[6]": "passed",
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[7]": "passed",
+  "test_gerado.py::test_r1_termos_pares_seguem_formula[2]": "passed",
+  "test_gerado.py::test_r1_termos_pares_seguem_formula[4]": "passed",
+  "test_gerado.py::test_r1_termos_pares_seguem_formula[6]": "passed",
+  "test_gerado.py::test_r1_termos_pares_seguem_formula[8]": "passed",
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[3]": "failed",
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[5]": "failed",
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[7]": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_termo_impar_recorrencia_tri3": "def test_r1_termo_impar_recorrencia_tri3():\n        resultado = tri(3)\n>       assert resultado[3] == resultado[2] + resultado[1] + resultado[4]\n                                                             ^^^^^^^^^^^^\nE       IndexError: list index out of range\n\ntest_gerado.py:32: IndexError",
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[3]": "n = 3\n\n    @pytest.mark.parametrize(\"n\", [3, 5, 7])\n    def test_r1_termos_impares_seguem_recorrencia(n):\n        resultado = tri(n)\n>       assert resultado[n] == resultado[n - 1] + resultado[n - 2] + resultado[n + 1]\n                                                                     ^^^^^^^^^^^^^^^^\nE       IndexError: list index out of range\n\ntest_gerado.py:54: IndexError",
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[5]": "n = 5\n\n    @pytest.mark.parametrize(\"n\", [3, 5, 7])\n    def test_r1_termos_impares_seguem_recorrencia(n):\n        resultado = tri(n)\n>       assert resultado[n] == resultado[n - 1] + resultado[n - 2] + resultado[n + 1]\n                                                                     ^^^^^^^^^^^^^^^^\nE       IndexError: list index out of range\n\ntest_gerado.py:54: IndexError",
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[7]": "n = 7\n\n    @pytest.mark.parametrize(\"n\", [3, 5, 7])\n    def test_r1_termos_impares_seguem_recorrencia(n):\n        resultado = tri(n)\n>       assert resultado[n] == resultado[n - 1] + resultado[n - 2] + resultado[n + 1]\n                                                                     ^^^^^^^^^^^^^^^^\nE       IndexError: list index out of range\n\ntest_gerado.py:54: IndexError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_n3": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_tri1_valor_base": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_r1_termo_par_tri2": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_r1_termo_par_tri4": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_termo_impar_recorrencia_tri3": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[1]": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[2]": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[3]": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[4]": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[5]": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[6]": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_r1_tamanho_da_lista_e_n_mais_1[7]": [
+   {
+    "n": 7
+   }
+  ],
+  "test_gerado.py::test_r1_termos_pares_seguem_formula[2]": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_r1_termos_pares_seguem_formula[4]": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_termos_pares_seguem_formula[6]": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_r1_termos_pares_seguem_formula[8]": [
+   {
+    "n": 8
+   }
+  ],
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[3]": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[5]": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_r1_termos_impares_seguem_recorrencia[7]": [
+   {
+    "n": 7
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 0.8333333333333334,
+ "cobertura_linhas": 0.8888888888888888,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 26,
+  "equivalentes": 0,
+  "mortos": 25,
+  "sobreviventes": [
+   "m003"
+  ]
+ },
+ "mutation_score": 0.9615384615384616
+}

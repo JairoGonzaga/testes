@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único parêntese de abertura não tem fechamento correspondente, deve retornar False",
+   "entrada": {
+    "args": [
+     "("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par simples de parênteses bem formado, deve retornar True",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parênteses aninhados e balanceados, deve retornar True",
+   "entrada": {
+    "args": [
+     "(()())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento antes de abertura seguido de par válido, o primeiro ')' não tem correspondente, deve retornar False",
+   "entrada": {
+    "args": [
+     ")(()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui nenhum colchete; cada abertura (inexistente) tem fechamento correspondente, deve retornar True",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Único parêntese de fechamento sem abertura, deve retornar False",
+   "entrada": {
+    "args": [
+     ")"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois pares em sequência, ambos balanceados, deve retornar True",
+   "entrada": {
+    "args": [
+     "()()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Abertura extra sem fechamento ao final de sequência balanceada, deve retornar False",
+   "entrada": {
+    "args": [
+     "(()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento extra ao final de sequência balanceada, deve retornar False",
+   "entrada": {
+    "args": [
+     "())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parênteses fechados na ordem invertida (')(' ), deve retornar False",
+   "entrada": {
+    "args": [
+     ")("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

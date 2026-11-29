@@ -1,0 +1,492 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove elementos com algum dígito par e ordena crescente",
+   "entrada": {
+    "args": [
+     [
+      15,
+      33,
+      1422,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     15,
+     33
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos os elementos possuem dígito par, retorno vazio",
+   "entrada": {
+    "args": [
+     [
+      152,
+      323,
+      1422,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia de entrada devolve lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único elemento sem dígito par é devolvido",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único elemento com dígito par é removido",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação crescente de elementos válidos fora de ordem na entrada",
+   "entrada": {
+    "args": [
+     [
+      99,
+      1,
+      35,
+      17
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     17,
+     35,
+     99
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos válidos (apenas dígitos ímpares) são mantidos e ordenados",
+   "entrada": {
+    "args": [
+     [
+      913,
+      571,
+      3,
+      53
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     53,
+     571,
+     913
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com dígito par em qualquer posição (início, meio ou fim) são removidos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      21,
+      13,
+      31,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     5,
+     13,
+     31
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas de elementos válidos são preservadas e ordenadas",
+   "entrada": {
+    "args": [
+     [
+      11,
+      3,
+      11,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     3,
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas de elementos com dígito par são todas removidas",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      13,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     13
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de válidos e inválidos: apenas os válidos permanecem, ordenados",
+   "entrada": {
+    "args": [
+     [
+      246,
+      9,
+      135,
+      8,
+      77,
+      40
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     77,
+     135
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígito zero é par: número contendo 0 é removido",
+   "entrada": {
+    "args": [
+     [
+      101,
+      111
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     111
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígito 1 (ímpar) não causa remoção: 1 é mantido",
+   "entrada": {
+    "args": [
+     [
+      1,
+      11,
+      111
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     11,
+     111
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito 9 é o maior ímpar: número com 9 é mantido",
+   "entrada": {
+    "args": [
+     [
+      9,
+      99,
+      999
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     99,
+     999
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior do dígito par 0 versus ímpar 1 na mesma lista",
+   "entrada": {
+    "args": [
+     [
+      10,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite 8 (par) é removido, enquanto 7 (ímpar) é mantido",
+   "entrada": {
+    "args": [
+     [
+      8,
+      7,
+      18,
+      17
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     17
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 1 (menor inteiro positivo, apenas dígito ímpar) é mantido",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 2 (menor inteiro positivo com dígito par) é removido",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes: apenas os que têm somente dígitos ímpares permanecem",
+   "entrada": {
+    "args": [
+     [
+      13579,
+      135792,
+      1000000001,
+      99999999999
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     13579,
+     1000000001,
+     99999999999
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação é numérica crescente, não lexicográfica (10 antes de 100 não se aplica: validar 3 antes de 11 e 111)",
+   "entrada": {
+    "args": [
+     [
+      111,
+      3,
+      11,
+      31
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     11,
+     31,
+     111
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum elemento válido resulta em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      20,
+      40,
+      60,
+      80
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos válidos: retorno é a mesma sequência ordenada",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      1,
+      7,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     5,
+     7,
+     9
+    ]
+   }
+  }
+ ]
+}

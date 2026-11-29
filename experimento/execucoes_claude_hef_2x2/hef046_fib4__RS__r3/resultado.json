@@ -1,0 +1,265 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 34,
+ "n_validos": 18,
+ "falsos_alarmes": 0.47058823529411764,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_caso_base_n0_retorna_0": "passed",
+  "test_gerado.py::test_r1_caso_base_n1_retorna_0": "passed",
+  "test_gerado.py::test_r1_caso_base_n2_retorna_2": "passed",
+  "test_gerado.py::test_r1_caso_base_n3_retorna_0": "passed",
+  "test_gerado.py::test_r1_limite_inferior_n3_e_ultimo_caso_base": "passed",
+  "test_gerado.py::test_r1_limite_superior_n4_entra_no_laco": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_fib4_5_igual_4": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_fib4_6_igual_8": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_fib4_7_igual_14": "passed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[4-2]": "passed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[5-4]": "passed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[6-8]": "passed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[7-14]": "passed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[8-26]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[9-48]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[10-88]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[11-162]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[12-298]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[13-548]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[14-1008]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[15-1854]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[16-3410]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[17-6272]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[18-11536]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[19-21218]": "failed",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[20-39026]": "failed",
+  "test_gerado.py::test_r1_recorrencia_respeita_soma_dos_quatro_anteriores": "passed",
+  "test_gerado.py::test_r1_entrada_grande_n50": "failed",
+  "test_gerado.py::test_r1_entrada_grande_n100": "failed",
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos1_retorna_ultimo_elemento_da_lista": "passed",
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos2_retorna_penultimo_elemento_da_lista": "failed",
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos3_retorna_antepenultimo_elemento_da_lista": "passed",
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos4_retorna_primeiro_elemento_da_lista": "passed",
+  "test_gerado.py::test_r1_entrada_invalida_negativa_fora_da_lista_levanta_index_error": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[8-26]": "n = 8, esperado = 26\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 28 == 26\nE        +  where 28 = fib4(8)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[9-48]": "n = 9, esperado = 48\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 54 == 48\nE        +  where 54 = fib4(9)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[10-88]": "n = 10, esperado = 88\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 104 == 88\nE        +  where 104 = fib4(10)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[11-162]": "n = 11, esperado = 162\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 200 == 162\nE        +  where 200 = fib4(11)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[12-298]": "n = 12, esperado = 298\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 386 == 298\nE        +  where 386 = fib4(12)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[13-548]": "n = 13, esperado = 548\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 744 == 548\nE        +  where 744 = fib4(13)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[14-1008]": "n = 14, esperado = 1008\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 1434 == 1008\nE        +  where 1434 = fib4(14)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[15-1854]": "n = 15, esperado = 1854\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 2764 == 1854\nE        +  where 2764 = fib4(15)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[16-3410]": "n = 16, esperado = 3410\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 5328 == 3410\nE        +  where 5328 = fib4(16)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[17-6272]": "n = 17, esperado = 6272\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 10270 == 6272\nE        +  where 10270 = fib4(17)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[18-11536]": "n = 18, esperado = 11536\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 19796 == 11536\nE        +  where 19796 = fib4(18)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[19-21218]": "n = 19, esperado = 21218\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 38158 == 21218\nE        +  where 38158 = fib4(19)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[20-39026]": "n = 20, esperado = 39026\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (4, 2),\n            (5, 4),\n            (6, 8),\n            (7, 14),\n            (8, 26),\n            (9, 48),\n            (10, 88),\n            (11, 162),\n            (12, 298),\n            (13, 548),\n            (14, 1008),\n            (15, 1854),\n            (16, 3410),\n            (17, 6272),\n            (18, 11536),\n            (19, 21218),\n            (20, 39026),\n        ],\n    )\n    def test_r1_recorrencia_valores_fixos(n, esperado):\n>       assert fib4(n) == esperado\nE       assert 73552 == 39026\nE        +  where 73552 = fib4(20)\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_r1_entrada_grande_n50": "def test_r1_entrada_grande_n50():\n>       assert fib4(50) == 1094519322788\nE       assert 26112283777288 == 1094519322788\nE        +  where 26112283777288 = fib4(50)\n\ntest_gerado.py:101: AssertionError",
+  "test_gerado.py::test_r1_entrada_grande_n100": "def test_r1_entrada_grande_n100():\n>       assert fib4(100) == 2025466796575893210254\nE       assert 4647959998589498844128566416 == 2025466796575893210254\nE        +  where 4647959998589498844128566416 = fib4(100)\n\ntest_gerado.py:105: AssertionError",
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos2_retorna_penultimo_elemento_da_lista": "def test_r1_entrada_invalida_negativa_menos2_retorna_penultimo_elemento_da_lista():\n        # results[-2] == 0\n>       assert fib4(-2) == 0\nE       assert 2 == 0\nE        +  where 2 = fib4(-2)\n\ntest_gerado.py:122: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_caso_base_n0_retorna_0": [
+   {
+    "n": 0
+   }
+  ],
+  "test_gerado.py::test_r1_caso_base_n1_retorna_0": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_r1_caso_base_n2_retorna_2": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_r1_caso_base_n3_retorna_0": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_limite_inferior_n3_e_ultimo_caso_base": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_limite_superior_n4_entra_no_laco": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_fib4_5_igual_4": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_fib4_6_igual_8": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_fib4_7_igual_14": [
+   {
+    "n": 7
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[4-2]": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[5-4]": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[6-8]": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[7-14]": [
+   {
+    "n": 7
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[8-26]": [
+   {
+    "n": 8
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[9-48]": [
+   {
+    "n": 9
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[10-88]": [
+   {
+    "n": 10
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[11-162]": [
+   {
+    "n": 11
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[12-298]": [
+   {
+    "n": 12
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[13-548]": [
+   {
+    "n": 13
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[14-1008]": [
+   {
+    "n": 14
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[15-1854]": [
+   {
+    "n": 15
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[16-3410]": [
+   {
+    "n": 16
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[17-6272]": [
+   {
+    "n": 17
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[18-11536]": [
+   {
+    "n": 18
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[19-21218]": [
+   {
+    "n": 19
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_valores_fixos[20-39026]": [
+   {
+    "n": 20
+   }
+  ],
+  "test_gerado.py::test_r1_recorrencia_respeita_soma_dos_quatro_anteriores": [
+   {
+    "n": 0
+   },
+   {
+    "n": 1
+   },
+   {
+    "n": 2
+   },
+   {
+    "n": 3
+   },
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_grande_n50": [
+   {
+    "n": 50
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_grande_n100": [
+   {
+    "n": 100
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos1_retorna_ultimo_elemento_da_lista": [
+   {
+    "n": -1
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos2_retorna_penultimo_elemento_da_lista": [
+   {
+    "n": -2
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos3_retorna_antepenultimo_elemento_da_lista": [
+   {
+    "n": -3
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_invalida_negativa_menos4_retorna_primeiro_elemento_da_lista": [
+   {
+    "n": -4
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_invalida_negativa_fora_da_lista_levanta_index_error": [
+   {
+    "n": -5
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 18,
+  "equivalentes": 2,
+  "mortos": 16,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

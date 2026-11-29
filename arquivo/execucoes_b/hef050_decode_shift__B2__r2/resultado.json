@@ -1,0 +1,170 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 22,
+ "n_validos": 17,
+ "falsos_alarmes": 0.22727272727272727,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "failed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "failed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "passed",
+  "test_gerado.py::test_c22_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/normal] Decodificar 'jqxx' retorna 'eliz'? Verifica palavra com caracteres variados: 'jqxx' -> 'eimm'\n>       assert decode_shift('jqxx') == 'eiss'\nE       AssertionError: assert 'elss' == 'eiss'\nE         \nE         - eiss\nE         ?  ^\nE         + elss\nE         ?  ^\n\ntest_gerado.py:52: AssertionError",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/normal] Decodificar 'ymjwj' retorna 'tehre'? Verifica palavra completa: 'ymjwj' -> 'token'\n>       assert decode_shift('ymjwj') == 'tohre'\nE       AssertionError: assert 'there' == 'tohre'\nE         \nE         - tohre\nE         ?  -\nE         + there\nE         ?   +\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c16_r1": "def test_c16_r1():\n        # [R1/normal] Decodificar string com espaço: 'f j' retorna 'a e'\n>       assert decode_shift('f j') == 'a e'\nE       AssertionError: assert 'aie' == 'a e'\nE         \nE         - a e\nE         + aie\n\ntest_gerado.py:87: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/normal] Decodificar 'kfw' retorna 'faq'\n>       assert decode_shift('kfw') == 'faq'\nE       AssertionError: assert 'far' == 'faq'\nE         \nE         - faq\nE         + far\n\ntest_gerado.py:102: AssertionError",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/normal] Decodificar 'ifmmp' retorna 'dbhhk'? Verifica decodificação de 'ifmmp' -> 'deiii' conforme shift -5\n>       assert decode_shift('ifmmp') == 'dehhk'\nE       AssertionError: assert 'dahhk' == 'dehhk'\nE         \nE         - dehhk\nE         ?  ^\nE         + dahhk\nE         ?  ^\n\ntest_gerado.py:107: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "s": "fghij"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "s": ""
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "s": "f"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "s": "a"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "s": "a"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "s": "z"
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "s": "e"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "s": "f"
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "s": "jqxx"
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "s": "ymjwj"
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "s": "mjqqt"
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "s": "xyz"
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "s": "abcdefghijklmnopqrstuvwxyz"
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "s": "fffff"
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "s": "aaaa"
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "s": "f j"
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "s": "mnop"
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "s": "ujgj"
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "s": "kfw"
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "s": "ifmmp"
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "s": null
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "s": 123
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 0.75,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 18,
+  "equivalentes": 9,
+  "mortos": 9,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

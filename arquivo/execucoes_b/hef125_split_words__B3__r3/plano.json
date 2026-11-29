@@ -1,0 +1,412 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: texto separado por espaço em branco",
+   "entrada": {
+    "args": [
+     "Hello world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['Hello', 'world!']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: sem espaço, separado por vírgula",
+   "entrada": {
+    "args": [
+     "Hello,world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['Hello', 'world!']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: sem espaço nem vírgula, contagem de letras minúsculas de ordem ímpar",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Várias palavras separadas por espaços simples",
+   "entrada": {
+    "args": [
+     "um dois tres"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['um', 'dois', 'tres']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários espaços consecutivos entre palavras",
+   "entrada": {
+    "args": [
+     "alpha   beta"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['alpha', 'beta']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tabulação como espaço em branco separando palavras",
+   "entrada": {
+    "args": [
+     "one\ttwo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['one', 'two']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quebra de linha como espaço em branco separando palavras",
+   "entrada": {
+    "args": [
+     "one\ntwo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['one', 'two']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vírgulas múltiplas sem espaço em branco",
+   "entrada": {
+    "args": [
+     "a,b,c,d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b', 'c', 'd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço em branco presente junto de vírgulas: prevalece o espaço",
+   "entrada": {
+    "args": [
+     "x,y z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['x,y', 'z']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra única sem separadores, contagem de letras de ordem ímpar",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alfabeto completo sem separadores: contagem de letras de ordem ímpar",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "13",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras minúsculas repetidas sem separadores",
+   "entrada": {
+    "args": [
+     "bbb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'a' (ordem 0, par) sozinha sem separadores",
+   "entrada": {
+    "args": [
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'z' (ordem 25, ímpar) como limite superior do alfabeto",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaço em branco no início e no fim da string",
+   "entrada": {
+    "args": [
+     " hello world "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['hello', 'world']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vírgula no início e no fim, sem espaço em branco",
+   "entrada": {
+    "args": [
+     ",ab,"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['', 'ab', '']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única vírgula separando duas palavras",
+   "entrada": {
+    "args": [
+     "a,b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaço em branco único separando duas palavras",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: sem espaço em branco nem vírgula, contagem de letras é zero",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas espaços em branco, sem palavras",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Letras maiúsculas não entram na contagem de letras de ordem ímpar",
+   "entrada": {
+    "args": [
+     "ABCDEF"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Dígitos e símbolos sem espaço ou vírgula não são letras minúsculas",
+   "entrada": {
+    "args": [
+     "12#$%"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Mistura de minúsculas e maiúsculas sem separadores: só minúsculas contam",
+   "entrada": {
+    "args": [
+     "aBcDeF"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caracteres não ASCII sem separadores: não são letras minúsculas do alfabeto",
+   "entrada": {
+    "args": [
+     "çãé"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

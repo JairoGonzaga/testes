@@ -1,0 +1,425 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com mais caracteres únicos (string tem 6 únicos) vence as demais",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "of",
+      "string"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "string"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre 'name' e 'enam' (4 únicos cada): retorna a que vem primeiro lexicograficamente, 'enam'",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "enam",
+      "game"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "enam"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com muitos caracteres repetidos ('aaaaaaa', 1 único) não vence palavras com mais únicos",
+   "entrada": {
+    "args": [
+     [
+      "aaaaaaa",
+      "bb",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bb"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única palavra retorna essa palavra",
+   "entrada": {
+    "args": [
+     [
+      "hello"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras com a mesma quantidade de únicos: retorna a menor lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "cab",
+      "bca",
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate em número de únicos: a ordem lexicográfica decide, independentemente da posição na lista",
+   "entrada": {
+    "args": [
+     [
+      "zyx",
+      "abc",
+      "mno"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra mais longa com muitos repetidos perde para palavra curta com mais únicos",
+   "entrada": {
+    "args": [
+     [
+      "aabbccddeeff",
+      "abcdef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdef"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem de caracteres únicos é feita sobre caracteres distintos, não sobre tamanho da string",
+   "entrada": {
+    "args": [
+     [
+      "abcabcabc",
+      "xyzw"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyzw"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comparação lexicográfica entre palavras de prefixo comum: 'ab' vem antes de 'abc' com mesmo número de únicos",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior número de únicos em palavra não-primeira da lista",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bc",
+      "def",
+      "g"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "def"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior número de únicos em palavra última da lista",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bb",
+      "ccc",
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcd"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Distinção entre maiúsculas e minúsculas: 'AB' tem 2 únicos, 'ab' tem 2; empate, 'AB' vem antes lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "AB"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AB"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com caracteres únicos maiores vence quando há diferença de 1 único",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "abce",
+      "abcdf"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdf"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas palavras com exatamente 1 caractere único cada: retorna a lexicograficamente menor",
+   "entrada": {
+    "args": [
+     [
+      "bbb",
+      "aaa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaa"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de um único caractere com um só caractere único contra palavra de 2 únicos",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavras idênticas na lista: retorna a palavra (empate trivial)",
+   "entrada": {
+    "args": [
+     [
+      "same",
+      "same"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "same"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra com todos os caracteres do alfabeto de 26 letras vence palavra de 25 únicos",
+   "entrada": {
+    "args": [
+     [
+      "abcdefghijklmnopqrstuvwxyz",
+      "abcdefghijklmnopqrstuvwxy"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijklmnopqrstuvwxyz"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra vazia tem 0 caracteres únicos e perde para qualquer palavra não vazia",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista contendo apenas uma palavra vazia retorna a string vazia",
+   "entrada": {
+    "args": [
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate entre palavra mais curta e mais longa com mesmo número de únicos: vence a lexicograficamente menor",
+   "entrada": {
+    "args": [
+     [
+      "xyz",
+      "xy"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xy"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (dígitos e símbolos) contam como caracteres únicos",
+   "entrada": {
+    "args": [
+     [
+      "a1!",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a1!"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários empates com mesmo número de únicos: retorna a lexicograficamente menor entre todos",
+   "entrada": {
+    "args": [
+     [
+      "dcb",
+      "abc",
+      "cab",
+      "zyx"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia não possui palavra para retornar; a função deve sinalizar erro",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

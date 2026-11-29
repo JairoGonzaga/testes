@@ -1,0 +1,349 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'yogurt' -> vogal 'u' entre consoantes 'r' e 'r', pela direita",
+   "entrada": {
+    "args": [
+     "yogurt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com maiúsculas: 'FULL' -> 'U' (case sensitive, vogal entre 'F' e 'L')",
+   "entrada": {
+    "args": [
+     "FULL"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "U"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'quick' não tem vogal entre duas consoantes pela direita -> string vazia",
+   "entrada": {
+    "args": [
+     "quick"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'ab' sem consoantes ao redor de vogal -> string vazia",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal mais próxima pela direita: em 'banana' a última vogal entre consoantes é 'a' (entre 'n' e 'n') ",
+   "entrada": {
+    "args": [
+     "banana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entre duas vogais candidatas, deve retornar a mais à direita: 'ceiling' tem 'i' entre 'l' e 'n'... verifica escolha pela direita em palavra com 'o' e 'u' entre consoantes",
+   "entrada": {
+    "args": [
+     "bouncer"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal entre consoantes em palavra com maiúscula no meio: 'Hello' -> 'e' não está entre consoantes ('H' é consoante, 'e' seguido de 'l' consoante, 'l' e 'l' ... vogal 'e' tem 'H' antes, mas a regra exige consoantes dos dois lados; 'o' não tem consoante depois)",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula entre consoantes minúsculas: 'bAd' -> 'A' (case sensitive, consoantes 'b' e 'd')",
+   "entrada": {
+    "args": [
+     "bAd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal minúscula em palavra toda maiúscula não é reconhecida como vogal: 'bAD' -> 'A' (consoantes 'b' e 'D')",
+   "entrada": {
+    "args": [
+     "bAD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal minúscula entre consoantes maiúsculas: 'BEN' -> 'E'",
+   "entrada": {
+    "args": [
+     "BEN"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "E"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra formada apenas por consoantes -> string vazia",
+   "entrada": {
+    "args": [
+     "rhythm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais consecutivas entre consoantes: 'strong' tem 'o' entre 'r' e 'n' -> 'o'",
+   "entrada": {
+    "args": [
+     "strong"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "o"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de vogais sem consoante entre elas não qualifica: 'beau' -> 'eau' não tem vogal isolada entre consoantes; 'b' seguido de 'e' e 'a','u' sem consoante final -> string vazia",
+   "entrada": {
+    "args": [
+     "beau"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal de fronteira esquerda não conta: 'apple' -> 'a' no início não conta; 'p' 'p' 'l' ... vogal 'e' tem consoantes 'p' e 'l' -> 'e'",
+   "entrada": {
+    "args": [
+     "apple"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na primeira posição não conta: 'aBc' -> 'a' é a primeira letra, não é candidata -> string vazia",
+   "entrada": {
+    "args": [
+     "aBc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na última posição não conta: 'bcdA' -> 'A' é a última letra -> string vazia",
+   "entrada": {
+    "args": [
+     "bcdA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor caso válido: três letras consoante-vogal-consoante -> a vogal central",
+   "entrada": {
+    "args": [
+     "bob"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "o"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas letras consoante-vogal (vogal na última posição) -> string vazia",
+   "entrada": {
+    "args": [
+     "ba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de uma letra -> string vazia",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra vazia -> string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal entre consoantes próxima à direita, com vogal também à esquerda: 'iaba' não qualifica a vogal final; 'abe' -> 'b' consoante entre vogais, consoante 'b' não é vogal -> verifica que 'a' de 'iaba' (entre 'i' e 'b') não conta porque 'i' é vogal",
+   "entrada": {
+    "args": [
+     "iaba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não string (int): comportamento não definido pelas regras, mas o tipo esperado é string; testa-se que não é aceito",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma palavra válida",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

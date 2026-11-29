@@ -1,0 +1,452 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com lista de tamanho ímpar, pares já ordenados nas posições pares",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: posições pares [5,3] devem ser ordenadas para [3,5], ímpares preservadas",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 6, 5, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Posições pares em ordem decrescente, deve ficar crescente; ímpares iguais",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1,
+      7,
+      2,
+      5,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 1, 7, 2, 9, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos nas posições pares",
+   "entrada": {
+    "args": [
+     [
+      4,
+      0,
+      4,
+      0,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 0, 4, 0, 4, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos nas posições pares",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      8,
+      -5,
+      3,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-5, 8, -1, 3, 0, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada nas posições pares não deve mudar",
+   "entrada": {
+    "args": [
+     [
+      1,
+      9,
+      2,
+      8,
+      3,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 9, 2, 8, 3, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores de ponto flutuante nas posições pares",
+   "entrada": {
+    "args": [
+     [
+      2.5,
+      1.0,
+      0.5,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.5, 1.0, 2.5, 3.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings nas posições pares ordenadas lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "c",
+      "x",
+      "a",
+      "y",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'x', 'b', 'y', 'c']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de inteiros pequenos com duplicatas e negativos",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -2,
+      3,
+      5,
+      -7,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-7, -2, 0, 5, 3, 1, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento (posição par apenas)",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos: apenas a posição 0 é par",
+   "entrada": {
+    "args": [
+     [
+      9,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos em ordem decrescente nas posições pares (índice ímpar não muda)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com três elementos, último índice par (2) é ordenado com o primeiro",
+   "entrada": {
+    "args": [
+     [
+      6,
+      5,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 5, 6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas um elemento ímpar em posição não-par após par, quatro elementos",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1, 3, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todos os elementos pares iguais: nada muda",
+   "entrada": {
+    "args": [
+     [
+      2,
+      5,
+      2,
+      6,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 5, 2, 6, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista longa de tamanho par com posições pares em ordem inversa",
+   "entrada": {
+    "args": [
+     [
+      8,
+      1,
+      6,
+      2,
+      4,
+      3,
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1, 4, 2, 6, 3, 8, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores zero e negativos misturados nas posições pares",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      -1,
+      0,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-3, 0, -1, 0, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Passagem por kwargs com o nome do parâmetro l",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "l": [
+      4,
+      3,
+      2,
+      1
+     ]
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 3, 4, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tuplas nas posições pares ordenadas pela ordem natural",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "(2, 'b')"
+      },
+      0,
+      {
+       "$expr": "(1, 'a')"
+      },
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(1, 'a'), 0, (2, 'b'), 9]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

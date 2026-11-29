@@ -1,0 +1,402 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: prefixos de 'abc' do menor para o maior",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab",
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de duas letras gera dois prefixos em ordem crescente",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de quatro letras gera quatro prefixos",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "h",
+     "he",
+     "hel",
+     "hell",
+     "hello"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com um único caractere gera apenas ele mesmo",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não tem prefixos não vazios; retorna lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixos de string com espaços preservam o espaço",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "a ",
+     "a b"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres repetidos geram prefixos distintos pelo comprimento",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "aa",
+     "aaa"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferenciação de maiúsculas e minúsculas nos prefixos",
+   "entrada": {
+    "args": [
+     "AbC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "A",
+     "Ab",
+     "AbC"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (dígitos e símbolos) são tratados como os demais",
+   "entrada": {
+    "args": [
+     "1!a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "1",
+     "1!",
+     "1!a"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres acentuados (Unicode) são tratados como caracteres comuns",
+   "entrada": {
+    "args": [
+     "são"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "s",
+     "sã",
+     "são"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixos ordenados do menor para o maior: cada item é o anterior acrescido de um caractere",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x",
+     "xy",
+     "xyz"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeiro elemento é sempre o primeiro caractere da entrada",
+   "entrada": {
+    "args": [
+     "python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "p",
+     "py",
+     "pyt",
+     "pyth",
+     "pytho",
+     "python"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Último elemento é a própria string completa",
+   "entrada": {
+    "args": [
+     "testes"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "t",
+     "te",
+     "tes",
+     "test",
+     "teste",
+     "testes"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quantidade de prefixos igual ao comprimento da string (dois caracteres)",
+   "entrada": {
+    "args": [
+     "zz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "z",
+     "zz"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quantidade de prefixos igual ao comprimento da string (cinco caracteres)",
+   "entrada": {
+    "args": [
+     "abcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab",
+     "abc",
+     "abcd",
+     "abcde"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com apenas espaços gera prefixos de espaços",
+   "entrada": {
+    "args": [
+     "  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     " ",
+     "  "
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com caractere de quebra de linha tratada como caractere comum",
+   "entrada": {
+    "args": [
+     "a\nb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "a\n",
+     "a\nb"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra longa (dez caracteres) gera dez prefixos",
+   "entrada": {
+    "args": [
+     "abcdefghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab",
+     "abc",
+     "abcd",
+     "abcde",
+     "abcdef",
+     "abcdefg",
+     "abcdefgh",
+     "abcdefghi",
+     "abcdefghij"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorno é uma lista (e não tupla) para entrada normal",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é string válida e deve levantar TypeError",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada numérica não é string e deve levantar TypeError",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,384 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia retorna 0 (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: -1 tem soma de dígitos -1 (não > 0), 11 soma 2 (> 0), -11 tem dígitos -1 e 1 soma 0 (não > 0); apenas 11 conta",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      11,
+      -11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos positivos com soma de dígitos > 0",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número positivo único com soma de dígitos > 0 conta",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero tem soma de dígitos 0, não é > 0, portanto não conta",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de dígitos exatamente 1 (menor valor positivo) conta",
+   "entrada": {
+    "args": [
+     [
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero em lista com um elemento que conta: apenas o positivo é contado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo de um dígito: primeiro dígito assinado é -d, soma negativa, não conta",
+   "entrada": {
+    "args": [
+     [
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "-123 tem dígitos assinados -1, 2, 3, soma 4 > 0, conta (exemplo explícito da regra)",
+   "entrada": {
+    "args": [
+     [
+      -123
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "-10 tem dígitos assinados -1 e 0, soma -1, não conta",
+   "entrada": {
+    "args": [
+     [
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "-19 tem dígitos -1 e 9, soma 8 > 0, conta (primeiro dígito negativo compensado pelos demais)",
+   "entrada": {
+    "args": [
+     [
+      -19
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "-100 tem dígitos -1, 0, 0, soma -1, não conta",
+   "entrada": {
+    "args": [
+     [
+      -100
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "-901 tem dígitos -9, 0, 1, soma -8, não conta",
+   "entrada": {
+    "args": [
+     [
+      -901
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "-91 tem dígitos -9 e 1, soma -8, não conta",
+   "entrada": {
+    "args": [
+     [
+      -91
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de positivos, negativos e zero: 12 (soma 3, conta), -12 (-1+2=1, conta), 0 (não conta), -3 (não conta)",
+   "entrada": {
+    "args": [
+     [
+      12,
+      -12,
+      0,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos são contados separadamente",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com negativos que não satisfazem a condição",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -3,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com negativos que satisfazem a condição: -29 (-2+9=7), -18 (-1+8=7)",
+   "entrada": {
+    "args": [
+     [
+      -29,
+      -18
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número grande positivo com soma de dígitos > 0",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**18"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número grande negativo cuja soma assinada é zero: -(10**18+1) tem dígitos -1, 0 (x17), 1, soma 0, não conta",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "-(10**18 + 1)"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista: 1 (conta), -1 (não), 2 (conta), -2 (não), 0 (não), 11 (conta), -11 (não), 100 (conta), -100 (não), 99 (conta); total 5",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -1,
+      2,
+      -2,
+      0,
+      11,
+      -11,
+      100,
+      -100,
+      99
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  }
+ ]
+}

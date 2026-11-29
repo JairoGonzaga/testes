@@ -1,0 +1,503 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: strings e float são descartados, apenas o inteiro é mantido",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      3.14,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista mista com inteiros, string, dict e lista vazia; só os inteiros permanecem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      "abc",
+      {},
+      []
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia de entrada devolve lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com inteiros é devolvida inteira e na mesma ordem",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10,
+     20,
+     30
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem nenhum inteiro (apenas strings) devolve lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem inteiros composta apenas por floats devolve lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1.5,
+      2.0,
+      3.25
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva a ordem original dos inteiros em meio a outros valores",
+   "entrada": {
+    "args": [
+     [
+      5,
+      "x",
+      2,
+      null,
+      9,
+      "y",
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     2,
+     9,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros repetidos são mantidos (sem deduplicação)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      "a",
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros negativos são inteiros e devem ser mantidos",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      "a",
+      -20,
+      0.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1,
+     -20
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero é inteiro e deve ser mantido",
+   "entrada": {
+    "args": [
+     [
+      0,
+      "0",
+      0.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro de grande magnitude (10**30) é inteiro e deve ser mantido",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      "z"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "10**30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro negativo de grande magnitude é mantido",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "-10**30"
+      },
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "-10**30"
+     },
+     1
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Float inf não é inteiro e deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "float('inf')"
+      },
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Float 1.0 (com valor inteiro) não é int e deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Booleano True não é tratado como inteiro pela especificação e deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      true,
+      false,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista contendo apenas booleanos devolve lista vazia",
+   "entrada": {
+    "args": [
+     [
+      true,
+      false
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor None é descartado",
+   "entrada": {
+    "args": [
+     [
+      null,
+      8,
+      null
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tuplas, sets e dicionários são descartados, mantendo apenas inteiros",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "(1, 2)"
+      },
+      {
+       "$expr": "{3}"
+      },
+      {
+       "$expr": "{'k': 4}"
+      },
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número complexo não é inteiro e deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "1+2j"
+      },
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Bytes não são inteiros e devem ser descartados",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "b'12'"
+      },
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings numéricas ('10') não são inteiros e devem ser descartadas",
+   "entrada": {
+    "args": [
+     [
+      "10",
+      "20",
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     30
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único inteiro devolve lista com esse inteiro",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     42
+    ]
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único valor não inteiro devolve lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "x"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 6,
+ "n_validos": 5,
+ "falsos_alarmes": 0.16666666666666666,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c6_r1": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = 'ção'\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^^^^^^^^^^\nE       UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-1: ordinal not in range(128)\n\nalvo.py:11: UnicodeEncodeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "text": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "text": ""
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "text": "a"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "text": "abc"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "text": " "
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "text": "ção"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 1,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

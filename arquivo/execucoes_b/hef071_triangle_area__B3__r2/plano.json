@@ -1,0 +1,441 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo clássico 3-4-5, área 6.00",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "6.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo equilátero de lado 2",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1.73",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo isósceles válido 5-5-6",
+   "entrada": {
+    "args": [
+     5,
+     5,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "12.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo com lados decimais válidos",
+   "entrada": {
+    "args": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos lados não deve alterar o resultado (permutação de 3-4-5)",
+   "entrada": {
+    "args": [
+     5,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "6.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo escaleno válido 7-8-9",
+   "entrada": {
+    "args": [
+     7,
+     8,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "26.83",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo com lado grande e área arredondada",
+   "entrada": {
+    "args": [
+     10,
+     10,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "43.3",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de dois lados igual ao terceiro (1+2=3): não forma triângulo válido, retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima da fronteira: 2+2>3 com lados 2,2,3, triângulo válido",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1.98",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de dois lados igual ao terceiro com 2,3,5: inválido",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima: 2+3>4 com lados 2,3,4, triângulo válido",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2.9",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Degenerado com um lado zero e outros dois iguais (0+2=2): inválido",
+   "entrada": {
+    "args": [
+     0,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lado pequeno positivo com lados maiores válidos (0.1, 1, 1)",
+   "entrada": {
+    "args": [
+     0.1,
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.05",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Exemplo da docstring: 1,2,10 não forma triângulo, retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Um lado muito maior que a soma dos outros dois",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Permutação do caso inválido: lado grande na primeira posição",
+   "entrada": {
+    "args": [
+     10,
+     2,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado do meio é o maior e ainda assim inválido",
+   "entrada": {
+    "args": [
+     1,
+     10,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Todos os lados iguais a 1 mas com um lado negativo",
+   "entrada": {
+    "args": [
+     -1,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lados todos negativos",
+   "entrada": {
+    "args": [
+     -3,
+     -4,
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Todos os lados zero",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado zero com outros positivos iguais (0+1=1, fronteira degenerada)",
+   "entrada": {
+    "args": [
+     0,
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado negativo isolado com demais lados válidos entre si",
+   "entrada": {
+    "args": [
+     -1,
+     3,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caso com lados 1,1,2 (soma igual ao terceiro), inválido",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 21,
+ "n_validos": 21,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_lista_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_nenhuma_string_contem_substring_retorna_vazia": "passed",
+  "test_gerado.py::test_r1_todas_strings_contem_substring_retorna_todas": "passed",
+  "test_gerado.py::test_r1_preserva_ordem_original": "passed",
+  "test_gerado.py::test_r1_preserva_duplicatas": "passed",
+  "test_gerado.py::test_r1_substring_vazia_retorna_todas_as_strings": "passed",
+  "test_gerado.py::test_r1_string_vazia_na_lista_so_casa_com_substring_vazia": "passed",
+  "test_gerado.py::test_r1_substring_igual_a_string_inteira": "passed",
+  "test_gerado.py::test_r1_substring_maior_que_a_string_nao_casa": "passed",
+  "test_gerado.py::test_r1_substring_no_inicio_meio_e_fim": "passed",
+  "test_gerado.py::test_r1_comparacao_e_case_sensitive": "passed",
+  "test_gerado.py::test_r1_substring_com_multiplos_caracteres_parcial_nao_casa": "passed",
+  "test_gerado.py::test_r1_caracteres_especiais_tratados_literalmente": "passed",
+  "test_gerado.py::test_r1_unicode_e_acentos": "passed",
+  "test_gerado.py::test_r1_nao_modifica_lista_de_entrada": "passed",
+  "test_gerado.py::test_r1_retorna_nova_lista": "passed",
+  "test_gerado.py::test_r1_entrada_nao_lista_levanta_erro_ou_iterável": "passed",
+  "test_gerado.py::test_r1_substring_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_elemento_nao_string_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_tupla_como_entrada_funciona": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_lista_vazia_retorna_lista_vazia": [
+   {
+    "strings": [],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_da_docstring": [
+   {
+    "strings": [
+     "abc",
+     "bacd",
+     "cde",
+     "array"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_nenhuma_string_contem_substring_retorna_vazia": [
+   {
+    "strings": [
+     "abc",
+     "bacd",
+     "cde"
+    ],
+    "substring": "z"
+   }
+  ],
+  "test_gerado.py::test_r1_todas_strings_contem_substring_retorna_todas": [
+   {
+    "strings": [
+     "a",
+     "ba",
+     "aa"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_preserva_ordem_original": [
+   {
+    "strings": [
+     "xa",
+     "ya",
+     "za"
+    ],
+    "substring": "a"
+   },
+   {
+    "strings": [
+     "za",
+     "ya",
+     "xa"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_preserva_duplicatas": [
+   {
+    "strings": [
+     "abc",
+     "abc",
+     "xyz"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_vazia_retorna_todas_as_strings": [
+   {
+    "strings": [
+     "abc",
+     "",
+     "xyz"
+    ],
+    "substring": ""
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_na_lista_so_casa_com_substring_vazia": [
+   {
+    "strings": [
+     "",
+     "a"
+    ],
+    "substring": "a"
+   },
+   {
+    "strings": [
+     "",
+     "a"
+    ],
+    "substring": ""
+   }
+  ],
+  "test_gerado.py::test_r1_substring_igual_a_string_inteira": [
+   {
+    "strings": [
+     "abc",
+     "abd"
+    ],
+    "substring": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_maior_que_a_string_nao_casa": [
+   {
+    "strings": [
+     "ab",
+     "a"
+    ],
+    "substring": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_no_inicio_meio_e_fim": [
+   {
+    "strings": [
+     "abcx",
+     "xabc",
+     "xabcx",
+     "xyz"
+    ],
+    "substring": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_comparacao_e_case_sensitive": [
+   {
+    "strings": [
+     "ABC",
+     "abc"
+    ],
+    "substring": "a"
+   },
+   {
+    "strings": [
+     "ABC",
+     "abc"
+    ],
+    "substring": "A"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_com_multiplos_caracteres_parcial_nao_casa": [
+   {
+    "strings": [
+     "ab",
+     "abc",
+     "bc"
+    ],
+    "substring": "ab"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_especiais_tratados_literalmente": [
+   {
+    "strings": [
+     "a.b",
+     "axb"
+    ],
+    "substring": "."
+   },
+   {
+    "strings": [
+     "a*b",
+     "ab"
+    ],
+    "substring": "*"
+   }
+  ],
+  "test_gerado.py::test_r1_unicode_e_acentos": [
+   {
+    "strings": [
+     "ação",
+     "casa",
+     "pão"
+    ],
+    "substring": "ç"
+   },
+   {
+    "strings": [
+     "ação",
+     "casa"
+    ],
+    "substring": "ã"
+   }
+  ],
+  "test_gerado.py::test_r1_nao_modifica_lista_de_entrada": [
+   {
+    "strings": [
+     "abc",
+     "xyz"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_retorna_nova_lista": [
+   {
+    "strings": [
+     "abc"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_nao_lista_levanta_erro_ou_iterável": [
+   {
+    "strings": null,
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_none_levanta_type_error": [
+   {
+    "strings": [
+     "abc"
+    ],
+    "substring": null
+   }
+  ],
+  "test_gerado.py::test_r1_elemento_nao_string_levanta_type_error": [
+   {
+    "strings": [
+     "abc",
+     1
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_tupla_como_entrada_funciona": [
+   {
+    "strings": [
+     "abc",
+     "xyz"
+    ],
+    "substring": "a"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 1,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

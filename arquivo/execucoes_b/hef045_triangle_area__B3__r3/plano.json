@@ -1,0 +1,401 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: base 5, altura 3 resulta em área 7.5",
+   "entrada": {
+    "args": [
+     5,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "7.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura inteiras pequenas e iguais",
+   "entrada": {
+    "args": [
+     4,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "8.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base 10 e altura 2, área esperada 10.0",
+   "entrada": {
+    "args": [
+     10,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base 2 e altura 10",
+   "entrada": {
+    "args": [
+     2,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura em ponto flutuante",
+   "entrada": {
+    "args": [
+     3.0,
+     2.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base com valor fracionário e altura inteira",
+   "entrada": {
+    "args": [
+     2.5,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Argumentos passados por nome (keyword) em vez de posição",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "a": 5,
+     "h": 3
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "7.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base 7 e altura 6, produto par, área inteira em float",
+   "entrada": {
+    "args": [
+     7,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "21.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base 9 e altura 1",
+   "entrada": {
+    "args": [
+     9,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base 1 e altura 9",
+   "entrada": {
+    "args": [
+     1,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura com valores decimais pequenos",
+   "entrada": {
+    "args": [
+     0.5,
+     0.4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.1",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura grandes porém pequenas o suficiente para cálculo rápido",
+   "entrada": {
+    "args": [
+     100,
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2500.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Base zero: área esperada zero pela fórmula base*altura/2",
+   "entrada": {
+    "args": [
+     0,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Altura zero: área esperada zero",
+   "entrada": {
+    "args": [
+     5,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambos zero: área esperada zero",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Base igual a 1 e altura igual a 1, menor área inteira positiva",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Base negativa mínima pequena com altura positiva, sinal da área conforme fórmula",
+   "entrada": {
+    "args": [
+     -1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Altura negativa com base positiva, sinal da área conforme fórmula",
+   "entrada": {
+    "args": [
+     2,
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura pequenas com resultado fracionário exato",
+   "entrada": {
+    "args": [
+     3,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base 6 e altura 5, área 15.0",
+   "entrada": {
+    "args": [
+     6,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "15.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura inteiras ímpares pequenas",
+   "entrada": {
+    "args": [
+     3,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura com um argumento posicional e outro por nome",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {
+     "h": 2
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "8.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: XOR bit a bit de '010' e '110' resulta em '100'",
+   "entrada": {
+    "args": [
+     "010",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "100"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR de duas strings idênticas resulta em zeros de mesmo tamanho",
+   "entrada": {
+    "args": [
+     "1111",
+     "1111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0000"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR de uma string com zeros devolve a própria string",
+   "entrada": {
+    "args": [
+     "1011",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1011"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com todos os bits invertidos resulta em uma string só de uns",
+   "entrada": {
+    "args": [
+     "1010",
+     "0101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1111"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas de um único bit: 0 XOR 1 resulta em 1",
+   "entrada": {
+    "args": [
+     "0",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas de um único bit: 1 XOR 1 resulta em 0",
+   "entrada": {
+    "args": [
+     "1",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas de um único bit: 0 XOR 0 resulta em 0",
+   "entrada": {
+    "args": [
+     "0",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings longas de mesmo tamanho são processadas bit a bit",
+   "entrada": {
+    "args": [
+     "1100110011001100",
+     "1010101010101010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0110011001100110"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado do XOR é comutativo: troca dos operandos produz o mesmo resultado",
+   "entrada": {
+    "args": [
+     "110",
+     "010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "100"
+   }
+  }
+ ]
+}

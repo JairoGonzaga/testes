@@ -1,0 +1,529 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: filtra strings que contêm 'a'",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bacd",
+      "cde",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "bacd",
+     "array"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma string contém a substring, retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bcd",
+      "cde"
+     ],
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings contêm a substring, todas são retornadas",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "ba",
+      "cab"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "ba",
+     "cab"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva a ordem original dos elementos filtrados",
+   "entrada": {
+    "args": [
+     [
+      "xa",
+      "b",
+      "ya",
+      "c",
+      "za"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xa",
+     "ya",
+     "za"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring de múltiplos caracteres é reconhecida como subsequência contígua",
+   "entrada": {
+    "args": [
+     [
+      "hello world",
+      "help",
+      "world",
+      "wild"
+     ],
+     "wor"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hello world",
+     "world"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring que ocorre no meio da string é encontrada",
+   "entrada": {
+    "args": [
+     [
+      "abcdef",
+      "xyz"
+     ],
+     "cde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abcdef"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring no início da string é encontrada",
+   "entrada": {
+    "args": [
+     [
+      "abcdef",
+      "bcdef"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abcdef"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring no fim da string é encontrada",
+   "entrada": {
+    "args": [
+     [
+      "abcdef",
+      "abcxyz"
+     ],
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abcxyz"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Distinção entre maiúsculas e minúsculas: 'A' não casa com 'a'",
+   "entrada": {
+    "args": [
+     [
+      "Apple",
+      "apple",
+      "BANANA"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "apple"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings repetidas na entrada são retornadas repetidas",
+   "entrada": {
+    "args": [
+     [
+      "cat",
+      "cat",
+      "dog"
+     ],
+     "c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "cat",
+     "cat"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring com caracteres especiais é tratada literalmente",
+   "entrada": {
+    "args": [
+     [
+      "a.b",
+      "ab",
+      "a*b"
+     ],
+     "."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a.b"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring vazia está contida em toda string, todas retornadas",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "",
+      "x"
+     ],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "",
+     "x"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring vazia com lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia na lista só casa com substring vazia (não casa com 'a')",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a",
+      "ba"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ba"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring mais longa que a string não casa",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "abc"
+     ],
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring igual à string inteira casa",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "abd"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring de um único caractere igual a toda a string casa",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento que casa",
+   "entrada": {
+    "args": [
+     [
+      "xyz"
+     ],
+     "y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xyz"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento que não casa",
+   "entrada": {
+    "args": [
+     [
+      "xyz"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com espaços são tratadas como texto comum",
+   "entrada": {
+    "args": [
+     [
+      "a b",
+      "ab",
+      " "
+     ],
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a b",
+     " "
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres Unicode são comparados corretamente",
+   "entrada": {
+    "args": [
+     [
+      "café",
+      "cha",
+      "naïve"
+     ],
+     "é"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "café"
+    ]
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-lista (string) para o parâmetro strings deve gerar erro de tipo",
+   "entrada": {
+    "args": [
+     "abc",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Substring não-string (inteiro) deve gerar erro de tipo",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Elemento não-string dentro da lista deve gerar erro de tipo",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      5
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

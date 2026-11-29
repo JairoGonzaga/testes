@@ -1,0 +1,404 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com espaço separa em palavras, mantendo pontuação",
+   "entrada": {
+    "args": [
+     "Hello world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vírgula sem espaço não é separador quando há espaço no texto (espaço tem prioridade ao verificar o texto inteiro, mas aqui só há vírgula, logo separa por vírgula)",
+   "entrada": {
+    "args": [
+     "Hello,world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários espaços entre palavras produzem a lista de palavras",
+   "entrada": {
+    "args": [
+     "one two three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "one",
+     "two",
+     "three"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários separadores por vírgula",
+   "entrada": {
+    "args": [
+     "a,b,c,d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Com espaço presente, a vírgula não é separador: o texto inteiro com vírgula fica numa palavra só quando há espaço",
+   "entrada": {
+    "args": [
+     "a,b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a,b",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra única sem espaço nem vírgula: contagem de letras minúsculas de ordem ímpar",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas a letra 'a' (ordem 0, par) não conta como ímpar",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas a letra 'b' (ordem 1, ímpar) conta",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alfabeto completo: 13 letras de ordem ímpar (b,d,f,...,z)",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 13
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'z' (ordem 25, ímpar) é contada",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas não são contadas (apenas minúsculas)",
+   "entrada": {
+    "args": [
+     "ABCDEF"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente minúsculas e maiúsculas misturadas: conta apenas as minúsculas de ordem ímpar",
+   "entrada": {
+    "args": [
+     "aBcDeF"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos não são contados quando não há espaço nem vírgula",
+   "entrada": {
+    "args": [
+     "a1b2c3!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com espaço: o caso de contagem não se aplica, retorna lista",
+   "entrada": {
+    "args": [
+     "abc def"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "def"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com vírgula e sem espaço, com palavras vazias entre vírgulas consecutivas",
+   "entrada": {
+    "args": [
+     "a,,b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia sem espaço nem vírgula: contagem zero",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente um espaço: separa por espaço, gerando lista com palavras vazias",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente uma vírgula (sem espaço): separa por vírgula gerando duas strings vazias",
+   "entrada": {
+    "args": [
+     ","
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaço no início e no fim do texto gera palavras vazias nas extremidades",
+   "entrada": {
+    "args": [
+     " a b "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     "a",
+     "b",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vírgula no início e no fim sem espaço",
+   "entrada": {
+    "args": [
+     ",a,"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     "a",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra única de uma letra de ordem ímpar, limite inferior do intervalo ímpar",
+   "entrada": {
+    "args": [
+     "c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Repetição de letra conta cada ocorrência",
+   "entrada": {
+    "args": [
+     "bbb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é string válida",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada numérica não é string",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com número negativo: -12 tem 1 dígito par (2) e 1 ímpar (1), o sinal é ignorado",
+   "entrada": {
+    "args": [
+     -12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com número positivo: 123 tem 1 par (2) e 2 ímpares (1 e 3)",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número positivo com todos os dígitos pares: 2468 tem 4 pares e 0 ímpares",
+   "entrada": {
+    "args": [
+     2468
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número positivo com todos os dígitos ímpares: 1357 tem 0 pares e 4 ímpares",
+   "entrada": {
+    "args": [
+     1357
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo com todos os dígitos pares: -2468 tem 4 pares e 0 ímpares, sinal ignorado",
+   "entrada": {
+    "args": [
+     -2468
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo com todos os dígitos ímpares: -1357 tem 0 pares e 4 ímpares, sinal ignorado",
+   "entrada": {
+    "args": [
+     -1357
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero é um único dígito par: 0 tem 1 par e 0 ímpares",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito único ímpar positivo: 7 tem 0 pares e 1 ímpar",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito único par negativo: -8 tem 1 par e 0 ímpares, sinal ignorado",
+   "entrada": {
+    "args": [
+     -8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito único ímpar negativo: -5 tem 0 pares e 1 ímpar, sinal ignorado",
+   "entrada": {
+    "args": [
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com zeros internos: 1002 tem 3 pares (0, 0, 2) e 1 ímpar (1)",
+   "entrada": {
+    "args": [
+     1002
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígitos repetidos de ambas as paridades: 11223344 tem 4 pares e 4 ímpares",
+   "entrada": {
+    "args": [
+     11223344
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro grande com muitos dígitos (10**30 tem 31 dígitos: um '1' seguido de 30 zeros), contando 30 pares e 1 ímpar",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     30,
+     1
+    ]
+   }
+  }
+ ]
+}

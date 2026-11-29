@@ -1,0 +1,194 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma de dois inteiros positivos (2 + 3)",
+   "entrada": {
+    "args": [
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma de dois inteiros positivos (5 + 7)",
+   "entrada": {
+    "args": [
+     5,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com zero como elemento neutro (x + 0)",
+   "entrada": {
+    "args": [
+     7,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de dois zeros",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de inteiros negativos",
+   "entrada": {
+    "args": [
+     -4,
+     -6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -10
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de número negativo com positivo resultando em valor positivo",
+   "entrada": {
+    "args": [
+     -3,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de número negativo com positivo resultando em valor negativo",
+   "entrada": {
+    "args": [
+     3,
+     -8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -5
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com cancelamento até zero (x + (-x))",
+   "entrada": {
+    "args": [
+     9,
+     -9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de inteiros grandes além de 32 bits, sem overflow",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "2**31 - 1"
+     },
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2**31"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de inteiros muito grandes (precisão arbitrária)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     },
+     {
+      "$expr": "10**30"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2*10**30"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de inteiros muito negativos (precisão arbitrária)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "-10**30"
+     },
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "-10**30 - 1"
+    }
+   }
+  }
+ ]
+}

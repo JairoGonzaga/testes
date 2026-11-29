@@ -1,0 +1,319 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de tamanho 1 não é feliz (abaixo do mínimo de 3)",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de tamanho 2 com letras iguais não é feliz",
+   "entrada": {
+    "args": [
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de tamanho 4 com todas as letras distintas é feliz",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'aabb' não é feliz (há 3 letras consecutivas iguais em posições com repetição)",
+   "entrada": {
+    "args": [
+     "aabb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'adb' é feliz (tamanho 3, todas distintas)",
+   "entrada": {
+    "args": [
+     "adb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'xyy' não é feliz (duas letras finais iguais)",
+   "entrada": {
+    "args": [
+     "xyy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 2 (um abaixo do limite) com letras distintas não é feliz",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho exatamente 3 com letras distintas é feliz (limite inferior válido)",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com a primeira e a última letra iguais não é feliz",
+   "entrada": {
+    "args": [
+     "aba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com a primeira e a segunda letras iguais não é feliz",
+   "entrada": {
+    "args": [
+     "aab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com a segunda e a terceira letras iguais não é feliz",
+   "entrada": {
+    "args": [
+     "abb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 3 com todas as letras iguais não é feliz",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String feliz de tamanho 5 com todas as letras distintas",
+   "entrada": {
+    "args": [
+     "abcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tamanho 5 em que a repetição ocorre a uma distância de 3 posições (letras i e i+3 iguais, mas janelas de 3 distintas) é feliz",
+   "entrada": {
+    "args": [
+     "abcab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tamanho 5 com letras iguais em janela de 3 consecutivas na posição final não é feliz",
+   "entrada": {
+    "args": [
+     "abcdd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tamanho 5 com letras iguais em janela de 3 consecutivas no meio não é feliz",
+   "entrada": {
+    "args": [
+     "abbcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tamanho 6 com todas janelas de 3 distintas, usando repetição a distância 3, é feliz",
+   "entrada": {
+    "args": [
+     "xyzxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tamanho 6 com uma única janela de 3 com letra repetida no início não é feliz",
+   "entrada": {
+    "args": [
+     "xxyzab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tamanho 6 com repetição de letra em janela de 3 no fim não é feliz",
+   "entrada": {
+    "args": [
+     "abcdee"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tamanho 7 alternando três letras distintas é feliz",
+   "entrada": {
+    "args": [
+     "abcabca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "String vazia: as regras não definem comportamento além do mínimo de 3 letras, portanto o resultado esperado é falso por tamanho insuficiente",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

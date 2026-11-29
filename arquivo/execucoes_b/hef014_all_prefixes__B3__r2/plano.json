@@ -1,0 +1,344 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: string de três caracteres retorna todos os prefixos do menor ao maior",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'ab', 'abc']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de dois caracteres retorna dois prefixos",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'ab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de um único caractere retorna apenas esse caractere",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia (limite inferior de tamanho)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com quatro caracteres distintos",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'ab', 'abc', 'abcd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com caracteres repetidos, verifica que prefixos são por posição e não por conteúdo único",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'aa', 'aaa']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com espaços incluídos como caracteres",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'a ', 'a b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com dígitos",
+   "entrada": {
+    "args": [
+     "123"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['1', '12', '123']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com caracteres acentuados e Unicode",
+   "entrada": {
+    "args": [
+     "ção"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ç', 'çã', 'ção']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com maiúsculas e minúsculas misturadas",
+   "entrada": {
+    "args": [
+     "AbC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['A', 'Ab', 'AbC']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com caractere de pontuação",
+   "entrada": {
+    "args": [
+     "a.b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'a.', 'a.b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de dois caracteres iguais, limite entre prefixos de tamanhos 1 e 2",
+   "entrada": {
+    "args": [
+     "xx"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['x', 'xx']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaço único como string de entrada",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[' ']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de cinco caracteres, verifica crescimento de cinco prefixos",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['h', 'he', 'hel', 'hell', 'hello']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com quebra de linha embutida",
+   "entrada": {
+    "args": [
+     "a\nb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'a\\n', 'a\\nb']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com tabulação embutida",
+   "entrada": {
+    "args": [
+     "a\tb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'a\\t', 'a\\tb']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de seis caracteres com padrão alternado",
+   "entrada": {
+    "args": [
+     "ababab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'ab', 'aba', 'abab', 'ababa', 'ababab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com símbolos especiais",
+   "entrada": {
+    "args": [
+     "a#$"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'a#', 'a#$']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com três caracteres com acento e combinação, verifica ordem por posição",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['x', 'xy', 'xyz']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de tamanho intermediário com todos caracteres distintos",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'ab', 'abc', 'abcd', 'abcde', 'abcdef']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

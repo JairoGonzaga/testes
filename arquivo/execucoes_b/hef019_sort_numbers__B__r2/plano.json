@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena três números por extenso do menor para o maior",
+   "entrada": {
+    "args": [
+     "three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one three five"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada permanece inalterada",
+   "entrada": {
+    "args": [
+     "zero one two three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente é invertida para ordem crescente",
+   "entrada": {
+    "args": [
+     "nine eight seven"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "seven eight nine"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dez valores válidos em ordem embaralhada são ordenados corretamente",
+   "entrada": {
+    "args": [
+     "nine eight seven six five four three two one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor mínimo 'zero' é colocado primeiro",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero nine"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor máximo 'nine' é colocado por último",
+   "entrada": {
+    "args": [
+     "nine one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one nine"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada com um único número é devolvida sem alteração",
+   "entrada": {
+    "args": [
+     "five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "five"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números repetidos são mantidos e ordenados juntos",
+   "entrada": {
+    "args": [
+     "two zero two one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two two"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia resulta em string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  }
+ ]
+}

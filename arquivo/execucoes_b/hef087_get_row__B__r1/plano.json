@@ -1,0 +1,330 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: x=1 em matriz 3x6 irregular; coordenadas ordenadas por linha ascendente e, dentro da linha, por coluna descendente",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       1,
+       2,
+       3,
+       4,
+       1,
+       6
+      ],
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia de entrada retorna lista vazia (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linhas de tamanhos diferentes, incluindo linha vazia; coordenada de coluna correta na linha mais longa (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor x ausente em todas as linhas retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única ocorrência de x em matriz de uma linha retorna a coordenada (0, coluna)",
+   "entrada": {
+    "args": [
+     [
+      [
+       5,
+       6,
+       7
+      ]
+     ],
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação de linhas ascendente: ocorrências em múltiplas linhas aparecem com a linha menor primeiro",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ocorrência na primeira coluna (índice 0) e na última coluna da linha são ambas incluídas com índices corretos",
+   "entrada": {
+    "args": [
+     [
+      [
+       4,
+       1,
+       4
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Matriz com apenas listas vazias retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [],
+      []
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor x igual a zero é encontrado corretamente",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor x negativo é encontrado corretamente",
+   "entrada": {
+    "args": [
+     [
+      [
+       -1,
+       2
+      ],
+      [
+       3,
+       -1
+      ]
+     ],
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

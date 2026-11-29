@@ -1,0 +1,542 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: palpites todos corretos exceto dois, diferenças absolutas",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      2,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: diferenças absolutas com palpites negativos e zeros",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5,
+      0,
+      0,
+      0,
+      4
+     ],
+     [
+      4,
+      1,
+      1,
+      0,
+      0,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     1,
+     0,
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os palpites corretos retornam zeros",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum palpite correto: retorna a diferença absoluta de cada posição",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palpite maior que o resultado: diferença é positiva (valor absoluto)",
+   "entrada": {
+    "args": [
+     [
+      2
+     ],
+     [
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palpite menor que o resultado: diferença é positiva (valor absoluto)",
+   "entrada": {
+    "args": [
+     [
+      9
+     ],
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palpite negativo contra resultado positivo",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     [
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado negativo contra palpite negativo, diferença absoluta",
+   "entrada": {
+    "args": [
+     [
+      -3
+     ],
+     [
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado zero com palpite zero é acerto (0)",
+   "entrada": {
+    "args": [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado zero com palpite diferente de zero",
+   "entrada": {
+    "args": [
+     [
+      0
+     ],
+     [
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de acertos e erros em posições alternadas",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30,
+      40
+     ],
+     [
+      10,
+      25,
+      30,
+      35
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     5,
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferença de um único ponto",
+   "entrada": {
+    "args": [
+     [
+      100
+     ],
+     [
+      101
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes: diferença absoluta correta",
+   "entrada": {
+    "args": [
+     [
+      1000000
+     ],
+     [
+      -1000000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2000000
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 1 com acerto",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas vazias produzem lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença de uma unidade para cada lado do acerto: palpite uma unidade acima resulta em 1",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     [
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença de uma unidade para baixo do acerto resulta em 1",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     [
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos elementos mantém o mesmo comprimento e ordem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     [
+      1,
+      0,
+      3,
+      0,
+      5,
+      0,
+      7,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     2,
+     0,
+     4,
+     0,
+     6,
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem preservada: primeiro acerto, segundo erro, terceiro acerto",
+   "entrada": {
+    "args": [
+     [
+      3,
+      8,
+      1
+     ],
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     6,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palpite e resultado com grandes negativos, diferença absoluta",
+   "entrada": {
+    "args": [
+     [
+      -100,
+      -50
+     ],
+     [
+      -90,
+      -60
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Listas de tamanhos diferentes não são suportadas pela regra (comprimentos iguais)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "IndexError"
+   }
+  }
+ ]
+}

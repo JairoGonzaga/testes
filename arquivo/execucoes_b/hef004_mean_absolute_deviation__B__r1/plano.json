@@ -1,0 +1,149 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: MAD de [1,2,3,4] com média 2.5 é 1.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento: a média é o próprio valor, desvio zero",
+   "entrada": {
+    "args": [
+     [
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores idênticos: todos coincidem com a média, MAD igual a zero",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      2.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores com sinais mistos: média 0, MAD = média de |x|",
+   "entrada": {
+    "args": [
+     [
+      -1.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos somente: deve usar valor absoluto da diferença",
+   "entrada": {
+    "args": [
+     [
+      -4.0,
+      -2.0,
+      -6.0,
+      -8.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.5
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores decimais: MAD de [1.5, 2.5] com média 2.0 é 0.5",
+   "entrada": {
+    "args": [
+     [
+      1.5,
+      2.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de dois elementos com grande diferença de magnitude",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      100.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 50.0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia: a média não está definida, espera-se erro",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ZeroDivisionError"
+   }
+  }
+ ]
+}

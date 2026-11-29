@@ -1,0 +1,413 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três letras distintas, todas com contagem 1: devolve todas",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1,
+     "b": 1,
+     "c": 1
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre a e b com contagem 2; c fica de fora por ter menos ocorrências",
+   "entrada": {
+    "args": [
+     "a b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre a e b com contagem 2 numa sequência mista",
+   "entrada": {
+    "args": [
+     "a b c a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única letra com a maior contagem (4)",
+   "entrada": {
+    "args": [
+     "b b b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "b": 4
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia devolve dicionário vazio",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {}
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra, contagem 1",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra repetida várias vezes",
+   "entrada": {
+    "args": [
+     "x x x x x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "x": 5
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra com maior contagem no meio da sequência",
+   "entrada": {
+    "args": [
+     "a c b c d c e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "c": 3
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três letras empatadas com a maior contagem (2)",
+   "entrada": {
+    "args": [
+     "a b c a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2,
+     "c": 2
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras com contagens 1 e 2: apenas as de contagem 2 são devolvidas",
+   "entrada": {
+    "args": [
+     "a b b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras do alfabeto aparecendo uma vez",
+   "entrada": {
+    "args": [
+     "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1,
+     "b": 1,
+     "c": 1,
+     "d": 1,
+     "e": 1,
+     "f": 1,
+     "g": 1,
+     "h": 1,
+     "i": 1,
+     "j": 1,
+     "k": 1,
+     "l": 1,
+     "m": 1,
+     "n": 1,
+     "o": 1,
+     "p": 1,
+     "q": 1,
+     "r": 1,
+     "s": 1,
+     "t": 1,
+     "u": 1,
+     "v": 1,
+     "w": 1,
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior contagem vence mesmo com letra de menor ordem alfabética repetida menos",
+   "entrada": {
+    "args": [
+     "z z z a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "z": 3
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre duas letras com contagem 3 e outra com 2",
+   "entrada": {
+    "args": [
+     "p p p q q q r r"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "p": 3,
+     "q": 3
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra repetida consecutivamente, seguida de outra com mesma contagem",
+   "entrada": {
+    "args": [
+     "m m n n"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "m": 2,
+     "n": 2
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra aparecendo sozinha no início sem empate",
+   "entrada": {
+    "args": [
+     "k a a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 3
+    }
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois pares empatados com contagem 2 e uma letra com 1",
+   "entrada": {
+    "args": [
+     "a a b b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem grande de uma única letra",
+   "entrada": {
+    "args": [
+     "a a a a a a a a a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 10
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre letra de contagem 2 no início e outra no fim",
+   "entrada": {
+    "args": [
+     "f g h i f g"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "f": 2,
+     "g": 2
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas letras iguais, contagem 2 sem empate",
+   "entrada": {
+    "args": [
+     "a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas letras distintas, ambas com contagem 1 (empate no mínimo)",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1,
+     "b": 1
+    }
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras com contagens 1, 2 e 3: só a de maior contagem",
+   "entrada": {
+    "args": [
+     "a b b c c c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "c": 3
+    }
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com letras de cada extremo do alfabeto empatadas",
+   "entrada": {
+    "args": [
+     "a z a z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "z": 2
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de 'Hello world' conforme o exemplo da docstring",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "3e25960a79dbc69b674cd4ec67a72c62"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar None",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único caractere produz hash MD5 de 32 caracteres hexadecimais correspondente a 'a'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0cc175b9c0f1b6a831c399e269772661"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String contendo apenas espaço não é vazia e deve gerar hash MD5 de ' '",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7215ee9c7d9dc229d2921a40e899ec5f"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Hash MD5 de 'abc' conhecido, verificando saída em hexadecimal minúsculo",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "900150983cd24fb0d6963f7d28e17f72"
+   }
+  }
+ ]
+}

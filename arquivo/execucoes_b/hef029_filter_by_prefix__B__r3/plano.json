@@ -1,0 +1,231 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia deve retornar lista vazia, independentemente do prefixo.",
+   "entrada": {
+    "args": [
+     [],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Filtra apenas as strings que começam com o prefixo 'a', preservando a ordem original.",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bcd",
+      "cde",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "array"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma string da lista começa com o prefixo, deve retornar lista vazia.",
+   "entrada": {
+    "args": [
+     [
+      "bcd",
+      "cde"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings começam com o prefixo, todas devem ser retornadas.",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "abd",
+      "a"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "abd",
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Distinção entre maiúsculas e minúsculas: 'A' não começa com o prefixo 'a'.",
+   "entrada": {
+    "args": [
+     [
+      "Abc",
+      "abc"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Prefixo vazio: toda string começa com o prefixo vazio, portanto todas são retornadas.",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "",
+      "xyz"
+     ],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "",
+     "xyz"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String igual ao prefixo deve ser incluída (começa com o prefixo).",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab",
+      "b"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Prefixo maior que a string não deve casar com ela.",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma única string que casa com o prefixo.",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma única string que não casa com o prefixo.",
+   "entrada": {
+    "args": [
+     [
+      "xyz"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings vazias na lista só são retornadas se o prefixo for vazio.",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  }
+ ]
+}

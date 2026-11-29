@@ -1,0 +1,306 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 27,
+ "n_validos": 25,
+ "falsos_alarmes": 0.07407407407407407,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_lista_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_exemplo_elemento_unico_retorna_mesmo_elemento": "passed",
+  "test_gerado.py::test_r1_exemplo_soma_impar_ordena_crescente": "passed",
+  "test_gerado.py::test_r1_exemplo_soma_par_ordena_decrescente": "passed",
+  "test_gerado.py::test_r1_ramo_vazio_retorna_lista_nova_vazia": "passed",
+  "test_gerado.py::test_r1_soma_par_zero_zero_decrescente": "passed",
+  "test_gerado.py::test_r1_soma_impar_zero_um_crescente": "passed",
+  "test_gerado.py::test_r1_soma_par_dois_elementos_iguais_paridade_pares": "passed",
+  "test_gerado.py::test_r1_soma_impar_limite_inferior_um_zero": "passed",
+  "test_gerado.py::test_r1_soma_par_limite_ultimo_elemento_zero": "passed",
+  "test_gerado.py::test_r1_soma_impar_com_primeiro_maior_que_ultimo": "passed",
+  "test_gerado.py::test_r1_soma_par_com_primeiro_maior_que_ultimo": "passed",
+  "test_gerado.py::test_r1_um_elemento_par_soma_dobro_retorna_igual": "passed",
+  "test_gerado.py::test_r1_dois_elementos_soma_impar_crescente": "passed",
+  "test_gerado.py::test_r1_dois_elementos_soma_par_decrescente": "passed",
+  "test_gerado.py::test_r1_valores_grandes_soma_impar_crescente": "passed",
+  "test_gerado.py::test_r1_valores_grandes_soma_par_decrescente": "passed",
+  "test_gerado.py::test_r1_elementos_repetidos_soma_par": "passed",
+  "test_gerado.py::test_r1_elementos_repetidos_soma_impar": "passed",
+  "test_gerado.py::test_r1_nao_altera_lista_original_soma_impar": "passed",
+  "test_gerado.py::test_r1_nao_altera_lista_original_soma_par": "passed",
+  "test_gerado.py::test_r1_retorna_objeto_novo_nao_o_mesmo_da_entrada": "passed",
+  "test_gerado.py::test_r1_tupla_entrada_retorna_lista_ordenada": "failed",
+  "test_gerado.py::test_r1_string_entrada_retorna_caracteres_ordenados": "failed",
+  "test_gerado.py::test_r1_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_inteiro_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_lista_mista_tipos_levanta_type_error": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_tupla_entrada_retorna_lista_ordenada": "def test_r1_tupla_entrada_retorna_lista_ordenada():\n        # sorted() aceita tupla; soma 1+3=4 (par) -> decrescente\n>       assert sort_array((1, 3, 2)) == [3, 2, 1]\nE       assert [1, 2, 3] == [3, 2, 1]\nE         \nE         At index 0 diff: 1 != 3\nE         Use -v to get more diff\n\ntest_gerado.py:150: AssertionError",
+  "test_gerado.py::test_r1_string_entrada_retorna_caracteres_ordenados": "rray after sorting,\n        you will sort the given array in ascending order if the sum( first index value, last index value) is odd,\n        or sort it in descending order if the sum( first index value, last index value) is even.\n    \n        Note:\n        * don't change the given array.\n    \n        Examples:\n        * sort_array([]) => []\n        * sort_array([5]) => [5]\n        * sort_array([2, 4, 3, 0, 1, 5]) => [0, 1, 2, 3, 4, 5]\n        * sort_array([2, 4, 3, 0, 1, 5, 6]) => [6, 5, 4, 3, 2, 1, 0]\n        \"\"\"\n>       return [] if len(array) == 0 else sorted(array, reverse= (array[0]+array[-1]) % 2 == 0)\n                                                                ^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: not all arguments converted during string formatting\n\nalvo.py:18: TypeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_lista_vazia_retorna_lista_vazia": [
+   {
+    "array": []
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_elemento_unico_retorna_mesmo_elemento": [
+   {
+    "array": [
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_soma_impar_ordena_crescente": [
+   {
+    "array": [
+     2,
+     4,
+     3,
+     0,
+     1,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_soma_par_ordena_decrescente": [
+   {
+    "array": [
+     2,
+     4,
+     3,
+     0,
+     1,
+     5,
+     6
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ramo_vazio_retorna_lista_nova_vazia": [
+   {
+    "array": []
+   }
+  ],
+  "test_gerado.py::test_r1_soma_par_zero_zero_decrescente": [
+   {
+    "array": [
+     0,
+     3,
+     1,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_soma_impar_zero_um_crescente": [
+   {
+    "array": [
+     0,
+     3,
+     1,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_soma_par_dois_elementos_iguais_paridade_pares": [
+   {
+    "array": [
+     4,
+     1,
+     2,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_soma_impar_limite_inferior_um_zero": [
+   {
+    "array": [
+     1,
+     9,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_soma_par_limite_ultimo_elemento_zero": [
+   {
+    "array": [
+     2,
+     5,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_soma_impar_com_primeiro_maior_que_ultimo": [
+   {
+    "array": [
+     5,
+     9,
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_soma_par_com_primeiro_maior_que_ultimo": [
+   {
+    "array": [
+     6,
+     9,
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_um_elemento_par_soma_dobro_retorna_igual": [
+   {
+    "array": [
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_dois_elementos_soma_impar_crescente": [
+   {
+    "array": [
+     2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_dois_elementos_soma_par_decrescente": [
+   {
+    "array": [
+     1,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valores_grandes_soma_impar_crescente": [
+   {
+    "array": [
+     1000,
+     500,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valores_grandes_soma_par_decrescente": [
+   {
+    "array": [
+     1000,
+     500,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_elementos_repetidos_soma_par": [
+   {
+    "array": [
+     3,
+     1,
+     3,
+     2,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_elementos_repetidos_soma_impar": [
+   {
+    "array": [
+     3,
+     2,
+     1,
+     2,
+     3,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nao_altera_lista_original_soma_impar": [
+   {
+    "array": [
+     2,
+     4,
+     3,
+     0,
+     1,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nao_altera_lista_original_soma_par": [
+   {
+    "array": [
+     2,
+     4,
+     3,
+     0,
+     1,
+     5,
+     6
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_retorna_objeto_novo_nao_o_mesmo_da_entrada": [
+   {
+    "array": [
+     2,
+     4,
+     3,
+     0,
+     1,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_tupla_entrada_retorna_lista_ordenada": [
+   {
+    "array": [
+     1,
+     3,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_string_entrada_retorna_caracteres_ordenados": [
+   {
+    "array": "bac"
+   }
+  ],
+  "test_gerado.py::test_r1_none_levanta_type_error": [
+   {
+    "array": null
+   }
+  ],
+  "test_gerado.py::test_r1_inteiro_levanta_type_error": [
+   {
+    "array": 5
+   }
+  ],
+  "test_gerado.py::test_r1_lista_mista_tipos_levanta_type_error": [
+   {
+    "array": [
+     1,
+     "a",
+     2
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 1,
+  "mortos": 8,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

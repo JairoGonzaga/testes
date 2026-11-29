@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 15 em binário é 1111, com prefixo e sufixo 'db'",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1111db"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 32 em binário é 100000",
+   "entrada": {
+    "args": [
+     32
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db100000db"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero deve produzir o dígito '0' entre os marcadores",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db0db"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um: menor número positivo, representação '1'",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1db"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois: '10' em binário",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db10db"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três: '11' em binário",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db11db"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quatro: '100' em binário",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db100db"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sete: todos os bits 1 com três dígitos",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db111db"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Oito: potência de dois, '1000'",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1000db"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dez: '1010' em binário",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1010db"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vinte e um: '10101' em binário",
+   "entrada": {
+    "args": [
+     21
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db10101db"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cem: '1100100' em binário",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1100100db"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duzentos e cinquenta e cinco: oito bits todos 1",
+   "entrada": {
+    "args": [
+     255
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db11111111db"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duzentos e cinquenta e seis: primeiro valor com nove bits",
+   "entrada": {
+    "args": [
+     256
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db100000000db"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mil e vinte e quatro: 2^10 em binário",
+   "entrada": {
+    "args": [
+     1024
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db10000000000db"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grande inteiro: 10^9 em binário",
+   "entrada": {
+    "args": [
+     1000000000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db111011100110101100101000000000db"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior do intervalo de um dígito: 0 gera apenas '0'",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db0db"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior de três dígitos: 7 gera '111'",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db111db"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima do limite de três dígitos: 8 gera quatro dígitos",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1000db"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Abaixo da potência de dois: 127 gera sete bits todos 1",
+   "entrada": {
+    "args": [
+     127
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1111111db"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Potência de dois exata: 128 gera '10000000'",
+   "entrada": {
+    "args": [
+     128
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db10000000db"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor 1 com prefixo e sufixo sempre presentes",
+   "entrada": {
+    "args": [
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db101db"
+   }
+  }
+ ]
+}

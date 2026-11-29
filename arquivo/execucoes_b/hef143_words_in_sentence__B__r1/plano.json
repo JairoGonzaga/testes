@@ -1,0 +1,158 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da especificação: 'This is a test' -> apenas 'is' (comprimento 2, primo)",
+   "entrada": {
+    "args": [
+     "This is a test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "is"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da especificação: palavras de comprimento primo mantendo a ordem original",
+   "entrada": {
+    "args": [
+     "lets go for swimming"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "go for"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única palavra de comprimento 1 (não é primo) deve resultar em string vazia",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única palavra de comprimento 2 (menor primo) deve ser retornada inalterada",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de comprimento 4 (composto) é descartada; comprimento 3 (primo) é mantido",
+   "entrada": {
+    "args": [
+     "abcd efg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efg"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras com comprimento composto (1, 4, 6) resultam em string vazia",
+   "entrada": {
+    "args": [
+     "a abcd abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras com comprimento primo são mantidas na ordem original",
+   "entrada": {
+    "args": [
+     "ab abc abcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab abc abcde"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva a ordem original das palavras filtradas, mesmo que comprimentos não estejam em ordem crescente",
+   "entrada": {
+    "args": [
+     "abcde ab abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde ab abc"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sentença de comprimento máximo (100 caracteres) composta por palavra de 97 letras (primo) e palavra de 2 letras (primo) separadas por espaço: deve ser retornada inalterada",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "'a' * 97 + ' ' + 'b' * 2"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'a' * 97 + ' ' + 'b' * 2"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sentença com palavras de comprimento primo e composto intercaladas; apenas as primas permanecem na ordem original",
+   "entrada": {
+    "args": [
+     "hello world is a good day"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "is"
+   }
+  }
+ ]
+}

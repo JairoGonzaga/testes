@@ -1,0 +1,588 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 14,
+ "n_validos": 10,
+ "falsos_alarmes": 0.2857142857142857,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "failed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "failed",
+  "test_gerado.py::test_c14_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c11_r1": "[R1/normal] Grid com 100 linhas de 1 poço com 1 unidade cada, capacidade 1, deve exigir 100 descidas\n>       assert max_fill([[1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1], [1]], 1) == 100\nE       assert 106 == 100\nE        +  where 106 = max_fill([[1], [1], [1], [1], [1], [1], ...], 1)\n\ntest_gerado.py:62: AssertionError",
+  "test_gerado.py::test_c12_r1": ",1,1]]\n                bucket_capacity : 1\n            Output: 6\n    \n        Example 2:\n            Input:\n                grid : [[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]]\n                bucket_capacity : 2\n            Output: 5\n    \n        Example 3:\n            Input:\n                grid : [[0,0,0], [0,0,0]]\n                bucket_capacity : 5\n            Output: 0\n    \n        Constraints:\n            * all wells have the same length\n            * 1 <= grid.length <= 10^2\n            * 1 <= grid[:,1].length <= 10^2\n            * grid[i][j] -> 0 | 1\n            * 1 <= capacity <= 10\n        \"\"\"\n>       return sum([math.ceil(sum(arr)/capacity) for arr in grid])\n                              ^^^^^^^^^^^^^^^^^\nE       ZeroDivisionError: division by zero\n\nalvo.py:38: ZeroDivisionError",
+  "test_gerado.py::test_c13_r1": "def test_c13_r1():\n        # [R1/invalida] Capacidade acima do máximo permitido (11) viola a restrição 1 <= capacity <= 10\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:73: Failed",
+  "test_gerado.py::test_c14_r1": "def test_c14_r1():\n        # [R1/invalida] Valor de célula fora de {0,1} viola a restrição grid[i][j] -> 0 | 1\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:79: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "grid": [
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "capacity": 1
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "grid": [
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      1
+     ]
+    ],
+    "capacity": 2
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "capacity": 5
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "grid": [
+     [
+      1
+     ]
+    ],
+    "capacity": 1
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "grid": [
+     [
+      0
+     ]
+    ],
+    "capacity": 1
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "grid": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "capacity": 5
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "grid": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "capacity": 10
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "grid": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "capacity": 10
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "grid": [
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "capacity": 1
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "grid": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "capacity": 2
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "grid": [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    "capacity": 1
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "grid": [
+     [
+      1,
+      1
+     ]
+    ],
+    "capacity": 0
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "grid": [
+     [
+      1,
+      1
+     ]
+    ],
+    "capacity": 11
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "grid": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "capacity": 1
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 2,
+  "equivalentes": 1,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

@@ -1,0 +1,169 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 20,
+ "n_validos": 6,
+ "falsos_alarmes": 0.7,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "failed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "failed",
+  "test_gerado.py::test_c14_r1": "failed",
+  "test_gerado.py::test_c15_r1": "failed",
+  "test_gerado.py::test_c16_r1": "failed",
+  "test_gerado.py::test_c17_r1": "failed",
+  "test_gerado.py::test_c18_r1": "failed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] n=6: a=[1,3,7,13,21,31]; verificar contagem de triplas com soma múltipla de 3 (resíduos mod 3: 1,0,1,1,0,1)\n>       assert get_max_triples(6) == 8\nE       assert 4 == 8\nE        +  where 4 = get_max_triples(6)\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/normal] n=7: a=[1,3,7,13,21,31,43]; resíduos mod 3: 1,0,1,1,0,1,1; combinações com soma ≡0 mod 3\n>       assert get_max_triples(7) == 14\nE       assert 10 == 14\nE        +  where 10 = get_max_triples(7)\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/normal] n=10: entrada de tamanho moderado com resultado calculado pela regra\n>       assert get_max_triples(10) == 108\nE       assert 36 == 108\nE        +  where 36 = get_max_triples(10)\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/normal] n=20 com entrada maior para validar a contagem combinatória\n>       assert get_max_triples(20) == 1048\nE       assert 321 == 1048\nE        +  where 321 = get_max_triples(20)\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/normal] n=50 entrada grande para validar desempenho e contagem\n>       assert get_max_triples(50) == 19600\nE       assert 6136 == 19600\nE        +  where 6136 = get_max_triples(50)\n\ntest_gerado.py:62: AssertionError",
+  "test_gerado.py::test_c12_r1": "def test_c12_r1():\n        # [R1/normal] n=100 entrada grande, contagem de triplas válidas\n>       assert get_max_triples(100) == 161700\nE       assert 53361 == 161700\nE        +  where 53361 = get_max_triples(100)\n\ntest_gerado.py:67: AssertionError",
+  "test_gerado.py::test_c13_r1": "def test_c13_r1():\n        # [R1/normal] n=8 valor intermediário\n>       assert get_max_triples(8) == 26\nE       assert 11 == 26\nE        +  where 11 = get_max_triples(8)\n\ntest_gerado.py:72: AssertionError",
+  "test_gerado.py::test_c14_r1": "def test_c14_r1():\n        # [R1/normal] n=9 valor intermediário\n>       assert get_max_triples(9) == 48\nE       assert 21 == 48\nE        +  where 21 = get_max_triples(9)\n\ntest_gerado.py:77: AssertionError",
+  "test_gerado.py::test_c15_r1": "def test_c15_r1():\n        # [R1/normal] n=11 valor intermediário\n>       assert get_max_triples(11) == 136\nE       assert 39 == 136\nE        +  where 39 = get_max_triples(11)\n\ntest_gerado.py:82: AssertionError",
+  "test_gerado.py::test_c16_r1": "def test_c16_r1():\n        # [R1/normal] n=12 valor intermediário\n>       assert get_max_triples(12) == 178\nE       assert 60 == 178\nE        +  where 60 = get_max_triples(12)\n\ntest_gerado.py:87: AssertionError",
+  "test_gerado.py::test_c17_r1": "def test_c17_r1():\n        # [R1/normal] n=15 valor intermediário\n>       assert get_max_triples(15) == 425\nE       assert 130 == 425\nE        +  where 130 = get_max_triples(15)\n\ntest_gerado.py:92: AssertionError",
+  "test_gerado.py::test_c18_r1": "def test_c18_r1():\n        # [R1/normal] n=30 valor intermediário\n>       assert get_max_triples(30) == 4495\nE       assert 1260 == 4495\nE        +  where 1260 = get_max_triples(30)\n\ntest_gerado.py:97: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/invalida] n=0 fora do domínio (inteiro positivo exigido)\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:102: Failed",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/invalida] n negativo fora do domínio\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:108: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "n": 7
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "n": 10
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "n": 20
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "n": 50
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "n": 100
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "n": 8
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "n": 9
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "n": 11
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "n": 12
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "n": 15
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "n": 30
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "n": 0
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "n": -5
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 18,
+  "equivalentes": 3,
+  "mortos": 14,
+  "sobreviventes": [
+   "m008"
+  ]
+ },
+ "mutation_score": 0.9333333333333333
+}

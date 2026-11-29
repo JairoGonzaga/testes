@@ -1,0 +1,334 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 33,
+ "n_validos": 32,
+ "falsos_alarmes": 0.030303030303030304,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_um_item_par": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_dois_itens_pares": "passed",
+  "test_gerado.py::test_r1_lista_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_todos_impares_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_todos_pares_sao_mantidos": "passed",
+  "test_gerado.py::test_r1_um_unico_item_par": "passed",
+  "test_gerado.py::test_r1_um_unico_item_impar_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_string_vazia_e_par_e_e_mantida": "passed",
+  "test_gerado.py::test_r1_string_vazia_com_outros_pares": "passed",
+  "test_gerado.py::test_r1_string_vazia_com_impares_retorna_so_vazia": "passed",
+  "test_gerado.py::test_r1_limite_comprimento_um_e_impar_removido": "passed",
+  "test_gerado.py::test_r1_limite_comprimento_dois_e_par_mantido": "passed",
+  "test_gerado.py::test_r1_limite_comprimento_tres_e_impar_removido": "passed",
+  "test_gerado.py::test_r1_limite_comprimento_quatro_e_par_mantido": "passed",
+  "test_gerado.py::test_r1_ordenacao_por_comprimento_crescente": "passed",
+  "test_gerado.py::test_r1_ordenacao_por_comprimento_entrada_invertida": "passed",
+  "test_gerado.py::test_r1_desempate_alfabetico_mesmo_comprimento": "passed",
+  "test_gerado.py::test_r1_desempate_alfabetico_com_comprimentos_diferentes": "passed",
+  "test_gerado.py::test_r1_duplicatas_sao_mantidas": "passed",
+  "test_gerado.py::test_r1_duplicatas_impares_sao_removidas_todas": "passed",
+  "test_gerado.py::test_r1_ordem_alfabetica_sensivel_a_maiusculas": "passed",
+  "test_gerado.py::test_r1_ordem_com_caracteres_nao_alfabeticos": "passed",
+  "test_gerado.py::test_r1_lista_de_entrada_e_mutada_in_place": "passed",
+  "test_gerado.py::test_r1_lista_de_entrada_mutada_mantem_impares_na_original": "passed",
+  "test_gerado.py::test_r1_retorno_e_uma_nova_lista": "passed",
+  "test_gerado.py::test_r1_retorno_e_do_tipo_list": "passed",
+  "test_gerado.py::test_r1_elementos_retornados_sao_strings": "passed",
+  "test_gerado.py::test_r1_lista_grande_mista": "passed",
+  "test_gerado.py::test_r1_entrada_none_levanta_attribute_error": "passed",
+  "test_gerado.py::test_r1_lista_com_inteiro_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_lista_com_mistura_str_e_int_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_string_como_entrada_iteraveis_de_caracteres": "failed",
+  "test_gerado.py::test_r1_tupla_como_entrada_levanta_attribute_error": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_string_como_entrada_iteraveis_de_caracteres": " it,\n        and returns the resulted list with a sorted order,\n        The list is always a list of strings and never an array of numbers,\n        and it may contain duplicates.\n        The order of the list should be ascending by length of each word, and you\n        should return the list sorted by that rule.\n        If two words have the same length, sort the list alphabetically.\n        The function should return a list of strings in sorted order.\n        You may assume that all words will have the same length.\n        For example:\n        assert list_sort([\"aa\", \"a\", \"aaa\"]) => [\"aa\"]\n        assert list_sort([\"ab\", \"a\", \"aaa\", \"cd\"]) => [\"ab\", \"cd\"]\n        \"\"\"\n>       lst.sort()\n        ^^^^^^^^\nE       AttributeError: 'str' object has no attribute 'sort'\n\nalvo.py:18: AttributeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_um_item_par": [
+   {
+    "lst": [
+     "aa",
+     "a",
+     "aaa"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_dois_itens_pares": [
+   {
+    "lst": [
+     "ab",
+     "a",
+     "aaa",
+     "cd"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_vazia_retorna_lista_vazia": [
+   {
+    "lst": []
+   }
+  ],
+  "test_gerado.py::test_r1_todos_impares_retorna_lista_vazia": [
+   {
+    "lst": [
+     "a",
+     "aaa",
+     "ccccc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_todos_pares_sao_mantidos": [
+   {
+    "lst": [
+     "aa",
+     "bb",
+     "cccc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_um_unico_item_par": [
+   {
+    "lst": [
+     "ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_um_unico_item_impar_retorna_vazio": [
+   {
+    "lst": [
+     "abc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_e_par_e_e_mantida": [
+   {
+    "lst": [
+     ""
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_com_outros_pares": [
+   {
+    "lst": [
+     "",
+     "ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_com_impares_retorna_so_vazia": [
+   {
+    "lst": [
+     "",
+     "a",
+     "abc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_comprimento_um_e_impar_removido": [
+   {
+    "lst": [
+     "a"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_comprimento_dois_e_par_mantido": [
+   {
+    "lst": [
+     "ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_comprimento_tres_e_impar_removido": [
+   {
+    "lst": [
+     "abc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_comprimento_quatro_e_par_mantido": [
+   {
+    "lst": [
+     "abcd"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordenacao_por_comprimento_crescente": [
+   {
+    "lst": [
+     "abcdef",
+     "ab",
+     "abcd"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordenacao_por_comprimento_entrada_invertida": [
+   {
+    "lst": [
+     "abcdef",
+     "abcd",
+     "ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_desempate_alfabetico_mesmo_comprimento": [
+   {
+    "lst": [
+     "dd",
+     "bb",
+     "aa",
+     "cc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_desempate_alfabetico_com_comprimentos_diferentes": [
+   {
+    "lst": [
+     "aaaa",
+     "zz"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_duplicatas_sao_mantidas": [
+   {
+    "lst": [
+     "aa",
+     "aa",
+     "bb"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_duplicatas_impares_sao_removidas_todas": [
+   {
+    "lst": [
+     "a",
+     "a",
+     "ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_alfabetica_sensivel_a_maiusculas": [
+   {
+    "lst": [
+     "bb",
+     "Aa"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_com_caracteres_nao_alfabeticos": [
+   {
+    "lst": [
+     "b!",
+     "a1"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_de_entrada_e_mutada_in_place": [
+   {
+    "lst": [
+     "bb",
+     "aa",
+     "a"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_de_entrada_mutada_mantem_impares_na_original": [
+   {
+    "lst": [
+     "cc",
+     "a",
+     "aa"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_retorno_e_uma_nova_lista": [
+   {
+    "lst": [
+     "aa",
+     "bb"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_retorno_e_do_tipo_list": [
+   {
+    "lst": [
+     "aa"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_elementos_retornados_sao_strings": [
+   {
+    "lst": [
+     "aa",
+     "bbbb"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_grande_mista": [
+   {
+    "lst": [
+     "abcde",
+     "ab",
+     "xyz",
+     "abcd",
+     "qq",
+     "m",
+     "zzzz",
+     "aa"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_none_levanta_attribute_error": [
+   {
+    "lst": null
+   }
+  ],
+  "test_gerado.py::test_r1_lista_com_inteiro_levanta_type_error": [
+   {
+    "lst": [
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_com_mistura_str_e_int_levanta_type_error": [
+   {
+    "lst": [
+     "aa",
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_string_como_entrada_iteraveis_de_caracteres": [
+   {
+    "lst": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_tupla_como_entrada_levanta_attribute_error": [
+   {
+    "lst": [
+     "aa",
+     "bb"
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 4,
+  "equivalentes": 0,
+  "mortos": 4,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

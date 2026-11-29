@@ -1,0 +1,122 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da especificação: tri(3) deve retornar [1, 3, 2, 8]",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caso mínimo n=0: a lista deve conter apenas o primeiro termo tri(0)=1",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=1: a lista deve conter os dois primeiros termos [1, 3], onde tri(1)=3 e tri(0)=1",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=2: termo par tri(2)=1+2/2=2 deve aparecer na lista como terceiro elemento",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=4: a lista deve conter os primeiros n+1=5 termos, incluindo tri(4)=3 (termo par)",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor de n par com tri(n)=1+n/2: para n=6, o termo tri(6)=1+3=4 deve estar na posição 6 da lista",
+   "entrada": {
+    "args": [
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4
+    ]
+   }
+  }
+ ]
+}

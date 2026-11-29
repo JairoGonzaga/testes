@@ -1,0 +1,396 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'a' e 'e' de 'abcde' resultando em 'bcd', que não é palíndromo",
+   "entrada": {
+    "args": [
+     "abcde",
+     "ae"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('bcd', False)"
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'b' de 'abcdef' resultando em 'acdef', que não é palíndromo",
+   "entrada": {
+    "args": [
+     "abcdef",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('acdef', False)"
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'a' e 'b' de 'abcdedcba' resultando em 'cdedc', que é palíndromo",
+   "entrada": {
+    "args": [
+     "abcdedcba",
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('cdedc', True)"
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remover todos os caracteres de s resulta em string vazia, que é palíndromo",
+   "entrada": {
+    "args": [
+     "abc",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('', True)"
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum caractere de s está em c: string resultante é igual a s e é palíndromo",
+   "entrada": {
+    "args": [
+     "abba",
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('abba', True)"
+    }
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum caractere de s está em c e s não é palíndromo",
+   "entrada": {
+    "args": [
+     "abc",
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('abc', False)"
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "c vazio: nenhum caractere é removido, resultado igual a s",
+   "entrada": {
+    "args": [
+     "racecar",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('racecar', True)"
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s vazio: resultado é string vazia, que é palíndromo",
+   "entrada": {
+    "args": [
+     "",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('', True)"
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s e c vazios: resultado vazio e palíndromo",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('', True)"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s com um único caractere que não está em c: resultado é o próprio caractere, palíndromo",
+   "entrada": {
+    "args": [
+     "a",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('a', True)"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s com um único caractere que está em c: resultado vazio, palíndromo",
+   "entrada": {
+    "args": [
+     "a",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('', True)"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção de todas as ocorrências de um caractere repetido",
+   "entrada": {
+    "args": [
+     "aaaa",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('', True)"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção de caractere central preservando palíndromo restante",
+   "entrada": {
+    "args": [
+     "abcba",
+     "c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('abba', True)"
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção de caractere que deixa palíndromo ímpar",
+   "entrada": {
+    "args": [
+     "abxcba",
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('abcba', True)"
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção resulta em string não palíndroma de dois caracteres",
+   "entrada": {
+    "args": [
+     "ab",
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('ab', False)"
+    }
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção resulta em dois caracteres iguais: palíndromo",
+   "entrada": {
+    "args": [
+     "aab",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('aa', True)"
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comparação sensível a maiúsculas: 'A' não é removido por 'a'",
+   "entrada": {
+    "args": [
+     "Aa",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('A', True)"
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres de c que não aparecem em s não alteram o resultado",
+   "entrada": {
+    "args": [
+     "hello",
+     "xyzq"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('hello', False)"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção de caracteres numéricos resulta em palíndromo",
+   "entrada": {
+    "args": [
+     "1221x",
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('1221', True)"
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção de espaço em string com espaços",
+   "entrada": {
+    "args": [
+     "a b a",
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "('aba', True)"
+    }
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada s não é string (inteiro): comportamento de erro esperado",
+   "entrada": {
+    "args": [
+     123,
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada c não é string (None): comportamento de erro esperado",
+   "entrada": {
+    "args": [
+     "abc",
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

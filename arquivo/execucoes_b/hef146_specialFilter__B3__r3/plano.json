@@ -1,0 +1,588 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: 15 (>10, primeiro 1 e último 5 ímpares), -73 (>10 em módulo, 7 e 3 ímpares), 14 (último dígito par), -15 (negativo, não >10)",
+   "entrada": {
+    "args": [
+     [
+      15,
+      -73,
+      14,
+      -15
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: 33 e 45 e 21 e 109 qualificam conforme regras; -2 e -3 não",
+   "entrada": {
+    "args": [
+     [
+      33,
+      -2,
+      -3,
+      45,
+      21,
+      109
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia deve retornar 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum elemento maior que 10",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Único elemento válido: 11 (>10, primeiro e último dígito 1)",
+   "entrada": {
+    "args": [
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 10 não é maior que 10, mesmo com dígitos ímpares ausentes; deve ser excluído",
+   "entrada": {
+    "args": [
+     [
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 9 (ímpar, único dígito) não é >10 e deve ser excluído",
+   "entrada": {
+    "args": [
+     [
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com primeiro dígito par (2) e último ímpar (5): não qualifica",
+   "entrada": {
+    "args": [
+     [
+      25
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com primeiro dígito ímpar (3) e último par (4): não qualifica",
+   "entrada": {
+    "args": [
+     [
+      34
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com primeiro e último dígitos ímpares (3 e 9): qualifica",
+   "entrada": {
+    "args": [
+     [
+      39
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito ímpar 1 como primeiro e último (101): qualifica por ser >10",
+   "entrada": {
+    "args": [
+     [
+      101
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito 0 (par) como último dígito de 110: não qualifica",
+   "entrada": {
+    "args": [
+     [
+      110
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo com dígitos ímpares: -13 é avaliado pelo módulo 13 (>10, 1 e 3 ímpares) e qualifica",
+   "entrada": {
+    "args": [
+     [
+      -13
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo com último dígito par: -12 não qualifica",
+   "entrada": {
+    "args": [
+     [
+      -12
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Negativo de valor igual a 10 (-10): não é maior que 10 em módulo, deve ser excluído",
+   "entrada": {
+    "args": [
+     [
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um único dígito >10 não existe; lista só com 0 deve retornar 0",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com repetições: 11 e 11 contam separadamente",
+   "entrada": {
+    "args": [
+     [
+      11,
+      11,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de positivos e negativos qualificando e não qualificando",
+   "entrada": {
+    "args": [
+     [
+      11,
+      -11,
+      12,
+      -12,
+      19,
+      -19
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes com primeiro e último dígitos ímpares (1357, 9999)",
+   "entrada": {
+    "args": [
+     [
+      1357,
+      9999,
+      2468
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com elementos não numéricos fora do domínio: a regra não define o comportamento, portanto o caso é apenas de tipo; usar lista de float válido em vez disso",
+   "entrada": {
+    "args": [
+     [
+      11.0,
+      13.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 1 (ímpar, dígito único, não >10) deve ser excluído",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de dois dígitos com ambos ímpares: 13, 15, 17, 19 todos qualificam",
+   "entrada": {
+    "args": [
+     [
+      13,
+      15,
+      17,
+      19
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de dois dígitos com primeiro dígito ímpar e último par: 12, 14, 16, 18 não qualificam",
+   "entrada": {
+    "args": [
+     [
+      12,
+      14,
+      16,
+      18
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 99 (limite superior de dois dígitos, ambos ímpares) qualifica",
+   "entrada": {
+    "args": [
+     [
+      99
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C26",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígitos intermediários pares mas extremos ímpares (1 0 3 é 103): qualifica",
+   "entrada": {
+    "args": [
+     [
+      103
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C27",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com extremo ímpar e intermediários ímpares (1 3 5 = 135) qualifica",
+   "entrada": {
+    "args": [
+     [
+      135
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C28",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo grande -1001 (módulo 1001, 1 e 1 ímpares, >10) qualifica",
+   "entrada": {
+    "args": [
+     [
+      -1001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C29",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista combinando casos qualificados, excluídos e negativos",
+   "entrada": {
+    "args": [
+     [
+      15,
+      22,
+      -33,
+      40,
+      7,
+      -9,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C30",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 10 com dígito 0 em ambos extremos (100 não tem extremos ímpares) e 19 qualificando na mesma lista",
+   "entrada": {
+    "args": [
+     [
+      100,
+      19
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

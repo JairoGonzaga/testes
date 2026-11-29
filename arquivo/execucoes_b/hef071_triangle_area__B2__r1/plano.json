@@ -1,0 +1,395 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo 3-4-5 é válido e a área é 6.00",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6.0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo equilátero de lado 2 é válido; área = sqrt(3) ≈ 1.73 arredondada para 2 casas",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.73
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo equilátero de lado 10; área = 25*sqrt(3) ≈ 43.30",
+   "entrada": {
+    "args": [
+     10,
+     10,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 43.3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo isósceles 5-5-6 válido; área = 12.00 (base 6, altura 4)",
+   "entrada": {
+    "args": [
+     5,
+     5,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos lados não altera a área (permutação 5-4-3)",
+   "entrada": {
+    "args": [
+     5,
+     4,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos lados não altera a área (permutação 4-5-3)",
+   "entrada": {
+    "args": [
+     4,
+     5,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6.0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo escaleno 7-8-9 válido; área = 26.83 (Heron: s=12, sqrt(12*5*4*3)=sqrt(720)≈26.83)",
+   "entrada": {
+    "args": [
+     7,
+     8,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 26.83
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lados decimais válidos 0.5, 0.5, 0.5; área = sqrt(3)/16 ≈ 0.11",
+   "entrada": {
+    "args": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.11
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo 6-8-10 (múltiplo de 3-4-5) válido; área = 24.00",
+   "entrada": {
+    "args": [
+     6,
+     8,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24.0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo 13-14-15 válido; área = 84.00 (Heron)",
+   "entrada": {
+    "args": [
+     13,
+     14,
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 84.0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo 2-3-4 válido; área = 2.90 (Heron: s=4.5, sqrt(4.5*2.5*1.5*0.5)≈2.90)",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.9
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de dois lados igual ao terceiro (1+2=3) não forma triângulo válido: retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima do limite: 1+2 > 2.999 forma triângulo válido? Caso 2.5, 2.5, 5 (soma = 5, limite) retorna -1",
+   "entrada": {
+    "args": [
+     2.5,
+     2.5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima do limite de degeneração: 2.5+2.5 > 4.99 com lado 4.99 é válido; área ≈ 1.25",
+   "entrada": {
+    "args": [
+     2.5,
+     2.5,
+     4.99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.25
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Triângulo inválido 1-2-10 do exemplo da especificação retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado muito maior que a soma dos outros dois retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Um dos lados maior que a soma dos outros (ordem diferente) retorna -1",
+   "entrada": {
+    "args": [
+     10,
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado 1 e lados 1, 1: 1+1=2 não é maior que... soma 1+1 = 2 > 2? Caso 1,1,2 (limite) retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lados 3, 3, 6 (degenerado: soma = terceiro lado) retorna -1",
+   "entrada": {
+    "args": [
+     3,
+     3,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lados 1, 5, 2 (lado 5 excede soma 1+2) retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     5,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado zero: 0+3 > 4? Caso 0,3,3 não satisfaz 0+3>3 (limite) retorna -1",
+   "entrada": {
+    "args": [
+     0,
+     3,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lados negativos não formam triângulo válido retorna -1",
+   "entrada": {
+    "args": [
+     -3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Todos os lados negativos retorna -1",
+   "entrada": {
+    "args": [
+     -1,
+     -1,
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  }
+ ]
+}

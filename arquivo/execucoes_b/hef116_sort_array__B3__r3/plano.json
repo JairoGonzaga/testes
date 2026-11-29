@@ -1,0 +1,466 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena por quantidade de bits 1 e depois pelo valor decimal",
+   "entrada": {
+    "args": [
+     [
+      1,
+      5,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 4, 3, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com zero incluído (0 tem zero bits 1, deve vir primeiro)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1, 2, 4, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada corretamente deve permanecer igual",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      2,
+      4,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1, 2, 4, 8]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente de valor com mesma contagem de bits, deve ordenar pelo valor decimal crescente",
+   "entrada": {
+    "args": [
+     [
+      7,
+      6,
+      5,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 5, 6, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Desempate por valor decimal entre números com dois bits 1 (3, 5, 6)",
+   "entrada": {
+    "args": [
+     [
+      6,
+      3,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 5, 6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com um único bit 1 (potências de 2) ordenados pelo valor",
+   "entrada": {
+    "args": [
+     [
+      16,
+      2,
+      8,
+      1,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 4, 8, 16]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de quantidades de bits 1 diferentes com valores repetidos de contagem",
+   "entrada": {
+    "args": [
+     [
+      15,
+      1,
+      3,
+      7,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3, 7, 15]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com contagens de bits 1 idênticas e valores muito próximos",
+   "entrada": {
+    "args": [
+     [
+      9,
+      10,
+      12,
+      17,
+      18
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9, 10, 12, 17, 18]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento deve retornar a mesma lista",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas zeros (todos com zero bits 1 e mesmo valor)",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 0, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com elementos duplicados com mesma contagem de bits",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 1, 3, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois elementos com mesma contagem de bits 1 em ordem inversa",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois elementos com contagens de bits 1 diferentes em ordem inversa",
+   "entrada": {
+    "args": [
+     [
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores grandes com mesma contagem de bits 1 (limite de desempate por valor)",
+   "entrada": {
+    "args": [
+     [
+      1024,
+      513,
+      260
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1024, 260, 513]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número 0 e número 1 (menor fronteira de bits 1: 0 versus 1)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com sequência de 0 a 7 embaralhada",
+   "entrada": {
+    "args": [
+     [
+      7,
+      3,
+      0,
+      5,
+      1,
+      6,
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1, 2, 4, 3, 5, 6, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números que compartilham muitos bits 1 com valores variados",
+   "entrada": {
+    "args": [
+     [
+      31,
+      14,
+      21,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[11, 14, 21, 31]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com números negativos: regra define apenas inteiros não negativos, não deve ser testada além do exemplo da docstring",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      -3,
+      -4,
+      -5,
+      -6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-4, -2, -6, -5, -3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores maiores com contagens de bits 1 distintas para verificar ordenação primária pela contagem",
+   "entrada": {
+    "args": [
+     [
+      100,
+      7,
+      64,
+      255
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[64, 7, 100, 255]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa de números pequenos com muitas contagens repetidas",
+   "entrada": {
+    "args": [
+     [
+      12,
+      10,
+      9,
+      5,
+      3,
+      6,
+      17,
+      20,
+      24,
+      33
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 5, 6, 9, 10, 12, 17, 20, 24, 33]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

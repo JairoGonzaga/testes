@@ -1,0 +1,465 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista: sem negativos, menor positivo é 1",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      1,
+      3,
+      5,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(None, 1)"
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia: não há negativos nem positivos",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(None, None)"
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista somente com zero: zero não é positivo nem negativo",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(None, None)"
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente negativos: a é o maior dos negativos (o mais próximo de zero)",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -2,
+      -9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-2, None)"
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente positivos: b é o menor dos positivos",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(None, 3)"
+    }
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de negativos e positivos: a e b corretos",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      4,
+      -1,
+      7,
+      -8,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-1, 2)"
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero ao lado de negativos e positivos: zero é ignorado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -4,
+      0,
+      6,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-4, 6)"
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero com somente negativos: b deve ser None",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-1, None)"
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero com somente positivos: a deve ser None",
+   "entrada": {
+    "args": [
+     [
+      0,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(None, 2)"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Único negativo -1 (menor magnitude negativa possível inteira)",
+   "entrada": {
+    "args": [
+     [
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-1, None)"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Único positivo 1 (menor inteiro positivo)",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(None, 1)"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Negativo de maior magnitude não deve ser escolhido como a; a é o mais próximo de zero",
+   "entrada": {
+    "args": [
+     [
+      -100,
+      -1,
+      -50
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-1, None)"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Positivo de maior valor não deve ser escolhido como b; b é o menor positivo",
+   "entrada": {
+    "args": [
+     [
+      100,
+      50,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(None, 7)"
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos: a e b continuam corretos",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      -2,
+      3,
+      3,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-2, 1)"
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem da lista não altera o resultado (negativo maior aparece por último)",
+   "entrada": {
+    "args": [
+     [
+      -7,
+      9,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-1, 9)"
+    }
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento negativo grande",
+   "entrada": {
+    "args": [
+     [
+      -1000000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-1000000, None)"
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento positivo grande",
+   "entrada": {
+    "args": [
+     [
+      1000000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(None, 1000000)"
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros muito grandes em módulo: a e b corretos",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "-10**30"
+      },
+      {
+       "$expr": "10**30"
+      },
+      {
+       "$expr": "-10**29"
+      },
+      {
+       "$expr": "10**29"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-10**29, 10**29)"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com zeros e negativo único: b None",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-2, None)"
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos valores mistos e ordem arbitrária",
+   "entrada": {
+    "args": [
+     [
+      12,
+      -15,
+      0,
+      3,
+      -2,
+      8,
+      -9,
+      1,
+      0,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-1, 1)"
+    }
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativos e positivos alternados em ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      9,
+      -8,
+      7,
+      -6,
+      5,
+      -4,
+      3,
+      -2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "(-2, 1)"
+    }
+   }
+  }
+ ]
+}

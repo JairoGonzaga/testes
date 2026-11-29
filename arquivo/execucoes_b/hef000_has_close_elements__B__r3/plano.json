@@ -1,0 +1,219 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: nenhum par de números está mais próximo que o limiar, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: existe um par (2.8 e 3.0) mais próximo que o limiar, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.8,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ],
+     0.3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par de elementos com diferença menor que o limiar em posições não adjacentes, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      5.0,
+      10.0,
+      1.05
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os pares distam mais que o limiar, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      10.0,
+      20.0,
+      30.0
+     ],
+     5.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença exatamente igual ao limiar: a especificação pede distância 'menor que' o limiar, logo não deve ser considerada próxima; retorna False",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0
+     ],
+     1.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença ligeiramente menor que o limiar, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0
+     ],
+     1.0001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento não possui par de números, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1.0
+     ],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia não possui par de números, deve retornar False",
+   "entrada": {
+    "args": [
+     [],
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números duplicados têm distância zero, que é menor que qualquer limiar positivo; deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      3.0
+     ],
+     0.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números negativos próximos entre si; deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -5.0,
+      -4.9,
+      2.0
+     ],
+     0.2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limiar zero: nenhuma diferença é estritamente menor que zero, deve retornar False mesmo com números repetidos? Distância 0 não é menor que 0, portanto False",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0
+     ],
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

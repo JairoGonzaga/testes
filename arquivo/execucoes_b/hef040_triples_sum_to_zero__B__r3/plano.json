@@ -1,0 +1,234 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem nenhum trio distinto somando zero deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Existe trio distinto somando zero (1 + 1 + (-2) não conta por repetição; 1 + 3 + (-2) = 2 não; trio válido com elementos distintos de índice: -2 + 1 + 1 usa índices distintos, mas a docstring retorna True) deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      -2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de inteiros positivos sem zero possível como soma de trio deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com trio distinto (2, 3, -5) somando zero deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      -5,
+      3,
+      9,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas um elemento não possui três elementos distintos e deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia não possui três elementos distintos e deve retornar False",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos não possui três elementos distintos e deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente três elementos distintos somando zero (1, 2, -3) deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente três elementos distintos somando diferente de zero (1, 2, 3) deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Três zeros distintos (posições diferentes) somando zero deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista contendo apenas números negativos sem trio somando zero deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Trio de elementos distintos somando zero situado no final da lista deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      5,
+      7,
+      9,
+      -4,
+      -5,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista [1,2,3,4] tem média 2.5 e desvios absolutos médios 1.5,0.5,0.5,1.5, cuja média é 1.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento: a média é o próprio elemento, logo o desvio é zero",
+   "entrada": {
+    "args": [
+     [
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todos os elementos iguais: nenhum desvio em relação à média, resultado zero",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      2.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com dois elementos [1,3]: média 2, desvios 1 e 1, resultado 1.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos: [-1,-2,-3,-4] tem média -2.5 e MAD 1.0, pois o cálculo usa valor absoluto da diferença",
+   "entrada": {
+    "args": [
+     [
+      -1.0,
+      -2.0,
+      -3.0,
+      -4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de valores positivos e negativos: [-1,1] tem média 0 e desvios 1 e 1, resultado 1.0",
+   "entrada": {
+    "args": [
+     [
+      -1.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores não inteiros: [0.5,1.5] tem média 1.0 e desvios 0.5 e 0.5, resultado 0.5",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      1.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ordem dos elementos não altera o resultado: a mesma lista em ordem invertida produz o mesmo MAD",
+   "entrada": {
+    "args": [
+     [
+      4.0,
+      3.0,
+      2.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia: a média e o MAD não são definidos pela regra; a função deve sinalizar erro (ZeroDivisionError ao dividir pela quantidade de elementos)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ZeroDivisionError"
+   }
+  }
+ ]
+}

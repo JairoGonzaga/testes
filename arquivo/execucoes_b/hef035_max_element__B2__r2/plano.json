@@ -1,0 +1,406 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de inteiros positivos crescente: retorna o último (maior) elemento",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com negativos, repetidos e máximo no meio da lista",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      -5,
+      2,
+      -3,
+      3,
+      9,
+      0,
+      123,
+      1,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 123
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista decrescente: o maior elemento está na primeira posição",
+   "entrada": {
+    "args": [
+     [
+      9,
+      7,
+      4,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior elemento no meio da lista",
+   "entrada": {
+    "args": [
+     [
+      1,
+      50,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 50
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com apenas números negativos: retorna o de maior valor (menos negativo)",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -3,
+      -7,
+      -1,
+      -20
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com números negativos e positivos misturados",
+   "entrada": {
+    "args": [
+     [
+      -4,
+      0,
+      6,
+      -2,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com zeros e negativos: maior é zero",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -1,
+      -5,
+      0,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores de ponto flutuante",
+   "entrada": {
+    "args": [
+     [
+      1.5,
+      2.25,
+      0.75,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.25
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com ponto flutuante negativo e positivo",
+   "entrada": {
+    "args": [
+     [
+      -0.5,
+      -1.25,
+      0.1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores repetidos do máximo: retorna o valor máximo",
+   "entrada": {
+    "args": [
+     [
+      4,
+      8,
+      8,
+      2,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de strings: o máximo lexicográfico",
+   "entrada": {
+    "args": [
+     [
+      "apple",
+      "pear",
+      "banana"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "pear"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de inteiros muito grandes",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      {
+       "$expr": "10**20"
+      },
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**30"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento: retorna esse próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 42
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento negativo",
+   "entrada": {
+    "args": [
+     [
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -7
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos, o maior no segundo índice",
+   "entrada": {
+    "args": [
+     [
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos iguais",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com todos os elementos iguais",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com infinito positivo como maior valor",
+   "entrada": {
+    "args": [
+     [
+      1,
+      {
+       "$expr": "float('inf')"
+      },
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "float('inf')"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com infinito negativo: não é o máximo quando há outros valores",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "float('-inf')"
+      },
+      -3,
+      -8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -3
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia não possui elemento máximo: a função deve sinalizar erro",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

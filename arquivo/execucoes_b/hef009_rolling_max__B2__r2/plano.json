@@ -1,0 +1,527 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: máximo acumulado com valores que sobem e descem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      3,
+      4,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento devolve esse próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência estritamente crescente: o máximo acumulado é o próprio elemento em cada posição",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência estritamente decrescente: o máximo acumulado permanece no primeiro elemento",
+   "entrada": {
+    "args": [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais: o máximo acumulado é constante",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     7,
+     7,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Máximo no início seguido de valores menores: o máximo se mantém",
+   "entrada": {
+    "args": [
+     [
+      10,
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10,
+     10,
+     10,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Máximo no fim: a saída só muda na última posição",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     1,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos: o máximo acumulado respeita a ordem numérica",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -1,
+      -2,
+      -5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -3,
+     -1,
+     -1,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de negativos e positivos com zero",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      -2,
+      3,
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1,
+     0,
+     0,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas posições, segundo maior: a saída acompanha o maior até o momento",
+   "entrada": {
+    "args": [
+     [
+      2,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas posições, segundo menor: o máximo permanece no primeiro",
+   "entrada": {
+    "args": [
+     [
+      8,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pico intermediário seguido de queda e nova subida acima do pico",
+   "entrada": {
+    "args": [
+     [
+      3,
+      9,
+      4,
+      6,
+      12,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     9,
+     9,
+     9,
+     12,
+     12
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zeros repetidos: o máximo acumulado é zero em todas as posições",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes: o máximo acumulado funciona com inteiros grandes",
+   "entrada": {
+    "args": [
+     [
+      1000000,
+      999999,
+      1000001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1000000,
+     1000000,
+     1000001
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores muito grandes (além de 64 bits) em Python",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      5,
+      {
+       "$expr": "10**31"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "10**30"
+     },
+     {
+      "$expr": "10**30"
+     },
+     {
+      "$expr": "10**31"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Padrão alternado de altos e baixos com novos máximos sucessivos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      10,
+      2,
+      20,
+      3,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     10,
+     10,
+     20,
+     20,
+     30
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Máximo repetido no meio não altera o resultado acumulado",
+   "entrada": {
+    "args": [
+     [
+      4,
+      6,
+      6,
+      2,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: sem elementos, resultado vazio",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas posições com valores iguais",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento da saída é igual ao da entrada",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      4,
+      1,
+      5,
+      9,
+      2,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     3,
+     4,
+     4,
+     5,
+     9,
+     9,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma lista de inteiros",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

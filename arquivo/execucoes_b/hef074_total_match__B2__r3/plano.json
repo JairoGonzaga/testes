@@ -1,0 +1,537 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambas as listas vazias: total de caracteres iguais (0), retorna a primeira lista",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 6 caracteres e lst2 tem 4, lst2 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "Hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hI",
+     "Hi"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 7 caracteres e lst2 tem 16, lst1 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hi",
+      "hi",
+      "admin",
+      "project"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hi",
+     "admin"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 7 caracteres e lst2 tem 6, lst2 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "hi",
+      "hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hI",
+     "hi",
+     "hi"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 1 caractere e lst2 tem 5, lst1 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "4"
+     ],
+     [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "4"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 vazia (0 caracteres) e lst2 não vazia: lst1 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [],
+     [
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst2 vazia (0 caracteres) e lst1 não vazia: lst2 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "a"
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 com mais caracteres que lst2 (lst2 com string única menor): retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "abcd"
+     ],
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 com menos caracteres que lst2 (lst1 com string única menor): retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     [
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Total de caracteres é a soma de todas as strings, não o número de strings: lst1 com 2 strings de 1 caractere (total 2) e lst2 com 1 string de 3 caracteres (total 3), lst1 é menor",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas com mesmo número de strings mas tamanhos totais diferentes: lst2 tem total menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "aaa",
+      "bb"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com strings de comprimento zero: lst1 com total 0 e lst2 com total 2, lst1 é retornada",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ],
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com espaços e caracteres especiais são contados como caracteres: lst1 com total 4 e lst2 com total 3, lst2 é retornada",
+   "entrada": {
+    "args": [
+     [
+      "a b",
+      "c"
+     ],
+     [
+      "x-y"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x-y"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferença de caracteres em uma única unidade: lst1 total 3 e lst2 total 4, lst1 é retornada",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     [
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate no total de caracteres com listas de tamanhos diferentes (lst1 com 2 strings, lst2 com 1 string, ambas com total 4): retorna a primeira lista",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "cd"
+     ],
+     [
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "cd"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate com lst1 vazia e lst2 com total zero de caracteres (lista com string vazia): retorna a primeira lista",
+   "entrada": {
+    "args": [
+     [],
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate com listas idênticas: retorna a primeira lista",
+   "entrada": {
+    "args": [
+     [
+      "xy"
+     ],
+     [
+      "xy"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xy"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate com conteúdos diferentes e mesmo total de caracteres: retorna a primeira lista (e não a segunda)",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     [
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate com caso de maior similaridade e mesmo número de strings: retorna a primeira lista",
+   "entrada": {
+    "args": [
+     [
+      "hello",
+      "w"
+     ],
+     [
+      "hi",
+      "there"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hello",
+     "w"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença mínima: lst2 com um caractere a menos que lst1 (total 5 vs 4), lst2 é retornada",
+   "entrada": {
+    "args": [
+     [
+      "abcde"
+     ],
+     [
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abcd"
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas maiores com total de caracteres em favor de lst2: retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "aaaa",
+      "bbbb"
+     ],
+     [
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "c",
+     "d",
+     "e",
+     "f",
+     "g"
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com strings de caracteres unicode: lst1 total 2 e lst2 total 3, lst1 é retornada",
+   "entrada": {
+    "args": [
+     [
+      "é",
+      "ü"
+     ],
+     [
+      "ção"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "é",
+     "ü"
+    ]
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma lista com muitas strings curtas contra uma com poucas strings longas: total menor em lst2, retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ],
+     [
+      "xxxxxx"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xxxxxx"
+    ]
+   }
+  }
+ ]
+}

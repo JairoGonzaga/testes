@@ -1,0 +1,522 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista de tamanho 3, nenhuma posição fora do padrão a reordenar",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista de tamanho 7 com reordenamento dos índices 0, 3 e 6",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      3,
+      4,
+      8,
+      9,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 6, 3, 4, 8, 9, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente: índices múltiplos de 3 devem ficar em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 8, 7, 6, 5, 4, 9, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada: resultado deve ser idêntico à entrada",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3, 4, 5, 6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos nas posições múltiplas de 3",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      3,
+      2,
+      3,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1, 3, 3, 3, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos misturados nas posições múltiplas de 3",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      4,
+      -5,
+      2,
+      0,
+      7,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-3, 4, -5, -1, 0, 7, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho 4: posições 0 e 3 devem ser ordenadas entre si",
+   "entrada": {
+    "args": [
+     [
+      8,
+      1,
+      2,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 1, 2, 8]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com apenas dois elementos: nenhuma posição múltipla de 3 além do índice 0",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings nas posições múltiplas de 3 para verificar ordenação lexicográfica",
+   "entrada": {
+    "args": [
+     [
+      "c",
+      "x",
+      "a",
+      "y",
+      "b",
+      "z"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['c', 'x', 'a', 'y', 'b', 'z']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores em ponto flutuante nas posições múltiplas de 3",
+   "entrada": {
+    "args": [
+     [
+      2.5,
+      1.0,
+      0.5,
+      3.0,
+      4.0,
+      1.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2.5, 1.0, 0.5, 3.0, 4.0, 1.5]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento (índice 0, múltiplo de 3)",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[42]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 3: limite em que o índice 3 ainda não existe",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 4: primeiro caso em que o índice 3 entra no reordenamento",
+   "entrada": {
+    "args": [
+     [
+      4,
+      9,
+      8,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 9, 8, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 6: último índice múltiplo de 3 é 3, índice 5 não entra",
+   "entrada": {
+    "args": [
+     [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 5, 4, 6, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho 7: primeiro caso com os índices 0, 3 e 6 todos presentes",
+   "entrada": {
+    "args": [
+     [
+      7,
+      1,
+      1,
+      6,
+      1,
+      1,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 1, 1, 6, 1, 1, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com valores iguais em todas as posições",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 5, 5, 5, 5, 5, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero e negativos como menor valor nas posições múltiplas de 3",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -2,
+      1,
+      -1,
+      2,
+      3,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-3, -2, 1, -1, 2, 3, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho 10 com índices 0, 3, 6 e 9 a reordenar",
+   "entrada": {
+    "args": [
+     [
+      10,
+      2,
+      3,
+      9,
+      5,
+      6,
+      1,
+      8,
+      7,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3, 4, 5, 6, 9, 8, 7, 10]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho 8 com valores desordenados nas posições 0, 3 e 6",
+   "entrada": {
+    "args": [
+     [
+      9,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 0, 0, 2, 0, 0, 9, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores muito próximos nas posições múltiplas de 3",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 1, 1, 0, 1, 1, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com inteiros grandes nas posições múltiplas de 3",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      1,
+      1,
+      50,
+      1,
+      1,
+      200
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[50, 1, 1, 200, 1, 1, 1000]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de inteiros positivos sem necessidade de arredondamento: soma dos quadrados de [1,2,3] = 14",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 14
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros positivos: [1,4,9] -> 1+16+81 = 98",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 98
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros ímpares: [1,3,5,7] -> 1+9+25+49 = 84",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 84
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Reais com arredondamento para cima: [1.4,4.2,0] -> ceil = [2,5,0] -> 4+25+0 = 29",
+   "entrada": {
+    "args": [
+     [
+      1.4,
+      4.2,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 29
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo com arredondamento para cima (teto de -2.4 é -2): [-2.4,1,1] -> [-2,1,1] -> 4+1+1 = 6",
+   "entrada": {
+    "args": [
+     [
+      -2.4,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: soma vazia é 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único zero",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor real positivo pequeno (0.1) arredonda para cima para 1, quadrado 1",
+   "entrada": {
+    "args": [
+     [
+      0.1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor real negativo pequeno (-0.1) arredonda para cima para 0 (teto), quadrado 0",
+   "entrada": {
+    "args": [
+     [
+      -0.1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro exato não é alterado pelo arredondamento: [5] -> 25",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 25
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Real logo acima de inteiro sobe para o próximo: 2.000001 -> 3 -> 9",
+   "entrada": {
+    "args": [
+     [
+      2.000001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Real logo abaixo de inteiro: 2.999999 -> 3 -> 9",
+   "entrada": {
+    "args": [
+     [
+      2.999999
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Único elemento real: 1.5 -> 2 -> 4",
+   "entrada": {
+    "args": [
+     [
+      1.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente negativos inteiros: [-1,-2,-3] -> 1+4+9 = 14",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 14
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativos reais: [-1.5,-2.5] -> ceil = [-1,-2] -> 1+4 = 5",
+   "entrada": {
+    "args": [
+     [
+      -1.5,
+      -2.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de sinais e reais: [-0.5, 0.5, 2.5] -> [0,1,3] -> 0+1+9 = 10",
+   "entrada": {
+    "args": [
+     [
+      -0.5,
+      0.5,
+      2.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com repetições: [2,2,2] -> 12",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa de inteiros 1..10 -> soma dos quadrados = 385",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 385
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com zeros e um valor: [0,0,3] -> 9",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor grande inteiro sem perda: [1000] -> 1000000",
+   "entrada": {
+    "args": [
+     [
+      1000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1000000
+   }
+  }
+ ]
+}

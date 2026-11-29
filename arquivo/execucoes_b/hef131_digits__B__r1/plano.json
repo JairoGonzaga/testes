@@ -1,0 +1,201 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: um único dígito ímpar retorna o próprio dígito",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: único dígito par retorna 0 (todos os dígitos são pares)",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: produto dos dígitos ímpares de 235 (3*5=15, ignorando o 2)",
+   "entrada": {
+    "args": [
+     235
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos ímpares: produto de 135 = 1*3*5",
+   "entrada": {
+    "args": [
+     135
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos pares com vários dígitos retorna 0",
+   "entrada": {
+    "args": [
+     2468
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos ímpares repetidos: 1111 produz 1",
+   "entrada": {
+    "args": [
+     1111
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Misto de pares e ímpares, par no início e no fim: 2 3 4 5 6 -> 3*5=15",
+   "entrada": {
+    "args": [
+     23456
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ímpar 9 é multiplicado corretamente: 97 -> 9*7=63",
+   "entrada": {
+    "args": [
+     97
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 63
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número positivo válido com dígito ímpar: 3",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número positivo válido com dígito par: 2 (todos pares -> 0)",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dígito ímpar 9 isolado (maior dígito ímpar de um dígito)",
+   "entrada": {
+    "args": [
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número com zeros entre dígitos ímpares: 101 -> 1*1 = 1 (zero é par e não afeta o produto dos ímpares)",
+   "entrada": {
+    "args": [
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número grande com todos os dígitos ímpares e produto acima de 32 bits",
+   "entrada": {
+    "args": [
+     99999999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "9**8"
+    }
+   }
+  }
+ ]
+}

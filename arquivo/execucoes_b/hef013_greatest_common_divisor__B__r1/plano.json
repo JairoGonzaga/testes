@@ -1,0 +1,186 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números primos entre si retornam 1 (exemplo da docstring: MDC(3, 5))",
+   "entrada": {
+    "args": [
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de números com fator comum retorna o maior divisor comum (exemplo da docstring: MDC(25, 15))",
+   "entrada": {
+    "args": [
+     25,
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos argumentos não altera o resultado (MDC(15, 25))",
+   "entrada": {
+    "args": [
+     15,
+     25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quando um número divide o outro, o MDC é o menor deles (MDC(12, 36))",
+   "entrada": {
+    "args": [
+     12,
+     36
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de números iguais é o próprio número (MDC(7, 7))",
+   "entrada": {
+    "args": [
+     7,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "MDC de números grandes com fator comum composto (MDC(1071, 462))",
+   "entrada": {
+    "args": [
+     1071,
+     462
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um dos argumentos igual a 1 resulta em 1 (MDC(1, 99))",
+   "entrada": {
+    "args": [
+     1,
+     99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambos os argumentos iguais a 1 resultam em 1 (MDC(1, 1))",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como um dos argumentos resulta no outro número (MDC(0, 8))",
+   "entrada": {
+    "args": [
+     0,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como segundo argumento resulta no primeiro número (MDC(8, 0))",
+   "entrada": {
+    "args": [
+     8,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números grandes sem limite prático de tamanho (MDC(10**30, 10**15))",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     },
+     {
+      "$expr": "10**15"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**15"
+    }
+   }
+  }
+ ]
+}

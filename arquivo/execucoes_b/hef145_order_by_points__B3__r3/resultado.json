@@ -1,0 +1,249 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 21,
+ "n_validos": 15,
+ "falsos_alarmes": 0.2857142857142857,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "failed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "failed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "failed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c1_r1": "def test_c1_r1():\n        # [R1/normal] Exemplo da docstring: ordenação por soma dos dígitos com lista mista de sinais\n        r = order_by_points([1, 11, -1, -11, -12])\n        assert type(r).__name__ == 'list'\n>       assert r == [1, -1, 11, -11, -12]\nE       assert [-1, -11, 1, -12, 11] == [1, -1, 11, -11, -12]\nE         \nE         At index 0 diff: -1 != 1\nE         Use -v to get more diff\n\ntest_gerado.py:14: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/normal] Empate entre negativo e positivo com ordem invertida na entrada\n        r = order_by_points([3, -3])\n        assert type(r).__name__ == 'list'\n>       assert r == [3, -3]\nE       assert [-3, 3] == [3, -3]\nE         \nE         At index 0 diff: -3 != 3\nE         Use -v to get more diff\n\ntest_gerado.py:63: AssertionError",
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/normal] Números negativos ordenados pela soma dos dígitos do valor absoluto\n        r = order_by_points([-10, -2, -1])\n        assert type(r).__name__ == 'list'\n>       assert r == [-10, -1, -2]\nE       assert [-2, -10, -1] == [-10, -1, -2]\nE         \nE         At index 0 diff: -2 != -10\nE         Use -v to get more diff\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_c17_r1": "def test_c17_r1():\n        # [R1/normal] Mistura de positivos e negativos com somas variadas\n        r = order_by_points([-9, 8, -7, 6])\n        assert type(r).__name__ == 'list'\n>       assert r == [6, -7, 8, -9]\nE       assert [-9, -7, 6, 8] == [6, -7, 8, -9]\nE         \nE         At index 0 diff: -9 != 6\nE         Use -v to get more diff\n\ntest_gerado.py:126: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/normal] Lista de tamanho moderado com somas aleatórias e alguns empates\n        r = order_by_points([15, 6, 24, 33, -6, 42])\n        assert type(r).__name__ == 'list'\n>       assert r == [15, 6, 24, 33, -6, 42]\nE       assert [-6, 15, 6, 24, 33, 42] == [15, 6, 24, 33, -6, 42]\nE         \nE         At index 0 diff: -6 != 15\nE         Use -v to get more diff\n\ntest_gerado.py:140: AssertionError",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/normal] Números de um dígito negativos e positivos de mesma magnitude\n        r = order_by_points([2, -2, 1, -1])\n        assert type(r).__name__ == 'list'\n>       assert r == [1, -1, 2, -2]\nE       assert [-2, -1, 1, 2] == [1, -1, 2, -2]\nE         \nE         At index 0 diff: -2 != 1\nE         Use -v to get more diff\n\ntest_gerado.py:147: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "nums": [
+     1,
+     11,
+     -1,
+     -11,
+     -12
+    ]
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "nums": []
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "nums": [
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "nums": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "nums": [
+     3,
+     2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "nums": [
+     12,
+     21,
+     30,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "nums": [
+     -3,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "nums": [
+     3,
+     -3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "nums": [
+     7,
+     0,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "nums": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "nums": [
+     -10,
+     -2,
+     -1
+    ]
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "nums": [
+     19,
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "nums": [
+     100,
+     99
+    ]
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "nums": [
+     5,
+     5,
+     14,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "nums": [
+     4,
+     4,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "nums": [
+     1000,
+     111,
+     22
+    ]
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "nums": [
+     -9,
+     8,
+     -7,
+     6
+    ]
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "nums": [
+     21,
+     12
+    ]
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "nums": [
+     15,
+     6,
+     24,
+     33,
+     -6,
+     42
+    ]
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "nums": [
+     2,
+     -2,
+     1,
+     -1
+    ]
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "nums": [
+     10,
+     1
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": false
+ },
+ "deteccao_defeitos": 0.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 3,
+  "mortos": 4,
+  "sobreviventes": [
+   "m004",
+   "m006"
+  ]
+ },
+ "mutation_score": 0.6666666666666666
+}

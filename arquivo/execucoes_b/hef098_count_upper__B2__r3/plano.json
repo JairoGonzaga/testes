@@ -1,0 +1,364 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'aBCdEf' tem vogal maiúscula 'E' no índice 4 (par) -> 1",
+   "entrada": {
+    "args": [
+     "aBCdEf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'abcdefg' sem vogais maiúsculas -> 0",
+   "entrada": {
+    "args": [
+     "abcdefg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'dBBE' tem 'E' maiúsculo no índice 3 (ímpar), não conta -> 0",
+   "entrada": {
+    "args": [
+     "dBBE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia não possui vogais maiúsculas -> 0",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas 'A' maiúsculo no índice 0 (par) -> 1",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas 'E' maiúsculo no índice 0 (par) -> 1",
+   "entrada": {
+    "args": [
+     "E"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas 'I' maiúsculo no índice 0 (par) -> 1",
+   "entrada": {
+    "args": [
+     "I"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas 'O' maiúsculo no índice 0 (par) -> 1",
+   "entrada": {
+    "args": [
+     "O"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas 'U' maiúsculo no índice 0 (par) -> 1",
+   "entrada": {
+    "args": [
+     "U"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Consoante maiúscula em índice par não conta -> 0",
+   "entrada": {
+    "args": [
+     "B"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal minúscula em índice par não conta -> 0",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula apenas em índice ímpar não conta -> 0",
+   "entrada": {
+    "args": [
+     "bA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'AEIOU' todas em índices pares (0,2,4) -> 3",
+   "entrada": {
+    "args": [
+     "AxEyI"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'UUUU' com vogais em índices 0 e 2 (pares) e 1 e 3 (ímpares): conta apenas 0 e 2 -> 2",
+   "entrada": {
+    "args": [
+     "UUUU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais maiúsculas em todos os índices pares de string longa -> contagem dos pares",
+   "entrada": {
+    "args": [
+     "AbEcIdOfUg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura: pares com vogais maiúsculas em 0 e 4, ímpar com vogal maiúscula em 1 -> 2",
+   "entrada": {
+    "args": [
+     "AEzzOxx"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem nenhuma vogal maiúscula, apenas minúsculas em posições pares e ímpares -> 0",
+   "entrada": {
+    "args": [
+     "aeiouaeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente caracteres não alfabéticos -> 0",
+   "entrada": {
+    "args": [
+     "1234 !@#"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Índice 0 é par: vogal maiúscula na primeira posição conta",
+   "entrada": {
+    "args": [
+     "Ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Índice 1 é ímpar: vogal maiúscula na segunda posição não conta",
+   "entrada": {
+    "args": [
+     "aE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Último índice par em string de tamanho ímpar (índice 2) conta",
+   "entrada": {
+    "args": [
+     "abU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Último índice ímpar em string de tamanho par (índice 3) não conta",
+   "entrada": {
+    "args": [
+     "abcO"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de um caractere consoante maiúscula -> 0",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal acentuada maiúscula não é vogal da lista A,E,I,O,U -> 0",
+   "entrada": {
+    "args": [
+     "Á"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

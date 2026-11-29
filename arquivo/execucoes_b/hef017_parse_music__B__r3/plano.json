@@ -1,0 +1,206 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: mistura de semínima, mínima e semibreve com sequência completa",
+   "entrada": {
+    "args": [
+     "o o| .| o| o| .| .| .| .| o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma semibreve 'o' deve resultar em 4 tempos",
+   "entrada": {
+    "args": [
+     "o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma mínima 'o|' deve resultar em 2 tempos",
+   "entrada": {
+    "args": [
+     "o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma semínima '.|' deve resultar em 1 tempo",
+   "entrada": {
+    "args": [
+     ".|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência somente de semibreves separadas por espaço",
+   "entrada": {
+    "args": [
+     "o o o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência somente de mínimas separadas por espaço",
+   "entrada": {
+    "args": [
+     "o| o| o|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência somente de semínimas separadas por espaço",
+   "entrada": {
+    "args": [
+     ".| .| .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém notas e deve resultar em lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String somente com espaços não contém notas e deve resultar em lista vazia",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços extras entre notas não devem alterar o resultado",
+   "entrada": {
+    "args": [
+     "o   o|  .|"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços no início e no fim da string não devem gerar elementos extras",
+   "entrada": {
+    "args": [
+     "  o .|  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     1
+    ]
+   }
+  }
+ ]
+}

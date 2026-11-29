@@ -1,0 +1,504 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com três elementos intercala o delimitador entre cada par (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     4,
+     2,
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento não recebe delimitador, pois não há dois elementos consecutivos",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos recebe exatamente um delimitador entre eles",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     9,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com quatro elementos intercala três delimitadores",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     0,
+     2,
+     0,
+     3,
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com cinco elementos produz quatro delimitadores",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30,
+      40,
+      50
+     ],
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10,
+     -1,
+     20,
+     -1,
+     30,
+     -1,
+     40,
+     -1,
+     50
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Delimitador negativo é inserido como qualquer outro inteiro",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     -5,
+     2,
+     -5,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Delimitador zero é tratado como valor comum",
+   "entrada": {
+    "args": [
+     [
+      4,
+      8
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos são preservados na ordem original",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     3,
+     2,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Delimitador igual a um dos elementos da lista não altera a regra de inserção",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      1
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     4,
+     4,
+     4,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos negativos e positivos misturados são intercalados corretamente",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      1
+     ],
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1,
+     7,
+     0,
+     7,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia com delimitador negativo ainda retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     -3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um elemento com delimitador zero não insere nada",
+   "entrada": {
+    "args": [
+     [
+      0
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com seis elementos gera cinco delimitadores",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     8,
+     2,
+     8,
+     3,
+     8,
+     4,
+     8,
+     5,
+     8,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Delimitador grande é inserido sem alteração de valor",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     1000000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1000000,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de elementos idênticos ao delimitador com comprimento três",
+   "entrada": {
+    "args": [
+     [
+      9,
+      9,
+      9
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     9,
+     9,
+     9,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos elementos de entrada é preservada na saída",
+   "entrada": {
+    "args": [
+     [
+      30,
+      10,
+      20
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     30,
+     1,
+     10,
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com dois elementos negativos recebe o delimitador entre eles",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      -3
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -2,
+     5,
+     -3
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com sete elementos produz seis delimitadores em posições alternadas",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     0,
+     2,
+     0,
+     3,
+     0,
+     4,
+     0,
+     5,
+     0,
+     6,
+     0,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada de lista de um elemento com delimitador positivo não recebe delimitador",
+   "entrada": {
+    "args": [
+     [
+      42
+     ],
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     42
+    ]
+   }
+  }
+ ]
+}

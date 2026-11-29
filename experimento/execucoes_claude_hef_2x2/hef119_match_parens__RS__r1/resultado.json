@@ -1,0 +1,350 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 35,
+ "n_validos": 30,
+ "falsos_alarmes": 0.14285714285714285,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_docstring_example_yes": "passed",
+  "test_gerado.py::test_r1_docstring_example_no": "passed",
+  "test_gerado.py::test_r1_check_early_negative_first_char_only_closing": "failed",
+  "test_gerado.py::test_r1_check_negative_in_middle_of_concatenation": "failed",
+  "test_gerado.py::test_r1_check_negative_then_recovers_is_still_false": "passed",
+  "test_gerado.py::test_r1_check_balanced_returns_true_yes": "passed",
+  "test_gerado.py::test_r1_check_unbalanced_open_end_returns_false": "passed",
+  "test_gerado.py::test_r1_check_unbalanced_open_end_both_orders_no": "passed",
+  "test_gerado.py::test_r1_check_unbalanced_close_only_returns_false": "passed",
+  "test_gerado.py::test_r1_order_s1_valid_s2_invalid_yes": "passed",
+  "test_gerado.py::test_r1_order_only_s2_valid_yes": "failed",
+  "test_gerado.py::test_r1_order_only_s2_valid_yes_corrected": "passed",
+  "test_gerado.py::test_r1_order_only_s1_valid_yes": "passed",
+  "test_gerado.py::test_r1_order_neither_valid_no": "passed",
+  "test_gerado.py::test_r1_boundary_both_empty_strings_yes": "passed",
+  "test_gerado.py::test_r1_boundary_one_empty_balanced_yes": "passed",
+  "test_gerado.py::test_r1_boundary_one_empty_unbalanced_no": "passed",
+  "test_gerado.py::test_r1_boundary_one_empty_closing_no": "passed",
+  "test_gerado.py::test_r1_boundary_single_char_pair_open_close_yes": "passed",
+  "test_gerado.py::test_r1_boundary_single_char_pair_close_open_yes": "passed",
+  "test_gerado.py::test_r1_boundary_single_char_pair_same_no": "passed",
+  "test_gerado.py::test_r1_boundary_val_zero_not_negative": "passed",
+  "test_gerado.py::test_r1_boundary_val_hits_minus_one_exactly": "passed",
+  "test_gerado.py::test_r1_ternary_first_check_true_short_circuit_yes": "passed",
+  "test_gerado.py::test_r1_ternary_only_second_check_true_yes": "passed",
+  "test_gerado.py::test_r1_ternary_both_checks_false_no": "passed",
+  "test_gerado.py::test_r1_nested_balanced_across_pieces_yes": "passed",
+  "test_gerado.py::test_r1_nested_balanced_reversed_order_yes": "passed",
+  "test_gerado.py::test_r1_long_balanced_yes": "passed",
+  "test_gerado.py::test_r1_long_unbalanced_no": "passed",
+  "test_gerado.py::test_r1_invalid_empty_list_raises_index_error": "passed",
+  "test_gerado.py::test_r1_invalid_single_element_raises_index_error": "passed",
+  "test_gerado.py::test_r1_invalid_three_elements_ignores_extra": "passed",
+  "test_gerado.py::test_r1_invalid_char_treated_as_close_no": "failed",
+  "test_gerado.py::test_r1_invalid_char_treated_as_close_yes": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_check_early_negative_first_char_only_closing": "def test_r1_check_early_negative_first_char_only_closing():\n        # Ambas as concatenações começam com ')' -> check False nas duas\n>       assert match_parens([')', '(']) == 'No'\nE       AssertionError: assert 'Yes' == 'No'\nE         \nE         - No\nE         + Yes\n\ntest_gerado.py:23: AssertionError",
+  "test_gerado.py::test_r1_check_negative_in_middle_of_concatenation": "def test_r1_check_negative_in_middle_of_concatenation():\n        # '())(' : val chega a -1 no terceiro caractere\n>       assert match_parens(['())', '(']) == 'No'\nE       AssertionError: assert 'Yes' == 'No'\nE         \nE         - No\nE         + Yes\n\ntest_gerado.py:28: AssertionError",
+  "test_gerado.py::test_r1_order_only_s2_valid_yes": "def test_r1_order_only_s2_valid_yes():\n        # S1 = ')(' inválida, S2 = '()' válida\n>       assert match_parens([')', '(']) == 'No'  # ambas: ')(' e '()' -> '()' é válida!\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert 'Yes' == 'No'\nE         \nE         - No\nE         + Yes\n\ntest_gerado.py:75: AssertionError",
+  "test_gerado.py::test_r1_invalid_char_treated_as_close_no": "def test_r1_invalid_char_treated_as_close_no():\n        # 'x' cai no else -> trata como ')'; 'x' + '(' ... comportamento atual\n>       assert match_parens(['x', '(']) == 'No'\nE       AssertionError: assert 'Yes' == 'No'\nE         \nE         - No\nE         + Yes\n\ntest_gerado.py:210: AssertionError",
+  "test_gerado.py::test_r1_invalid_char_treated_as_close_yes": "def test_r1_invalid_char_treated_as_close_yes():\n        # 'a' é tratado como ')' -> 'a' + '(' = 'a(' ... S2='(a' -> val 1->0 : '(' then 'a'=-1 -> False\n        # Valor real devolvido pelo código atual:\n>       assert match_parens(['(', 'a']) == 'No'\nE       AssertionError: assert 'Yes' == 'No'\nE         \nE         - No\nE         + Yes\n\ntest_gerado.py:216: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_docstring_example_yes": [
+   {
+    "lst": [
+     "()(",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_docstring_example_no": [
+   {
+    "lst": [
+     ")",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_check_early_negative_first_char_only_closing": [
+   {
+    "lst": [
+     ")",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_check_negative_in_middle_of_concatenation": [
+   {
+    "lst": [
+     "())",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_check_negative_then_recovers_is_still_false": [
+   {
+    "lst": [
+     ")(",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_check_balanced_returns_true_yes": [
+   {
+    "lst": [
+     "()",
+     "()"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_check_unbalanced_open_end_returns_false": [
+   {
+    "lst": [
+     "((",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_check_unbalanced_open_end_both_orders_no": [
+   {
+    "lst": [
+     "(",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_check_unbalanced_close_only_returns_false": [
+   {
+    "lst": [
+     ")",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_order_s1_valid_s2_invalid_yes": [
+   {
+    "lst": [
+     "(",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_order_only_s2_valid_yes": [
+   {
+    "lst": [
+     ")",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_order_only_s2_valid_yes_corrected": [
+   {
+    "lst": [
+     ")",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_order_only_s1_valid_yes": [
+   {
+    "lst": [
+     "(",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_order_neither_valid_no": [
+   {
+    "lst": [
+     ")(",
+     ")("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_both_empty_strings_yes": [
+   {
+    "lst": [
+     "",
+     ""
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_one_empty_balanced_yes": [
+   {
+    "lst": [
+     "",
+     "()"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_one_empty_unbalanced_no": [
+   {
+    "lst": [
+     "",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_one_empty_closing_no": [
+   {
+    "lst": [
+     "",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_single_char_pair_open_close_yes": [
+   {
+    "lst": [
+     "(",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_single_char_pair_close_open_yes": [
+   {
+    "lst": [
+     ")",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_single_char_pair_same_no": [
+   {
+    "lst": [
+     "(",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_val_zero_not_negative": [
+   {
+    "lst": [
+     "()",
+     ""
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_boundary_val_hits_minus_one_exactly": [
+   {
+    "lst": [
+     ")",
+     "()"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ternary_first_check_true_short_circuit_yes": [
+   {
+    "lst": [
+     "()",
+     "()"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ternary_only_second_check_true_yes": [
+   {
+    "lst": [
+     ")",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ternary_both_checks_false_no": [
+   {
+    "lst": [
+     ")(",
+     "(("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nested_balanced_across_pieces_yes": [
+   {
+    "lst": [
+     "(()",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nested_balanced_reversed_order_yes": [
+   {
+    "lst": [
+     ")",
+     "(()"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_long_balanced_yes": [
+   {
+    "lst": [
+     "(()())(",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_long_unbalanced_no": [
+   {
+    "lst": [
+     "(()())",
+     "((("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_invalid_empty_list_raises_index_error": [
+   {
+    "lst": []
+   }
+  ],
+  "test_gerado.py::test_r1_invalid_single_element_raises_index_error": [
+   {
+    "lst": [
+     "()"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_invalid_three_elements_ignores_extra": [
+   {
+    "lst": [
+     "()",
+     "()",
+     ")"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_invalid_char_treated_as_close_no": [
+   {
+    "lst": [
+     "x",
+     "("
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_invalid_char_treated_as_close_yes": [
+   {
+    "lst": [
+     "(",
+     "a"
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 23,
+  "equivalentes": 0,
+  "mortos": 23,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

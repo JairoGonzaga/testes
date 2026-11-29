@@ -1,0 +1,180 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão do exemplo da docstring: 8 na base 3 resulta em '22'",
+   "entrada": {
+    "args": [
+     8,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "22"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão do exemplo da docstring: 8 na base 2 resulta em '1000'",
+   "entrada": {
+    "args": [
+     8,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1000"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão do exemplo da docstring: 7 na base 2 resulta em '111'",
+   "entrada": {
+    "args": [
+     7,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "111"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero convertido para qualquer base menor que 10 resulta na representação '0'",
+   "entrada": {
+    "args": [
+     0,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número igual à base é representado como '10' (primeiro número com dois dígitos)",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "10"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número menor que a base é representado por um único dígito igual ao próprio número",
+   "entrada": {
+    "args": [
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "2"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Base 9 é o maior valor de base permitido pela especificação (bases menores que 10); 8 na base 9 resulta em '8'",
+   "entrada": {
+    "args": [
+     8,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "8"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 9 na base 9 resulta em '10', mostrando o transbordo para o segundo dígito na maior base permitida",
+   "entrada": {
+    "args": [
+     9,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "10"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão de número maior que a base com múltiplos dígitos: 100 na base 3 resulta em '10201'",
+   "entrada": {
+    "args": [
+     100,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "10201"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base 2 com número grande: 255 resulta em '11111111'",
+   "entrada": {
+    "args": [
+     255,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "11111111"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorno é do tipo string (representação em string), conforme a especificação",
+   "entrada": {
+    "args": [
+     8,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "22"
+   }
+  }
+ ]
+}

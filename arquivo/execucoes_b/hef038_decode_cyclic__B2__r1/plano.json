@@ -1,0 +1,319 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string de tamanho exatamente 3 que foi codificada com encode_cyclic (ABC -> BCA -> ABC)",
+   "entrada": {
+    "args": [
+     "BCA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica um grupo de 3 caracteres numéricos codificado previamente",
+   "entrada": {
+    "args": [
+     "231"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "123"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica duas letras minúsculas, grupo incompleto que não é alterado pela codificação",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica um único caractere, que permanece inalterado",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 4: primeiro grupo de 3 é decodificado e o grupo final de 1 caractere é preservado",
+   "entrada": {
+    "args": [
+     "BCAd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABCd"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 5: grupo de 3 decodificado e grupo final de 2 caracteres preservado",
+   "entrada": {
+    "args": [
+     "BCAde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABCde"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 6: dois grupos completos são decodificados independentemente",
+   "entrada": {
+    "args": [
+     "BCAEFD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABCDEF"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho 7: dois grupos completos e grupo final de 1 caractere",
+   "entrada": {
+    "args": [
+     "BCAEFDg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABCDEFg"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica string com espaços dentro de um grupo de 3",
+   "entrada": {
+    "args": [
+     " ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a b"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica caracteres especiais em um grupo completo",
+   "entrada": {
+    "args": [
+     "!@#"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "#!@"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica caracteres acentuados em grupo completo",
+   "entrada": {
+    "args": [
+     "éàç"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "çéà"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Round-trip: decodificar a codificação de um texto longo recupera o original",
+   "entrada": {
+    "args": [
+     "ello, World! Testando decodificação.H"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Hello, World! Testando decodificação."
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string longa com múltiplos grupos completos",
+   "entrada": {
+    "args": [
+     "BCAEFDHIGKLJ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABCDEFGHIJKL"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica grupo de 3 caracteres iguais, resultado idêntico",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaa"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica grupo com caractere de espaço no início e fim",
+   "entrada": {
+    "args": [
+     " a "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a  "
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Round-trip com string de 2 caracteres (grupo incompleto)",
+   "entrada": {
+    "args": [
+     "xy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xy"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Round-trip com string de 10 caracteres (3 grupos completos e 1 incompleto)",
+   "entrada": {
+    "args": [
+     "bcadefghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghij"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Round-trip com string contendo números e letras",
+   "entrada": {
+    "args": [
+     "1a2b3c4d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a1b2c3d4"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica grupo de letras maiúsculas",
+   "entrada": {
+    "args": [
+     "BCA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Round-trip com string de tamanho 1 (fronteira inferior não vazia)",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  }
+ ]
+}

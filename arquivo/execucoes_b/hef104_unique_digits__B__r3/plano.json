@@ -1,0 +1,257 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove elementos com dígito par e ordena crescentemente",
+   "entrada": {
+    "args": [
+     [
+      15,
+      33,
+      1422,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     15,
+     33
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos os elementos possuem dígito par, retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      152,
+      323,
+      1422,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todos os elementos sem dígito par, deve ser retornada ordenada",
+   "entrada": {
+    "args": [
+     [
+      111,
+      3,
+      555,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     111,
+     555
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação crescente é aplicada mesmo quando a entrada está em ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      59,
+      35,
+      13
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     13,
+     35,
+     59
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento único sem dígito par é retornado na lista",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento único com dígito par resulta em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero contém dígito par (0), portanto é excluído",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dígito par em qualquer posição do número (dezena) basta para excluí-lo",
+   "entrada": {
+    "args": [
+     [
+      10,
+      21,
+      30,
+      41
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     21,
+     41
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com dígitos ímpares apenas são mantidos, mesmo grandes",
+   "entrada": {
+    "args": [
+     [
+      99999,
+      13579
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     13579,
+     99999
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos sem dígito par são mantidos na saída ordenada",
+   "entrada": {
+    "args": [
+     [
+      11,
+      11,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número muito grande com todos os dígitos ímpares é retornado",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "int('1' * 40)"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "int('1' * 40)"
+     }
+    ]
+   }
+  }
+ ]
+}

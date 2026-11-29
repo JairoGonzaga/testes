@@ -1,0 +1,479 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n primo pequeno (7) deve retornar x",
+   "entrada": {
+    "args": [
+     7,
+     34,
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "34",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n composto (15) deve retornar y",
+   "entrada": {
+    "args": [
+     15,
+     8,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=0 não é primo, deve retornar y",
+   "entrada": {
+    "args": [
+     0,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "20",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=1 não é primo, deve retornar y",
+   "entrada": {
+    "args": [
+     1,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "20",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=2 é o menor primo, deve retornar x",
+   "entrada": {
+    "args": [
+     2,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=3 é primo, deve retornar x",
+   "entrada": {
+    "args": [
+     3,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=4 é o menor composto ímpar-par após 3, deve retornar y",
+   "entrada": {
+    "args": [
+     4,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "20",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=5 é primo, deve retornar x",
+   "entrada": {
+    "args": [
+     5,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=6 composto par, deve retornar y",
+   "entrada": {
+    "args": [
+     6,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "20",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=9 quadrado de primo (composto), deve retornar y",
+   "entrada": {
+    "args": [
+     9,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "20",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=11 primo maior que 10, deve retornar x",
+   "entrada": {
+    "args": [
+     11,
+     10,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=13 primo, deve retornar x",
+   "entrada": {
+    "args": [
+     13,
+     7,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "7",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=21 composto (3*7), deve retornar y",
+   "entrada": {
+    "args": [
+     21,
+     7,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=25 quadrado de primo, deve retornar y",
+   "entrada": {
+    "args": [
+     25,
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=29 primo, deve retornar x",
+   "entrada": {
+    "args": [
+     29,
+     100,
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "100",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=49 composto (7*7), deve retornar y",
+   "entrada": {
+    "args": [
+     49,
+     100,
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "200",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=97 primo, deve retornar x",
+   "entrada": {
+    "args": [
+     97,
+     4,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=100 composto, deve retornar y",
+   "entrada": {
+    "args": [
+     100,
+     4,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "8",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "x e y como strings: n primo retorna x",
+   "entrada": {
+    "args": [
+     7,
+     "sim",
+     "nao"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'sim'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "x e y como strings: n composto retorna y",
+   "entrada": {
+    "args": [
+     8,
+     "sim",
+     "nao"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'nao'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n primo com x=0 e y negativo: retorna x",
+   "entrada": {
+    "args": [
+     5,
+     0,
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n composto com y=0: retorna y",
+   "entrada": {
+    "args": [
+     12,
+     9,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "chamada com argumentos nomeados, n primo",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "n": 17,
+     "x": 1,
+     "y": 2
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "chamada com argumentos nomeados, n composto",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "n": 18,
+     "x": 1,
+     "y": 2
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=8 composto logo após primo 7, deve retornar y",
+   "entrada": {
+    "args": [
+     8,
+     34,
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "12",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

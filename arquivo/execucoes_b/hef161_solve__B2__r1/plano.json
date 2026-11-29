@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem letras (apenas dígitos) deve ser invertida",
+   "entrada": {
+    "args": [
+     "1234"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "4321"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras minúsculas devem virar maiúsculas",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AB"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não letra são mantidos e letras têm caixa invertida",
+   "entrada": {
+    "args": [
+     "#a@C"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "#A@c"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras maiúsculas devem virar minúsculas",
+   "entrada": {
+    "args": [
+     "AB"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de caixas em palavra completa é totalmente invertida",
+   "entrada": {
+    "args": [
+     "HeLLo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hEllO"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços e pontuação são mantidos, letras invertidas",
+   "entrada": {
+    "args": [
+     "Hello, World!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO, wORLD!"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Símbolos isolados sem letras devem ser invertidos como string",
+   "entrada": {
+    "args": [
+     "#@!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "!@#"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos e símbolos sem letras são invertidos por completo",
+   "entrada": {
+    "args": [
+     "a1b2c3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A1B2C3"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem letras com espaços é revertida",
+   "entrada": {
+    "args": [
+     "12 34"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "43 21"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra única minúscula vira maiúscula",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra única maiúscula vira minúscula",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres acentuados/não-ASCII mantêm sua correta inversão de caixa",
+   "entrada": {
+    "args": [
+     "aé"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AÉ"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras alternadas com símbolos mantêm símbolos e invertem letras",
+   "entrada": {
+    "args": [
+     "a-b-C"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A-B-c"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: não há letras, deve devolver string vazia (reversão de vazio)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único dígito sem letras é mantido (reversão de um caractere)",
+   "entrada": {
+    "args": [
+     "7"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único símbolo sem letras é mantido",
+   "entrada": {
+    "args": [
+     "#"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "#"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra de cada lado do limite letra/não-letra: 'a' vira 'A' e espaço permanece",
+   "entrada": {
+    "args": [
+     " a "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": " A "
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite entre sem-letras e com-letra: mesma entrada com um caractere de letra no fim",
+   "entrada": {
+    "args": [
+     "12a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12A"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto de letras apenas com espaço no meio: string com letra não é revertida",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A B"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (inteiro) não é um valor válido para a função",
+   "entrada": {
+    "args": [
+     1234
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

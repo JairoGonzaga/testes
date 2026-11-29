@@ -1,0 +1,356 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: XOR bit a bit de '010' e '110' resulta em '100'",
+   "entrada": {
+    "args": [
+     "010",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "100"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois zeros resultam em zero",
+   "entrada": {
+    "args": [
+     "0",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um e zero resulta em um",
+   "entrada": {
+    "args": [
+     "1",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero e um resulta em um (comutatividade no caso simples)",
+   "entrada": {
+    "args": [
+     "0",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois uns resultam em zero",
+   "entrada": {
+    "args": [
+     "1",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings idênticas resultam em todos zeros de mesmo comprimento",
+   "entrada": {
+    "args": [
+     "1011",
+     "1011"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0000"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com string de todos zeros mantém a outra string",
+   "entrada": {
+    "args": [
+     "1101",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1101"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com string de todos uns inverte cada bit",
+   "entrada": {
+    "args": [
+     "1010",
+     "1111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0101"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso geral com strings de 8 bits",
+   "entrada": {
+    "args": [
+     "11001010",
+     "10101100"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "01100110"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comutatividade: a XOR b igual a b XOR a",
+   "entrada": {
+    "args": [
+     "1100",
+     "1010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0110"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem invertida dos mesmos operandos do caso anterior produz o mesmo resultado",
+   "entrada": {
+    "args": [
+     "1010",
+     "1100"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0110"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado preserva zeros à esquerda quando ambos os operandos os possuem",
+   "entrada": {
+    "args": [
+     "0011",
+     "0001"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0010"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado é uma string composta apenas por '0' e '1'",
+   "entrada": {
+    "args": [
+     "110011",
+     "101010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "011001"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento de 16 bits com padrão alternado",
+   "entrada": {
+    "args": [
+     "1010101010101010",
+     "0101010101010101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1111111111111111"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Operandos de comprimento 1 com resultado '1'",
+   "entrada": {
+    "args": [
+     "1",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: ambas as strings vazias (menor entrada possível)",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de comprimento: uma string de 1 bit contra uma de 2 bits não tem significado definido pelas regras — caso de igualdade de comprimento mínimo com string vazia não é definido; portanto testa-se apenas strings de mesmo comprimento grande",
+   "entrada": {
+    "args": [
+     "00000000000000000000",
+     "11111111111111111111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "11111111111111111111"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento longo (32 bits) com operandos iguais resulta em zeros",
+   "entrada": {
+    "args": [
+     "10010110100101101001011010010110",
+     "10010110100101101001011010010110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "00000000000000000000000000000000"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere diferente de '0' e '1' em a deve gerar erro (entrada fora do domínio 1s e 0s)",
+   "entrada": {
+    "args": [
+     "012",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere diferente de '0' e '1' em b deve gerar erro",
+   "entrada": {
+    "args": [
+     "010",
+     "1a0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (inteiro) para a deve gerar erro de tipo",
+   "entrada": {
+    "args": [
+     10,
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (None) para b deve gerar erro de tipo",
+   "entrada": {
+    "args": [
+     "010",
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

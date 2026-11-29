@@ -1,0 +1,528 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: elementos comuns únicos ordenados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      3,
+      34,
+      653,
+      2,
+      5
+     ],
+     [
+      5,
+      7,
+      1,
+      5,
+      9,
+      653,
+      121
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     5,
+     653
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: resultado ordenado mesmo com a ordem original diferente",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      2,
+      8
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas sem nenhum elemento em comum devolvem lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas idênticas devolvem todos os elementos únicos ordenados",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos em ambas as listas aparecem uma única vez no resultado",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2,
+      3,
+      3
+     ],
+     [
+      2,
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos apenas em uma das listas não geram duplicatas",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma lista vazia como primeiro argumento devolve lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma lista vazia como segundo argumento devolve lista vazia",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambas as listas vazias devolvem lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento comum",
+   "entrada": {
+    "args": [
+     [
+      9
+     ],
+     [
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento sem correspondência",
+   "entrada": {
+    "args": [
+     [
+      9
+     ],
+     [
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos negativos e positivos em comum, ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      0,
+      3,
+      -1
+     ],
+     [
+      3,
+      -1,
+      -5,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -5,
+     -1,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings comuns são devolvidas únicas e em ordem lexicográfica",
+   "entrada": {
+    "args": [
+     [
+      "pera",
+      "uva",
+      "maca"
+     ],
+     [
+      "uva",
+      "banana",
+      "maca",
+      "uva"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "maca",
+     "uva"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com ordem invertida nas duas listas ainda devolve resultado ordenado",
+   "entrada": {
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7
+     ],
+     [
+      7,
+      8,
+      9,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único elemento comum no início e outro no fim das listas",
+   "entrada": {
+    "args": [
+     [
+      1,
+      50,
+      99
+     ],
+     [
+      99,
+      20,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     99
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma lista contida totalmente dentro da outra devolve a menor delas como conjunto ordenado",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas de comprimento um com valores diferentes resultam em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      0
+     ],
+     [
+      -0.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero é tratado como elemento comum normal",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores numéricos grandes são comparados e ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      10000000000,
+      5,
+      999999999999
+     ],
+     [
+      999999999999,
+      10000000000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10000000000,
+     999999999999
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Elementos não comparáveis entre si (ex.: str e int misturados na ordenação) geram TypeError",
+   "entrada": {
+    "args": [
+     [
+      1,
+      "a"
+     ],
+     [
+      1,
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Argumento não iterável (None) como primeira lista gera TypeError",
+   "entrada": {
+    "args": [
+     null,
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

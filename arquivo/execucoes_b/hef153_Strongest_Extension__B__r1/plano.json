@@ -1,0 +1,197 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: escolhe a extensão de maior força (CAP - SM) entre ['SErviNGSliCes', 'Cheese', 'StuFfed'], força -1 para 'SErviNGSliCes'",
+   "entrada": {
+    "args": [
+     "Slices",
+     [
+      "SErviNGSliCes",
+      "Cheese",
+      "StuFfed"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Slices.SErviNGSliCes"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo do enunciado: ['AA', 'Be', 'CC'] com AA e CC de força 2 empatadas; deve vencer a primeira (AA)",
+   "entrada": {
+    "args": [
+     "my_class",
+     [
+      "AA",
+      "Be",
+      "CC"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "my_class.AA"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão única na lista retorna ela mesma",
+   "entrada": {
+    "args": [
+     "Foo",
+     [
+      "Bar"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Foo.Bar"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força entre extensões: a primeira da lista deve ser escolhida (ordem de desempate)",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "ab",
+      "cd",
+      "EF"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.ab"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate na ordem inversa: a extensão que vem primeiro na lista vence mesmo se for a de menor posição lexicográfica",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "zz",
+      "AA"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.zz"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Força zero (CAP == SM) com outra de força maior: a de força maior vence",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "aA",
+      "BC"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.BC"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão composta apenas por maiúsculas tem a maior força possível frente a minúsculas",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "abcdef",
+      "ABC",
+      "xyz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.ABC"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão apenas com minúsculas tem força negativa; é escolhida só se for a única ou a de maior força entre negativas",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "abc",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.ab"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres que não são letras (dígitos, underscore) não contam para CAP nem SM",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "A_1",
+      "B2C"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.B2C"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão de uma única letra maiúscula com força 1 vence extensão de força 0",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "aa",
+      "A"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.A"
+   }
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras todas distintas, cada uma com contagem 1 (retorna todas)",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 1, 'b': 1, 'c': 1}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras empatadas no máximo (a e b com 2)",
+   "entrada": {
+    "args": [
+     "a b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre a e b com 2 ocorrências, c com 1 deve ser excluída",
+   "entrada": {
+    "args": [
+     "a b c a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única letra com máximo absoluto (b com 4)",
+   "entrada": {
+    "args": [
+     "b b b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'b': 4}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna dicionário vazio",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra, uma ocorrência",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 1}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra repetida duas vezes",
+   "entrada": {
+    "args": [
+     "a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três letras empatadas com o mesmo número de ocorrências (2 cada)",
+   "entrada": {
+    "args": [
+     "a b c a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2, 'c': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Máximo único em letra não alfabeticamente inicial (c com 3)",
+   "entrada": {
+    "args": [
+     "a b c c c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'c': 3}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra com maior contagem aparece no meio da string",
+   "entrada": {
+    "args": [
+     "x y z y a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'y': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas letras com 1 ocorrência cada, ambas retornadas",
+   "entrada": {
+    "args": [
+     "m n"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'m': 1, 'n': 1}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença de contagem de 1 (a com 2, b com 1) retorna só a",
+   "entrada": {
+    "args": [
+     "a a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Muitas ocorrências de uma letra e poucas de outras",
+   "entrada": {
+    "args": [
+     "q q q q q r s"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'q': 5}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras do conjunto empatadas (quatro letras com 2)",
+   "entrada": {
+    "args": [
+     "a b c d a b c d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2, 'c': 2, 'd': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letras com contagem 3 empatadas e uma com 2 excluída",
+   "entrada": {
+    "args": [
+     "a a a b b b c c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 3, 'b': 3}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra repetida consecutivamente várias vezes sem outras letras",
+   "entrada": {
+    "args": [
+     "z z z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'z': 3}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras empatadas no topo com contagem 3 e uma com contagem menor",
+   "entrada": {
+    "args": [
+     "k l k l k l m"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'k': 3, 'l': 3}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra máxima é a última da ordem alfabética (z com 2)",
+   "entrada": {
+    "args": [
+     "a z z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'z': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras de início e fim do alfabeto empatadas no máximo",
+   "entrada": {
+    "args": [
+     "a z a z b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'z': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa mista com máximo único (e com 4)",
+   "entrada": {
+    "args": [
+     "e f e g e h e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'e': 4}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço extra entre letras não altera a contagem (a com 2 e b com 2)",
+   "entrada": {
+    "args": [
+     "a  b   a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Letras maiúsculas fora do domínio (lowercase) — entrada inválida",
+   "entrada": {
+    "args": [
+     "A B A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'A': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere não-letra fora do domínio (dígito)",
+   "entrada": {
+    "args": [
+     "a 1 a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  }
+ ]
+}

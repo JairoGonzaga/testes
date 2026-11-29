@@ -1,0 +1,441 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo clássico 3-4-5 (hipotenusa por último)",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo não retângulo 1-2-3 (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo 5-12-13",
+   "entrada": {
+    "args": [
+     5,
+     12,
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo 6-8-10 (múltiplo de 3-4-5)",
+   "entrada": {
+    "args": [
+     6,
+     8,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo acutângulo equilátero 2-2-2",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo obtusângulo 2-3-4 (quadrado do maior maior que soma dos quadrados)",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo 8-15-17",
+   "entrada": {
+    "args": [
+     8,
+     15,
+     17
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com lados em ordem não crescente 13-12-5 (teste de independência da ordem)",
+   "entrada": {
+    "args": [
+     13,
+     12,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com hipotenusa no meio 4-5-3",
+   "entrada": {
+    "args": [
+     4,
+     5,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com lados não inteiros 0.6-0.8-1.0",
+   "entrada": {
+    "args": [
+     0.6,
+     0.8,
+     1.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Quase retângulo: 3-4-5.01 deve ser False (desvio mínimo do ângulo de 90 graus)",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5.01
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Quase retângulo: 3-4-4.99 deve ser False (desvio mínimo do ângulo de 90 graus, lado menor que a hipotenusa)",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     4.99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Degenerado: 1-1-2 onde a soma de dois lados é igual ao terceiro (desigualdade triangular no limite)",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lado zero 0-3-4 (limite inferior de comprimento)",
+   "entrada": {
+    "args": [
+     0,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lado de comprimento unitário ínfimo 0.001-0.001-0.001 (valores muito pequenos)",
+   "entrada": {
+    "args": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado negativo -3-4-5 (comprimento inválido)",
+   "entrada": {
+    "args": [
+     -3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Todos os lados negativos -3-(-4)-(-5)",
+   "entrada": {
+    "args": [
+     -3,
+     -4,
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com lados passados como argumentos nomeados",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "a": 3,
+     "b": 4,
+     "c": 5
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo não retângulo com argumentos nomeados 2-3-4",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "a": 2,
+     "b": 3,
+     "c": 4
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo 9-12-15 (múltiplo de 3-4-5)",
+   "entrada": {
+    "args": [
+     9,
+     12,
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo com lados muito grandes 300-400-500",
+   "entrada": {
+    "args": [
+     300,
+     400,
+     500
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "True",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo isósceles não retângulo 3-3-4",
+   "entrada": {
+    "args": [
+     3,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo isósceles retângulo 1-1-1.4142135623730951 (ângulo de 90 graus com lados iguais)",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     1.4142135623730951
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "False",
+    "retorno_tipo": "bool",
+    "aprox": false
+   }
+  }
+ ]
+}

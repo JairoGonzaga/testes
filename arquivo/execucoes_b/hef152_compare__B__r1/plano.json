@@ -1,0 +1,267 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palpites todos corretos devem retornar lista de zeros (exemplo 1 da docstring, parte de acertos)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: acertos geram 0 e erros geram diferença absoluta",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      2,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: diferença absoluta com palpite maior e menor que o placar",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5,
+      0,
+      0,
+      0,
+      4
+     ],
+     [
+      4,
+      1,
+      1,
+      0,
+      0,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     1,
+     0,
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palpite maior que o placar deve retornar a diferença absoluta (positiva)",
+   "entrada": {
+    "args": [
+     [
+      2
+     ],
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palpite menor que o placar deve retornar a diferença absoluta (positiva)",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Placar e palpite negativos devem usar diferença absoluta",
+   "entrada": {
+    "args": [
+     [
+      -3
+     ],
+     [
+      -8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas vazias (comprimento zero, mesmo comprimento) devem retornar lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de único elemento correto retorna [0]",
+   "entrada": {
+    "args": [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença de 1 unidade no limite entre acerto e erro",
+   "entrada": {
+    "args": [
+     [
+      10
+     ],
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores grandes: diferença absoluta é calculada corretamente sem overflow",
+   "entrada": {
+    "args": [
+     [
+      0
+     ],
+     [
+      {
+       "$expr": "10**30"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "10**30"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'hi' rotacionado por 4 posições (2×2) resulta em 'lm'",
+   "entrada": {
+    "args": [
+     "hi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "lm"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'asdfghjkl' resulta em 'ewhjklnop'",
+   "entrada": {
+    "args": [
+     "asdfghjkl"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ewhjklnop"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'gf' resulta em 'kj'",
+   "entrada": {
+    "args": [
+     "gf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "kj"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'et' resulta em 'ix'",
+   "entrada": {
+    "args": [
+     "et"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ix"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único caractere 'a' desloca 4 posições para 'e'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'z' (última do alfabeto) dá a volta ao início: 'z' -> 'd'",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "d"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'w' (penúltimas posições antes do wrap-around) -> 'a'",
+   "entrada": {
+    "args": [
+     "w"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'v' (última antes do wrap de 4 posições) -> 'z'",
+   "entrada": {
+    "args": [
+     "v"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'y' com deslocamento de 4 posições -> 'c'",
+   "entrada": {
+    "args": [
+     "y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "c"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'a' (primeira do alfabeto) -> 'e'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alfabeto completo é rotacionado por 4 posições",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efghijklmnopqrstuvwxyzabcd"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'hello' rotacionada por 4 posições",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "lipps"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'python' rotacionada por 4 posições",
+   "entrada": {
+    "args": [
+     "python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tcxlry"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas são tratadas como o alfabeto minúsculo (ou preservadas) — verificação conforme regras: 'HI' não é especificado; caso omitido por ambiguidade",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efg"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência 'xyz' dá a volta completa: 'xyz' -> 'bcd'",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bcd"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras repetidas são rotacionadas de forma idêntica: 'aa' -> 'ee'",
+   "entrada": {
+    "args": [
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ee"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'abc' gera 'efg' (deslocamento de 4 em cada letra)",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efg"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'mnop' com deslocamento 4 cruzando o fim do alfabeto: -> 'qrst'",
+   "entrada": {
+    "args": [
+     "mnop"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "qrst"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'zebra' rotacionada por 4 posições",
+   "entrada": {
+    "args": [
+     "zebra"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "difve"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (inteiro) não é tratada pelas regras; esperado comportamento de erro de tipo",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Argumento None não é string; esperado TypeError",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

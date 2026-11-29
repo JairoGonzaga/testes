@@ -1,0 +1,328 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 19 frutas, 5 maçãs e 6 laranjas resulta em 8 mangas",
+   "entrada": {
+    "args": [
+     "5 apples and 6 oranges",
+     19
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 3 frutas, 0 maçãs e 1 laranja resulta em 2 mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 1 oranges",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 100 frutas, 2 maçãs e 3 laranjas resulta em 95 mangas",
+   "entrada": {
+    "args": [
+     "2 apples and 3 oranges",
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 95
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 120 frutas, 100 maçãs e 1 laranja resulta em 19 mangas",
+   "entrada": {
+    "args": [
+     "100 apples and 1 oranges",
+     120
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 19
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cesto com apenas maçãs e laranjas zeradas: todas as frutas são mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cesto em que maçãs e laranjas somam exatamente o total: nenhuma manga",
+   "entrada": {
+    "args": [
+     "4 apples and 6 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Distribuição com mais laranjas que maçãs",
+   "entrada": {
+    "args": [
+     "1 apples and 9 oranges",
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Distribuição com mais maçãs que laranjas",
+   "entrada": {
+    "args": [
+     "9 apples and 1 oranges",
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Total grande com poucas maçãs e laranjas",
+   "entrada": {
+    "args": [
+     "1 apples and 1 oranges",
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 998
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes de maçãs e laranjas com total suficiente",
+   "entrada": {
+    "args": [
+     "500 apples and 300 oranges",
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 200
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cesto com uma única fruta de cada tipo e total 3",
+   "entrada": {
+    "args": [
+     "1 apples and 1 oranges",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cesto com uma maçã, nenhuma laranja e total 2",
+   "entrada": {
+    "args": [
+     "1 apples and 0 oranges",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cesto com nenhuma maçã, uma laranja e total 2",
+   "entrada": {
+    "args": [
+     "0 apples and 1 oranges",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Total igual à soma das frutas informadas, limite inferior de mangas (zero)",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Total um acima da soma de maçãs e laranjas: exatamente uma manga",
+   "entrada": {
+    "args": [
+     "5 apples and 5 oranges",
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Total igual à soma de maçãs e laranjas: zero mangas, limite inferior",
+   "entrada": {
+    "args": [
+     "5 apples and 5 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Total um abaixo da soma: resultado negativo previsto pela fórmula n - a - o",
+   "entrada": {
+    "args": [
+     "5 apples and 5 oranges",
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Maçãs no limite de zero, laranjas um acima de zero",
+   "entrada": {
+    "args": [
+     "0 apples and 2 oranges",
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Laranjas no limite de zero, maçãs um acima de zero",
+   "entrada": {
+    "args": [
+     "2 apples and 0 oranges",
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Total com valor muito grande, usando inteiro além de 2^31",
+   "entrada": {
+    "args": [
+     "1 apples and 2 oranges",
+     {
+      "$expr": "10**12"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**12 - 3"
+    }
+   }
+  }
+ ]
+}

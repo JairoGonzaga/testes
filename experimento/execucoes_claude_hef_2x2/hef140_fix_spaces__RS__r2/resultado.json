@@ -1,0 +1,234 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 33,
+ "n_validos": 30,
+ "falsos_alarmes": 0.09090909090909091,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_sem_espacos_mantem_string": "passed",
+  "test_gerado.py::test_r1_espaco_simples_vira_underscore": "passed",
+  "test_gerado.py::test_r1_espaco_inicial_simples_vira_underscore": "passed",
+  "test_gerado.py::test_r1_tres_espacos_viram_hifen": "passed",
+  "test_gerado.py::test_r1_zero_espacos_entre_caracteres": "passed",
+  "test_gerado.py::test_r1_um_espaco_entre_caracteres": "passed",
+  "test_gerado.py::test_r1_dois_espacos_entre_caracteres_limite_inferior_de_underscore": "passed",
+  "test_gerado.py::test_r1_tres_espacos_entre_caracteres_limite_inferior_de_hifen": "passed",
+  "test_gerado.py::test_r1_quatro_espacos_entre_caracteres": "passed",
+  "test_gerado.py::test_r1_muitos_espacos_entre_caracteres": "passed",
+  "test_gerado.py::test_r1_um_espaco_inicial": "passed",
+  "test_gerado.py::test_r1_dois_espacos_iniciais": "passed",
+  "test_gerado.py::test_r1_tres_espacos_iniciais": "passed",
+  "test_gerado.py::test_r1_um_espaco_final": "passed",
+  "test_gerado.py::test_r1_dois_espacos_finais": "failed",
+  "test_gerado.py::test_r1_tres_espacos_finais": "passed",
+  "test_gerado.py::test_r1_muitos_espacos_finais": "passed",
+  "test_gerado.py::test_r1_string_vazia": "passed",
+  "test_gerado.py::test_r1_apenas_um_espaco": "passed",
+  "test_gerado.py::test_r1_apenas_dois_espacos": "failed",
+  "test_gerado.py::test_r1_apenas_tres_espacos": "passed",
+  "test_gerado.py::test_r1_apenas_muitos_espacos": "passed",
+  "test_gerado.py::test_r1_grupos_mistos_de_espacos": "passed",
+  "test_gerado.py::test_r1_varios_grupos_com_hifen": "passed",
+  "test_gerado.py::test_r1_grupos_no_inicio_meio_e_fim": "failed",
+  "test_gerado.py::test_r1_tabulacao_nao_e_tratada_como_espaco": "passed",
+  "test_gerado.py::test_r1_quebra_de_linha_nao_e_tratada_como_espaco": "passed",
+  "test_gerado.py::test_r1_tabulacao_entre_espacos": "passed",
+  "test_gerado.py::test_r1_caracteres_especiais_preservados": "passed",
+  "test_gerado.py::test_r1_unicode_preservado_com_espaco": "passed",
+  "test_gerado.py::test_r1_digitos_e_pontuacao_com_espacos": "passed",
+  "test_gerado.py::test_r1_entrada_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_entrada_inteiro_levanta_type_error": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_dois_espacos_finais": "def test_r1_dois_espacos_finais():\n>       assert fix_spaces(\"a  \") == \"a__\"\nE       AssertionError: assert 'a_' == 'a__'\nE         \nE         - a__\nE         ?   -\nE         + a_\n\ntest_gerado.py:80: AssertionError",
+  "test_gerado.py::test_r1_apenas_dois_espacos": "def test_r1_apenas_dois_espacos():\n>       assert fix_spaces(\"  \") == \"__\"\nE       AssertionError: assert '_' == '__'\nE         \nE         - __\nE         + _\n\ntest_gerado.py:104: AssertionError",
+  "test_gerado.py::test_r1_grupos_no_inicio_meio_e_fim": "def test_r1_grupos_no_inicio_meio_e_fim():\n>       assert fix_spaces(\" a  b   c  \") == \"_a__b-c__\"\nE       AssertionError: assert '_a__b-c_' == '_a__b-c__'\nE         \nE         - _a__b-c__\nE         ?         -\nE         + _a__b-c_\n\ntest_gerado.py:128: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_sem_espacos_mantem_string": [
+   {
+    "text": "Example"
+   }
+  ],
+  "test_gerado.py::test_r1_espaco_simples_vira_underscore": [
+   {
+    "text": "Example 1"
+   }
+  ],
+  "test_gerado.py::test_r1_espaco_inicial_simples_vira_underscore": [
+   {
+    "text": " Example 2"
+   }
+  ],
+  "test_gerado.py::test_r1_tres_espacos_viram_hifen": [
+   {
+    "text": " Example   3"
+   }
+  ],
+  "test_gerado.py::test_r1_zero_espacos_entre_caracteres": [
+   {
+    "text": "ab"
+   }
+  ],
+  "test_gerado.py::test_r1_um_espaco_entre_caracteres": [
+   {
+    "text": "a b"
+   }
+  ],
+  "test_gerado.py::test_r1_dois_espacos_entre_caracteres_limite_inferior_de_underscore": [
+   {
+    "text": "a  b"
+   }
+  ],
+  "test_gerado.py::test_r1_tres_espacos_entre_caracteres_limite_inferior_de_hifen": [
+   {
+    "text": "a   b"
+   }
+  ],
+  "test_gerado.py::test_r1_quatro_espacos_entre_caracteres": [
+   {
+    "text": "a    b"
+   }
+  ],
+  "test_gerado.py::test_r1_muitos_espacos_entre_caracteres": [
+   {
+    "text": "a          b"
+   }
+  ],
+  "test_gerado.py::test_r1_um_espaco_inicial": [
+   {
+    "text": " a"
+   }
+  ],
+  "test_gerado.py::test_r1_dois_espacos_iniciais": [
+   {
+    "text": "  a"
+   }
+  ],
+  "test_gerado.py::test_r1_tres_espacos_iniciais": [
+   {
+    "text": "   a"
+   }
+  ],
+  "test_gerado.py::test_r1_um_espaco_final": [
+   {
+    "text": "a "
+   }
+  ],
+  "test_gerado.py::test_r1_dois_espacos_finais": [
+   {
+    "text": "a  "
+   }
+  ],
+  "test_gerado.py::test_r1_tres_espacos_finais": [
+   {
+    "text": "a   "
+   }
+  ],
+  "test_gerado.py::test_r1_muitos_espacos_finais": [
+   {
+    "text": "a      "
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia": [
+   {
+    "text": ""
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_um_espaco": [
+   {
+    "text": " "
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_dois_espacos": [
+   {
+    "text": "  "
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_tres_espacos": [
+   {
+    "text": "   "
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_muitos_espacos": [
+   {
+    "text": "      "
+   }
+  ],
+  "test_gerado.py::test_r1_grupos_mistos_de_espacos": [
+   {
+    "text": "a b  c   d"
+   }
+  ],
+  "test_gerado.py::test_r1_varios_grupos_com_hifen": [
+   {
+    "text": "a   b   c"
+   }
+  ],
+  "test_gerado.py::test_r1_grupos_no_inicio_meio_e_fim": [
+   {
+    "text": " a  b   c  "
+   }
+  ],
+  "test_gerado.py::test_r1_tabulacao_nao_e_tratada_como_espaco": [
+   {
+    "text": "a\tb"
+   }
+  ],
+  "test_gerado.py::test_r1_quebra_de_linha_nao_e_tratada_como_espaco": [
+   {
+    "text": "a\nb"
+   }
+  ],
+  "test_gerado.py::test_r1_tabulacao_entre_espacos": [
+   {
+    "text": "a \t b"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_especiais_preservados": [
+   {
+    "text": "a!@#b"
+   }
+  ],
+  "test_gerado.py::test_r1_unicode_preservado_com_espaco": [
+   {
+    "text": "café com leite"
+   }
+  ],
+  "test_gerado.py::test_r1_digitos_e_pontuacao_com_espacos": [
+   {
+    "text": "1 2,  3."
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_none_levanta_type_error": [
+   {
+    "text": null
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_inteiro_levanta_type_error": [
+   {
+    "text": 123
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 40,
+  "equivalentes": 6,
+  "mortos": 34,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

@@ -1,0 +1,362 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidades 8 e 2 produzem 16",
+   "entrada": {
+    "args": [
+     148,
+     412
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 16
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidades 9 e 8 produzem 72",
+   "entrada": {
+    "args": [
+     19,
+     28
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 72
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidade 0 em um dos operandos zera o produto",
+   "entrada": {
+    "args": [
+     2020,
+     1851
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com negativo: unidade de -15 é 5, 4*5=20",
+   "entrada": {
+    "args": [
+     14,
+     -15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 20
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os números com um único dígito",
+   "entrada": {
+    "args": [
+     3,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os argumentos com unidade 1 produzem 1",
+   "entrada": {
+    "args": [
+     11,
+     21
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidades 5 e 5 produzem 25",
+   "entrada": {
+    "args": [
+     105,
+     25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 25
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidades 9 e 9 produzem 81",
+   "entrada": {
+    "args": [
+     99,
+     19
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 81
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os argumentos negativos: unidades 3 e 7 produzem 21",
+   "entrada": {
+    "args": [
+     -13,
+     -27
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeiro argumento negativo: unidades 3 e 2 produzem 6",
+   "entrada": {
+    "args": [
+     -123,
+     42
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segundo argumento negativo com unidade 9: -9 tem unidade 9, produto com 2 é 18",
+   "entrada": {
+    "args": [
+     2,
+     -9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 18
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como primeiro argumento (unidade 0) produz 0",
+   "entrada": {
+    "args": [
+     0,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como segundo argumento (unidade 0) produz 0",
+   "entrada": {
+    "args": [
+     7,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambos zero produzem 0",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número de dígito único igual a 1 é elemento neutro da unidade",
+   "entrada": {
+    "args": [
+     1,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor grande cuja unidade é 9 combinado com unidade 9 produz 81",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**9 + 9"
+     },
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 81
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro grande com unidade 0 produz 0 mesmo com outro grande",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**20"
+     },
+     {
+      "$expr": "10**20 + 3"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes: unidades 7 e 3 produzem 21",
+   "entrada": {
+    "args": [
+     123456789017,
+     98765432103
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes negativos: unidades 4 e 6 produzem 24",
+   "entrada": {
+    "args": [
+     -8888888884,
+     -999999996
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidades 2 e 4 produzem 8 com dezenas diferentes",
+   "entrada": {
+    "args": [
+     52,
+     34
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidades 6 e 6 produzem 36, o produto das unidades sem redução",
+   "entrada": {
+    "args": [
+     16,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 36
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidade 1 de um lado com unidade 0 do outro produz 0",
+   "entrada": {
+    "args": [
+     1,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma 2 + 3 resulta em 5",
+   "entrada": {
+    "args": [
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma 5 + 7 resulta em 12",
+   "entrada": {
+    "args": [
+     5,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de zero à esquerda: 0 + 0 resulta em 0",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como primeiro operando não altera o segundo",
+   "entrada": {
+    "args": [
+     0,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como segundo operando não altera o primeiro",
+   "entrada": {
+    "args": [
+     7,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de dois inteiros positivos maiores",
+   "entrada": {
+    "args": [
+     100,
+     250
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 350
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com operando negativo resultando em número positivo",
+   "entrada": {
+    "args": [
+     -3,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com operando negativo resultando em número negativo",
+   "entrada": {
+    "args": [
+     -3,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -2
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de dois negativos resulta em negativo",
+   "entrada": {
+    "args": [
+     -4,
+     -6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -10
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de números opostos resulta em zero",
+   "entrada": {
+    "args": [
+     15,
+     -15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com ambos os argumentos passados como keyword",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "x": 2,
+     "y": 3
+    }
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com argumentos posicional e keyword combinados",
+   "entrada": {
+    "args": [
+     9
+    ],
+    "kwargs": {
+     "y": 4
+    }
+   },
+   "esperado": {
+    "retorno": 13
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de 1 + 1 no menor inteiro positivo não-zero",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de -1 + 1 cancela para zero na fronteira do sinal",
+   "entrada": {
+    "args": [
+     -1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de -1 + 0 no limite entre negativo e zero",
+   "entrada": {
+    "args": [
+     -1,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de inteiros grandes sem overflow (inteiros arbitrários do Python)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     },
+     {
+      "$expr": "10**30"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2*10**30"
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de inteiro enorme negativo com inteiro enorme positivo resultando em zero",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "-10**30"
+     },
+     {
+      "$expr": "10**30"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de inteiro grande com pequeno mantém precisão",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**20"
+     },
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**20+1"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comutatividade: add(x, y) é igual a add(y, x) para x=3, y=8",
+   "entrada": {
+    "args": [
+     8,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 11
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de inteiro grande negativo com positivo pequeno",
+   "entrada": {
+    "args": [
+     -1000,
+     999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com ambos os argumentos como keyword em ordem invertida (y antes de x) produz o mesmo resultado",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "y": 10,
+     "x": -4
+    }
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de inteiros de um dígito com resultado de dois dígitos",
+   "entrada": {
+    "args": [
+     9,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 18
+   }
+  }
+ ]
+}

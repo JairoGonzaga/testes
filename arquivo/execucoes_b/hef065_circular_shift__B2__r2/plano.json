@@ -1,0 +1,324 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: deslocamento de 1 em 12 inverte os dígitos para \"21\"",
+   "entrada": {
+    "args": [
+     12,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "21"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: deslocamento igual ao número de dígitos (2) em 12 devolve \"12\"",
+   "entrada": {
+    "args": [
+     12,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento 0 mantém os dígitos na ordem original",
+   "entrada": {
+    "args": [
+     12,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento à direita de 1 em número de três dígitos move o último dígito para a frente",
+   "entrada": {
+    "args": [
+     123,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "312"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 2 em número de três dígitos",
+   "entrada": {
+    "args": [
+     123,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "231"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 3 (igual ao número de dígitos) em 123 mantém a ordem",
+   "entrada": {
+    "args": [
+     123,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "123"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 1 em número de quatro dígitos",
+   "entrada": {
+    "args": [
+     1234,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "4123"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 3 em número de quatro dígitos",
+   "entrada": {
+    "args": [
+     1234,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "2341"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um único dígito com deslocamento 1 permanece igual",
+   "entrada": {
+    "args": [
+     7,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos repetidos são preservados no deslocamento",
+   "entrada": {
+    "args": [
+     1111,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1111"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zeros internos são deslocados como dígitos comuns",
+   "entrada": {
+    "args": [
+     1020,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0102"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento igual ao número de dígitos (2) em número de dois dígitos",
+   "entrada": {
+    "args": [
+     45,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "45"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento uma unidade abaixo do número de dígitos (3 dígitos, shift 2)",
+   "entrada": {
+    "args": [
+     456,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "564"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento uma unidade acima do número de dígitos (3 dígitos, shift 4) devolve dígitos invertidos",
+   "entrada": {
+    "args": [
+     456,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "654"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento igual ao número de dígitos em número de um dígito (shift 1) mantém o valor",
+   "entrada": {
+    "args": [
+     9,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "9"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento maior que o número de dígitos (shift 2, um dígito) devolve dígitos invertidos, que para um dígito é o próprio dígito",
+   "entrada": {
+    "args": [
+     9,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "9"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento muito maior que o número de dígitos devolve os dígitos invertidos",
+   "entrada": {
+    "args": [
+     12345,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "54321"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento de 5 (igual ao número de dígitos) em 12345 mantém a ordem",
+   "entrada": {
+    "args": [
+     12345,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12345"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento de 4 (uma unidade abaixo do número de dígitos) em 12345",
+   "entrada": {
+    "args": [
+     12345,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "51234"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número grande com deslocamento 1 move o último dígito para a frente",
+   "entrada": {
+    "args": [
+     987654321,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "198765432"
+   }
+  }
+ ]
+}

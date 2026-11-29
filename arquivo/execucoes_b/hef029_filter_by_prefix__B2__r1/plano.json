@@ -1,0 +1,430 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Filtra strings que começam com o prefixo 'a' (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bcd",
+      "cde",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "array"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma string começa com o prefixo: retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "bcd",
+      "cde",
+      "xyz"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings começam com o prefixo: todas são retornadas",
+   "entrada": {
+    "args": [
+     [
+      "apple",
+      "apricot",
+      "ant"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "apple",
+     "apricot",
+     "ant"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva a ordem original dos elementos filtrados",
+   "entrada": {
+    "args": [
+     [
+      "zeta",
+      "alpha",
+      "ab",
+      "azul"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "alpha",
+     "ab",
+     "azul"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferencia maiúsculas de minúsculas: 'A' não casa com prefixo 'a'",
+   "entrada": {
+    "args": [
+     [
+      "Abc",
+      "abc",
+      "ABC"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixo multi-caractere casa somente strings que começam com ele",
+   "entrada": {
+    "args": [
+     [
+      "array",
+      "arr",
+      "ar",
+      "bar"
+     ],
+     "arr"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "array",
+     "arr"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixo que ocorre no meio da string, mas não no início, não deve casar",
+   "entrada": {
+    "args": [
+     [
+      "banana",
+      "cabana",
+      "anna"
+     ],
+     "ana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings idênticas ao prefixo são incluídas (começam com o prefixo)",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab",
+      "b"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única string que casa com o prefixo",
+   "entrada": {
+    "args": [
+     [
+      "xadrez"
+     ],
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xadrez"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única string que não casa com o prefixo",
+   "entrada": {
+    "args": [
+     [
+      "xadrez"
+     ],
+     "y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos como prefixo (dígitos e símbolos)",
+   "entrada": {
+    "args": [
+     [
+      "1a",
+      "2b",
+      "1c",
+      "a1"
+     ],
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "1a",
+     "1c"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixo com caracteres acentuados (Unicode)",
+   "entrada": {
+    "args": [
+     [
+      "ação",
+      "acao",
+      "álgebra",
+      "aí"
+     ],
+     "aç"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ação"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas na entrada são preservadas na saída",
+   "entrada": {
+    "args": [
+     [
+      "a1",
+      "a1",
+      "b2",
+      "a1"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a1",
+     "a1",
+     "a1"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Prefixo vazio: toda string começa com a string vazia, todas retornadas",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "",
+      "xyz"
+     ],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "",
+     "xyz"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia com prefixo vazio retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia na lista não casa com prefixo não vazio",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Prefixo mais longo que a string: a string não pode começar com ele",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Prefixo de um caractere a mais que a string que ainda casa (lado que casa do limite de tamanho)",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab"
+     ],
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Prefixo None não é string: a função deve falhar ao tentar comparar prefixos",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

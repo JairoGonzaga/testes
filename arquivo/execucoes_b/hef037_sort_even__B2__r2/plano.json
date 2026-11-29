@@ -1,0 +1,537 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: lista de 3 elementos permanece igual, pois os pares (índices 0 e 2) já estão ordenados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: índices pares [5,3] são ordenados para [3,5]; ímpares 6 e 4 permanecem",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     6,
+     5,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia devolve lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento (índice par 0) é devolvida inalterada",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos: índice ímpar 1 não é alterado, índice par 0 mantém o próprio valor",
+   "entrada": {
+    "args": [
+     [
+      9,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos fora de ordem: apenas o índice par 0 existe como par, portanto nada muda para [4, 9]",
+   "entrada": {
+    "args": [
+     [
+      4,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de 2 elementos onde o par é o único valor a ordenar: nada a trocar, retorno idêntico",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista ordenada crescente inteira permanece igual",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente: pares [6,4,2] viram [2,4,6], ímpares 5,3,1 mantidos",
+   "entrada": {
+    "args": [
+     [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     5,
+     4,
+     3,
+     6,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos nos índices pares são ordenados mantendo a multiplicidade",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      3,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     1,
+     3,
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índices ímpares permanecem exatamente nas mesmas posições com valores idênticos",
+   "entrada": {
+    "args": [
+     [
+      10,
+      99,
+      5,
+      88,
+      1,
+      77,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     99,
+     3,
+     88,
+     5,
+     77,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos nos índices pares são ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      5,
+      -7,
+      2,
+      0,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -7,
+     5,
+     -1,
+     2,
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zeros e negativos misturados nos pares são ordenados",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -3,
+      -2,
+      4,
+      5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -2,
+     -3,
+     0,
+     4,
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais permanecem iguais após ordenação",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de comprimento ímpar com pares totalmente invertidos (índices 0,2,4 = 9,7,5)",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1,
+      7,
+      2,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     1,
+     7,
+     2,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de comprimento par com pares fora de ordem (índices 0,2,4,6)",
+   "entrada": {
+    "args": [
+     [
+      8,
+      1,
+      6,
+      2,
+      4,
+      3,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     1,
+     4,
+     2,
+     6,
+     3,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings nos índices pares são ordenadas lexicograficamente, ímpares preservados",
+   "entrada": {
+    "args": [
+     [
+      "c",
+      "x",
+      "a",
+      "y",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "x",
+     "b",
+     "y",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada não é modificada in-place quando retornada como nova lista (valor retornado é o resultado esperado)",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Floats nos índices pares são ordenados, ímpares preservados",
+   "entrada": {
+    "args": [
+     [
+      2.5,
+      1.0,
+      0.5,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.5,
+     1.0,
+     2.5,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa com pares alternados, verificando posições ímpares intactas",
+   "entrada": {
+    "args": [
+     [
+      5,
+      0,
+      4,
+      0,
+      3,
+      0,
+      2,
+      0,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     0,
+     2,
+     0,
+     3,
+     0,
+     4,
+     0,
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma lista válida; a função deve rejeitá-la",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

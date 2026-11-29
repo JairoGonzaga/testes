@@ -1,0 +1,249 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma dos elementos de até dois dígitos nos primeiros k=4 elementos (21 + 3 = 24; 111 e 4000 são excluídos)",
+   "entrada": {
+    "args": [
+     [
+      111,
+      21,
+      3,
+      4000,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos dos primeiros k têm no máximo dois dígitos; soma simples",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum dos primeiros k elementos tem até dois dígitos; o retorno deve ser 0",
+   "entrada": {
+    "args": [
+     [
+      100,
+      200,
+      300,
+      4
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento com exatamente dois dígitos (99) é incluído; com três dígitos (100) é excluído",
+   "entrada": {
+    "args": [
+     [
+      99,
+      100
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 99
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elemento de um dígito no limite inferior de módulo (0) é incluído na soma",
+   "entrada": {
+    "args": [
+     [
+      0,
+      111
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número negativo com até dois dígitos (-99) é incluído na soma",
+   "entrada": {
+    "args": [
+     [
+      -99,
+      5,
+      1000
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -94
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número negativo com três dígitos (-100) é excluído",
+   "entrada": {
+    "args": [
+     [
+      -100,
+      7
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas o primeiro elemento é considerado quando k=1",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      7
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Com k igual a len(arr), todos os elementos são considerados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      22,
+      333
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 23
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elementos além da posição k não entram na soma mesmo que tenham até dois dígitos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Arrays de tamanho 1 no limite mínimo de len(arr) com k=1 e elemento de dois dígitos",
+   "entrada": {
+    "args": [
+     [
+      42
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 42
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de tamanho máximo (100) com k=100 onde todos os elementos têm até dois dígitos",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1]*100"
+     },
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 100
+   }
+  }
+ ]
+}

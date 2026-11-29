@@ -1,0 +1,381 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma apenas dos elementos com até dois dígitos entre os k primeiros (21 + 3), ignorando 111 e 4000 fora do critério",
+   "entrada": {
+    "args": [
+     [
+      111,
+      21,
+      3,
+      4000,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os k primeiros elementos com até dois dígitos são somados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente elementos além da posição k são ignorados, mesmo que tenham até dois dígitos",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 11
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum dos k primeiros elementos tem até dois dígitos: retorno zero",
+   "entrada": {
+    "args": [
+     [
+      100,
+      200,
+      300
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos negativos com até dois dígitos (ex.: -99) são incluídos; -100 não",
+   "entrada": {
+    "args": [
+     [
+      -99,
+      -100,
+      5
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -94
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de dois dígitos: 99 incluído e 100 excluído",
+   "entrada": {
+    "args": [
+     [
+      99,
+      100
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 99
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número com um dígito (0) é incluído na soma",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caso mínimo: lista de um elemento com k=1",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caso mínimo: lista de um elemento fora do critério de dígitos com k=1",
+   "entrada": {
+    "args": [
+     [
+      1000
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k igual a len(arr): todos os elementos são considerados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      22,
+      333
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 23
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho máximo da lista (100 elementos) com k=len(arr)",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "1"
+      }
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de 100 elementos todos com dois dígitos, k=100",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[10]*100"
+     },
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1000
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k igual a zero está fora do intervalo 1 <= k <= len(arr)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k maior que len(arr) está fora do intervalo permitido",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k negativo está fora do intervalo permitido",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k = 1 é o menor valor válido (fronteira inferior)",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      7
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k de tipo não inteiro (float) não é um inteiro válido",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     1.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia viola a restrição de lista não vazia (1 <= len(arr))",
+   "entrada": {
+    "args": [
+     [],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com mais de 100 elementos viola len(arr) <= 100",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1]*101"
+     },
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

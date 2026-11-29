@@ -1,0 +1,349 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: troca caixa de todas as letras e substitui vogais pela letra 2 posições à frente",
+   "entrada": {
+    "args": [
+     "test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "TGST"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com espaços e múltiplas palavras; espaços permanecem inalterados",
+   "entrada": {
+    "args": [
+     "This is a message"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tHKS KS C MGSSCGG"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única letra consoante minúscula: apenas troca de caixa",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "B"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única consoante maiúscula: apenas troca de caixa para minúscula",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal minúscula 'a' é substituída pela letra 2 posições à frente ('c') e a caixa é trocada para maiúscula",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "C"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula 'A' é substituída por 'C' (2 à frente) e a caixa é trocada para minúscula",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "c"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'e' minúscula: 2 posições à frente é 'g', que vira 'G'",
+   "entrada": {
+    "args": [
+     "e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "G"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'i' minúscula: 2 posições à frente é 'k', que vira 'K'",
+   "entrada": {
+    "args": [
+     "i"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'o' minúscula: 2 posições à frente é 'q', que vira 'Q'",
+   "entrada": {
+    "args": [
+     "o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Q"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'u' minúscula: 2 posições à frente é 'w', que vira 'W'",
+   "entrada": {
+    "args": [
+     "u"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "W"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'E' maiúscula: 'G' minúscula após troca de caixa",
+   "entrada": {
+    "args": [
+     "E"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "g"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'U' maiúscula: 'W' minúscula após troca de caixa",
+   "entrada": {
+    "args": [
+     "U"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "w"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'y' não é vogal: apenas troca de caixa para 'Y'",
+   "entrada": {
+    "args": [
+     "y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Y"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Consoante 'w' (vizinha da vogal 'u') não é substituída, apenas troca de caixa",
+   "entrada": {
+    "args": [
+     "w"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "W"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Consoante 'x' logo após a vogal 'u' não é substituída; apenas troca de caixa",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "X"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de vogais todas substituídas e caixa trocada",
+   "entrada": {
+    "args": [
+     "aeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "CGKQW"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de vogais maiúsculas: substituição e troca de caixa",
+   "entrada": {
+    "args": [
+     "AEIOU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "cgkqw"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de maiúsculas e minúsculas com consoantes e vogais",
+   "entrada": {
+    "args": [
+     "HeLLo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hGllQ"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra composta apenas por consoantes: somente troca de caixa",
+   "entrada": {
+    "args": [
+     "rhythm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "RHYTHM"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais repetidas consecutivamente são cada uma substituída",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "CCC"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com espaços múltiplos e pontuação não letra preservada: espaços permanecem",
+   "entrada": {
+    "args": [
+     "a  e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "C  G"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (inteiro) não é tratada pelas regras, que assumem apenas letras",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

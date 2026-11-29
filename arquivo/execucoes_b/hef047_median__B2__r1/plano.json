@@ -1,0 +1,444 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista de inteiros ímpar, mediana é o elemento central após ordenar",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista par, mediana é a média dos dois centrais, com valores negativos e outlier",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      4,
+      6,
+      1000,
+      10,
+      20
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento: mediana é o próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos: mediana é a média dos dois",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.5
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos em ordem decrescente: a ordenação deve ocorrer antes de calcular",
+   "entrada": {
+    "args": [
+     [
+      10,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista ímpar já ordenada crescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista ímpar ordenada decrescente",
+   "entrada": {
+    "args": [
+     [
+      9,
+      7,
+      5,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista par com números em ordem arbitrária",
+   "entrada": {
+    "args": [
+     [
+      8,
+      2,
+      6,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5.0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores repetidos (ímpar)",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      5,
+      1,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todos os elementos iguais (par)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4.0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com valores negativos (ímpar)",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -1,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -3
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com negativos e positivos, número par de elementos, mediana cruza zero",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -1,
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores float ímpar",
+   "entrada": {
+    "args": [
+     [
+      1.5,
+      0.5,
+      2.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.5
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com floats de média par",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      1.5,
+      2.5,
+      3.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um outlier grande: mediana não é afetada pelo valor extremo",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      1000000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.5
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos de tamanho significativo ímpar, ordem embaralhada",
+   "entrada": {
+    "args": [
+     [
+      10,
+      30,
+      20,
+      50,
+      40,
+      60,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 30
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior de tamanho: lista de um elemento negativo",
+   "entrada": {
+    "args": [
+     [
+      -42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -42
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite do menor par: dois elementos com diferença mínima",
+   "entrada": {
+    "args": [
+     [
+      100,
+      101
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 100.5
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite ímpar vs par: três elementos (ímpar) versus adição de um elemento tornando par, mesma sequência",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.5
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores grandes que não causam overflow na média de dois centrais",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      {
+       "$expr": "10**30 + 2"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**30 + 1"
+    }
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tupla de entrada não é lista; mas a mediana de uma lista com valores inteiros grandes ímpar",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      2000,
+      3000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2000
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista par com elementos de sinais mistos, média resulta em valor fracionário",
+   "entrada": {
+    "args": [
+     [
+      -7,
+      2,
+      5,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3.5
+   }
+  }
+ ]
+}

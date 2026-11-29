@@ -1,0 +1,199 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhum múltiplo de 11 ou 13 abaixo de 50 contém o dígito 7",
+   "entrada": {
+    "args": [
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 77 (múltiplo de 11, contém 7 duas vezes) e 70 (múltiplo de 7 mas não de 11/13) -> apenas 77 conta, com 2 ocorrências do dígito 7",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: inclui 78 (múltiplo de 13, contém 7) além de 77 (duas ocorrências), totalizando 3",
+   "entrada": {
+    "args": [
+     79
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 0: não há inteiros positivos menores que 0, retorno deve ser 0",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 1: o único inteiro não negativo menor que 1 é 0, divisível por 11 e 13 mas sem dígito 7, retorno 0",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 7: inteiros menores que 7 não incluem múltiplos de 11 ou 13 com dígito 7 (apenas 0), retorno 0",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 8: 7 não é múltiplo de 11 nem de 13, retorno 0",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 78: 78 não é incluído (estritamente menor que n), mas 77 é, retorno 2",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 79: 78 é incluído (menor que 79), somando 1 ao total de 2 de 77, retorno 3",
+   "entrada": {
+    "args": [
+     79
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplo de 13 com dígito 7 isolado: 91 (contém 9 e 1) não conta; 117 (múltiplo de 13, contém 7 uma vez) deve ser contado. Para n=118 espera-se 3 (77 com 2 + 117 com 1)",
+   "entrada": {
+    "args": [
+     118
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de múltiplo de 11 com dígito 7 não deve ser contado quando n é menor ou igual a ele: para n=77 o 77 é excluído, retorno 0",
+   "entrada": {
+    "args": [
+     77
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplos de 11 ou 13 com dígito 7 são contados mesmo sem ser primos entre si: 143 = 11*13 não contém 7, mas 247 (13*19) não é alvo; verificação combinada para n=200 com 77, 78, 117, 147 (múltiplo de 21 não conta, 147 = 3*49 não é divisível por 11 ou 13), resultado esperado 2+1+1=4 (77, 78, 117, 170? não), ver apenas números que atendem: 77(2), 78(1), 117(1), 172? 172=4*43 não; 175? não; 187=11*17 (sem 7); 182=13*14 (sem 7); 170? não. Total 4.",
+   "entrada": {
+    "args": [
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada negativa: a regra não define comportamento para n negativo, portanto não deve ser testada como exceção específica",
+   "entrada": {
+    "args": [
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

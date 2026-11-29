@@ -1,0 +1,94 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=1: numeros de 1 digito que comecam ou terminam com 1 -> apenas o proprio 1",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=2: 10-19 (10 numeros comecando com 1) mais x1 para x em 2-9 (8 numeros), total 18",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 18
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=3: comecam com 1 (100 numeros) mais terminam com 1 (90 numeros, excluindo os ja contados com 1 no inicio: 9*9=81); total 100+81=181",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 180
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=4: 1000 numeros comecando com 1 mais 900 terminando com 1 menos 90 que fazem ambos (1xx1 com xx de 2 digitos livres: 10*10 = 100 nao, sendo 1 x y 1 com x,y 0-9: 100 numeros) -> 1000 + 1000 - 100 = 1900? Ver formula: total = 2*10^(n-1) - 10^(n-2)",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1800
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=0 nao e inteiro positivo: a regra R1 nao define resultado para entrada fora de n-digitos positivos",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n negativo nao e inteiro positivo",
+   "entrada": {
+    "args": [
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

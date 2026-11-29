@@ -1,0 +1,106 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 12,
+ "n_validos": 11,
+ "falsos_alarmes": 0.08333333333333333,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_string_sem_espacos_permanece_igual": "passed",
+  "test_gerado.py::test_r1_um_espaco_vira_underscore": "passed",
+  "test_gerado.py::test_r1_espaco_inicial_vira_underscore": "passed",
+  "test_gerado.py::test_r1_tres_espacos_consecutivos_viram_hifen": "passed",
+  "test_gerado.py::test_r1_dois_espacos_consecutivos_viram_dois_underscores": "passed",
+  "test_gerado.py::test_r1_tres_espacos_consecutivos_viram_hifen_no_limite": "passed",
+  "test_gerado.py::test_r1_quatro_espacos_consecutivos_viram_hifen": "passed",
+  "test_gerado.py::test_r1_espacos_isolados_e_sequencia_longa_no_mesmo_texto": "passed",
+  "test_gerado.py::test_r1_string_vazia_permanece_vazia": "passed",
+  "test_gerado.py::test_r1_apenas_espacos_consecutivos_viram_hifen": "passed",
+  "test_gerado.py::test_r1_apenas_um_espaco_vira_underscore": "passed",
+  "test_gerado.py::test_r1_apenas_dois_espacos_viram_dois_underscores": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_apenas_dois_espacos_viram_dois_underscores": "def test_r1_apenas_dois_espacos_viram_dois_underscores():\n>       assert fix_spaces(\"  \") == \"__\"\nE       AssertionError: assert '_' == '__'\nE         \nE         - __\nE         + _\n\ntest_gerado.py:59: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_string_sem_espacos_permanece_igual": [
+   {
+    "text": "Example"
+   }
+  ],
+  "test_gerado.py::test_r1_um_espaco_vira_underscore": [
+   {
+    "text": "Example 1"
+   }
+  ],
+  "test_gerado.py::test_r1_espaco_inicial_vira_underscore": [
+   {
+    "text": " Example 2"
+   }
+  ],
+  "test_gerado.py::test_r1_tres_espacos_consecutivos_viram_hifen": [
+   {
+    "text": " Example   3"
+   }
+  ],
+  "test_gerado.py::test_r1_dois_espacos_consecutivos_viram_dois_underscores": [
+   {
+    "text": "a  b"
+   }
+  ],
+  "test_gerado.py::test_r1_tres_espacos_consecutivos_viram_hifen_no_limite": [
+   {
+    "text": "a   b"
+   }
+  ],
+  "test_gerado.py::test_r1_quatro_espacos_consecutivos_viram_hifen": [
+   {
+    "text": "a    b"
+   }
+  ],
+  "test_gerado.py::test_r1_espacos_isolados_e_sequencia_longa_no_mesmo_texto": [
+   {
+    "text": "a b    c"
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_permanece_vazia": [
+   {
+    "text": ""
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_espacos_consecutivos_viram_hifen": [
+   {
+    "text": "   "
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_um_espaco_vira_underscore": [
+   {
+    "text": " "
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_dois_espacos_viram_dois_underscores": [
+   {
+    "text": "  "
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 40,
+  "equivalentes": 6,
+  "mortos": 34,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

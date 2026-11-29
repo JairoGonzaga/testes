@@ -1,0 +1,419 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo crescente com dígitos pares 2,4,6,8 retorna os pares em ordem crescente",
+   "entrada": {
+    "args": [
+     2,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Argumentos invertidos (a > b) produzem o mesmo resultado, em ordem crescente",
+   "entrada": {
+    "args": [
+     8,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo fora dos dígitos (10 a 14) não contém dígitos pares, retorna lista vazia",
+   "entrada": {
+    "args": [
+     10,
+     14
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo de um único dígito par retorna apenas esse dígito",
+   "entrada": {
+    "args": [
+     4,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo de um único dígito ímpar retorna lista vazia",
+   "entrada": {
+    "args": [
+     3,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 1 a 9 retorna todos os dígitos pares de 1 a 9",
+   "entrada": {
+    "args": [
+     1,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 1 a 10 inclui apenas os dígitos pares 2,4,6,8 (10 não é dígito)",
+   "entrada": {
+    "args": [
+     1,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 3 a 7 retorna pares 4 e 6 em ordem crescente",
+   "entrada": {
+    "args": [
+     3,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Argumentos invertidos no intervalo 3 a 7 (7, 3) retornam [4, 6]",
+   "entrada": {
+    "args": [
+     7,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 5 a 5 com dígito ímpar retorna lista vazia",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 2 a 3 contém apenas o par 2",
+   "entrada": {
+    "args": [
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 7 a 9 contém apenas o par 8",
+   "entrada": {
+    "args": [
+     7,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 0 a 3 contém 0 e 2 (0 é dígito par)",
+   "entrada": {
+    "args": [
+     0,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 6 a 6 com dígito par retorna o próprio dígito",
+   "entrada": {
+    "args": [
+     6,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo 9 a 12 não contém dígitos pares (apenas 9 ímpar, 10,11,12 não são dígitos)",
+   "entrada": {
+    "args": [
+     9,
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: intervalo começa exatamente em 2 e termina em 2",
+   "entrada": {
+    "args": [
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: intervalo começa em 8 e termina em 8",
+   "entrada": {
+    "args": [
+     8,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo abaixo do limite do último dígito par: intervalo 9 a 9 não tem pares",
+   "entrada": {
+    "args": [
+     9,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo 1 a 1 (dígito ímpar no limite inferior) retorna lista vazia",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo 8 a 10 contém apenas o par 8 no limite superior",
+   "entrada": {
+    "args": [
+     8,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo 10 a 8 (invertido, limite superior fora dos dígitos) retorna [8]",
+   "entrada": {
+    "args": [
+     10,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo 14 a 10 (invertido, fora dos dígitos) retorna lista vazia",
+   "entrada": {
+    "args": [
+     14,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo 0 a 0 retorna [0], pois 0 é par",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: três números fora de ordem são ordenados do menor para o maior",
+   "entrada": {
+    "args": [
+     "three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one three five'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação de todos os dígitos por extenso em ordem invertida",
+   "entrada": {
+    "args": [
+     "nine eight seven six five four three two one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero one two three four five six seven eight nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Já está ordenada: a saída deve permanecer igual",
+   "entrada": {
+    "args": [
+     "zero one two three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero one two three'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único número: retorna a própria palavra",
+   "entrada": {
+    "args": [
+     "five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'five'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois números em ordem invertida",
+   "entrada": {
+    "args": [
+     "two one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one two'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras repetidas devem ser mantidas e agrupadas na ordenação",
+   "entrada": {
+    "args": [
+     "four two four one two"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one two two four four'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor zero no início de uma sequência desordenada deve continuar sendo o menor",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor nove no início de uma sequência desordenada deve ir para o fim",
+   "entrada": {
+    "args": [
+     "nine one eight"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one eight nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesmo número repetido várias vezes deve permanecer igual",
+   "entrada": {
+    "args": [
+     "six six six"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'six six six'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação com quatro palavras variadas",
+   "entrada": {
+    "args": [
+     "seven three eight one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one three seven eight'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: string contendo apenas 'zero'",
+   "entrada": {
+    "args": [
+     "zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: string contendo apenas 'nine'",
+   "entrada": {
+    "args": [
+     "nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par de palavras vizinhas no domínio ('eight' e 'nine') em ordem invertida",
+   "entrada": {
+    "args": [
+     "nine eight"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'eight nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia: não há números a ordenar, retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços duplos entre palavras, delimitação por espaço deve ser respeitada",
+   "entrada": {
+    "args": [
+     "three  one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'one three'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada contendo apenas espaços: nenhuma palavra válida presente",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa e mista para verificar ordenação completa",
+   "entrada": {
+    "args": [
+     "eight four zero nine two seven one six three five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero one two three four five six seven eight nine'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas palavras iguais e uma diferente, ordem de entrada variada",
+   "entrada": {
+    "args": [
+     "five zero five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zero five five'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

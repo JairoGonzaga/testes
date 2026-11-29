@@ -1,0 +1,169 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto sem nenhuma frase iniciada por 'I' deve retornar 0",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma frase iniciada por 'I' entre outras frases deve contar 1",
+   "entrada": {
+    "args": [
+     "The sky is blue. The sun is shining. I love this weather"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frases iniciadas por 'I' separadas por '.' devem ser contadas individualmente",
+   "entrada": {
+    "args": [
+     "I am here. I am there. You are gone."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "O delimitador '?' deve separar frases, contando a frase iniciada por 'I' após ele",
+   "entrada": {
+    "args": [
+     "Is it raining? I think so"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "O delimitador '!' deve separar frases, contando a frase iniciada por 'I' após ele",
+   "entrada": {
+    "args": [
+     "Wow! I cannot believe it"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Misturando os três delimitadores, todas as frases iniciadas por 'I' são contadas",
+   "entrada": {
+    "args": [
+     "I start here! Are you ready? I am ready. Go now"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra 'I' no meio da frase (não no início) não deve ser contada",
+   "entrada": {
+    "args": [
+     "Today I went home. Nothing else happened"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra iniciada por 'I' mas que não é a palavra 'I' (ex.: 'Irene') não deve ser contada",
+   "entrada": {
+    "args": [
+     "Irene is here. It is late"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto vazio não contém frases iniciadas por 'I', deve retornar 0",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas a palavra 'I' como uma frase completa deve contar 1",
+   "entrada": {
+    "args": [
+     "I"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Frase iniciada por 'I' após delimitador seguido de espaço múltiplo deve ser contada",
+   "entrada": {
+    "args": [
+     "It rains.   I stay inside"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto dos algarismos das unidades de dois inteiros positivos (148 e 412 -> 8 e 2 -> 16)",
+   "entrada": {
+    "args": [
+     148,
+     412
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 16
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Produto dos algarismos das unidades (19 e 28 -> 9 e 8 -> 72)",
+   "entrada": {
+    "args": [
+     19,
+     28
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 72
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidade igual a zero em um dos argumentos resulta em zero (2020 e 1851 -> 0 e 1 -> 0)",
+   "entrada": {
+    "args": [
+     2020,
+     1851
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada negativa: o algarismo das unidades de -15 é 5, portanto 4 * 5 = 20",
+   "entrada": {
+    "args": [
+     14,
+     -15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 20
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero em ambos os argumentos resulta em zero",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único algarismo (0 e 9) resulta em zero, pois o algarismo das unidades de 0 é 0",
+   "entrada": {
+    "args": [
+     0,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiros de um único dígito: 3 e 7 -> 21",
+   "entrada": {
+    "args": [
+     3,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambos os argumentos negativos: -13 e -27 -> 3 e 7 -> 21",
+   "entrada": {
+    "args": [
+     -13,
+     -27
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiros grandes: apenas os algarismos das unidades (9 e 9) importam -> 81",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30 + 9"
+     },
+     {
+      "$expr": "10**30 + 9"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 81
+   }
+  }
+ ]
+}

@@ -1,0 +1,419 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia deve retornar None",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento retorna esse elemento",
+   "entrada": {
+    "args": [
+     [
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos de mesmo tamanho retorna o primeiro (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorna o mais longo (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bb",
+      "ccc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ccc"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "O mais longo está no início da lista",
+   "entrada": {
+    "args": [
+     [
+      "aaaa",
+      "b",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaa"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "O mais longo está no meio da lista",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bbbb",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bbbb"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "O mais longo está no fim da lista",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bb",
+      "cccc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "cccc"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate entre dois strings mais longos: retorna o primeiro",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "xyz",
+      "bc",
+      "uvw"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate no tamanho máximo com o primeiro sendo o de maior índice relativo: retorna o primeiro ocorrido",
+   "entrada": {
+    "args": [
+     [
+      "zz",
+      "a",
+      "yy",
+      "bbb",
+      "ccc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bbb"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todos os elementos com mesmo tamanho: retorna o primeiro",
+   "entrada": {
+    "args": [
+     [
+      "xx",
+      "yy",
+      "zz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xx"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia é válida e tem tamanho 0; com lista de apenas vazias retorna a primeira",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não vence string não vazia",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia seguida de não vazia com mesmo comprimento de outra: retorna o primeiro maior",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "",
+      "q"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "q"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com espaços contam como caracteres",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "  ",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "  "
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com caracteres não ASCII",
+   "entrada": {
+    "args": [
+     [
+      "ação",
+      "a",
+      "xy"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ação"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings longas de mesmo tamanho com conteúdos distintos: retorna o primeiro",
+   "entrada": {
+    "args": [
+     [
+      "abcdefghij",
+      "klmnopqrst"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghij"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos elementos, máximo único no final",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "hhhhhhhh"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hhhhhhhh"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois elementos, o segundo mais longo",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois elementos, o primeiro mais longo",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença de um caractere entre candidatos próximos ao máximo",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "abcde",
+      "abcdf"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com strings de tamanhos 1, 2 e 3 em ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      "xyz",
+      "xy",
+      "x"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com caracteres repetidos e tamanhos diferentes",
+   "entrada": {
+    "args": [
+     [
+      "aaa",
+      "aaaa",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaa"
+   }
+  }
+ ]
+}

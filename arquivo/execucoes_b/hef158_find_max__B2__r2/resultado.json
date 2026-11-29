@@ -1,0 +1,220 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 20,
+ "n_validos": 16,
+ "falsos_alarmes": 0.2,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "failed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "failed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "passed",
+  "test_gerado.py::test_c20_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c3_r1": "def test_c3_r1():\n        # [R1/normal] Palavra com muitos caracteres repetidos perde para palavras com mais caracteres únicos ('aaaaaaa' tem 1 único)\n>       assert find_max(['aaaaaaa', 'bb', 'cc']) == 'bb'\nE       AssertionError: assert 'aaaaaaa' == 'bb'\nE         \nE         - bb\nE         + aaaaaaa\n\ntest_gerado.py:22: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] Palavra com todos os caracteres distintos vence palavra mais longa com repetições\n>       assert find_max(['abcdef', 'aabbccddeeff']) == 'abcdef'\nE       AssertionError: assert 'aabbccddeeff' == 'abcdef'\nE         \nE         - abcdef\nE         + aabbccddeeff\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c16_r1": "def test_c16_r1():\n        # [R1/fronteira] Prefixo é lexicograficamente menor que a string que o contém em empate de únicos\n>       assert find_max(['abcx', 'abc']) == 'abc'\nE       AssertionError: assert 'abcx' == 'abc'\nE         \nE         - abc\nE         + abcx\nE         ?    +\n\ntest_gerado.py:87: AssertionError",
+  "test_gerado.py::test_c20_r1": "^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nwords = []\n\n    def find_max(words):\n        \"\"\"Write a function that accepts a list of strings.\n        The list contains different words. Return the word with maximum number\n        of unique characters. If multiple strings have maximum number of unique\n        characters, return the one which comes first in lexicographical order.\n    \n        find_max([\"name\", \"of\", \"string\"]) == \"string\"\n        find_max([\"name\", \"enam\", \"game\"]) == \"enam\"\n        find_max([\"aaaaaaa\", \"bb\" ,\"cc\"]) == \"\"aaaaaaa\"\n        \"\"\"\n>       return sorted(words, key = lambda x: (-len(set(x)), x))[0]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       IndexError: list index out of range\n\nalvo.py:13: IndexError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "words": [
+     "name",
+     "of",
+     "string"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "words": [
+     "name",
+     "enam",
+     "game"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "words": [
+     "aaaaaaa",
+     "bb",
+     "cc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "words": [
+     "cc",
+     "bb",
+     "aaaaaaa"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "words": [
+     "hello"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "words": [
+     "abcdef",
+     "aabbccddeeff"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "words": [
+     "aabbbcc",
+     "abc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "words": [
+     "zxy",
+     "abc",
+     "mno"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "words": [
+     "ab",
+     "abcd",
+     "abc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "words": [
+     "aA",
+     "ab",
+     "Ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "words": [
+     "bca",
+     "abc",
+     "cab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "words": [
+     "aab",
+     "xyz"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "words": [
+     "same",
+     "same"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "words": [
+     "a"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "words": [
+     "b",
+     "a"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "words": [
+     "abcx",
+     "abc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "words": [
+     "abc",
+     "abx"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "words": [
+     "zzzzz",
+     "yx"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "words": [
+     "a b",
+     "ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "words": []
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 1,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

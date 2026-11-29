@@ -1,0 +1,323 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 44,
+ "n_validos": 42,
+ "falsos_alarmes": 0.045454545454545456,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_docstring_example_test": "passed",
+  "test_gerado.py::test_r1_docstring_example_this_is_a_message": "passed",
+  "test_gerado.py::test_r1_swaps_case_of_consonants_lowercase_to_upper": "passed",
+  "test_gerado.py::test_r1_swaps_case_of_consonants_upper_to_lower": "passed",
+  "test_gerado.py::test_r1_swaps_case_mixed_consonants": "passed",
+  "test_gerado.py::test_r1_swaps_case_of_vowel_lowercase_then_replaces": "passed",
+  "test_gerado.py::test_r1_swaps_case_of_vowel_uppercase_then_replaces": "passed",
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[a-C]": "passed",
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[e-G]": "passed",
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[i-K]": "passed",
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[o-Q]": "passed",
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[u-W]": "passed",
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[A-c]": "passed",
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[E-g]": "passed",
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[I-k]": "passed",
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[O-q]": "passed",
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[U-w]": "passed",
+  "test_gerado.py::test_r1_consonant_is_not_replaced_only_case_swapped": "passed",
+  "test_gerado.py::test_r1_vowels_string_all_replaced": "passed",
+  "test_gerado.py::test_r1_vowel_replacement_uses_vowel_after_swapcase_not_original": "passed",
+  "test_gerado.py::test_r1_space_is_preserved": "passed",
+  "test_gerado.py::test_r1_multiple_spaces_preserved": "passed",
+  "test_gerado.py::test_r1_digits_preserved_unchanged": "passed",
+  "test_gerado.py::test_r1_punctuation_preserved_unchanged": "passed",
+  "test_gerado.py::test_r1_mixed_digits_letters_punctuation": "passed",
+  "test_gerado.py::test_r1_empty_string_returns_empty_string": "passed",
+  "test_gerado.py::test_r1_single_consonant_lowercase": "passed",
+  "test_gerado.py::test_r1_single_consonant_uppercase": "passed",
+  "test_gerado.py::test_r1_single_char_space_returns_space": "passed",
+  "test_gerado.py::test_r1_vowel_boundary_just_before_a_is_consonant_b": "passed",
+  "test_gerado.py::test_r1_vowel_boundary_just_after_a_is_consonant_b_upper": "passed",
+  "test_gerado.py::test_r1_vowel_boundary_u_neighbors_are_consonants": "passed",
+  "test_gerado.py::test_r1_uppercase_vowel_boundary_neighbors": "passed",
+  "test_gerado.py::test_r1_vowel_u_replaced_by_w_not_beyond_alphabet": "passed",
+  "test_gerado.py::test_r1_replacement_result_not_re_swapped": "passed",
+  "test_gerado.py::test_r1_sentence_with_only_consonants": "passed",
+  "test_gerado.py::test_r1_sentence_mixed_case_and_spaces": "passed",
+  "test_gerado.py::test_r1_sentence_with_all_vowels_and_consonants": "failed",
+  "test_gerado.py::test_r1_long_message_regression": "passed",
+  "test_gerado.py::test_r1_repeated_vowels": "passed",
+  "test_gerado.py::test_r1_none_input_raises_attribute_error": "passed",
+  "test_gerado.py::test_r1_integer_input_raises_attribute_error": "passed",
+  "test_gerado.py::test_r1_list_input_raises_attribute_error": "passed",
+  "test_gerado.py::test_r1_bytes_input_raises_attribute_error": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_sentence_with_all_vowels_and_consonants": "def test_r1_sentence_with_all_vowels_and_consonants():\n>       assert encode('abcde') == 'CBcGD'\nE       AssertionError: assert 'CBCDG' == 'CBcGD'\nE         \nE         - CBcGD\nE         + CBCDG\n\ntest_gerado.py:186: AssertionError",
+  "test_gerado.py::test_r1_bytes_input_raises_attribute_error": "\"\"\n        Write a function that takes a message, and encodes in such a\n        way that it swaps case of all letters, replaces all vowels in\n        the message with the letter that appears 2 places ahead of that\n        vowel in the english alphabet.\n        Assume only letters.\n    \n        Examples:\n        >>> encode('test')\n        'TGST'\n        >>> encode('This is a message')\n        'tHKS KS C MGSSCGG'\n        \"\"\"\n        vowels = \"aeiouAEIOU\"\n        vowels_replace = dict([(i, chr(ord(i) + 2)) for i in vowels])\n        message = message.swapcase()\n>       return ''.join([vowels_replace[i] if i in vowels else i for i in message])\n                                             ^^^^^^^^^^^\nE       TypeError: 'in <string>' requires string as left operand, not int\n\nalvo.py:20: TypeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_docstring_example_test": [
+   {
+    "message": "test"
+   }
+  ],
+  "test_gerado.py::test_r1_docstring_example_this_is_a_message": [
+   {
+    "message": "This is a message"
+   }
+  ],
+  "test_gerado.py::test_r1_swaps_case_of_consonants_lowercase_to_upper": [
+   {
+    "message": "bc"
+   }
+  ],
+  "test_gerado.py::test_r1_swaps_case_of_consonants_upper_to_lower": [
+   {
+    "message": "BC"
+   }
+  ],
+  "test_gerado.py::test_r1_swaps_case_mixed_consonants": [
+   {
+    "message": "BcDf"
+   }
+  ],
+  "test_gerado.py::test_r1_swaps_case_of_vowel_lowercase_then_replaces": [
+   {
+    "message": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_swaps_case_of_vowel_uppercase_then_replaces": [
+   {
+    "message": "A"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[a-C]": [
+   {
+    "message": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[e-G]": [
+   {
+    "message": "e"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[i-K]": [
+   {
+    "message": "i"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[o-Q]": [
+   {
+    "message": "o"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_lowercase_replaced_after_swapcase[u-W]": [
+   {
+    "message": "u"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[A-c]": [
+   {
+    "message": "A"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[E-g]": [
+   {
+    "message": "E"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[I-k]": [
+   {
+    "message": "I"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[O-q]": [
+   {
+    "message": "O"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_uppercase_replaced_after_swapcase[U-w]": [
+   {
+    "message": "U"
+   }
+  ],
+  "test_gerado.py::test_r1_consonant_is_not_replaced_only_case_swapped": [
+   {
+    "message": "z"
+   },
+   {
+    "message": "Z"
+   }
+  ],
+  "test_gerado.py::test_r1_vowels_string_all_replaced": [
+   {
+    "message": "aeiouAEIOU"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_replacement_uses_vowel_after_swapcase_not_original": [
+   {
+    "message": "E"
+   },
+   {
+    "message": "e"
+   }
+  ],
+  "test_gerado.py::test_r1_space_is_preserved": [
+   {
+    "message": " "
+   }
+  ],
+  "test_gerado.py::test_r1_multiple_spaces_preserved": [
+   {
+    "message": "a  b"
+   }
+  ],
+  "test_gerado.py::test_r1_digits_preserved_unchanged": [
+   {
+    "message": "123"
+   }
+  ],
+  "test_gerado.py::test_r1_punctuation_preserved_unchanged": [
+   {
+    "message": "!?.,"
+   }
+  ],
+  "test_gerado.py::test_r1_mixed_digits_letters_punctuation": [
+   {
+    "message": "a1!b"
+   }
+  ],
+  "test_gerado.py::test_r1_empty_string_returns_empty_string": [
+   {
+    "message": ""
+   }
+  ],
+  "test_gerado.py::test_r1_single_consonant_lowercase": [
+   {
+    "message": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_single_consonant_uppercase": [
+   {
+    "message": "B"
+   }
+  ],
+  "test_gerado.py::test_r1_single_char_space_returns_space": [
+   {
+    "message": " "
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_boundary_just_before_a_is_consonant_b": [
+   {
+    "message": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_boundary_just_after_a_is_consonant_b_upper": [
+   {
+    "message": "B"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_boundary_u_neighbors_are_consonants": [
+   {
+    "message": "tv"
+   },
+   {
+    "message": "TV"
+   }
+  ],
+  "test_gerado.py::test_r1_uppercase_vowel_boundary_neighbors": [
+   {
+    "message": "d"
+   },
+   {
+    "message": "f"
+   }
+  ],
+  "test_gerado.py::test_r1_vowel_u_replaced_by_w_not_beyond_alphabet": [
+   {
+    "message": "u"
+   },
+   {
+    "message": "U"
+   }
+  ],
+  "test_gerado.py::test_r1_replacement_result_not_re_swapped": [
+   {
+    "message": "a"
+   },
+   {
+    "message": "C"
+   }
+  ],
+  "test_gerado.py::test_r1_sentence_with_only_consonants": [
+   {
+    "message": "Hello"
+   }
+  ],
+  "test_gerado.py::test_r1_sentence_mixed_case_and_spaces": [
+   {
+    "message": "Hello World"
+   }
+  ],
+  "test_gerado.py::test_r1_sentence_with_all_vowels_and_consonants": [
+   {
+    "message": "abcde"
+   }
+  ],
+  "test_gerado.py::test_r1_long_message_regression": [
+   {
+    "message": "This is a message"
+   }
+  ],
+  "test_gerado.py::test_r1_repeated_vowels": [
+   {
+    "message": "aaa"
+   },
+   {
+    "message": "AAA"
+   }
+  ],
+  "test_gerado.py::test_r1_none_input_raises_attribute_error": [
+   {
+    "message": null
+   }
+  ],
+  "test_gerado.py::test_r1_integer_input_raises_attribute_error": [
+   {
+    "message": 123
+   }
+  ],
+  "test_gerado.py::test_r1_list_input_raises_attribute_error": [
+   {
+    "message": [
+     "a",
+     "b"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_bytes_input_raises_attribute_error": [
+   {
+    "message": "b'test'"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 5,
+  "equivalentes": 1,
+  "mortos": 4,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

@@ -1,0 +1,148 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão do exemplo da docstring: 8 na base 3 resulta em '22'",
+   "entrada": {
+    "args": [
+     8,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "22"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão do exemplo da docstring: 8 na base 2 resulta em '1000'",
+   "entrada": {
+    "args": [
+     8,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1000"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão do exemplo da docstring: 7 na base 2 resulta em '111'",
+   "entrada": {
+    "args": [
+     7,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "111"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero convertido para qualquer base menor que 10 resulta em '0'",
+   "entrada": {
+    "args": [
+     0,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número menor que a base é representado por um único dígito igual a ele mesmo",
+   "entrada": {
+    "args": [
+     5,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "5"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número igual à base resulta em '10' (um dígito 1 seguido de zero)",
+   "entrada": {
+    "args": [
+     3,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "10"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão para base 9, a maior base de um dígito indicada pela regra, de um número maior que a base",
+   "entrada": {
+    "args": [
+     80,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "88"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Conversão para base 2 de um número com múltiplos bits, verificando a ordem dos dígitos",
+   "entrada": {
+    "args": [
+     10,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1010"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado é uma string, não um inteiro",
+   "entrada": {
+    "args": [
+     8,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "22"
+   }
+  }
+ ]
+}

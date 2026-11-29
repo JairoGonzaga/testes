@@ -1,0 +1,356 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: segunda palavra não aparece nem em rotação na primeira",
+   "entrada": {
+    "args": [
+     "abcd",
+     "abd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: segunda palavra é substring direta da primeira",
+   "entrada": {
+    "args": [
+     "hello",
+     "ell"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhuma rotação de 'psus' ocorre em 'whassup'",
+   "entrada": {
+    "args": [
+     "whassup",
+     "psus"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: uma rotação de 'baa' ('aab') aparece em 'abab' ('aba' contido em 'abab' após rotação 'baa'->'aba')",
+   "entrada": {
+    "args": [
+     "abab",
+     "baa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: rotações de 'eeff' não ocorrem em 'efef'",
+   "entrada": {
+    "args": [
+     "efef",
+     "eeff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: rotação de 'simen' ('mensi'... 'ensim'... 'simen' contida) ocorre em 'himenss'",
+   "entrada": {
+    "args": [
+     "himenss",
+     "simen"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra igual à primeira: deve ser True",
+   "entrada": {
+    "args": [
+     "abc",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação de 'abc' ('cab') aparece no meio da primeira palavra",
+   "entrada": {
+    "args": [
+     "xxcabyy",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação de 'bca' ('abc') presente como substring em 'zzabczz'",
+   "entrada": {
+    "args": [
+     "zzabczz",
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra com caracteres que não aparecem na primeira",
+   "entrada": {
+    "args": [
+     "abc",
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra maior que a primeira: não pode ocorrer como substring",
+   "entrada": {
+    "args": [
+     "ab",
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotação da segunda palavra precisa cruzar o fim da primeira? Palavra 'ba' com 'ab' presente ao final de 'xab'",
+   "entrada": {
+    "args": [
+     "xab",
+     "ba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma rotação de 'ab' ('ba') existe em 'bab'",
+   "entrada": {
+    "args": [
+     "bab",
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres iguais em quantidade insuficiente: 'aa' não ocorre em 'aba' nem em rotação",
+   "entrada": {
+    "args": [
+     "aba",
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra com caracteres repetidos que não ocorrem na primeira",
+   "entrada": {
+    "args": [
+     "abcdef",
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra de um único caractere presente na primeira",
+   "entrada": {
+    "args": [
+     "abc",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra de um único caractere ausente na primeira",
+   "entrada": {
+    "args": [
+     "abc",
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra vazia é substring de qualquer string",
+   "entrada": {
+    "args": [
+     "abc",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambas as palavras vazias",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primeira palavra vazia com segunda não vazia",
+   "entrada": {
+    "args": [
+     "",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra com comprimento igual ao da primeira e rotação que coincide",
+   "entrada": {
+    "args": [
+     "abc",
+     "cab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Primeira entrada não é string (inteiro)",
+   "entrada": {
+    "args": [
+     123,
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

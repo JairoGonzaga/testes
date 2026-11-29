@@ -1,0 +1,173 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo crescente com dígitos pares de 2 a 8 retorna [2, 4, 6, 8] em ordem crescente",
+   "entrada": {
+    "args": [
+     2,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Argumentos invertidos (a > b) produzem o mesmo resultado, pois o intervalo é considerado independentemente da ordem",
+   "entrada": {
+    "args": [
+     8,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo sem dígitos pares (10 a 14 contém apenas números de dois dígitos cujos dígitos são 1 e 0-4; a regra restringe aos dígitos entre a e b) retorna lista vazia",
+   "entrada": {
+    "args": [
+     10,
+     14
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo de um único inteiro par retorna lista com esse dígito",
+   "entrada": {
+    "args": [
+     4,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo de um único inteiro ímpar retorna lista vazia",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limites inclusivos: a e b pares nas extremidades são incluídos no resultado",
+   "entrada": {
+    "args": [
+     2,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo que inclui apenas ímpares entre dígitos pares contém somente os pares existentes (3 a 7 retorna [4, 6])",
+   "entrada": {
+    "args": [
+     3,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entradas com valores muito grandes ainda seguem a regra de extração de dígitos pares no intervalo",
+   "entrada": {
+    "args": [
+     1,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesmo valor par como a e b retorna lista com um único elemento",
+   "entrada": {
+    "args": [
+     6,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6
+    ]
+   }
+  }
+ ]
+}

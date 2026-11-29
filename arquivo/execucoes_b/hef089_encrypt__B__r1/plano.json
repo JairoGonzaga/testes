@@ -1,0 +1,124 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'hi' desloca cada letra 4 posições (2*2) para frente, resultando em 'lm'",
+   "entrada": {
+    "args": [
+     "hi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "lm"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'asdfghjkl' rotacionado 4 posições resulta em 'ewhjklnop'",
+   "entrada": {
+    "args": [
+     "asdfghjkl"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ewhjklnop"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'gf' resulta em 'kj'",
+   "entrada": {
+    "args": [
+     "gf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "kj"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'et' resulta em 'ix'",
+   "entrada": {
+    "args": [
+     "et"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ix"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'z' com deslocamento de 4 posições deve dar volta ao início do alfabeto, resultando em 'd'",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "d"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letras 'v', 'w', 'x', 'y', 'z' cruzam o fim do alfabeto e devem dar a volta: 'vwxyz' resulta em 'zabcd'",
+   "entrada": {
+    "args": [
+     "vwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zabcd"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'a' (início do alfabeto) desloca 4 posições para 'e'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  }
+ ]
+}

@@ -1,0 +1,422 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: come o necessário e sobra comida",
+   "entrada": {
+    "args": [
+     5,
+     6,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[11, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: sobra 1 cenoura após completar a refeição",
+   "entrada": {
+    "args": [
+     4,
+     8,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[12, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: estoque exatamente igual à necessidade, sobra zero",
+   "entrada": {
+    "args": [
+     1,
+     10,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[11, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: estoque insuficiente, come tudo e continua com fome",
+   "entrada": {
+    "args": [
+     2,
+     11,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Nenhuma cenoura necessária (need=0): resultado deve manter number e remaining",
+   "entrada": {
+    "args": [
+     3,
+     0,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Nenhuma cenoura já comida (number=0) e necessidade atendida",
+   "entrada": {
+    "args": [
+     0,
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Estoque zero: não há o que comer, permanece com fome",
+   "entrada": {
+    "args": [
+     2,
+     4,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tudo zerado: nada comido, nada necessário, nada em estoque",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Estoque é 1 a mais que a necessidade: sobra exatamente 1",
+   "entrada": {
+    "args": [
+     5,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Estoque é 1 a menos que a necessidade: come tudo e fica com fome",
+   "entrada": {
+    "args": [
+     5,
+     4,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[8, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Necessidade de 1 com estoque 1: exatamente atendida, sobra zero",
+   "entrada": {
+    "args": [
+     0,
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Necessidade de 1 com estoque 0: não come nada",
+   "entrada": {
+    "args": [
+     0,
+     1,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes dentro do limite superior de 1000 com estoque suficiente",
+   "entrada": {
+    "args": [
+     500,
+     300,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[800, 700]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior de 1000 em number e need, estoque insuficiente",
+   "entrada": {
+    "args": [
+     1000,
+     1000,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2000, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior em remaining com necessidade pequena",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 998]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior de need com estoque 1000 e number pequeno",
+   "entrada": {
+    "args": [
+     0,
+     1000,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1000, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número já comido no limite superior e necessidade zero",
+   "entrada": {
+    "args": [
+     1000,
+     0,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1000, 10]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com argumentos nomeados equivalentes ao exemplo da docstring",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "number": 5,
+     "need": 6,
+     "remaining": 10
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "[11, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso de fome parcial com números pequenos distintos",
+   "entrada": {
+    "args": [
+     7,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número já comido maior que necessidade e estoque suficiente",
+   "entrada": {
+    "args": [
+     9,
+     1,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[10, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Estoque grande, necessidade pequena: total comido e sobra corretos",
+   "entrada": {
+    "args": [
+     10,
+     5,
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[15, 95]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Necessidade maior que estoque por 1, com número já comido alto",
+   "entrada": {
+    "args": [
+     50,
+     20,
+     19
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[69, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

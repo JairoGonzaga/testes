@@ -1,0 +1,176 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: múltiplos grupos separados por espaços são separados e espaços são ignorados",
+   "entrada": {
+    "args": [
+     "( ) (( )) (( )( ))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())",
+     "(()())"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único grupo balanceado sem espaços é devolvido como lista com um elemento",
+   "entrada": {
+    "args": [
+     "(())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos sem espaços entre eles devem ser separados corretamente",
+   "entrada": {
+    "args": [
+     "()()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos aninhados dentro de um mesmo grupo permanecem juntos no mesmo elemento",
+   "entrada": {
+    "args": [
+     "((()))()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "((()))",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços em excesso (inicio, fim e entre parênteses de um mesmo grupo) são ignorados",
+   "entrada": {
+    "args": [
+     "  ( ( ) )   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos de tamanhos diferentes são todos separados e preservados na ordem de aparição",
+   "entrada": {
+    "args": [
+     "() (()) ((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())",
+     "((()))"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém grupos, resultando em lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String composta apenas por espaços não contém grupos, resultando em lista vazia",
+   "entrada": {
+    "args": [
+     "     "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor grupo possível: par de parênteses vazio",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo com um espaço entre o parêntese de abertura e fechamento é tratado como '()'",
+   "entrada": {
+    "args": [
+     "( )"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  }
+ ]
+}

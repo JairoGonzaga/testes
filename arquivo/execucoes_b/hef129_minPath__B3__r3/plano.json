@@ -1,0 +1,723 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: grade 3x3 sequencial, caminho de comprimento 3",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: k=1 retorna o menor valor da grade",
+   "entrada": {
+    "args": [
+     [
+      [
+       5,
+       9,
+       3
+      ],
+      [
+       4,
+       1,
+       6
+      ],
+      [
+       7,
+       8,
+       2
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade mínima 2x2 com k=1",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade mínima 2x2 com k=2",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade 2x2 com k=3, caminho pode revisitar células",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade 2x2 com k=4 (comprimento grande em grade pequena)",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 2x2 com valores embaralhados e k=2",
+   "entrada": {
+    "args": [
+     [
+      [
+       4,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 com o menor valor (1) no canto, k=2",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       9,
+       8
+      ],
+      [
+       7,
+       6,
+       5
+      ],
+      [
+       4,
+       3,
+       2
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 com o menor valor no centro, k=3",
+   "entrada": {
+    "args": [
+     [
+      [
+       9,
+       8,
+       7
+      ],
+      [
+       6,
+       1,
+       5
+      ],
+      [
+       4,
+       3,
+       2
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 3, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 com k=4 para verificar caminho lexicograficamente mínimo",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 embaralhada com k=5",
+   "entrada": {
+    "args": [
+     [
+      [
+       5,
+       9,
+       3
+      ],
+      [
+       4,
+       1,
+       6
+      ],
+      [
+       7,
+       8,
+       2
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 4, 1, 4, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 4x4 sequencial com k=2",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      [
+       5,
+       6,
+       7,
+       8
+      ],
+      [
+       9,
+       10,
+       11,
+       12
+      ],
+      [
+       13,
+       14,
+       15,
+       16
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 4x4 com menor valor no canto inferior direito, k=3",
+   "entrada": {
+    "args": [
+     [
+      [
+       16,
+       15,
+       14,
+       13
+      ],
+      [
+       12,
+       11,
+       10,
+       9
+      ],
+      [
+       8,
+       7,
+       6,
+       5
+      ],
+      [
+       4,
+       3,
+       2,
+       1
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade 3x3 com k=1 onde o menor valor está numa borda",
+   "entrada": {
+    "args": [
+     [
+      [
+       9,
+       8,
+       7
+      ],
+      [
+       6,
+       5,
+       4
+      ],
+      [
+       3,
+       2,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 2x2 com menor valor vizinho de vários candidatos, k=3",
+   "entrada": {
+    "args": [
+     [
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 com 1 e 2 adjacentes, k=2",
+   "entrada": {
+    "args": [
+     [
+      [
+       9,
+       2,
+       8
+      ],
+      [
+       7,
+       1,
+       6
+      ],
+      [
+       5,
+       4,
+       3
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 com valores em ordem reversa, k=3",
+   "entrada": {
+    "args": [
+     [
+      [
+       9,
+       8,
+       7
+      ],
+      [
+       6,
+       5,
+       4
+      ],
+      [
+       3,
+       2,
+       1
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grade 2x2 com k=1 onde o menor valor é 1 no canto superior esquerdo",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 com k=6 para caminho longo",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1, 2, 1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 3x3 com 1 no centro e k=2",
+   "entrada": {
+    "args": [
+     [
+      [
+       8,
+       7,
+       6
+      ],
+      [
+       5,
+       1,
+       4
+      ],
+      [
+       3,
+       2,
+       9
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 4x4 com k=1 e menor valor no centro",
+   "entrada": {
+    "args": [
+     [
+      [
+       16,
+       15,
+       14,
+       13
+      ],
+      [
+       12,
+       1,
+       10,
+       9
+      ],
+      [
+       8,
+       7,
+       6,
+       5
+      ],
+      [
+       4,
+       3,
+       2,
+       11
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grade 2x2 com k=5 para verificar padrão de repetição",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 1, 2, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

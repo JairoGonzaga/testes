@@ -1,0 +1,346 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 5 maçãs e 6 laranjas em 19 frutas resulta em 8 mangas",
+   "entrada": {
+    "args": [
+     "5 apples and 6 oranges",
+     19
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "8",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com zero maçãs: 0 maçãs e 1 laranja em 3 frutas resulta em 2 mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 1 oranges",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com cesta grande: 2 maçãs e 3 laranjas em 100 frutas resulta em 95 mangas",
+   "entrada": {
+    "args": [
+     "2 apples and 3 oranges",
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "95",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com muitas maçãs: 100 maçãs e 1 laranja em 120 frutas resulta em 19 mangas",
+   "entrada": {
+    "args": [
+     "100 apples and 1 oranges",
+     120
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "19",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Total exatamente igual à soma de maçãs e laranjas: nenhuma manga deve restar (resultado 0)",
+   "entrada": {
+    "args": [
+     "2 apples and 3 oranges",
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Total igual à soma com uma manga de diferença (resultado 1)",
+   "entrada": {
+    "args": [
+     "2 apples and 3 oranges",
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero maçãs e zero laranjas: todas as frutas são mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "7",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Cesta vazia: zero frutas no total e sem maçãs nem laranjas (resultado 0)",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas maçãs, sem laranjas, com total exato (resultado 0)",
+   "entrada": {
+    "args": [
+     "4 apples and 0 oranges",
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas laranjas, sem maçãs, com uma manga restante (resultado 1)",
+   "entrada": {
+    "args": [
+     "0 apples and 5 oranges",
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores de um dígito: 1 maçã e 1 laranja em 3 frutas resulta em 1 manga",
+   "entrada": {
+    "args": [
+     "1 apples and 1 oranges",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Mesma quantidade de maçãs e laranjas, total maior que a soma (resultado 2)",
+   "entrada": {
+    "args": [
+     "3 apples and 3 oranges",
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com mais de um dígito e cesta média: 12 maçãs e 15 laranjas em 50 frutas resulta em 23 mangas",
+   "entrada": {
+    "args": [
+     "12 apples and 15 oranges",
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "23",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente maçãs em cesta pequena com uma manga (resultado 1)",
+   "entrada": {
+    "args": [
+     "7 apples and 0 oranges",
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente laranjas em cesta maior: 0 maçãs e 9 laranjas em 20 frutas resulta em 11 mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 9 oranges",
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "11",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem invertida no texto, maçãs e laranjas com valores distintos: 8 maçãs e 2 laranjas em 15 frutas resulta em 5 mangas",
+   "entrada": {
+    "args": [
+     "8 apples and 2 oranges",
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Total grande com poucas maçãs e laranjas: 1 maçã e 1 laranja em 1000 frutas resulta em 998 mangas",
+   "entrada": {
+    "args": [
+     "1 apples and 1 oranges",
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "998",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores de dois dígitos iguais: 10 maçãs e 10 laranjas em 25 frutas resulta em 5 mangas",
+   "entrada": {
+    "args": [
+     "10 apples and 10 oranges",
+     25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Total menor que a soma de maçãs e laranjas: o resultado seria negativo, comportamento não definido pelas regras",
+   "entrada": {
+    "args": [
+     "5 apples and 6 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

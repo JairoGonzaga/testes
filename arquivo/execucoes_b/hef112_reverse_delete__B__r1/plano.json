@@ -1,0 +1,308 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'a' e 'e' de 'abcde' resultando em 'bcd', que não é palíndromo",
+   "entrada": {
+    "args": [
+     "abcde",
+     "ae"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "bcd",
+     false
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'b' de 'abcdef' resultando em 'acdef', que não é palíndromo",
+   "entrada": {
+    "args": [
+     "abcdef",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "acdef",
+     false
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'a' e 'b' de 'abcdedcba' resultando em 'cdedc', que é palíndromo",
+   "entrada": {
+    "args": [
+     "abcdedcba",
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "cdedc",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quando todos os caracteres de s são removidos, o resultado é string vazia, que é palíndromo",
+   "entrada": {
+    "args": [
+     "abc",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quando c não contém nenhum caractere de s, s permanece inalterada; 'abc' não é palíndromo",
+   "entrada": {
+    "args": [
+     "abc",
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     false
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quando c não contém nenhum caractere de s, s permanece inalterada; 'aba' é palíndromo",
+   "entrada": {
+    "args": [
+     "aba",
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aba",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s vazia com c não vazia: resultado é string vazia, que é palíndromo",
+   "entrada": {
+    "args": [
+     "",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "c vazia: nenhum caractere é removido e s é retornada inalterada",
+   "entrada": {
+    "args": [
+     "abcba",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abcba",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s e c vazias: resultado é string vazia e palíndromo",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s com um único caractere que não está em c: palíndromo trivial",
+   "entrada": {
+    "args": [
+     "a",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s com um único caractere que está em c: resultado vazio, palíndromo",
+   "entrada": {
+    "args": [
+     "a",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção de todas as ocorrências repetidas de um caractere de c em s",
+   "entrada": {
+    "args": [
+     "aaabaaa",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "b",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Verifica que a checagem de palíndromo é feita sobre o resultado já filtrado, não sobre s original: s='abba' não é palíndromo após remover 'a' ('bb' é palíndromo) — resultado 'bb' é palíndromo",
+   "entrada": {
+    "args": [
+     "abba",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "bb",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado com comprimento par que é palíndromo",
+   "entrada": {
+    "args": [
+     "xaayaax",
+     "xy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aaaa",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado com comprimento par que não é palíndromo",
+   "entrada": {
+    "args": [
+     "abcdab",
+     "cd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abab",
+     true
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Distinção entre maiúsculas e minúsculas: 'A' não é removido por 'a'; resultado 'AbA' é palíndromo",
+   "entrada": {
+    "args": [
+     "AbAa",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "AbA",
+     true
+    ]
+   }
+  }
+ ]
+}

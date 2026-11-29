@@ -1,0 +1,214 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista desbalanceada com soma abaixo do limite deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista palindrômica com soma acima do limite deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista palindrômica com soma abaixo do limite deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento (palindrômica) com soma abaixo do limite deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      3
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista palindrômica com soma exatamente igual ao limite deve retornar True (limite 'menor ou igual')",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista palindrômica com soma uma unidade acima do limite deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia é palindrômica e tem soma 0, que não excede nenhum limite não negativo: deve retornar True",
+   "entrada": {
+    "args": [
+     [],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um elemento cuja soma iguala exatamente o limite deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de dois elementos iguais (palindrômica) com soma abaixo do limite deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos simétricos porém não iguais na posição espelhada deve retornar False mesmo com soma baixa",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      2
+     ],
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista palindrômica com soma acima do limite e com número de elementos ímpar deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1,
+      5
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

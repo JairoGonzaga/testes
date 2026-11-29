@@ -1,0 +1,445 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: tri(3) deve retornar [1, 3, 2, 8]",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 0: a lista deve conter apenas o primeiro termo, tri(0) = 1 + 0/2 = 1",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n = 1: primeiros n+1 = 2 termos, tri(0)=1 e tri(1)=3",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 2: tri(2) = 1 + 2/2 = 2",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 4: tri(4) = 1 + 4/2 = 3, tri(3) = 2 + 3 + 3 = 8 (valores do exemplo da docstring)",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 5: tri(5) = tri(4) + tri(3) + tri(6) requer tri(6) = 1 + 6/2 = 4; logo tri(5) = 3 + 8 + 4 = 15",
+   "entrada": {
+    "args": [
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n = 6: tri(6) = 1 + 6/2 = 4",
+   "entrada": {
+    "args": [
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso par geral: tri(8) = 1 + 8/2 = 5 (verifica o último termo da lista para n = 8)",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4,
+     24,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista retornada tem exatamente n + 1 elementos para n = 10",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4,
+     24,
+     5,
+     35,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Termo ímpar tri(7) = tri(6) + tri(5) + tri(8) = 4 + 15 + 5 = 24 (verifica ímpar a partir de valores já conhecidos)",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4,
+     24
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tipo de retorno é lista (conforme exemplo tri(3) = [1, 3, 2, 8])",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeiro termo da sequência é sempre 1 quando n >= 0 (tri(0) = 1 + 0/2)",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4,
+     24,
+     5,
+     35,
+     6,
+     48,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segundo termo da sequência é 3 (tri(1) = 3) para n >= 1",
+   "entrada": {
+    "args": [
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4,
+     24,
+     5,
+     35,
+     6,
+     48
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n negativo não é entrada válida (a especificação exige inteiro não negativo)",
+   "entrada": {
+    "args": [
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n negativo de maior magnitude não é entrada válida",
+   "entrada": {
+    "args": [
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor entrada não negativa com termo ímpar alto: n = 9 exige tri(10) = 6 e tri(8) = 5 para compor tri(9) = 35",
+   "entrada": {
+    "args": [
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4,
+     24,
+     5,
+     35
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso ímpar com n = 13 após a faixa já testada: tri(13) = tri(12) + tri(11) + tri(14) = 7 + 48 + 8 = 63, com tri(14) = 8",
+   "entrada": {
+    "args": [
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4,
+     24,
+     5,
+     35,
+     6,
+     48,
+     7,
+     63
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada ímpar com n = 15 verificando a composição completa da lista, cujo último termo ímpar é tri(15)",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     2,
+     8,
+     3,
+     15,
+     4,
+     24,
+     5,
+     35,
+     6,
+     48,
+     7,
+     63,
+     8,
+     80
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Tipo não inteiro: n como float não é entrada prevista pela especificação de inteiro não negativo",
+   "entrada": {
+    "args": [
+     2.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Tipo não numérico: n como string não é entrada válida para a sequência",
+   "entrada": {
+    "args": [
+     "3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

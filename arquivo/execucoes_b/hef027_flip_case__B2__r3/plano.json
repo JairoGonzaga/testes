@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Hello' vira 'hELLO'",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente minúscula vira somente maiúscula",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente maiúscula vira somente minúscula",
+   "entrada": {
+    "args": [
+     "XYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alternância de caixa: 'aBc' vira 'AbC'",
+   "entrada": {
+    "args": [
+     "aBc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AbC"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com maiúsculas e minúsculas misturadas",
+   "entrada": {
+    "args": [
+     "PyThOn"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "pYtHoN"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase com espaços é preservada, apenas letras invertidas",
+   "entrada": {
+    "args": [
+     "Hello World"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO wORLD"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (dígitos e pontuação) permanecem inalterados",
+   "entrada": {
+    "args": [
+     "a1b2-C3!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A1B2-c3!"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras acentuadas minúsculas viram maiúsculas acentuadas",
+   "entrada": {
+    "args": [
+     "café"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "CAFÉ"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras acentuadas maiúsculas viram minúsculas acentuadas",
+   "entrada": {
+    "args": [
+     "ÉCOLE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "école"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aplicar a função duas vezes restaura a string original (idempotência da inversão dupla)",
+   "entrada": {
+    "args": [
+     "MiXeD case"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "MiXeD case"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente espaços não possui letras e é retornada igual",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "   "
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente dígitos não são alterados",
+   "entrada": {
+    "args": [
+     "12345"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12345"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra única minúscula vira maiúscula",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra única maiúscula vira minúscula",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior do alfabeto minúsculo 'a' vira 'A'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior do alfabeto minúsculo 'z' vira 'Z'",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Z"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior do alfabeto maiúsculo 'A' vira 'a'",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior do alfabeto maiúsculo 'Z' vira 'z'",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres logo antes e depois do intervalo de letras ('@', '[', '`', '{') não são alterados",
+   "entrada": {
+    "args": [
+     "@[`{"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "@[`{"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é string (inteiro) não é suportada pela assinatura",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma string válida",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

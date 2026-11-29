@@ -1,0 +1,534 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambas as listas vazias: sem caracteres em ambas, empate, retorna a primeira lista (vazia)",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 4 caracteres, lst2 tem 4 caracteres (empate), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "Hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hi",
+     "admin"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 (7 caracteres) tem menos caracteres que lst2 (16), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hi",
+      "hi",
+      "admin",
+      "project"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hi",
+     "admin"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst2 (6 caracteres) tem menos caracteres que lst1 (7), retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "hi",
+      "hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hI",
+     "hi",
+     "hi"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 (1 caractere) tem menos caracteres que lst2 (5), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "4"
+     ],
+     [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "4"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 vazia contra lst2 não vazia: lst1 tem 0 caracteres, retorna lst1",
+   "entrada": {
+    "args": [
+     [],
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 não vazia contra lst2 vazia: lst2 tem 0 caracteres, retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambas com um único caractere cada (empate 1x1), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "a"
+     ],
+     [
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 com 1 caractere e lst2 com 2 caracteres, retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "a"
+     ],
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 com 2 caracteres e lst2 com 1 caractere, retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     [
+      "c"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de caracteres e não número de elementos: lst1 tem 2 strings (3 caracteres), lst2 tem 3 strings (4 caracteres), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bb"
+     ],
+     [
+      "c",
+      "d",
+      "ef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "bb"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de caracteres e não número de elementos: lst1 tem 3 strings de 1 caractere (3), lst2 tem 1 string de 4 caracteres, retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "dddd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comparação sensível a maiúsculas/minúsculas não altera contagem: 'Hi' e 'hi' têm o mesmo tamanho, empate, retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "Hi"
+     ],
+     [
+      "hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hi"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com espaços contam como caracteres: lst1 'a b' (3) contra lst2 'xy' (2), retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "a b"
+     ],
+     [
+      "xy"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xy"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings vazias dentro da lista contam zero caracteres: lst1 ['', ''] (0) contra lst2 ['a'] (1), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ],
+     [
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira do empate: totais diferem em exatamente 1 caractere, lst1 (3) menor que lst2 (4), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "aaa"
+     ],
+     [
+      "bbbb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aaa"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira do empate: totais diferem em exatamente 1 caractere, lst1 (4) maior que lst2 (3), retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "aaaa"
+     ],
+     [
+      "bbb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "bbb"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate com contagem grande de elementos e conteúdos diferentes, retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "x",
+      "yy",
+      "zzz"
+     ],
+     [
+      "aaaaaa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x",
+     "yy",
+     "zzz"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate em que lst2 tem mais elementos mas o mesmo total de caracteres, retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "abcd"
+     ],
+     [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abcd"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Listas grandes com total de lst1 (2 caracteres) estritamente menor que lst2 (3 caracteres), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "c",
+      "d",
+      "e"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitas strings de tamanho crescente: lst1 total 15 contra lst2 total 10, retorna lst2",
+   "entrada": {
+    "args": [
+     [
+      "aaaaa",
+      "bbbbb",
+      "ccccc"
+     ],
+     [
+      "dddd",
+      "eeeeeeeeee"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "dddd",
+     "eeeeeeeeee"
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres unicode multibyte contam como caracteres: 'é' (1) contra 'ab' (2), retorna lst1",
+   "entrada": {
+    "args": [
+     [
+      "é"
+     ],
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "é"
+    ]
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não sequência: lst1 é None, a função deve falhar ao calcular o tamanho",
+   "entrada": {
+    "args": [
+     null,
+     [
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

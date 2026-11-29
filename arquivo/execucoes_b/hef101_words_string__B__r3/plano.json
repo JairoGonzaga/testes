@@ -1,0 +1,98 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras separadas por vírgula e espaço, conforme exemplo da docstring",
+   "entrada": {
+    "args": [
+     "Hi, my name is John"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hi",
+     "my",
+     "name",
+     "is",
+     "John"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Seis palavras separadas por vírgula e espaço, conforme exemplo da docstring",
+   "entrada": {
+    "args": [
+     "One, two, three, four, five, six"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "One",
+     "two",
+     "three",
+     "four",
+     "five",
+     "six"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras separadas apenas por espaços",
+   "entrada": {
+    "args": [
+     "Hi my name"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hi",
+     "my",
+     "name"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra única sem separadores",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém palavras, retorna lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  }
+ ]
+}

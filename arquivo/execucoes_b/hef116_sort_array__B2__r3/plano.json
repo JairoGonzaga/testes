@@ -1,0 +1,494 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena por quantidade de bits 1 e, empate, pelo valor decimal",
+   "entrada": {
+    "args": [
+     [
+      1,
+      5,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com 0 incluído: 0 (zero uns) vem primeiro",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação primária por quantidade de uns: 7 (111) após 3 (11) e 5 (101), e 8 (1000) antes de 7",
+   "entrada": {
+    "args": [
+     [
+      7,
+      3,
+      8,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8,
+     3,
+     5,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate em popcount ordenado por valor decimal crescente: 3, 5, 6 têm dois uns",
+   "entrada": {
+    "args": [
+     [
+      6,
+      5,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Potências de dois (um único bit 1) ordenadas pelo valor decimal",
+   "entrada": {
+    "args": [
+     [
+      16,
+      1,
+      8,
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com popcount igual a 1 em ordem decimal, misturados com zero",
+   "entrada": {
+    "args": [
+     [
+      32,
+      0,
+      4,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     4,
+     32
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores repetidos: duplicatas ficam adjacentes e ordenadas",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento permanece igual",
+   "entrada": {
+    "args": [
+     [
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada pelo critério não deve ser alterada",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      2,
+      4,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     2,
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem decrescente de valor com mesma popcount deve ser invertida para crescente",
+   "entrada": {
+    "args": [
+     [
+      15,
+      7,
+      11,
+      13,
+      14
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     11,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 1 e valor 0 no limite inferior do domínio não negativo",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grande valor com muitos uns (2^20 - 1) versus valor com poucos uns: o de menos uns vem primeiro",
+   "entrada": {
+    "args": [
+     [
+      1048575,
+      1048576
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1048576,
+     1048575
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes com mesma popcount ordenados por valor decimal",
+   "entrada": {
+    "args": [
+     [
+      1024,
+      2048,
+      4096,
+      512
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     512,
+     1024,
+     2048,
+     4096
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de popcounts diferentes em uma lista maior, verificando critério completo",
+   "entrada": {
+    "args": [
+     [
+      10,
+      12,
+      9,
+      6,
+      1,
+      0,
+      15
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     6,
+     9,
+     10,
+     12,
+     15
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorno é uma lista (mesmo tipo de entrada)",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais permanecem na mesma ordem de valor",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com popcount 2 em ordem crescente de valor, sem misturar popcounts",
+   "entrada": {
+    "args": [
+     [
+      10,
+      3,
+      12,
+      5,
+      6,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     5,
+     6,
+     9,
+     10,
+     12
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com apenas zero e potências de dois de popcount 1 em ordem decimal",
+   "entrada": {
+    "args": [
+     [
+      2,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores muito grandes com popcount igual ordenados por valor decimal",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "2**40 + 2**3"
+      },
+      {
+       "$expr": "2**40 + 2**1"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "2**40 + 2**1"
+     },
+     {
+      "$expr": "2**40 + 2**3"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com inteiros positivos crescentes; retorna o maior, que é o último elemento",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com negativos, repetidos e valor máximo no meio da lista",
+   "entrada": {
+    "args": [
+     [
+      5,
+      3,
+      -5,
+      2,
+      -3,
+      3,
+      9,
+      0,
+      123,
+      1,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 123
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com inteiros em ordem decrescente; o máximo é o primeiro elemento",
+   "entrada": {
+    "args": [
+     [
+      9,
+      7,
+      4,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todos os elementos negativos; retorna o de maior valor (menos negativo)",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -3,
+      -7,
+      -1,
+      -8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista de negativos e positivos, máximo positivo no início",
+   "entrada": {
+    "args": [
+     [
+      4,
+      -2,
+      -9,
+      0,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores repetidos do máximo; retorna o valor máximo",
+   "entrada": {
+    "args": [
+     [
+      2,
+      8,
+      8,
+      5,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com números de ponto flutuante; retorna o maior float",
+   "entrada": {
+    "args": [
+     [
+      1.5,
+      3.25,
+      -0.5,
+      2.75
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3.25
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista de int e float; compara valores numericamente e retorna o maior",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2.5,
+      2,
+      0.75
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.5
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com strings; retorna a string de maior ordem lexicográfica",
+   "entrada": {
+    "args": [
+     [
+      "apple",
+      "banana",
+      "cherry"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "cherry"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento; o máximo é o próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 42
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento zero",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos iguais; retorna o valor comum",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos distintos, maior no segundo índice",
+   "entrada": {
+    "args": [
+     [
+      3,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos distintos, maior no primeiro índice",
+   "entrada": {
+    "args": [
+     [
+      10,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com valores negativos e zero; o zero é o máximo",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -2,
+      0,
+      -9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de inteiros muito grandes, dentro da faixa de int",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      {
+       "$expr": "10**29"
+      },
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**30"
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista contendo infinito positivo; o máximo é infinito",
+   "entrada": {
+    "args": [
+     [
+      1,
+      {
+       "$expr": "float('inf')"
+      },
+      100
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "float('inf')"
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista contendo infinito negativo com demais valores finitos; o máximo é o maior finito",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "float('-inf')"
+      },
+      -4,
+      -8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -4
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos de tipos iguais e valores grandes em posições variadas",
+   "entrada": {
+    "args": [
+     [
+      100,
+      2000,
+      300,
+      20000,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 20000
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho maior com máximo no final, verificando varredura completa",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      2,
+      8,
+      6,
+      3,
+      5,
+      7,
+      0,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de floats negativos com máximo próximo de zero",
+   "entrada": {
+    "args": [
+     [
+      -0.001,
+      -0.5,
+      -10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -0.001
+   }
+  }
+ ]
+}

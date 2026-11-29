@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'aBCdEf' tem vogal maiúscula 'E' no índice 4 (par); 'A' não existe; retorna 1",
+   "entrada": {
+    "args": [
+     "aBCdEf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: string sem letras maiúsculas retorna 0",
+   "entrada": {
+    "args": [
+     "abcdefg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'dBBE' tem 'E' no índice 3 (ímpar), não conta; retorna 0",
+   "entrada": {
+    "args": [
+     "dBBE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia não possui vogais maiúsculas em índices pares; retorna 0",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única letra 'A' maiúscula no índice 0 (par); retorna 1",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única letra 'E' maiúscula no índice 0 (par); retorna 1",
+   "entrada": {
+    "args": [
+     "E"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única letra maiúscula não vogal 'B' no índice 0; retorna 0",
+   "entrada": {
+    "args": [
+     "B"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única vogal minúscula 'a' no índice 0 não conta; retorna 0",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais maiúsculas 'A','E','I','O','U' em índices 0,2,4,6,8 (todos pares); retorna 5",
+   "entrada": {
+    "args": [
+     "AxExIxOxU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as vogais maiúsculas em posições ímpares; retorna 0",
+   "entrada": {
+    "args": [
+     "xAxExIxOxU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas 'I' e 'O' em índices pares e 'E' em ímpar; conta somente as pares; retorna 2",
+   "entrada": {
+    "args": [
+     "IEO"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Consoantes maiúsculas em índices pares não contam; retorna 0",
+   "entrada": {
+    "args": [
+     "BCDFG"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula 'U' em índice par entre consoantes e minúsculas; retorna 1",
+   "entrada": {
+    "args": [
+     "bcUdf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de vogais maiúsculas em pares e ímpares; conta apenas as de índice par (índices 0 e 4); retorna 2",
+   "entrada": {
+    "args": [
+     "AbEfIgOhE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais maiúsculas repetidas em índices pares consecutivos; retorna 3",
+   "entrada": {
+    "args": [
+     "AAAbbb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Índice 0 é par: vogal maiúscula na primeira posição é contada",
+   "entrada": {
+    "args": [
+     "OBC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Índice 1 é ímpar: vogal maiúscula na segunda posição não é contada",
+   "entrada": {
+    "args": [
+     "bO"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Última posição com índice par (índice 2 em string de tamanho 3) é contada",
+   "entrada": {
+    "args": [
+     "bcE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Última posição com índice ímpar (índice 3 em string de tamanho 4) não é contada",
+   "entrada": {
+    "args": [
+     "bcdE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de vogais maiúsculas alternadas: pares contam, ímpares não; 'AEIOU' repetido 2 vezes com posições 0..9, pares = índices 0,2,4,6,8 -> A,I,U,E,O ; todas são vogais, retorna 5",
+   "entrada": {
+    "args": [
+     "AEIOUAEIOU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  }
+ ]
+}

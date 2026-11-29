@@ -1,0 +1,712 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 69,
+ "n_validos": 69,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_primeiro": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_segundo": "passed",
+  "test_gerado.py::test_r1_limite_igual_a_10_nao_conta": "passed",
+  "test_gerado.py::test_r1_limite_11_conta": "passed",
+  "test_gerado.py::test_r1_limite_9_nao_conta": "passed",
+  "test_gerado.py::test_r1_limite_negativo_nao_conta": "passed",
+  "test_gerado.py::test_r1_zero_nao_conta": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_1_a_9_impar_ultimo_impar_conta[13]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_1_a_9_impar_ultimo_impar_conta[15]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_1_a_9_impar_ultimo_impar_conta[17]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_1_a_9_impar_ultimo_impar_conta[19]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_impar_varios_conta[31]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_impar_varios_conta[51]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_impar_varios_conta[71]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_impar_varios_conta[91]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta[21]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta[41]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta[61]": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta[81]": "passed",
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta[12]": "passed",
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta[14]": "passed",
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta[16]": "passed",
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta[18]": "passed",
+  "test_gerado.py::test_r1_primeiro_e_ultimo_pares_nao_conta[22]": "passed",
+  "test_gerado.py::test_r1_primeiro_e_ultimo_pares_nao_conta[44]": "passed",
+  "test_gerado.py::test_r1_primeiro_e_ultimo_pares_nao_conta[66]": "passed",
+  "test_gerado.py::test_r1_primeiro_e_ultimo_pares_nao_conta[88]": "passed",
+  "test_gerado.py::test_r1_ultimo_digito_zero_nao_conta": "passed",
+  "test_gerado.py::test_r1_primeiro_impar_ultimo_zero_nao_conta": "passed",
+  "test_gerado.py::test_r1_numero_de_um_digito_nunca_passa_pelo_filtro_maior_que_10": "passed",
+  "test_gerado.py::test_r1_dois_digitos_ambos_impares_conta": "passed",
+  "test_gerado.py::test_r1_tres_digitos_primeiro_impar_ultimo_impar_conta": "passed",
+  "test_gerado.py::test_r1_tres_digitos_primeiro_par_nao_conta": "passed",
+  "test_gerado.py::test_r1_tres_digitos_ultimo_par_nao_conta": "passed",
+  "test_gerado.py::test_r1_negativo_maior_que_10_em_valor_absoluto_nao_conta": "passed",
+  "test_gerado.py::test_r1_negativo_com_primeiro_caractere_menos_nao_conta": "passed",
+  "test_gerado.py::test_r1_lista_vazia_retorna_zero": "passed",
+  "test_gerado.py::test_r1_lista_sem_elementos_validos_retorna_zero": "passed",
+  "test_gerado.py::test_r1_contagem_acumula_multiplos_elementos_validos": "passed",
+  "test_gerado.py::test_r1_mistura_validos_e_invalidos": "passed",
+  "test_gerado.py::test_r1_nao_conta_elemento_duplicado_extra_alem_da_contagem": "passed",
+  "test_gerado.py::test_r1_aceita_tupla_como_iteravel": "passed",
+  "test_gerado.py::test_r1_aceita_gerador_como_iteravel": "passed",
+  "test_gerado.py::test_r1_float_maior_que_10_gera_erro_na_conversao_para_string": "passed",
+  "test_gerado.py::test_r1_float_com_ultimo_digito_par_nao_conta": "passed",
+  "test_gerado.py::test_r1_none_na_lista_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_string_na_lista_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_entrada_nao_iteravel_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_limite_exato_10_isolado_em_lista_com_outros_validos": "passed",
+  "test_gerado.py::test_r1_limite_10_com_digitos_impares_nao_conta_em_lote": "passed",
+  "test_gerado.py::test_r1_limite_10_vs_11_diferenca_de_contagem": "passed",
+  "test_gerado.py::test_r1_limite_nao_inclui_zero_nem_valores_menores_que_10_com_pontas_impares": "passed",
+  "test_gerado.py::test_r1_limite_nao_inclui_valores_menores_com_pontas_impares_mistos": "passed",
+  "test_gerado.py::test_r1_limite_nao_inclui_negativo_com_pontas_impares_em_modulo": "passed",
+  "test_gerado.py::test_r1_limite_mistura_negativos_e_zero_nao_conta": "passed",
+  "test_gerado.py::test_r1_limite_exatamente_11_conta_mas_10_nao_na_mesma_lista": "passed",
+  "test_gerado.py::test_r1_limite_12_nao_conta_por_ultimo_digito_par_enquanto_11_conta": "passed",
+  "test_gerado.py::test_r1_limite_valores_entre_10_e_20_com_pontas_impares": "passed",
+  "test_gerado.py::test_r1_limite_valores_entre_10_e_20_pontas_pares_nao_contam": "passed",
+  "test_gerado.py::test_r1_limite_numero_de_dois_digitos_igual_a_10_isolado": "passed",
+  "test_gerado.py::test_r1_limite_numero_11_isolado_conta": "passed",
+  "test_gerado.py::test_r1_limite_10_nao_altera_contagem_com_pontas_impares_vizinhas": "passed",
+  "test_gerado.py::test_r1_limite_10_e_equivalente_a_zero_para_contagem": "passed",
+  "test_gerado.py::test_r1_limite_10_repetido_nao_contribui": "passed",
+  "test_gerado.py::test_r1_limite_float_10_0_nao_conta": "passed",
+  "test_gerado.py::test_r1_limite_float_logo_acima_de_10_conta_com_pontas_impares": "passed",
+  "test_gerado.py::test_r1_limite_float_logo_acima_de_10_nao_conta_com_ultimo_par": "passed",
+  "test_gerado.py::test_r1_limite_inteiro_11_fronteira_inferior_com_mutacao_de_limite": "passed",
+  "test_gerado.py::test_r1_limite_inteiro_13_nao_muda_com_limite": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_primeiro": [
+   {
+    "nums": [
+     15,
+     -73,
+     14,
+     -15
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_segundo": [
+   {
+    "nums": [
+     33,
+     -2,
+     -3,
+     45,
+     21,
+     109
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_igual_a_10_nao_conta": [
+   {
+    "nums": [
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_11_conta": [
+   {
+    "nums": [
+     11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_9_nao_conta": [
+   {
+    "nums": [
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_negativo_nao_conta": [
+   {
+    "nums": [
+     -11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_zero_nao_conta": [
+   {
+    "nums": [
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_1_a_9_impar_ultimo_impar_conta[13]": [
+   {
+    "nums": [
+     13
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_1_a_9_impar_ultimo_impar_conta[15]": [
+   {
+    "nums": [
+     15
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_1_a_9_impar_ultimo_impar_conta[17]": [
+   {
+    "nums": [
+     17
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_1_a_9_impar_ultimo_impar_conta[19]": [
+   {
+    "nums": [
+     19
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_impar_varios_conta[31]": [
+   {
+    "nums": [
+     31
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_impar_varios_conta[51]": [
+   {
+    "nums": [
+     51
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_impar_varios_conta[71]": [
+   {
+    "nums": [
+     71
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_impar_varios_conta[91]": [
+   {
+    "nums": [
+     91
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta[21]": [
+   {
+    "nums": [
+     21
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta[41]": [
+   {
+    "nums": [
+     41
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta[61]": [
+   {
+    "nums": [
+     61
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta[81]": [
+   {
+    "nums": [
+     81
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta[12]": [
+   {
+    "nums": [
+     12
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta[14]": [
+   {
+    "nums": [
+     14
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta[16]": [
+   {
+    "nums": [
+     16
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta[18]": [
+   {
+    "nums": [
+     18
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_e_ultimo_pares_nao_conta[22]": [
+   {
+    "nums": [
+     22
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_e_ultimo_pares_nao_conta[44]": [
+   {
+    "nums": [
+     44
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_e_ultimo_pares_nao_conta[66]": [
+   {
+    "nums": [
+     66
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_e_ultimo_pares_nao_conta[88]": [
+   {
+    "nums": [
+     88
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ultimo_digito_zero_nao_conta": [
+   {
+    "nums": [
+     30
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_impar_ultimo_zero_nao_conta": [
+   {
+    "nums": [
+     50
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_numero_de_um_digito_nunca_passa_pelo_filtro_maior_que_10": [
+   {
+    "nums": [
+     0
+    ]
+   },
+   {
+    "nums": [
+     1
+    ]
+   },
+   {
+    "nums": [
+     2
+    ]
+   },
+   {
+    "nums": [
+     3
+    ]
+   },
+   {
+    "nums": [
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_dois_digitos_ambos_impares_conta": [
+   {
+    "nums": [
+     35
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_tres_digitos_primeiro_impar_ultimo_impar_conta": [
+   {
+    "nums": [
+     135
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_tres_digitos_primeiro_par_nao_conta": [
+   {
+    "nums": [
+     235
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_tres_digitos_ultimo_par_nao_conta": [
+   {
+    "nums": [
+     132
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negativo_maior_que_10_em_valor_absoluto_nao_conta": [
+   {
+    "nums": [
+     -73
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negativo_com_primeiro_caractere_menos_nao_conta": [
+   {
+    "nums": [
+     -15
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_vazia_retorna_zero": [
+   {
+    "nums": []
+   }
+  ],
+  "test_gerado.py::test_r1_lista_sem_elementos_validos_retorna_zero": [
+   {
+    "nums": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_contagem_acumula_multiplos_elementos_validos": [
+   {
+    "nums": [
+     11,
+     13,
+     35
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_mistura_validos_e_invalidos": [
+   {
+    "nums": [
+     11,
+     10,
+     12,
+     33,
+     -33
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nao_conta_elemento_duplicado_extra_alem_da_contagem": [
+   {
+    "nums": [
+     11,
+     11,
+     11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_aceita_tupla_como_iteravel": [
+   {
+    "nums": [
+     11,
+     13,
+     14
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_aceita_gerador_como_iteravel": [
+   {
+    "nums": "<generator object test_r1_aceita_gerador_como_iteravel.<locals>.<genexpr> at 0x000001FA3CCA4640>"
+   }
+  ],
+  "test_gerado.py::test_r1_float_maior_que_10_gera_erro_na_conversao_para_string": [
+   {
+    "nums": [
+     11.5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_float_com_ultimo_digito_par_nao_conta": [
+   {
+    "nums": [
+     11.2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_none_na_lista_levanta_type_error": [
+   {
+    "nums": [
+     null
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_string_na_lista_levanta_type_error": [
+   {
+    "nums": [
+     "11"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_nao_iteravel_levanta_type_error": [
+   {
+    "nums": 11
+   }
+  ],
+  "test_gerado.py::test_r1_limite_exato_10_isolado_em_lista_com_outros_validos": [
+   {
+    "nums": [
+     11,
+     10,
+     13
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_10_com_digitos_impares_nao_conta_em_lote": [
+   {
+    "nums": [
+     10,
+     10,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_10_vs_11_diferenca_de_contagem": [
+   {
+    "nums": [
+     10,
+     11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_nao_inclui_zero_nem_valores_menores_que_10_com_pontas_impares": [
+   {
+    "nums": [
+     1,
+     3,
+     5,
+     7,
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_nao_inclui_valores_menores_com_pontas_impares_mistos": [
+   {
+    "nums": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_nao_inclui_negativo_com_pontas_impares_em_modulo": [
+   {
+    "nums": [
+     -11,
+     -13,
+     -15
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_mistura_negativos_e_zero_nao_conta": [
+   {
+    "nums": [
+     0,
+     -1,
+     -3,
+     -5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_exatamente_11_conta_mas_10_nao_na_mesma_lista": [
+   {
+    "nums": [
+     10,
+     11,
+     10,
+     11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_12_nao_conta_por_ultimo_digito_par_enquanto_11_conta": [
+   {
+    "nums": [
+     11,
+     12
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_valores_entre_10_e_20_com_pontas_impares": [
+   {
+    "nums": [
+     11,
+     13,
+     15,
+     17,
+     19
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_valores_entre_10_e_20_pontas_pares_nao_contam": [
+   {
+    "nums": [
+     10,
+     12,
+     14,
+     16,
+     18
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_numero_de_dois_digitos_igual_a_10_isolado": [
+   {
+    "nums": [
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_numero_11_isolado_conta": [
+   {
+    "nums": [
+     11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_10_nao_altera_contagem_com_pontas_impares_vizinhas": [
+   {
+    "nums": [
+     9,
+     10,
+     11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_10_e_equivalente_a_zero_para_contagem": [
+   {
+    "nums": [
+     10,
+     13,
+     35
+    ]
+   },
+   {
+    "nums": [
+     13,
+     35
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_10_repetido_nao_contribui": [
+   {
+    "nums": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_float_10_0_nao_conta": [
+   {
+    "nums": [
+     10.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_float_logo_acima_de_10_conta_com_pontas_impares": [
+   {
+    "nums": [
+     10.1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_float_logo_acima_de_10_nao_conta_com_ultimo_par": [
+   {
+    "nums": [
+     10.2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_inteiro_11_fronteira_inferior_com_mutacao_de_limite": [
+   {
+    "nums": [
+     11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_limite_inteiro_13_nao_muda_com_limite": [
+   {
+    "nums": [
+     13
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 15,
+  "equivalentes": 2,
+  "mortos": 13,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

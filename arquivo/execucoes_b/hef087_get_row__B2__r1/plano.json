@@ -1,0 +1,562 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: x=1 em matriz irregular, coordenadas ordenadas por linha asc e coluna desc",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       1,
+       2,
+       3,
+       4,
+       1,
+       6
+      ],
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]"
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia de linhas retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linhas vazias são ignoradas; ocorrência única em linha com 3 colunas",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(2, 2)]"
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor não presente em nenhuma linha retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Matriz com apenas linhas vazias retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [],
+      []
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única linha com uma ocorrência de x",
+   "entrada": {
+    "args": [
+     [
+      [
+       5
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 0)]"
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única linha com várias ocorrências: colunas em ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      [
+       2,
+       1,
+       2,
+       1,
+       2
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 4), (0, 2), (0, 0)]"
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação por linha ascendente mesmo quando a ocorrência de linha menor aparece depois na lista de entrada",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       7,
+       0
+      ]
+     ],
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 1), (1, 0)]"
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ocorrências em todas as linhas, uma por linha, ordenadas por linha",
+   "entrada": {
+    "args": [
+     [
+      [
+       9,
+       0
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 0), (1, 1), (2, 1)]"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor zero é tratado como qualquer outro inteiro",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 2), (0, 0), (1, 1)]"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor negativo encontrado em matriz irregular",
+   "entrada": {
+    "args": [
+     [
+      [
+       -1,
+       2
+      ],
+      [
+       3,
+       -1,
+       -1
+      ]
+     ],
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 0), (1, 2), (1, 1)]"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos em linhas diferentes com colunas diferentes",
+   "entrada": {
+    "args": [
+     [
+      [
+       4,
+       4,
+       4
+      ],
+      [
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 2), (0, 1), (0, 0), (1, 0), (2, 1)]"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linha com elementos não correspondentes e uma ocorrência no fim",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 0), (2, 2)]"
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linhas de tamanhos muito distintos, ocorrências em linha longa e curta",
+   "entrada": {
+    "args": [
+     [
+      [
+       1
+      ],
+      [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 0), (1, 8)]"
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor string-like não é igual a inteiro: nenhum match esperado para x inexistente em tipos diferentes",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ocorrência na primeira coluna da primeira linha (menor coordenada possível)",
+   "entrada": {
+    "args": [
+     [
+      [
+       8,
+       1
+      ]
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 0)]"
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ocorrência apenas na última posição da última linha",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4,
+       5
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(1, 2)]"
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Linha vazia entre linhas com ocorrências não altera coordenadas (índices de linha continuam contando)",
+   "entrada": {
+    "args": [
+     [
+      [
+       3
+      ],
+      [],
+      [
+       3
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 0), (2, 0)]"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de linhas com um único elemento que não casa com x",
+   "entrada": {
+    "args": [
+     [
+      [
+       0
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor grande dentro de int, presente em única posição",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       {
+        "$expr": "10**30"
+       }
+      ]
+     ],
+     {
+      "$expr": "10**30"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[(0, 1)]"
+    }
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Argumento lst não é uma lista de listas: lançar exceção ao iterar um elemento não iterável ou tratar como entrada inválida",
+   "entrada": {
+    "args": [
+     5,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

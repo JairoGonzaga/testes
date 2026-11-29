@@ -1,0 +1,364 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'a' e 'e' de 'abcde', resultado 'bcd' não é palíndromo",
+   "entrada": {
+    "args": [
+     "abcde",
+     "ae"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('bcd', False)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'b' de 'abcdef', resultado 'acdef' não é palíndromo",
+   "entrada": {
+    "args": [
+     "abcdef",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('acdef', False)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: remove 'a' e 'b' de 'abcdedcba', resultado 'cdedc' é palíndromo",
+   "entrada": {
+    "args": [
+     "abcdedcba",
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('cdedc', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum caractere de s está em c: string deve permanecer inalterada",
+   "entrada": {
+    "args": [
+     "xyz",
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('xyz', False)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os caracteres de s são removidos, resultado vazio",
+   "entrada": {
+    "args": [
+     "aaa",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção resulta em um único caractere, que é palíndromo",
+   "entrada": {
+    "args": [
+     "abc",
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('c', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remoção resulta em palíndromo de comprimento par",
+   "entrada": {
+    "args": [
+     "abba",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('abba', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palíndromo de comprimento ímpar sem remoção",
+   "entrada": {
+    "args": [
+     "aba",
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('aba', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferenciação de maiúsculas: 'A' não remove 'a', resultado não palíndromo",
+   "entrada": {
+    "args": [
+     "aAb",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('Ab', False)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caractere repetido em c não altera a remoção",
+   "entrada": {
+    "args": [
+     "abcabc",
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('bcbc', False)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (espaço e dígito) tratados como caracteres comuns",
+   "entrada": {
+    "args": [
+     "a1 1a",
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('a11a', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s vazia com c não vazia: resultado vazio, que é palíndromo",
+   "entrada": {
+    "args": [
+     "",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "c vazia: nenhuma remoção, string original é avaliada",
+   "entrada": {
+    "args": [
+     "abcba",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('abcba', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s e c vazias: resultado vazio e palíndromo",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s de um único caractere presente em c: resultado vazio",
+   "entrada": {
+    "args": [
+     "a",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "s de um único caractere ausente em c: resultado é o próprio caractere",
+   "entrada": {
+    "args": [
+     "a",
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('a', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Remoção deixa exatamente dois caracteres iguais (palíndromo mínimo par)",
+   "entrada": {
+    "args": [
+     "aXXb",
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('XX', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Remoção deixa dois caracteres diferentes (não palíndromo mínimo)",
+   "entrada": {
+    "args": [
+     "abc",
+     "c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('ab', False)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Remoção de caracteres no início e no fim preserva palíndromo do miolo",
+   "entrada": {
+    "args": [
+     "xaby ayx",
+     "xy "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('aba', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palíndromo com caracteres removidos intercalados no meio",
+   "entrada": {
+    "args": [
+     "abzcba",
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "('abcba', True)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  }
+ ]
+}

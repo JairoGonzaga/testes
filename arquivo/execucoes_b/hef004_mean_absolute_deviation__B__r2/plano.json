@@ -1,0 +1,169 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: média 2.5, desvios absolutos 1.5, 0.5, 0.5, 1.5, média 1.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento: o elemento é igual à média, desvio zero",
+   "entrada": {
+    "args": [
+     [
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais: nenhum desvio em relação à média",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      3.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos: média -2, desvios 1, 0, 1, resultado 2/3",
+   "entrada": {
+    "args": [
+     [
+      -3.0,
+      -2.0,
+      -1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.6666666666666666
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de valores negativos e positivos com média zero",
+   "entrada": {
+    "args": [
+     [
+      -1.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois elementos distintos: média no ponto central, desvio igual à metade da diferença",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5.0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros são aceitos como elementos numéricos e o resultado é o mesmo do caso com floats",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores muito pequenos e muito grandes próximos de zero, verificando o cálculo com magnitudes extremas",
+   "entrada": {
+    "args": [
+     [
+      1e-10,
+      2e-10,
+      3e-10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6.666666666666666e-11
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: a média e a média dos desvios não estão definidas",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ZeroDivisionError"
+   }
+  }
+ ]
+}

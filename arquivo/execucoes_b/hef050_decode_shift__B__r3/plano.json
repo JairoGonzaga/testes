@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string codificada com encode_shift: 'fghij' corresponde ao encode de 'abcde', deve retornar 'abcde'",
+   "entrada": {
+    "args": [
+     "fghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica a palavra codificada 'mjqqt' (encode de 'hello'), deve retornar 'hello'",
+   "entrada": {
+    "args": [
+     "mjqqt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar o resultado de encode_shift de 'python' deve recuperar 'python'",
+   "entrada": {
+    "args": [
+     "ujcu"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "python"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira do alfabeto: 'vwxyz' é o encode de 'abcde'? Não; 'abcde' codifica para 'fghij'. Verifica o wrap-around: 'uvwxyz' é a codificação de 'pqrstu' e deve decodificar para 'pqrstu'",
+   "entrada": {
+    "args": [
+     "uvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "pqrstu"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Wrap-around no fim do alfabeto: 'z' é o encode de 'u', deve decodificar para 'u'",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Wrap-around no início do alfabeto: 'a' é o encode de 'v', deve decodificar para 'v'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "v"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere único 'f' é o encode de 'a' (menor letra), deve retornar 'a'",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: decodificar '' deve retornar ''",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Round-trip: decodificar o encode de 'abcdefghijklmnopqrstuvwxyz' deve retornar o alfabeto original",
+   "entrada": {
+    "args": [
+     "fghijklmnopqrstuvwxyzabcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijklmnopqrstuvwxyz"
+   }
+  }
+ ]
+}

@@ -1,0 +1,595 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: k igual ao tamanho do array, retorna todos os elementos ordenados",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -4,
+      5
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -4,
+     -3,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: valores repetidos entram na saída",
+   "entrada": {
+    "args": [
+     [
+      4,
+      -4,
+      4
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 3 da docstring: k=1 retorna apenas o maior elemento",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      2,
+      1,
+      2,
+      -1,
+      -2,
+      1
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Seleciona os k maiores (não os primeiros) e devolve ordenado crescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      9,
+      3,
+      7,
+      5
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     7,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array já ordenado crescente, k menor que o tamanho",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array em ordem decrescente, k=2",
+   "entrada": {
+    "args": [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos negativos; os k maiores são os de valor mais próximo de zero",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -20,
+      -5,
+      -7
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -7,
+     -5
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais; saída contém k repetições",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      7
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     7,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos com valores extremos do intervalo [-1000, 1000]",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      1000,
+      0,
+      999,
+      -999
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     999,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com um único elemento e k=1",
+   "entrada": {
+    "args": [
+     [
+      42
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     42
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com elementos positivos e negativos misturados, k=4 de 6",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -1,
+      8,
+      -6,
+      2,
+      0
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     2,
+     3,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior valor duplicado com k=2 deve retornar as duas ocorrências",
+   "entrada": {
+    "args": [
+     [
+      1,
+      5,
+      5,
+      2
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior de k (k=0) retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior de k (k=len(arr)) retorna o array inteiro ordenado",
+   "entrada": {
+    "args": [
+     [
+      9,
+      -2,
+      4,
+      0
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -2,
+     0,
+     4,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k um a menos que o tamanho do array",
+   "entrada": {
+    "args": [
+     [
+      9,
+      -2,
+      4,
+      0
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     4,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k=0 com array de um elemento",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores-limite do intervalo de elementos com k=2",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      1000
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1000,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k maior que o tamanho do array viola a restrição 0 <= k <= len(arr)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k negativo viola a restrição 0 <= k",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20_2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com elementos negativos e positivos, k=1 retorna apenas o maior valor (negativo ausente)",
+   "entrada": {
+    "args": [
+     [
+      -8,
+      -3,
+      -9
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -3
+    ]
+   }
+  },
+  {
+   "id": "C21_2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "k=2 com zeros e valores repetidos misturados ao maior valor",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      6,
+      6,
+      1
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com 2 elementos e k=2 retorna ambos ordenados a partir de ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      10,
+      -10
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -10,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k=1 com array de dois elementos iguais ao limite inferior do intervalo",
+   "entrada": {
+    "args": [
+     [
+      -1000,
+      -1000
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1000
+    ]
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k=0 com array que contém o valor limite superior 1000",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      -1000
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "k=len(arr) com array de um único elemento no limite inferior do intervalo",
+   "entrada": {
+    "args": [
+     [
+      -1000
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1000
+    ]
+   }
+  },
+  {
+   "id": "C26",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k maior que len(arr) com array vazio: viola 0 <= k <= len(arr)",
+   "entrada": {
+    "args": [
+     [],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

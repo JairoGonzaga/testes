@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: vogal 'u' entre consoantes 'g' e 'r' do lado direito de 'yogurt'",
+   "entrada": {
+    "args": [
+     "yogurt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com letras maiúsculas: vogal 'U' entre 'L' e 'L' em 'FULL' (sensível a maiúsculas/minúsculas)",
+   "entrada": {
+    "args": [
+     "FULL"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "U"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma vogal entre duas consoantes do lado direito em 'quick': a vogal 'u' está entre 'q' e 'i', e 'i' é vogal, portanto não há vogal válida à direita",
+   "entrada": {
+    "args": [
+     "quick"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de duas letras: não há vogal entre consoantes, retorna string vazia",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal no início não conta: 'a' na primeira posição de 'apple' é ignorada; 'e' final também não conta",
+   "entrada": {
+    "args": [
+     "apple"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal no final não conta: 'a' final de 'bca' não é considerada, retorna vazio",
+   "entrada": {
+    "args": [
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal entre consoantes mais próxima da direita: em 'banana' a última vogal válida entre consoantes é 'a' na posição 3 (entre 'n' e 'n')",
+   "entrada": {
+    "args": [
+     "banana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de três letras com vogal central entre consoantes",
+   "entrada": {
+    "args": [
+     "bcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Três letras consoante-vogal-consoante: a vogal central está entre consoantes",
+   "entrada": {
+    "args": [
+     "bab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra vazia não possui vogal entre consoantes, retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  }
+ ]
+}

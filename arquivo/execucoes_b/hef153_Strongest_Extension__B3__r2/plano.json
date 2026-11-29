@@ -1,0 +1,466 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: extensão mais forte com CAP-SM = -1 entre três candidatas",
+   "entrada": {
+    "args": [
+     "Slices",
+     [
+      "SErviNGSliCes",
+      "Cheese",
+      "StuFfed"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Slices.SErviNGSliCes'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com nome de classe 'my_class' e extensões AA, Be, CC",
+   "entrada": {
+    "args": [
+     "my_class",
+     [
+      "AA",
+      "Be",
+      "CC"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'my_class.AA'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única extensão na lista deve ser retornada",
+   "entrada": {
+    "args": [
+     "Foo",
+     [
+      "Bar"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Foo.Bar'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão totalmente maiúscula tem a maior força entre candidatas mistas",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "abc",
+      "XYZ",
+      "Mm"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.XYZ'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão totalmente minúscula tem a menor força e não deve ser escolhida quando há alternativas",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "abc",
+      "Ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.Ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Força calculada como CAP - SM: a extensão com mais maiúsculas que minúsculas vence mesmo com nome mais longo",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "ABCd",
+      "AAAbbb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.ABCd'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nome de classe com caracteres não alfabéticos é apenas concatenado na saída",
+   "entrada": {
+    "args": [
+     "my_class_2",
+     [
+      "Ab",
+      "CD"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'my_class_2.CD'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensões com dígitos e símbolos: apenas letras maiúsculas e minúsculas contam",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "A1B2",
+      "CD!!"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.A1B2'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão de maior força aparece no meio da lista",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "aa",
+      "BBB",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.BBB'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão de maior força aparece no fim da lista",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "aa",
+      "bb",
+      "CCC"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.CCC'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força entre duas extensões: deve ser escolhida a primeira da lista (ambas com força 0)",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "Ab",
+      "Ba"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.Ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força entre três extensões: escolher a primeira",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "XY",
+      "ZW",
+      "Qr"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.XY'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate no topo com uma extensão de força menor depois: deve vencer a primeira do empate",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "AB",
+      "CD",
+      "ef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.AB'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão com força zero (CAP == SM) contra extensão com força positiva",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "Ab",
+      "A"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.A'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão com força negativa exatamente -1 contra força 0",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "aB",
+      "Ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.aB'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão de uma única letra maiúscula contra uma de uma letra minúscula",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "a",
+      "B"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.B'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão de uma única letra minúscula seguida de uma sem letras: sem letras tem força 0 e vence",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "a",
+      "12"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.12'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão vazia como única candidata",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão vazia contra extensão com força negativa",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista de extensões vazia: as regras não definem o resultado, deve ser tratado como entrada inválida",
+   "entrada": {
+    "args": [
+     "Cls",
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Nome de classe vazio com extensões válidas: saída deve iniciar com ponto",
+   "entrada": {
+    "args": [
+     "",
+     [
+      "Ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'.Ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Extensões passadas como tupla em vez de lista: entrada fora do domínio da assinatura",
+   "entrada": {
+    "args": [
+     "Cls",
+     {
+      "$expr": "('Ab', 'CD')"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Cls.CD'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

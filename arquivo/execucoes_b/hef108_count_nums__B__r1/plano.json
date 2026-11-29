@@ -1,0 +1,176 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia retorna 0, pois não há elementos",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: -1 (soma dos dígitos com sinal -1+1=0, não > 0), 11 (soma 2 > 0), -11 (soma -1+1=0, não > 0); apenas 11 conta",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      11,
+      -11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos os elementos positivos com soma de dígitos > 0",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo cujo primeiro dígito com sinal é negativo e a soma resultante é > 0: -123 tem dígitos -1, 2, 3, soma 4 > 0, deve contar",
+   "entrada": {
+    "args": [
+     [
+      -123
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo cuja soma com sinal é negativa não conta: -123 tem dígitos -1,2,3 (soma 4), mas -999 tem dígitos -9,9,9 (soma 9); exemplo com soma negativa: -900 tem dígitos -9,0,0 (soma -9), não deve contar",
+   "entrada": {
+    "args": [
+     [
+      -900
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero tem soma de dígitos 0, portanto não é > 0 e não conta",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número positivo de um dígito igual a 1 tem soma 1 > 0 e conta",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número negativo de um dígito -1 tem soma com sinal -1, não é > 0 e não conta",
+   "entrada": {
+    "args": [
+     [
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo -10 tem dígitos -1 e 0, soma -1, não conta",
+   "entrada": {
+    "args": [
+     [
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo -19 tem dígitos -1 e 9, soma 8 > 0, conta",
+   "entrada": {
+    "args": [
+     [
+      -19
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  }
+ ]
+}

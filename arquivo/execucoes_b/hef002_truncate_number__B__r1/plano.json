@@ -1,0 +1,109 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: parte decimal de 3.5 é 0.5",
+   "entrada": {
+    "args": [
+     3.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de um número com fração menor que 0.5",
+   "entrada": {
+    "args": [
+     4.25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.25
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de um número com fração de um décimo",
+   "entrada": {
+    "args": [
+     10.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.1
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero: não há parte inteira nem decimal; retorno é 0.0",
+   "entrada": {
+    "args": [
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número inteiro (sem parte decimal) retorna 0.0",
+   "entrada": {
+    "args": [
+     7.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número menor que 1: a parte inteira é 0 e a parte decimal é o próprio número",
+   "entrada": {
+    "args": [
+     0.75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.75
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal sempre estritamente menor que 1 para número com fração",
+   "entrada": {
+    "args": [
+     99.99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.99
+   }
+  }
+ ]
+}

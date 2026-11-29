@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string com comprimento múltiplo de 3 que foi codificada por encode_cyclic (encode_cyclic('abc') == 'bca'; decodificar 'bca' deve voltar 'abc')",
+   "entrada": {
+    "args": [
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string codificada com grupo final incompleto (encode_cyclic('abcde') == 'bcaed'; o grupo final 'de' de tamanho 2 não é alterado)",
+   "entrada": {
+    "args": [
+     "bcaed"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string codificada com um único grupo completo de tamanho 3 (encode_cyclic('xyz') == 'yzx')",
+   "entrada": {
+    "args": [
+     "yzx"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: codificar e decodificar devolve a string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de um caractere, menor que um grupo, não é alterada pela codificação nem pela decodificação",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de dois caracteres, menor que um grupo completo, permanece igual",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com exatamente 4 caracteres: apenas o primeiro grupo de 3 é decodificado e o caractere restante é preservado",
+   "entrada": {
+    "args": [
+     "bcad"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcd"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string longa com múltiplos grupos completos e um grupo final incompleto",
+   "entrada": {
+    "args": [
+     "bcaecdfgfh"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghi"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica string com caracteres não alfabéticos e espaços, preservando-os no grupo rotacionado",
+   "entrada": {
+    "args": [
+     "1 2!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12 !"
+   }
+  }
+ ]
+}

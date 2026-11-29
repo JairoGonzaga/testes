@@ -1,0 +1,128 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 9,
+ "n_validos": 5,
+ "falsos_alarmes": 0.4444444444444444,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "failed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c4_r1": "def test_c4_r1():\n        # [R1/normal] Números positivos ordenados pela soma de seus dígitos\n>       assert order_by_points([56, 12, 3, 101]) == [3, 12, 101, 56]\nE       assert [101, 12, 3, 56] == [3, 12, 101, 56]\nE         \nE         At index 0 diff: 101 != 3\nE         Use -v to get more diff\n\ntest_gerado.py:27: AssertionError",
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/normal] Empate na soma dos dígitos preserva a ordem de índice original (estabilidade)\n>       assert order_by_points([21, 12, 30, 3]) == [12, 21, 30, 3]\nE       assert [21, 12, 30, 3] == [12, 21, 30, 3]\nE         \nE         At index 0 diff: 21 != 12\nE         Use -v to get more diff\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] Números negativos usam a soma dos dígitos do valor absoluto e empates mantêm a ordem original\n>       assert order_by_points([-10, 1, -1, 10]) == [-10, 1, -1, 10]\nE       assert [-10, -1, 1, 10] == [-10, 1, -1, 10]\nE         \nE         At index 1 diff: -1 != 1\nE         Use -v to get more diff\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/normal] Todos os elementos com a mesma soma de dígitos mantêm a ordem original\n>       assert order_by_points([3, 12, 21, -30]) == [3, 12, 21, -30]\nE       assert [-30, 3, 12, 21] == [3, 12, 21, -30]\nE         \nE         At index 0 diff: -30 != 3\nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "nums": [
+     1,
+     11,
+     -1,
+     -11,
+     -12
+    ]
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "nums": []
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "nums": [
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "nums": [
+     56,
+     12,
+     3,
+     101
+    ]
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "nums": [
+     21,
+     12,
+     30,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "nums": [
+     -10,
+     1,
+     -1,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "nums": [
+     5,
+     0,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "nums": [
+     3,
+     12,
+     21,
+     -30
+    ]
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "nums": [
+     2,
+     1,
+     2,
+     1
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 3,
+  "mortos": 6,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

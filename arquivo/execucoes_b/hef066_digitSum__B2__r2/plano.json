@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia retorna 0 (nenhum caractere maiúsculo)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas minúsculas retorna 0",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas uma letra minúscula retorna 0",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única maiúscula 'A' (ASCII 65)",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 65
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única maiúscula 'Z' (ASCII 90)",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 90
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'abAB' soma 65+66=131",
+   "entrada": {
+    "args": [
+     "abAB"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 131
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'abcCd' soma apenas 'C' (67)",
+   "entrada": {
+    "args": [
+     "abcCd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 67
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'helloE' soma apenas 'E' (69)",
+   "entrada": {
+    "args": [
+     "helloE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 69
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'woArBld' soma 'A'(65)+'B'(66)",
+   "entrada": {
+    "args": [
+     "woArBld"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 131
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'aAaaaXa' soma 'A'(65)+'X'(88)",
+   "entrada": {
+    "args": [
+     "aAaaaXa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 153
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente maiúsculas: 'ABC' = 65+66+67",
+   "entrada": {
+    "args": [
+     "ABC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 198
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas repetidas são somadas: 'AAA' = 195",
+   "entrada": {
+    "args": [
+     "AAA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 195
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas intercaladas com minúsculas e espaços: 'B' (66) + 'D' (68) = 134",
+   "entrada": {
+    "args": [
+     "a B c D"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 134
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos e símbolos são ignorados: apenas 'Q' (81)",
+   "entrada": {
+    "args": [
+     "1!2@3#Q"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 81
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere logo antes de 'A' ('@', ASCII 64) não é maiúscula",
+   "entrada": {
+    "args": [
+     "@"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere logo depois de 'Z' ('[', ASCII 91) não é maiúscula",
+   "entrada": {
+    "args": [
+     "["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere logo antes de 'a' ('`', ASCII 96) não conta, e 'a' minúscula tampouco",
+   "entrada": {
+    "args": [
+     "`a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Maiúsculas 'Z' e 'A' nos limites do intervalo somadas corretamente",
+   "entrada": {
+    "args": [
+     "ZA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 155
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços em branco são ignorados",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não-ASCII (ex.: 'É') não são maiúsculas ASCII e são ignorados",
+   "entrada": {
+    "args": [
+     "aÉb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

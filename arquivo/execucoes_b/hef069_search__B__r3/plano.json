@@ -1,0 +1,230 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2 aparece 2 vezes (>= 2) e é o maior inteiro que satisfaz a condição; 3 aparece 1 vez (<3), 4 aparece 0 vezes",
+   "entrada": {
+    "args": [
+     [
+      4,
+      1,
+      2,
+      2,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 3 aparece 3 vezes (>= 3) e é o maior inteiro que satisfaz a condição; 4 aparece 3 vezes mas 4 > 3 não tem frequência suficiente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhum inteiro positivo tem frequência >= seu valor, deve retornar -1",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento 1: frequência de 1 é 1 >= 1, deve retornar 1",
+   "entrada": {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento 2: frequência de 2 é 1 < 2, nenhum valor satisfaz a condição, deve retornar -1",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Frequência exatamente igual ao valor (limite de igualdade): 3 aparece exatamente 3 vezes e deve ser aceito",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Frequência uma unidade abaixo do valor: 3 aparece 2 vezes (< 3), deve retornar -1",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários candidatos válidos: 1, 2 e 3 satisfazem a condição; deve retornar o maior (3)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior inteiro válido não é o primeiro da lista: deve retornar 2 mesmo estando no meio",
+   "entrada": {
+    "args": [
+     [
+      7,
+      2,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas o valor 1 com frequência suficiente em lista com muitos elementos distintos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com repetições de vários valores onde o maior válido é 4 (frequência 4)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4,
+      1,
+      2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  }
+ ]
+}

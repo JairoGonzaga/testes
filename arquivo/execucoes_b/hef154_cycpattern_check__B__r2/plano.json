@@ -1,0 +1,164 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra não é substring nem rotação presente na primeira (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "abcd",
+     "abd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra é substring direta da primeira (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "hello",
+     "ell"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma rotação de b aparece em a (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "whassup",
+     "psus"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma rotação de b ('baa' -> 'aab'/'aba') aparece em a (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "abab",
+     "baa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Rotações de b não aparecem em a, apesar de letras comuns (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "efef",
+     "eeff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma rotação de b ('simen' -> 'mens'/'ensi'...) aparece em a (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "himenss",
+     "simen"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra igual à primeira resulta em True",
+   "entrada": {
+    "args": [
+     "abc",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra mais longa que a primeira não pode ser substring, logo False",
+   "entrada": {
+    "args": [
+     "ab",
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Rotação que exige dar a volta no final de a (ex.: 'cda' é rotação de 'acd'... 'bca' está em 'abca')",
+   "entrada": {
+    "args": [
+     "abca",
+     "cab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Segunda palavra vazia é substring de qualquer string",
+   "entrada": {
+    "args": [
+     "abc",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

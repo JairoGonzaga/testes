@@ -1,0 +1,164 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo com um único par par no meio; retorna o maior par dentro de [x, y] (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     12,
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 14
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "x maior que y: intervalo vazio, sem inteiro par; retorna -1 (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     13,
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo com um único inteiro, que é par; retorna esse próprio valor",
+   "entrada": {
+    "args": [
+     4,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo com um único inteiro, que é ímpar; não há par, retorna -1",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extremo superior y é par e está incluído no intervalo; deve ser retornado",
+   "entrada": {
+    "args": [
+     3,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extremo inferior x é par e está incluído; intervalo [4,5] contém apenas o par 4",
+   "entrada": {
+    "args": [
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo [7,9] contém apenas o ímpar 7, 8 (par) e 9; deve retornar 8, o maior par",
+   "entrada": {
+    "args": [
+     7,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo com apenas números ímpares consecutivos (sem par no meio): [7,7] não tem par, retorna -1",
+   "entrada": {
+    "args": [
+     7,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo grande; deve retornar o maior par dentro de [1, 100], que é 100",
+   "entrada": {
+    "args": [
+     1,
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 100
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo com ímpar no limite superior; o maior par dentro de [10, 15] é 14",
+   "entrada": {
+    "args": [
+     10,
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 14
+   }
+  }
+ ]
+}

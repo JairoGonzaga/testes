@@ -1,0 +1,237 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com espaços em branco é dividido em palavras pelo espaço, mantendo pontuação dentro da palavra",
+   "entrada": {
+    "args": [
+     "Hello world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem espaços, mas com vírgulas, divide-se pelas vírgulas",
+   "entrada": {
+    "args": [
+     "Hello,world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem espaços nem vírgulas, retorna a quantidade de letras minúsculas de ordem ímpar (a=0, b=1, ...). Em 'abcdef' são b, d, f, totalizando 3",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quando há espaços, a prioridade é o espaço: a vírgula não causa divisão se existir espaço no texto",
+   "entrada": {
+    "args": [
+     "Hello, world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello,",
+     "world"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplas vírgulas sem espaços dividem em várias palavras",
+   "entrada": {
+    "args": [
+     "a,b,c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplos espaços consecutivos com divisão pelo espaço em branco",
+   "entrada": {
+    "args": [
+     "one two three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "one",
+     "two",
+     "three"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui espaços nem vírgulas, então conta letras minúsculas de ordem ímpar: zero",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra 'a' (ordem 0, par) não conta, resultado zero",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra 'b' (ordem 1, ímpar) conta, resultado um",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Alfabeto completo: letras de ordem ímpar são b, d, f, ..., z, totalizando 13",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 13
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente um espaço no texto resulta em duas palavras vazias nas extremidades",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente uma vírgula divide em duas strings vazias",
+   "entrada": {
+    "args": [
+     ","
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sem espaços nem vírgulas, letras maiúsculas não são contadas; apenas minúsculas de ordem ímpar",
+   "entrada": {
+    "args": [
+     "ABCDEF"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem espaços nem vírgulas, caracteres não alfabéticos não contam; apenas letras minúsculas de ordem ímpar",
+   "entrada": {
+    "args": [
+     "a1b2c3d!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  }
+ ]
+}

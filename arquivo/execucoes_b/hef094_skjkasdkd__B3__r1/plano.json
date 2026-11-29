@@ -1,0 +1,473 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: maior primo é 181, soma dos dígitos 10",
+   "entrada": {
+    "args": [
+     [
+      0,
+      3,
+      2,
+      1,
+      3,
+      5,
+      7,
+      4,
+      5,
+      5,
+      5,
+      2,
+      181,
+      32,
+      4,
+      32,
+      3,
+      2,
+      32,
+      324,
+      4,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "10",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: maior primo é 4597, soma dos dígitos 25",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      1,
+      8,
+      2,
+      4597,
+      2,
+      1,
+      3,
+      40,
+      1,
+      2,
+      1,
+      2,
+      4,
+      2,
+      5,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "25",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 3 da docstring: maior primo é 5107, soma dos dígitos 13",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      1,
+      32,
+      5107,
+      34,
+      83278,
+      109,
+      163,
+      23,
+      2323,
+      32,
+      30,
+      1,
+      9,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "13",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 4 da docstring: maior primo é 99? não; primo 83 com soma 11",
+   "entrada": {
+    "args": [
+     [
+      0,
+      724,
+      32,
+      71,
+      99,
+      32,
+      6,
+      0,
+      5,
+      91,
+      83,
+      0,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "11",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 5 da docstring: maior primo é 3, soma 3",
+   "entrada": {
+    "args": [
+     [
+      0,
+      81,
+      12,
+      3,
+      1,
+      21
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 6 da docstring: maior primo é 7, soma 7",
+   "entrada": {
+    "args": [
+     [
+      0,
+      8,
+      1,
+      2,
+      1,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "7",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento primo",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento primo de dois dígitos",
+   "entrada": {
+    "args": [
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primo de um dígito como maior primo (soma = o próprio valor)",
+   "entrada": {
+    "args": [
+     [
+      5,
+      4,
+      6,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor primo (2) é o único primo presente, entre não primos",
+   "entrada": {
+    "args": [
+     [
+      4,
+      6,
+      8,
+      9,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Maior primo aparece repetido na lista",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "7",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primo com dígitos somando algo maior que um dígito (13 -> 4)",
+   "entrada": {
+    "args": [
+     [
+      13,
+      9,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primo grande com zero no meio (101 -> 2)",
+   "entrada": {
+    "args": [
+     [
+      101,
+      4,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Compara primos de dígitos diferentes; o maior é 97 (soma 16)",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      5,
+      7,
+      11,
+      97,
+      89
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "16",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista só com 0 e 1, que não são primos",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista só com não primos (sem primo), limite de ausência",
+   "entrada": {
+    "args": [
+     [
+      4,
+      6,
+      8,
+      9,
+      10,
+      12
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia, ausência total de elementos",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com negativos e primos: negativos não são primos",
+   "entrada": {
+    "args": [
+     [
+      -7,
+      -3,
+      5,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primo maior precedido de primo menor na lista (ordem invertida)",
+   "entrada": {
+    "args": [
+     [
+      17,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "8",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

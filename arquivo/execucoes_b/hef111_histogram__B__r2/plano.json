@@ -1,0 +1,167 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras todas com a mesma frequência (1 cada) devem ser todas retornadas",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1,
+     "b": 1,
+     "c": 1
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre duas letras com a maior frequência (2) — ambas devem ser retornadas",
+   "entrada": {
+    "args": [
+     "a b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate na frequência máxima entre duas letras, ignorando letra de menor frequência",
+   "entrada": {
+    "args": [
+     "a b c a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única letra com frequência máxima estritamente maior que as demais",
+   "entrada": {
+    "args": [
+     "b b b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "b": 4
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar dicionário vazio",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {}
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra na entrada deve retornar essa letra com contagem 1",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra repetida várias vezes deve retornar essa letra com a contagem total",
+   "entrada": {
+    "args": [
+     "a a a a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 5
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras do alfabeto com frequência 1 devem ser retornadas",
+   "entrada": {
+    "args": [
+     "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1,
+     "b": 1,
+     "c": 1,
+     "d": 1,
+     "e": 1,
+     "f": 1,
+     "g": 1,
+     "h": 1,
+     "i": 1,
+     "j": 1,
+     "k": 1,
+     "l": 1,
+     "m": 1,
+     "n": 1,
+     "o": 1,
+     "p": 1,
+     "q": 1,
+     "r": 1,
+     "s": 1,
+     "t": 1,
+     "u": 1,
+     "v": 1,
+     "w": 1,
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   }
+  }
+ ]
+}

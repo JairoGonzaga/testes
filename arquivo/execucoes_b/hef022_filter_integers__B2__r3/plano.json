@@ -1,0 +1,458 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: strings e float são descartados, apenas o inteiro 5 permanece",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      3.14,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: inteiros são mantidos, str, dict e list são descartados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      "abc",
+      {
+       "$expr": "{}"
+      },
+      []
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia devolve lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com inteiros é devolvida inteira e na mesma ordem",
+   "entrada": {
+    "args": [
+     [
+      10,
+      -3,
+      0,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10,
+     -3,
+     0,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista sem nenhum inteiro devolve lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "x",
+      "y",
+      null,
+      1.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem original dos inteiros é preservada em meio a outros tipos",
+   "entrada": {
+    "args": [
+     [
+      9,
+      "a",
+      3,
+      "b",
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros repetidos são mantidos (sem deduplicação)",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      "2",
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Float com valor inteiro (2.0) não é inteiro e deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      3,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero é inteiro e deve ser mantido; a string '0' e o float 0.0 são descartados",
+   "entrada": {
+    "args": [
+     [
+      0,
+      "0",
+      0.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiros negativos são inteiros e devem ser mantidos; string '-1' é descartada",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -100,
+      "-1"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1,
+     -100
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro muito grande (além de 64 bits) continua sendo inteiro",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "10**30"
+     },
+     1
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Infinito float não é inteiro e deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "float('inf')"
+      },
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "NaN float não é inteiro e deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "float('nan')"
+      },
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um único inteiro devolve lista com esse inteiro",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     42
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tuplas, sets e dicts contendo inteiros não são inteiros e são descartados",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "(1, 2)"
+      },
+      {
+       "$expr": "{3}"
+      },
+      {
+       "$expr": "{4: 5}"
+      },
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "None é descartado",
+   "entrada": {
+    "args": [
+     [
+      null,
+      8,
+      null
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     8
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings numéricas não são inteiros e são descartadas",
+   "entrada": {
+    "args": [
+     [
+      "1",
+      "22",
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista aninhada não é achatada: apenas o elemento inteiro de primeiro nível é considerado",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tipos mistos com vários inteiros: apenas os inteiros são mantidos na ordem original",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      "a",
+      -2,
+      null,
+      7,
+      [],
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -2,
+     7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com inteiros em posições intercaladas com outros tipos, incluindo inteiro no início e no fim",
+   "entrada": {
+    "args": [
+     [
+      5,
+      "x",
+      6.5,
+      "y",
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     7
+    ]
+   }
+  }
+ ]
+}

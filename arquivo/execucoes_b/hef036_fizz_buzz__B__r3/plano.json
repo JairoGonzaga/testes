@@ -1,0 +1,169 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhum múltiplo de 11 ou 13 abaixo de 50 contém o dígito 7",
+   "entrada": {
+    "args": [
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: múltiplos de 11 ou 13 abaixo de 78 que contêm o dígito 7 são 77 e 70 (2 ocorrências)",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: com n=79, o número 79 não é múltiplo de 11 nem de 13, portanto a contagem permanece 3 (77 e 70 e 77 conta o 7 duas vezes -> 3 ocorrências no total)",
+   "entrada": {
+    "args": [
+     79
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: n=0 não possui inteiros positivos menores que ele, resultado 0",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: n=1, apenas o inteiro 0 é menor que 1, e 0 é divisível por 11 mas não contém o dígito 7, resultado 0",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira exata do dígito 7: n=8 inclui o 7 apenas se for múltiplo de 11 ou 13; 7 não é, logo resultado 0",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=12 inclui o 11 (divisível por 11, sem dígito 7) e o 0; nenhum dígito 7, resultado 0",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=71 inclui o 70 (divisível por 7? não; por 11 ou 13? 70 não é) — verifica que 70 não entra; único candidato válido com dígito 7 abaixo de 71 é 65? não contém 7; resultado 0",
+   "entrada": {
+    "args": [
+     71
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=78 inclui 77 (divisível por 11, dois dígitos 7 -> 2 ocorrências) e 70 não entra porque 70 não é divisível por 11 nem 13; resultado 2 já coberto por C2, aqui reforça o limite exclusivo n: 78 não é incluído",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada negativa: nenhum inteiro não negativo é menor que n negativo que satisfaça a condição; resultado 0",
+   "entrada": {
+    "args": [
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplo de 13 contendo 7: 13*7=91 não contém 7; 13*... o número 17 não é múltiplo de 13 — para n=100 a contagem deve incluir 77 e 70 e 97 (não múltiplo de 11/13), verificando a regra com 13 também via 91 (sem 7) e 78 (contém 7, múltiplo de 13): resultado para n=100",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: três números desordenados são ordenados do menor para o maior",
+   "entrada": {
+    "args": [
+     "three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one three five"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada permanece igual",
+   "entrada": {
+    "args": [
+     "zero one two"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente é invertida para ordem crescente",
+   "entrada": {
+    "args": [
+     "nine eight seven six five four three two one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com um único número é devolvida sem alteração",
+   "entrada": {
+    "args": [
+     "five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "five"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com apenas dois números desordenados é ordenada",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero nine"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dez números válidos em ordem aleatória são ordenados",
+   "entrada": {
+    "args": [
+     "four eight zero two nine one seven three six five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números repetidos são mantidos e agrupados na ordem crescente",
+   "entrada": {
+    "args": [
+     "two five two one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one two two five five"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais permanecem iguais",
+   "entrada": {
+    "args": [
+     "three three three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "three three three"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero é tratado como menor valor possível",
+   "entrada": {
+    "args": [
+     "one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nove é tratado como maior valor possível",
+   "entrada": {
+    "args": [
+     "nine one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one nine"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação ocorre pelo valor numérico e não pela ordem alfabética das palavras",
+   "entrada": {
+    "args": [
+     "eight four one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one four eight"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras 'six' e 'seven' ordenadas corretamente frente a 'two' e 'three' (ordem alfabética difere)",
+   "entrada": {
+    "args": [
+     "seven two six three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "two three six seven"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par 'zero' e 'nine' nos extremos do intervalo válido em ordem invertida",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero nine"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vizinhos próximos no limite inferior (zero e one) em ordem invertida",
+   "entrada": {
+    "args": [
+     "one zero one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero zero one one"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vizinhos próximos no limite superior (eight e nine) em ordem invertida",
+   "entrada": {
+    "args": [
+     "nine eight"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "eight nine"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos elementos repetidos e misturados é ordenada corretamente",
+   "entrada": {
+    "args": [
+     "nine one nine one zero zero nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero zero one one nine nine nine"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada vazia: nenhuma palavra válida a ordenar, o retorno esperado é string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Palavra fora do conjunto válido ('ten') deve gerar erro",
+   "entrada": {
+    "args": [
+     "three ten one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Dígito numérico em vez de palavra não é valor válido",
+   "entrada": {
+    "args": [
+     "3 one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Palavra em maiúsculas não pertence ao conjunto válido informado",
+   "entrada": {
+    "args": [
+     "Three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Palavra inválida isolada (não numeral) deve gerar erro",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

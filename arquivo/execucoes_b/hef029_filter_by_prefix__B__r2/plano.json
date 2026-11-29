@@ -1,0 +1,217 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia deve retornar lista vazia, independentemente do prefixo",
+   "entrada": {
+    "args": [
+     [],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Filtra apenas as strings que começam com o prefixo 'a', preservando a ordem original (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bcd",
+      "cde",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "array"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma string da lista começa com o prefixo, deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "bcd",
+      "cde"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings começam com o prefixo, todas devem ser retornadas na mesma ordem",
+   "entrada": {
+    "args": [
+     [
+      "apple",
+      "ape",
+      "a"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "apple",
+     "ape",
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferença entre maiúsculas e minúsculas: 'A' não começa com 'a', deve ser excluída",
+   "entrada": {
+    "args": [
+     [
+      "Abc",
+      "abc"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Prefixo vazio: toda string começa com a string vazia, então todas devem ser retornadas",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "",
+      "xyz"
+     ],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "",
+     "xyz"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String igual ao prefixo deve ser incluída (começar com é verdadeiro para igualdade)",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab",
+      "b"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Prefixo mais longo que a string não deve casar com ela",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "abc"
+     ],
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixo que ocorre no meio da string, mas não no início, não deve casar",
+   "entrada": {
+    "args": [
+     [
+      "xabc",
+      "abcx"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abcx"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com strings repetidas: todas as ocorrências que casam devem ser mantidas",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "ab",
+      "cd"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "ab"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,444 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: interseção (2,3) tem comprimento 1, não primo, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(1, 3)"
+     },
+     {
+      "$expr": "(2, 4)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: intervalos (1,2) e (2,3) se tocam em 2, comprimento 0, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(1, 2)"
+     },
+     {
+      "$expr": "(2, 3)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: intervalos com negativos, interseção (-1,1) de comprimento 2, primo, retorna YES",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(-3, -1)"
+     },
+     {
+      "$expr": "(-5, 5)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'YES'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: (-1,1) e (0,4) têm interseção (0,1) de comprimento 1, não primo, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(-1, 1)"
+     },
+     {
+      "$expr": "(0, 4)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Interseção de comprimento 3 (primo) entre (1,5) e (2,8), retorna YES",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(1, 5)"
+     },
+     {
+      "$expr": "(2, 8)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'YES'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Interseção de comprimento 4 (não primo) entre (0,4) e (0,10), retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(0, 4)"
+     },
+     {
+      "$expr": "(0, 10)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Interseção de comprimento 2 (menor primo par) entre (0,2) e (0,5), retorna YES",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(0, 2)"
+     },
+     {
+      "$expr": "(0, 5)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'YES'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalo contido no outro: (2,3) dentro de (1,6), comprimento 1, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(2, 3)"
+     },
+     {
+      "$expr": "(1, 6)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalos disjuntos (não se cruzam), retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(1, 2)"
+     },
+     {
+      "$expr": "(5, 7)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalos disjuntos com negativos, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(-10, -8)"
+     },
+     {
+      "$expr": "(-3, -1)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesmo intervalo nos dois lados, comprimento 4 (não primo), retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(0, 4)"
+     },
+     {
+      "$expr": "(0, 4)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesmo intervalo nos dois lados, comprimento 3 (primo), retorna YES",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(1, 4)"
+     },
+     {
+      "$expr": "(1, 4)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'YES'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Toque em um único ponto (fim de um = início do outro), comprimento 0, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(0, 3)"
+     },
+     {
+      "$expr": "(3, 6)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Interseção de comprimento exatamente 1 (1 não é primo), retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(0, 3)"
+     },
+     {
+      "$expr": "(2, 6)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Interseção de comprimento 2 no limite inferior de primos, retorna YES",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(0, 4)"
+     },
+     {
+      "$expr": "(2, 8)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'YES'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalos degenerados de um único ponto iguais, comprimento 0, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(5, 5)"
+     },
+     {
+      "$expr": "(5, 5)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ponto degenerado fora do outro intervalo, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(7, 7)"
+     },
+     {
+      "$expr": "(0, 5)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Interseção de comprimento 7 (primo) com limites exatos, retorna YES",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(0, 7)"
+     },
+     {
+      "$expr": "(0, 20)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'YES'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Interseção de comprimento 9 (não primo) logo acima de um primo, retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(0, 9)"
+     },
+     {
+      "$expr": "(-5, 20)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Intervalos cuja interseção se dá apenas em ponto negativo (comprimento 0), retorna NO",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(-4, -2)"
+     },
+     {
+      "$expr": "(-2, -1)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'NO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

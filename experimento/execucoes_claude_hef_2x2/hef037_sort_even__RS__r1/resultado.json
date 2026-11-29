@@ -1,0 +1,253 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 21,
+ "n_validos": 20,
+ "falsos_alarmes": 0.047619047619047616,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_docstring_exemplo_1": "passed",
+  "test_gerado.py::test_r1_docstring_exemplo_2": "passed",
+  "test_gerado.py::test_r1_lista_vazia": "passed",
+  "test_gerado.py::test_r1_um_elemento": "passed",
+  "test_gerado.py::test_r1_dois_elementos_ordenados": "passed",
+  "test_gerado.py::test_r1_dois_elementos_desordenados": "passed",
+  "test_gerado.py::test_r1_tres_elementos_desordenados": "passed",
+  "test_gerado.py::test_r1_quatro_elementos_iguais_em_numero": "passed",
+  "test_gerado.py::test_r1_cinco_elementos_tamanho_impar_com_pares_desordenados": "passed",
+  "test_gerado.py::test_r1_seis_elementos": "passed",
+  "test_gerado.py::test_r1_pares_ja_ordenados_nao_mudam": "passed",
+  "test_gerado.py::test_r1_pares_todos_iguais": "passed",
+  "test_gerado.py::test_r1_valores_negativos": "passed",
+  "test_gerado.py::test_r1_valores_repetidos_nos_ímpares_preservados": "passed",
+  "test_gerado.py::test_r1_nao_modifica_lista_original_em_ordem_relativa_dos_impares": "passed",
+  "test_gerado.py::test_r1_retorna_nova_lista": "passed",
+  "test_gerado.py::test_r1_entrada_original_nao_e_alterada": "passed",
+  "test_gerado.py::test_r1_strings_ordenadas_lexicograficamente_nos_pares": "passed",
+  "test_gerado.py::test_r1_entrada_invalida_none_levanta_typeerror": "passed",
+  "test_gerado.py::test_r1_entrada_invalida_inteiro_levanta_typeerror": "passed",
+  "test_gerado.py::test_r1_tuple_retorna_lista": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_tuple_retorna_lista": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nl = (5, 6, 3, 4)\n\n    def sort_even(l: list):\n        \"\"\"This function takes a list l and returns a list l' such that\n        l' is identical to l in the odd indicies, while its values at the even indicies are equal\n        to the values of the even indicies of l, but sorted.\n        >>> sort_even([1, 2, 3])\n        [1, 2, 3]\n        >>> sort_even([5, 6, 3, 4])\n        [3, 6, 5, 4]\n        \"\"\"\n        evens = l[::2]\n        odds = l[1::2]\n>       evens.sort()\n        ^^^^^^^^^^\nE       AttributeError: 'tuple' object has no attribute 'sort'\n\nalvo.py:15: AttributeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_docstring_exemplo_1": [
+   {
+    "l": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_docstring_exemplo_2": [
+   {
+    "l": [
+     5,
+     6,
+     3,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_vazia": [
+   {
+    "l": []
+   }
+  ],
+  "test_gerado.py::test_r1_um_elemento": [
+   {
+    "l": [
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_dois_elementos_ordenados": [
+   {
+    "l": [
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_dois_elementos_desordenados": [
+   {
+    "l": [
+     9,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_tres_elementos_desordenados": [
+   {
+    "l": [
+     3,
+     2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_quatro_elementos_iguais_em_numero": [
+   {
+    "l": [
+     4,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_cinco_elementos_tamanho_impar_com_pares_desordenados": [
+   {
+    "l": [
+     5,
+     0,
+     3,
+     9,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_seis_elementos": [
+   {
+    "l": [
+     6,
+     5,
+     2,
+     1,
+     4,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_pares_ja_ordenados_nao_mudam": [
+   {
+    "l": [
+     1,
+     9,
+     2,
+     8,
+     3,
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_pares_todos_iguais": [
+   {
+    "l": [
+     2,
+     1,
+     2,
+     3,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valores_negativos": [
+   {
+    "l": [
+     -1,
+     10,
+     -5,
+     20,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valores_repetidos_nos_ímpares_preservados": [
+   {
+    "l": [
+     3,
+     7,
+     1,
+     7,
+     2,
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nao_modifica_lista_original_em_ordem_relativa_dos_impares": [
+   {
+    "l": [
+     10,
+     1,
+     5,
+     2,
+     0,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_retorna_nova_lista": [
+   {
+    "l": [
+     5,
+     6,
+     3,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_original_nao_e_alterada": [
+   {
+    "l": [
+     5,
+     6,
+     3,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_strings_ordenadas_lexicograficamente_nos_pares": [
+   {
+    "l": [
+     "c",
+     "x",
+     "a",
+     "y",
+     "b"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_invalida_none_levanta_typeerror": [
+   {
+    "l": null
+   }
+  ],
+  "test_gerado.py::test_r1_entrada_invalida_inteiro_levanta_typeerror": [
+   {
+    "l": 5
+   }
+  ],
+  "test_gerado.py::test_r1_tuple_retorna_lista": [
+   {
+    "l": [
+     5,
+     6,
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 5,
+  "equivalentes": 0,
+  "mortos": 5,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

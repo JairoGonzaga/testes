@@ -1,0 +1,116 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorna a palavra com mais caracteres únicos (\"string\" tem 6 únicos, maior que \"name\" e \"of\")",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "of",
+      "string"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "string"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate em caracteres únicos: retorna a de ordem lexicográfica menor (\"enam\" < \"game\" < \"name\")",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "enam",
+      "game"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "enam"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com caracteres repetidos tem menos caracteres únicos; retorna a de maior contagem de únicos",
+   "entrada": {
+    "args": [
+     [
+      "aaaaaaa",
+      "bb",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaaaaa"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma única palavra retorna essa própria palavra",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todas as palavras com a mesma quantidade de únicos: retorna a menor lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "zz",
+      "ab",
+      "ba"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Desempate lexicográfico considera a ordem entre palavras de mesmo tamanho de únicos mesmo quando a maior está no início",
+   "entrada": {
+    "args": [
+     [
+      "xyz",
+      "abc",
+      "mno"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio linear f(x)=1+2x; zero em x=-0.5 (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -0.5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio cúbico (x-1)(x-2)(x-3); retorna apenas um zero, e o exemplo da docstring indica o zero 1.0 após arredondamento",
+   "entrada": {
+    "args": [
+     [
+      -6,
+      11,
+      -6,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "O valor retornado satisfaz poly(x) = 0 (verificado com tolerância, pois a função aproxima a raiz)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -0.5
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio linear com coeficientes negativos f(x)=-4+2x; zero em x=2",
+   "entrada": {
+    "args": [
+     [
+      -4,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com número ímpar de coeficientes (fora do escopo garantido pela regra: a função só aceita número par de coeficientes)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

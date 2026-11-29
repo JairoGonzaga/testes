@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: come 6 com 10 disponíveis, total 11, sobram 4",
+   "entrada": {
+    "args": [
+     5,
+     6,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     11,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: come 8 com 9 disponíveis, total 12, sobra 1",
+   "entrada": {
+    "args": [
+     4,
+     8,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     12,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: come 10 com 10 disponíveis, total 11, sobram 0",
+   "entrada": {
+    "args": [
+     1,
+     10,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     11,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: faltam cenouras, come todas as 5 restantes, total 7, sobram 0",
+   "entrada": {
+    "args": [
+     2,
+     11,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Necessidade zero: nada é comido, o total permanece e o estoque é preservado",
+   "entrada": {
+    "args": [
+     5,
+     0,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Estoque zero: não há cenouras para comer, o total permanece e nada sobra",
+   "entrada": {
+    "args": [
+     5,
+     6,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Estoque exatamente igual à necessidade: come tudo que precisa e sobra zero",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero já comidas, necessidade igual ao estoque",
+   "entrada": {
+    "args": [
+     0,
+     7,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todos os valores zerados",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores máximos permitidos com estoque suficiente",
+   "entrada": {
+    "args": [
+     0,
+     1000,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores máximos com estoque insuficiente: come todo o estoque de 1000",
+   "entrada": {
+    "args": [
+     1000,
+     1000,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número já comido máximo, necessidade zero, estoque máximo",
+   "entrada": {
+    "args": [
+     1000,
+     0,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1000,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Necessidade maior que o estoque com estoque parcial: come tudo e fica com fome, sobra zero",
+   "entrada": {
+    "args": [
+     10,
+     500,
+     300
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     310,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Estoque sobra parcialmente quando a necessidade é menor que o disponível",
+   "entrada": {
+    "args": [
+     100,
+     50,
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     150,
+     150
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Necessidade exceder o estoque em apenas 1 unidade: come tudo e sobra zero",
+   "entrada": {
+    "args": [
+     0,
+     5,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     0
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 21,
+ "n_validos": 18,
+ "falsos_alarmes": 0.14285714285714285,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "failed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "failed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "passed",
+  "test_gerado.py::test_c20_r1": "passed",
+  "test_gerado.py::test_c21_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/normal] Frases delimitadas por '!' com início 'I'\n>       assert is_bored('Wow! I cannot believe it! I am amazed!') == 3\nE       AssertionError: assert 2 == 3\nE        +  where 2 = is_bored('Wow! I cannot believe it! I am amazed!')\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c15_r1": "def test_c15_r1():\n        # [R1/fronteira] String contendo apenas 'I' sem delimitador conta como uma frase\n>       assert is_bored('I') == 1\nE       AssertionError: assert 0 == 1\nE        +  where 0 = is_bored('I')\n\ntest_gerado.py:82: AssertionError",
+  "test_gerado.py::test_c17_r1": "def test_c17_r1():\n        # [R1/fronteira] 'I' seguido de delimitador sem outras palavras conta como frase iniciada por 'I'\n>       assert is_bored('I.') == 1\nE       AssertionError: assert 0 == 1\nE        +  where 0 = is_bored('I.')\n\ntest_gerado.py:92: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "S": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "S": "The sky is blue. The sun is shining. I love this weather"
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "S": ""
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "S": "I am bored"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "S": "It is raining. I am bored"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "S": "Are you there? I am here? I think so"
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "S": "Wow! I cannot believe it! I am amazed!"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "S": "I left. Did you? I know! I wonder."
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "S": "Today I went home."
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "S": "Ice is cold. Ideas flow."
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "S": "It is late. It rains."
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "S": "We run. You jump. They sit. I stand."
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "S": "I run. I jump. I sit."
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "S": "I run... I jump!!"
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "S": "I"
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "S": "."
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "S": "I."
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "S": "The end.   I begin"
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "S": "i am here. i see."
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "S": null
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "S": 123
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 5,
+  "equivalentes": 0,
+  "mortos": 5,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

@@ -1,0 +1,346 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista crescente com passo uniforme",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.25, 0.5, 0.75, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois elementos: o menor vira 0 e o maior vira 1",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente: o transform é linear e independe da ordem",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      4.0,
+      3.0,
+      2.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1.0, 0.75, 0.5, 0.25, 0.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Menor elemento no meio da lista",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1.0, 0.0, 0.5]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos e positivos misturados",
+   "entrada": {
+    "args": [
+     [
+      -2.0,
+      0.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos negativos",
+   "entrada": {
+    "args": [
+     [
+      -4.0,
+      -2.0,
+      -1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.6666666666666666, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números fracionários pequenos",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      1.5,
+      2.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros em vez de floats",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos com mínimo e máximo presentes",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      3.0,
+      1.0,
+      3.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0, 0.0, 1.0, 0.5]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Escala de grandeza grande (valores em milhares)",
+   "entrada": {
+    "args": [
+     [
+      1000.0,
+      2000.0,
+      4000.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.3333333333333333, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior de tamanho: lista com apenas dois elementos distintos",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com três elementos, primeiro é o mínimo e último o máximo",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      0.5,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um elemento acima do limite de dois: deve manter a propriedade min->0, max->1",
+   "entrada": {
+    "args": [
+     [
+      -1.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.3333333333333333, 0.6666666666666666, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores muito próximos entre si (diferença pequena mas não nula)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com passo não uniforme, verifica a proporcionalidade linear",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      1.0,
+      4.0,
+      9.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.1111111111111111, 0.4444444444444444, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com o máximo repetido no final",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      4.0,
+      6.0,
+      6.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0.0, 0.5, 1.0, 1.0]",
+    "retorno_tipo": "list",
+    "aprox": true
+   }
+  }
+ ]
+}

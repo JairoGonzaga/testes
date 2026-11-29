@@ -1,0 +1,327 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras separadas por vírgula e espaço (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "Hi, my name is John"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['Hi', 'my', 'name', 'is', 'John']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de palavras separadas por vírgula e espaço (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "One, two, three, four, five, six"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['One', 'two', 'three', 'four', 'five', 'six']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas palavras separadas apenas por espaço",
+   "entrada": {
+    "args": [
+     "hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['hello', 'world']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas palavras separadas apenas por vírgula, sem espaço",
+   "entrada": {
+    "args": [
+     "a,b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vírgula seguida de espaço como separador",
+   "entrada": {
+    "args": [
+     "a, b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de vírgulas e espaços como separadores em sequência",
+   "entrada": {
+    "args": [
+     "x,y z,w"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['x', 'y', 'z', 'w']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única palavra sem separadores",
+   "entrada": {
+    "args": [
+     "alpha"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['alpha']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com letras maiúsculas e minúsculas preservadas",
+   "entrada": {
+    "args": [
+     "Python, JAVA, rust"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['Python', 'JAVA', 'rust']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras contendo dígitos e pontuação interna",
+   "entrada": {
+    "args": [
+     "item1, item2 item3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['item1', 'item2', 'item3']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: nenhuma palavra",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas um espaço, sem palavras",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas uma vírgula, sem palavras",
+   "entrada": {
+    "args": [
+     ","
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços no início e no fim da string",
+   "entrada": {
+    "args": [
+     "  hi there  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['hi', 'there']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vírgula no início da string",
+   "entrada": {
+    "args": [
+     ",first, second"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['first', 'second']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vírgula no fim da string",
+   "entrada": {
+    "args": [
+     "first, second,"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['first', 'second']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Separadores repetidos entre duas palavras",
+   "entrada": {
+    "args": [
+     "one,,two  three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['one', 'two', 'three']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tabulação ou quebra de linha não é separador definido pela regra",
+   "entrada": {
+    "args": [
+     "a\tb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de um único caractere separada por vírgula",
+   "entrada": {
+    "args": [
+     "a, b, c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b', 'c']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra longa com muitos caracteres",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abcdefghijklmnopqrstuvwxyz']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

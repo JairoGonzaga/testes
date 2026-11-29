@@ -1,0 +1,196 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os números da lista estão abaixo do limiar (exemplo da docstring) — deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      4,
+      10
+     ],
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dos números (20) está acima do limiar (5) — deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      20,
+      4,
+      10
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: não há número que seja igual ou acima do limiar, logo todos estão abaixo (vacuamente verdadeiro)",
+   "entrada": {
+    "args": [
+     [],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número igual ao limiar não está abaixo dele — deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número imediatamente abaixo do limiar (limiar - 1) — deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      4
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limiar igual a zero com lista contendo zero — zero não está abaixo de zero, deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      0
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos abaixo de um limiar positivo — deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -5,
+      -1
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas o último elemento da lista ultrapassa o limiar — deve retornar False, verificando que toda a lista é analisada",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      100
+     ],
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas o primeiro elemento ultrapassa o limiar — deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      100,
+      1,
+      2,
+      3
+     ],
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento abaixo do limiar — deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      7
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

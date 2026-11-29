@@ -1,0 +1,124 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string de comprimento múltiplo de 3 codificada por encode_cyclic (ex.: 'abc' codificado vira 'bca', decodificado volta para 'abc')",
+   "entrada": {
+    "args": [
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica múltiplos grupos completos de três caracteres",
+   "entrada": {
+    "args": [
+     "bcaefd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdef"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica string cujo último grupo tem menos de 3 caracteres, que não foi rotacionado na codificação",
+   "entrada": {
+    "args": [
+     "bcaef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcef"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de um único caractere permanece inalterada",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de dois caracteres (grupo incompleto) permanece inalterada",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificação é a inversa de encode_cyclic para string de tamanho múltiplo de 3",
+   "entrada": {
+    "args": [
+     "xyzuvw"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zxywuv"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica string com caracteres numéricos e especiais preservando-os",
+   "entrada": {
+    "args": [
+     "2 1!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12!"
+   }
+  }
+ ]
+}

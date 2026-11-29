@@ -1,0 +1,371 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma de 2 e 3 resulta em 5",
+   "entrada": {
+    "args": [
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma de 5 e 7 resulta em 12",
+   "entrada": {
+    "args": [
+     5,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com zero à direita devolve o próprio x",
+   "entrada": {
+    "args": [
+     9,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com zero à esquerda devolve o próprio y",
+   "entrada": {
+    "args": [
+     0,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de zeros resulta em zero",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de dois inteiros positivos maiores",
+   "entrada": {
+    "args": [
+     100,
+     250
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 350
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de dois inteiros negativos",
+   "entrada": {
+    "args": [
+     -4,
+     -6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -10
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de número negativo com positivo resultando positivo",
+   "entrada": {
+    "args": [
+     -3,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de número negativo com positivo resultando negativo",
+   "entrada": {
+    "args": [
+     -10,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -7
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de números opostos resulta em zero",
+   "entrada": {
+    "args": [
+     15,
+     -15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com argumentos passados por palavra-chave",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "x": 4,
+     "y": 8
+    }
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com argumentos nomeados em ordem invertida",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "y": 8,
+     "x": 4
+    }
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com um argumento posicional e outro nomeado",
+   "entrada": {
+    "args": [
+     6
+    ],
+    "kwargs": {
+     "y": 1
+    }
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de 1 com 1, menor soma positiva possível",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de -1 com -1, menor soma negativa com inteiros unitários",
+   "entrada": {
+    "args": [
+     -1,
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -2
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de -1 com 1 resulta em zero",
+   "entrada": {
+    "args": [
+     -1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma envolvendo inteiros muito grandes (além de 64 bits)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     },
+     {
+      "$expr": "10**30"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2*10**30"
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de inteiro muito grande negativo com positivo pequeno",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "-10**30"
+     },
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "-10**30+1"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de inteiro grande com zero preserva o valor",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**18"
+     },
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**18"
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com argumentos x e y repetidos por palavra-chave e posição nos mesmos parâmetros, com valores grandes e positivos",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "x": 1000,
+     "y": 2000
+    }
+   },
+   "esperado": {
+    "retorno": 3000
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não numérica em x (string) somada a inteiro deve falhar por operação de tipos incompatíveis",
+   "entrada": {
+    "args": [
+     "abc",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não numérica em y (string) somada a inteiro deve falhar por operação de tipos incompatíveis",
+   "entrada": {
+    "args": [
+     2,
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

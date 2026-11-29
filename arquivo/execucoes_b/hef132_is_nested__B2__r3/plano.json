@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par aninhado simples '[[]]' deve retornar True",
+   "entrada": {
+    "args": [
+     "[[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa com desbalanceamento à direita e à esquerda deve retornar False (exemplo da especificação)",
+   "entrada": {
+    "args": [
+     "[]]]]]]][[[[[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pares consecutivos sem aninhamento '[][]' deve retornar False",
+   "entrada": {
+    "args": [
+     "[][]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par único '[]' sem aninhamento deve retornar False",
+   "entrada": {
+    "args": [
+     "[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento com par interno vazio seguido de par externo '[[][]]' deve retornar True",
+   "entrada": {
+    "args": [
+     "[[][]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Subsequência válida aninhada seguida de abertura solta '[[]][[' deve retornar True",
+   "entrada": {
+    "args": [
+     "[[]][["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento profundo de três níveis '[[[]]]' deve retornar True",
+   "entrada": {
+    "args": [
+     "[[[]]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento no meio de um texto com colchetes extras '[]][[]]' deve retornar True",
+   "entrada": {
+    "args": [
+     "[]][[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois pares aninhados em sequência '[[]][[]]' deve retornar True",
+   "entrada": {
+    "args": [
+     "[[]][[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas aberturas sem fechamento '[[[[' não possui subsequência válida aninhada, deve retornar False",
+   "entrada": {
+    "args": [
+     "[[[["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas fechamentos '[]]]' não possui subsequência válida aninhada, deve retornar False",
+   "entrada": {
+    "args": [
+     "]]]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de pares independentes sem aninhamento '[][][]' deve retornar False",
+   "entrada": {
+    "args": [
+     "[][][]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par aninhado precedido de fechamento inválido ']][[]]' deve retornar True",
+   "entrada": {
+    "args": [
+     "]][[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento de dois níveis com conteúdo extra '[[]][]' deve retornar True",
+   "entrada": {
+    "args": [
+     "[[]][]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento com par exterior depois de par interior independente '[][[]]' deve retornar True",
+   "entrada": {
+    "args": [
+     "[][[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia não possui par aninhado, deve retornar False",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único colchete de abertura não forma subsequência válida, deve retornar False",
+   "entrada": {
+    "args": [
+     "["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único colchete de fechamento não forma subsequência válida, deve retornar False",
+   "entrada": {
+    "args": [
+     "]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior do aninhamento: exatamente dois colchetes abertos e fechados aninhados '[[]]' já retorna True (mesmo caso de C1, verificado pela regra no limite mínimo com par externo e interno)",
+   "entrada": {
+    "args": [
+     "[[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite logo abaixo do aninhamento: '[]' com um par apenas não é aninhado, deve retornar False (contraponto ao limite de C19)",
+   "entrada": {
+    "args": [
+     "[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (inteiro) deve levantar exceção, pois a regra define entrada como string de colchetes",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None deve levantar exceção por não ser string",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

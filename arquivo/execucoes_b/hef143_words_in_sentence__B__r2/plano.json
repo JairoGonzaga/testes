@@ -1,0 +1,169 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da especificação: 'This' (4) e 'test' (4) não são primos; 'is' (2) e 'a' (1) — apenas 'is' tem comprimento primo",
+   "entrada": {
+    "args": [
+     "This is a test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "is"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da especificação: 'go' (2), 'for' (3) são primos; 'lets' (4) e 'swimming' (8) não são",
+   "entrada": {
+    "args": [
+     "lets go for swimming"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "go for"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única palavra de comprimento primo é retornada sem separadores",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única palavra de comprimento não primo resulta em string vazia",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 1 (menor valor da restrição) não é primo: palavra de uma letra é descartada",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 2 (menor primo) é aceito",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 100 (limite superior da restrição, não primo) produz string vazia",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "A ordem original das palavras selecionadas é preservada",
+   "entrada": {
+    "args": [
+     "hi cat dog run"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hi cat"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras com comprimento primo são mantidas e separadas por um espaço",
+   "entrada": {
+    "args": [
+     "ab cde fgh"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab cde fgh"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de comprimento 1 e 4 (não primos) são descartadas, mantendo apenas as de comprimento primo",
+   "entrada": {
+    "args": [
+     "x abcd efghi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efghi"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 5 é primo: palavra de 5 letras é mantida",
+   "entrada": {
+    "args": [
+     "hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  }
+ ]
+}

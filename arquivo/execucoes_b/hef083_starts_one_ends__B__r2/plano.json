@@ -1,0 +1,94 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=1: os únicos inteiros positivos de 1 dígito que começam ou terminam com 1 é o próprio 1, logo a contagem é 1",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=2: números de 2 dígitos que começam com 1 (10 a 19, 10 números) ou terminam com 1 (11,21,...,91, 9 números adicionais sem contar o 11 repetido) totalizam 18",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 18
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=3: contagem de inteiros de 3 dígitos que começam ou terminam com 1 (inclusão-exclusão: 100 começam com 1, 100 terminam com 1, 10 começam e terminam com 1, total 180)",
+   "entrada": {
+    "args": [
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 180
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=4: valor intermediário para verificar a fórmula geral 2*10^(n-1) - 8*10^(n-2)",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1800
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n=0 não é um inteiro positivo; a regra exige n positivo",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "n negativo não é um inteiro positivo; a regra exige n positivo",
+   "entrada": {
+    "args": [
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com mais caracteres únicos (\"string\" tem 6 únicos, os demais menos) deve ser retornada",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "of",
+      "string"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "string"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre \"name\" e \"enam\" (4 caracteres únicos cada) e \"game\" (4 únicos): deve retornar \"enam\", que vem primeiro em ordem lexicográfica",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "enam",
+      "game"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "enam"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com caracteres repetidos (\"aaaaaaa\", 1 caractere único) não vence palavras com mais caracteres únicos (\"bb\" e \"cc\" têm 1 cada, empate; a regra de desempate lexicográfico escolhe \"aaaaaaa\")",
+   "entrada": {
+    "args": [
+     [
+      "aaaaaaa",
+      "bb",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaaaaa"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento deve retornar esse elemento",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate no número de caracteres únicos com desempate lexicográfico: 'bca' e 'abc' têm 3 únicos cada; deve retornar 'abc'",
+   "entrada": {
+    "args": [
+     [
+      "bca",
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra com um único caractere distinto repetido vs. palavra com dois caracteres distintos: a de maior número de únicos vence independentemente da ordem na lista",
+   "entrada": {
+    "args": [
+     [
+      "zzzz",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia não é definida pela regra; não há caso a testar",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  }
+ ]
+}

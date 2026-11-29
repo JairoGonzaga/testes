@@ -1,0 +1,358 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidades 8 e 2 geram 16",
+   "entrada": {
+    "args": [
+     148,
+     412
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 16
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidades 9 e 8 geram 72",
+   "entrada": {
+    "args": [
+     19,
+     28
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 72
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: unidade 0 em um dos operandos zera o produto",
+   "entrada": {
+    "args": [
+     2020,
+     1851
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com negativo: usa o algarismo das unidades 4 e 5 (módulo) gerando 20",
+   "entrada": {
+    "args": [
+     14,
+     -15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 20
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os números de um único algarismo",
+   "entrada": {
+    "args": [
+     3,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois números com unidade 1 retornam 1",
+   "entrada": {
+    "args": [
+     11,
+     21
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidades 9 e 9 geram 81",
+   "entrada": {
+    "args": [
+     99,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 81
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas dezenas diferentes; unidades 5 e 5 geram 25",
+   "entrada": {
+    "args": [
+     125,
+     905
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 25
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes: apenas as unidades 3 e 4 importam, resultado 12",
+   "entrada": {
+    "args": [
+     123456783,
+     987654324
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os operandos negativos: unidades 2 e 3 geram 6",
+   "entrada": {
+    "args": [
+     -12,
+     -13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeiro operando negativo, segundo positivo com unidade 0 gera 0",
+   "entrada": {
+    "args": [
+     -10,
+     25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidade 0 no primeiro operando com segundo não zero retorna 0",
+   "entrada": {
+    "args": [
+     70,
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Unidade 0 no segundo operando retorna 0 (simetria)",
+   "entrada": {
+    "args": [
+     7,
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos com unidade 0 retornam 0",
+   "entrada": {
+    "args": [
+     30,
+     40
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero como operando inteiro retorna 0",
+   "entrada": {
+    "args": [
+     0,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Unidade 1 e unidade 9 no limite inferior/superior de algarismos não nulos",
+   "entrada": {
+    "args": [
+     1,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Unidade 9 com unidade 9 no limite superior gera 81",
+   "entrada": {
+    "args": [
+     9,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 81
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Unidade 10 (dezena exata) com unidade 1 conta como unidade 0 e retorna 0",
+   "entrada": {
+    "args": [
+     10,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Operando -1 (unidade 1) com operando 1 resulta em 1",
+   "entrada": {
+    "args": [
+     -1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Operando -10 (unidade 0) com -9 resulta em 0",
+   "entrada": {
+    "args": [
+     -10,
+     -9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grande inteiro com unidade 0 e outro com unidade 9 retorna 0",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     },
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não inteira: float não é inteiro e a entrada é assumida sempre válida; não se define comportamento, por isso não há asserção de exceção",
+   "entrada": {
+    "args": [
+     2.5,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

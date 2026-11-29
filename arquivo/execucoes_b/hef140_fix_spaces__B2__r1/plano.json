@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem espaços é retornada inalterada",
+   "entrada": {
+    "args": [
+     "Example"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único espaço interno é substituído por underscore",
+   "entrada": {
+    "args": [
+     "Example 1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example_1"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço inicial isolado é substituído por underscore",
+   "entrada": {
+    "args": [
+     " Example 2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_Example_2"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois espaços consecutivos (não mais que 2) são substituídos por underscores individuais",
+   "entrada": {
+    "args": [
+     "a  b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários espaços isolados separados por letras são cada um substituído por underscore",
+   "entrada": {
+    "args": [
+     "a b c d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a_b_c_d"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço final isolado é substituído por underscore",
+   "entrada": {
+    "args": [
+     "Example "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example_"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço inicial e final isolados são ambos substituídos",
+   "entrada": {
+    "args": [
+     " Example "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_Example_"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços isolados em conjunto com letras e números são substituídos corretamente",
+   "entrada": {
+    "args": [
+     "x 1 y 2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "x_1_y_2"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia é retornada vazia (nenhum espaço a substituir)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String composta apenas de um espaço vira um underscore",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente 2 espaços consecutivos são tratados como não-sequência longa: viram 2 underscores (limite inferior de 'mais que 2')",
+   "entrada": {
+    "args": [
+     "a  b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Exatamente 3 espaços consecutivos (primeiro valor acima de 2) são substituídos por um único hífen",
+   "entrada": {
+    "args": [
+     "a   b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de 4 espaços consecutivos vira um único hífen",
+   "entrada": {
+    "args": [
+     "a    b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de espaços no meio do texto é substituída por um hífen, sem alterar o restante",
+   "entrada": {
+    "args": [
+     "Example   3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example-3"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de espaços no início combinada com espaço isolado no meio",
+   "entrada": {
+    "args": [
+     "  abc d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "-abc_d"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de espaços no final do texto é substituída por hífen",
+   "entrada": {
+    "args": [
+     "abc     "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc-"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas sequências longas separadas por texto são cada uma substituída por um hífen",
+   "entrada": {
+    "args": [
+     "a   b    c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b-c"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas espaços em quantidade acima de 2 (3 espaços) vira um único hífen",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "-"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas 2 espaços sem outros caracteres viram dois underscores",
+   "entrada": {
+    "args": [
+     "  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "__"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de sequência curta (2 espaços) e longa (3 espaços) na mesma string",
+   "entrada": {
+    "args": [
+     "a  b   c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b-c"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (None) deve gerar exceção ao ser processada",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (inteiro) deve gerar exceção ao ser processada",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo retangulo classico 3-4-5 deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo 1-2-3 nao e retangulo, deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo retangulo 5-12-13 com hipotenusa na ultima posicao",
+   "entrada": {
+    "args": [
+     5,
+     12,
+     13
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo retangulo 6-8-10 (multiplo de 3-4-5)",
+   "entrada": {
+    "args": [
+     6,
+     8,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo retangulo 8-15-17",
+   "entrada": {
+    "args": [
+     8,
+     15,
+     17
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo equilatero 2-2-2 nao tem angulo reto, deve retornar False",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo isosceles 5-5-7 nao e retangulo",
+   "entrada": {
+    "args": [
+     5,
+     5,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo escaleno 4-5-6 nao e retangulo (4^2+5^2=41 != 36)",
+   "entrada": {
+    "args": [
+     4,
+     5,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lados fora de ordem: 5-3-4 ainda forma triangulo retangulo",
+   "entrada": {
+    "args": [
+     5,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem invertida 13-12-5 ainda e retangulo",
+   "entrada": {
+    "args": [
+     13,
+     12,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem com hipotenusa no meio: 4-5-3 e retangulo",
+   "entrada": {
+    "args": [
+     4,
+     5,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo retangulo com lados nao inteiros: 1.5, 2, 2.5 (1.5^2+2^2=6.25=2.5^2)",
+   "entrada": {
+    "args": [
+     1.5,
+     2,
+     2.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo retangulo isosceles 1-1-sqrt(2) com hipotenusa irracional, valor real exato sqrt(2)",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     {
+      "$expr": "float('1.4142135623730951')"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo quase retangulo 3-4-5.1 nao e retangulo",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo obtuso 2-3-4 nao e retangulo (4 < 2^2+3^2)",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo agudo 4-5-5 nao e retangulo",
+   "entrada": {
+    "args": [
+     4,
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: quadrado da soma dos menores igual ao quadrado do maior (3-4-5) retorna True; com maior ligeiramente acima (3-4-5.0001) retorna False",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5.0001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: triangulo retangulo degenerado com lados 0-0-0 nao representa triangulo valido de angulo reto (conforme regra, nao deve ser considerado retangulo)",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lados menores que o limite: 1-1-1 (equilatero unitario) retorna False",
+   "entrada": {
+    "args": [
+     1,
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo retangulo com lados grandes 300-400-500",
+   "entrada": {
+    "args": [
+     300,
+     400,
+     500
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triangulo retangulo 7-24-25 com hipotenusa na primeira posicao",
+   "entrada": {
+    "args": [
+     25,
+     7,
+     24
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lados nao formam triangulo: 1-2-10 nao e retangulo",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado negativo nao corresponde a um triangulo valido; a regra nao define retorno, entao a entrada deve ser rejeitada com excecao de valor",
+   "entrada": {
+    "args": [
+     -3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

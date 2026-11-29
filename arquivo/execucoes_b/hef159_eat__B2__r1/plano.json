@@ -1,0 +1,404 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: comeu 5, precisa de 6, há 10 em estoque -> total 11, sobram 4",
+   "entrada": {
+    "args": [
+     5,
+     6,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     11,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: comeu 4, precisa de 8, há 9 em estoque -> total 12, sobram 1",
+   "entrada": {
+    "args": [
+     4,
+     8,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     12,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: comeu 1, precisa de 10, há 10 em estoque -> total 11, sobram 0",
+   "entrada": {
+    "args": [
+     1,
+     10,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     11,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: comeu 2, precisa de 11, há 5 em estoque (insuficiente) -> come os 5 restantes, total 7, sobram 0",
+   "entrada": {
+    "args": [
+     2,
+     11,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Estoque suficiente com folga: come exatamente a necessidade e sobra o restante",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     16
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Já comeu muito, necessidade pequena, estoque grande",
+   "entrada": {
+    "args": [
+     100,
+     1,
+     500
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     101,
+     499
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Necessidade zero: nada é comido, retorna o consumo atual e o estoque inteiro",
+   "entrada": {
+    "args": [
+     7,
+     0,
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7,
+     15
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum consumo prévio e necessidade atendida exatamente pelo estoque",
+   "entrada": {
+    "args": [
+     0,
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum consumo prévio, necessidade menor que estoque",
+   "entrada": {
+    "args": [
+     0,
+     3,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Estoque zero com necessidade positiva: nada é comido, permanece com o consumo anterior",
+   "entrada": {
+    "args": [
+     4,
+     6,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Estoque zero e necessidade zero",
+   "entrada": {
+    "args": [
+     4,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tudo zero",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Estoque insuficiente por apenas uma unidade: come todo o estoque e permanece com fome",
+   "entrada": {
+    "args": [
+     10,
+     5,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     14,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Estoque insuficiente, consumo prévio alto",
+   "entrada": {
+    "args": [
+     50,
+     100,
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     80,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior de todas as variáveis (1000): estoque suficiente",
+   "entrada": {
+    "args": [
+     1000,
+     1000,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior de number e need com estoque zero",
+   "entrada": {
+    "args": [
+     1000,
+     1000,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior de todas as variáveis (0)",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "number no limite superior, need zero, estoque máximo",
+   "entrada": {
+    "args": [
+     1000,
+     0,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1000,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "need no limite superior, estoque no limite superior, number zero",
+   "entrada": {
+    "args": [
+     0,
+     1000,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "need no limite superior com estoque um a menos que a necessidade: come tudo e fica com fome",
+   "entrada": {
+    "args": [
+     0,
+     1000,
+     999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     999,
+     0
+    ]
+   }
+  }
+ ]
+}

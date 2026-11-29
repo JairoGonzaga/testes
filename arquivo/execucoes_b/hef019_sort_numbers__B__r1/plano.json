@@ -1,0 +1,124 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena três números por extenso do menor para o maior",
+   "entrada": {
+    "args": [
+     "three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one three five"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada já ordenada permanece igual",
+   "entrada": {
+    "args": [
+     "zero one two three four five six seven eight nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada em ordem inversa é ordenada do menor para o maior",
+   "entrada": {
+    "args": [
+     "nine eight seven six five four three two one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras repetidas são mantidas e ordenadas corretamente",
+   "entrada": {
+    "args": [
+     "five zero five one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero zero one five five"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas um número é retornado sem alteração",
+   "entrada": {
+    "args": [
+     "seven"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "seven"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extremos 'zero' e 'nine' são ordenados corretamente nos dois sentidos",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero nine"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia resulta em string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dez números válidos misturados são ordenados",
+   "entrada": {
+    "args": [
+     "four two eight zero nine one seven three six five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  }
+ ]
+}

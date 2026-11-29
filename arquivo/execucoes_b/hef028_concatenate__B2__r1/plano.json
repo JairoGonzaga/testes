@@ -1,0 +1,372 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia deve resultar em string vazia (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Concatenação de três caracteres simples (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento deve retornar esse próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      "xyz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Concatenação de palavras na ordem da lista",
+   "entrada": {
+    "args": [
+     [
+      "hello",
+      " ",
+      "world"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello world"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "A ordem dos elementos deve ser preservada (não ordenar)",
+   "entrada": {
+    "args": [
+     [
+      "c",
+      "a",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "cab"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings repetidas devem ser concatenadas todas",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "ab",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ababab"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos de comprimentos diferentes são concatenados sem separador",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bcd",
+      "ef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdef"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings vazias dentro da lista não alteram o resultado",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a",
+      "",
+      "b",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista composta apenas de strings vazias resulta em string vazia",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços em branco são preservados na concatenação",
+   "entrada": {
+    "args": [
+     [
+      " ",
+      " a ",
+      "b "
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "  a b "
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres especiais e quebras de linha são preservados",
+   "entrada": {
+    "args": [
+     [
+      "a\n",
+      "\tb",
+      "!@#"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a\n\tb!@#"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres Unicode (acentos e emojis) são concatenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      "São ",
+      "Paulo",
+      " 🚀"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "São Paulo 🚀"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos elementos de um caractere produz string do mesmo tamanho",
+   "entrada": {
+    "args": [
+     [
+      "x"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "x"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: lista com zero elementos",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: lista com exatamente um elemento vazio",
+   "entrada": {
+    "args": [
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: lista com dois elementos é o menor caso de concatenação real",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: um elemento não vazio seguido de vazio retorna apenas o primeiro",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: string vazia seguida de elemento não vazio retorna apenas o segundo",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista grande de elementos unitários concatenados na ordem",
+   "entrada": {
+    "args": [
+     [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0123456789"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é lista (inteiro) não é coberta pelas regras de sucesso; deve levantar TypeError ao tentar iterar",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

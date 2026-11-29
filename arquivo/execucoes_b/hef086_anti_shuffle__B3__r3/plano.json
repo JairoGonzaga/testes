@@ -1,0 +1,327 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de uma única letra permanece igual",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'A'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de duas letras já em ordem ascii permanece igual",
+   "entrada": {
+    "args": [
+     "Hi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Hi'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra minúscula desordenada é reordenada por valor ascii",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ehllo'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase com palavras e pontuação: cada palavra ordenada e espaços preservados",
+   "entrada": {
+    "args": [
+     "Hello World!!!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Hello !!!Wdlor'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas palavras simples separadas por um espaço",
+   "entrada": {
+    "args": [
+     "cba fed"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abc def'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação ascii: letra maiúscula vem antes de minúscula",
+   "entrada": {
+    "args": [
+     "bA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação ascii considera dígitos antes de letras",
+   "entrada": {
+    "args": [
+     "b2a1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'12ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres repetidos são mantidos e ordenados",
+   "entrada": {
+    "args": [
+     "banana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'aaabnn'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários espaços consecutivos entre palavras são preservados",
+   "entrada": {
+    "args": [
+     "ba  dc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab  cd'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço no início da string é preservado",
+   "entrada": {
+    "args": [
+     " ba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "' ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço no final da string é preservado",
+   "entrada": {
+    "args": [
+     "ba "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab '",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem das palavras na frase é mantida mesmo com ordenação interna",
+   "entrada": {
+    "args": [
+     "zy ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'yz ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String composta apenas de espaços permanece inalterada",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'   '",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única palavra com caracteres já em ordem permanece igual",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abc'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de tamanho dois com caracteres invertidos é o menor caso de reordenação",
+   "entrada": {
+    "args": [
+     "ba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra com caracteres idênticos permanece igual",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'aaa'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pontuação dentro de palavra é ordenada junto com as letras",
+   "entrada": {
+    "args": [
+     "a.b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'.ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tabulação/quebra não são separadores, apenas espaço; caracteres mantidos",
+   "entrada": {
+    "args": [
+     "ba dc fe"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab cd ef'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

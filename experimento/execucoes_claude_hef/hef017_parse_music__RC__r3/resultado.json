@@ -1,0 +1,227 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 30,
+ "n_validos": 30,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_whole_note_lasts_four_beats": "passed",
+  "test_gerado.py::test_r1_half_note_lasts_two_beats": "passed",
+  "test_gerado.py::test_r1_quarter_note_lasts_one_beat": "passed",
+  "test_gerado.py::test_r1_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_sequencia_apenas_inteiros_de_todos_os_tipos": "passed",
+  "test_gerado.py::test_r1_ordem_dos_elementos_preservada": "passed",
+  "test_gerado.py::test_r1_mesma_nota_repetida": "passed",
+  "test_gerado.py::test_r2_string_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r2_apenas_espacos_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r2_espaco_no_inicio_e_descartado": "passed",
+  "test_gerado.py::test_r2_espaco_no_fim_e_descartado": "passed",
+  "test_gerado.py::test_r2_espacos_nas_bordas_e_entre_notas_descartados": "passed",
+  "test_gerado.py::test_r2_espacos_multiplos_entre_notas_nao_geram_itens": "passed",
+  "test_gerado.py::test_r2_tab_nao_e_separador_e_gera_token_invalido": "passed",
+  "test_gerado.py::test_r2_newline_nao_e_separador_e_gera_token_invalido": "passed",
+  "test_gerado.py::test_r3_token_desconhecido_levanta_keyerror": "passed",
+  "test_gerado.py::test_r3_token_desconhecido_no_meio_levanta_keyerror": "passed",
+  "test_gerado.py::test_r3_nota_com_maiuscula_nao_e_reconhecida": "passed",
+  "test_gerado.py::test_r3_nota_com_barra_invertida_nao_e_reconhecida": "passed",
+  "test_gerado.py::test_r3_token_so_com_barra_nao_e_reconhecido": "passed",
+  "test_gerado.py::test_r3_variante_de_ponto_sem_barra_nao_e_reconhecida": "passed",
+  "test_gerado.py::test_r3_nota_com_barra_dupla_nao_e_reconhecida": "passed",
+  "test_gerado.py::test_r3_numero_nao_e_reconhecido": "passed",
+  "test_gerado.py::test_r3_chave_valida_com_sufixo_extra_nao_e_reconhecida": "passed",
+  "test_gerado.py::test_r3_ponto_com_barra_e_espaco_interno_quebra_token": "passed",
+  "test_gerado.py::test_r3_token_invalido_isolado_apos_notas_validas_levanta_keyerror": "passed",
+  "test_gerado.py::test_r4_retorno_e_lista": "passed",
+  "test_gerado.py::test_r4_elementos_sao_inteiros": "passed",
+  "test_gerado.py::test_r4_lista_vazia_e_do_tipo_list": "passed",
+  "test_gerado.py::test_r4_nova_lista_a_cada_chamada": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_whole_note_lasts_four_beats": [
+   {
+    "music_string": "o"
+   }
+  ],
+  "test_gerado.py::test_r1_half_note_lasts_two_beats": [
+   {
+    "music_string": "o|"
+   }
+  ],
+  "test_gerado.py::test_r1_quarter_note_lasts_one_beat": [
+   {
+    "music_string": ".|"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_da_docstring": [
+   {
+    "music_string": "o o| .| o| o| .| .| .| .| o o"
+   }
+  ],
+  "test_gerado.py::test_r1_sequencia_apenas_inteiros_de_todos_os_tipos": [
+   {
+    "music_string": "o o| .|"
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_dos_elementos_preservada": [
+   {
+    "music_string": ".| o| o"
+   },
+   {
+    "music_string": "o .| o|"
+   }
+  ],
+  "test_gerado.py::test_r1_mesma_nota_repetida": [
+   {
+    "music_string": "o o o o"
+   },
+   {
+    "music_string": "o| o| o|"
+   },
+   {
+    "music_string": ".| .| .|"
+   }
+  ],
+  "test_gerado.py::test_r2_string_vazia_retorna_lista_vazia": [
+   {
+    "music_string": ""
+   }
+  ],
+  "test_gerado.py::test_r2_apenas_espacos_retorna_lista_vazia": [
+   {
+    "music_string": " "
+   },
+   {
+    "music_string": "   "
+   }
+  ],
+  "test_gerado.py::test_r2_espaco_no_inicio_e_descartado": [
+   {
+    "music_string": " o"
+   }
+  ],
+  "test_gerado.py::test_r2_espaco_no_fim_e_descartado": [
+   {
+    "music_string": "o "
+   }
+  ],
+  "test_gerado.py::test_r2_espacos_nas_bordas_e_entre_notas_descartados": [
+   {
+    "music_string": "  o   o|  "
+   }
+  ],
+  "test_gerado.py::test_r2_espacos_multiplos_entre_notas_nao_geram_itens": [
+   {
+    "music_string": "o    .|"
+   }
+  ],
+  "test_gerado.py::test_r2_tab_nao_e_separador_e_gera_token_invalido": [
+   {
+    "music_string": "o\to"
+   }
+  ],
+  "test_gerado.py::test_r2_newline_nao_e_separador_e_gera_token_invalido": [
+   {
+    "music_string": "o\no"
+   }
+  ],
+  "test_gerado.py::test_r3_token_desconhecido_levanta_keyerror": [
+   {
+    "music_string": "x"
+   }
+  ],
+  "test_gerado.py::test_r3_token_desconhecido_no_meio_levanta_keyerror": [
+   {
+    "music_string": "o x o|"
+   }
+  ],
+  "test_gerado.py::test_r3_nota_com_maiuscula_nao_e_reconhecida": [
+   {
+    "music_string": "O"
+   }
+  ],
+  "test_gerado.py::test_r3_nota_com_barra_invertida_nao_e_reconhecida": [
+   {
+    "music_string": "o/"
+   }
+  ],
+  "test_gerado.py::test_r3_token_so_com_barra_nao_e_reconhecido": [
+   {
+    "music_string": "|"
+   }
+  ],
+  "test_gerado.py::test_r3_variante_de_ponto_sem_barra_nao_e_reconhecida": [
+   {
+    "music_string": "."
+   }
+  ],
+  "test_gerado.py::test_r3_nota_com_barra_dupla_nao_e_reconhecida": [
+   {
+    "music_string": "o||"
+   }
+  ],
+  "test_gerado.py::test_r3_numero_nao_e_reconhecido": [
+   {
+    "music_string": "4"
+   }
+  ],
+  "test_gerado.py::test_r3_chave_valida_com_sufixo_extra_nao_e_reconhecida": [
+   {
+    "music_string": "o|x"
+   }
+  ],
+  "test_gerado.py::test_r3_ponto_com_barra_e_espaco_interno_quebra_token": [
+   {
+    "music_string": ". |"
+   }
+  ],
+  "test_gerado.py::test_r3_token_invalido_isolado_apos_notas_validas_levanta_keyerror": [
+   {
+    "music_string": "o o| z"
+   }
+  ],
+  "test_gerado.py::test_r4_retorno_e_lista": [
+   {
+    "music_string": "o o|"
+   }
+  ],
+  "test_gerado.py::test_r4_elementos_sao_inteiros": [
+   {
+    "music_string": "o o| .|"
+   }
+  ],
+  "test_gerado.py::test_r4_lista_vazia_e_do_tipo_list": [
+   {
+    "music_string": ""
+   }
+  ],
+  "test_gerado.py::test_r4_nova_lista_a_cada_chamada": [
+   {
+    "music_string": "o"
+   },
+   {
+    "music_string": "o"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 7,
+  "equivalentes": 0,
+  "mortos": 7,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

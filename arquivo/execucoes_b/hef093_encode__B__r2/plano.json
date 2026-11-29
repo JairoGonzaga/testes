@@ -1,0 +1,184 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: troca de caixa e substituição de vogais pela letra duas posições à frente (todas as letras minúsculas no exemplo 'test')",
+   "entrada": {
+    "args": [
+     "test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "TGST"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com espaços e múltiplas palavras: espaços preservados, letras com troca de caixa e vogais substituídas",
+   "entrada": {
+    "args": [
+     "This is a message"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tHKS KS C MGSSCGG"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula é substituída pela letra duas posições à frente e o resultado é minúsculo, pois a caixa original era maiúscula",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "c"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Consoante minúscula apenas troca de caixa, sem substituição",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "B"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Consoante maiúscula apenas troca de caixa, sem substituição",
+   "entrada": {
+    "args": [
+     "B"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "b"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'u' avança duas posições e dá 'w', ultrapassando o fim das vogais",
+   "entrada": {
+    "args": [
+     "u"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "W"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'y' não é vogal segundo a regra (apenas aeiou), portanto só troca de caixa",
+   "entrada": {
+    "args": [
+     "y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Y"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'o' avança duas posições e dá 'q'",
+   "entrada": {
+    "args": [
+     "o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Q"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'e' avança duas posições e dá 'g'",
+   "entrada": {
+    "args": [
+     "e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "G"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal 'i' avança duas posições e dá 'k'",
+   "entrada": {
+    "args": [
+     "i"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal maiúscula 'U' gera 'w' minúsculo",
+   "entrada": {
+    "args": [
+     "U"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "w"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  }
+ ]
+}

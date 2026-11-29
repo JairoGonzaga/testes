@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: base 5 e altura 3 resultam em área 7.5",
+   "entrada": {
+    "args": [
+     5,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7.5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura inteiras pares: área = (4*6)/2 = 12",
+   "entrada": {
+    "args": [
+     4,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores decimais: área = (2.5*4.0)/2 = 5.0",
+   "entrada": {
+    "args": [
+     2.5,
+     4.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5.0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Base e altura unitárias: área = 0.5",
+   "entrada": {
+    "args": [
+     1,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Base zero: área deve ser zero",
+   "entrada": {
+    "args": [
+     0,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Altura zero: área deve ser zero",
+   "entrada": {
+    "args": [
+     10,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Base e altura zero: área deve ser zero",
+   "entrada": {
+    "args": [
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Argumentos passados por nome (kwargs) produzem o mesmo resultado do exemplo",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "a": 5,
+     "h": 3
+    }
+   },
+   "esperado": {
+    "retorno": 7.5
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes: área = (10**6 * 2*10**6)/2 = 10**12",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "2*10**6"
+     },
+     {
+      "$expr": "10**6"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**12"
+    }
+   }
+  }
+ ]
+}

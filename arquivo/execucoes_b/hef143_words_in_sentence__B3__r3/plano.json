@@ -1,0 +1,378 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: apenas 'is' tem comprimento primo (2)",
+   "entrada": {
+    "args": [
+     "This is a test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'is'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: 'go' (2) e 'for' (3) são primos, preservando a ordem",
+   "entrada": {
+    "args": [
+     "lets go for swimming"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'go for'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 1 (não primo) não deve ser incluída",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 2 (menor primo) deve ser incluída",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 3 (primo) deve ser incluída",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abc'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 4 (composto) não deve ser incluída",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 5 (primo) deve ser incluída",
+   "entrada": {
+    "args": [
+     "abcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abcde'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 6 (composto) não deve ser incluída",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 7 (primo) deve ser incluída",
+   "entrada": {
+    "args": [
+     "abcdefg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abcdefg'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 9 (composto) não deve ser incluída",
+   "entrada": {
+    "args": [
+     "abcdefghi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 11 (primo) deve ser incluída",
+   "entrada": {
+    "args": [
+     "abcdefghijk"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abcdefghijk'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sentença de um único caractere (comprimento 1 = limite inferior de 1 <= len(sentence)) retorna vazio",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma palavra com comprimento primo: resultado vazio",
+   "entrada": {
+    "args": [
+     "a bb cccc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'bb'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras com comprimento primo: todas são mantidas na ordem original",
+   "entrada": {
+    "args": [
+     "ab cde fg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab cde fg'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem original preservada com palavras primas intercaladas com não primas",
+   "entrada": {
+    "args": [
+     "zz x yyy w qq"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zz yyy qq'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com letras repetidas são avaliadas apenas pelo comprimento",
+   "entrada": {
+    "args": [
+     "aaa bbbb ccccc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'aaa ccccc'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra única de comprimento primo é retornada sem espaços extras",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'hello'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra única de comprimento composto resulta em string vazia",
+   "entrada": {
+    "args": [
+     "hell"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sentença com letras maiúsculas e minúsculas, filtro apenas por comprimento",
+   "entrada": {
+    "args": [
+     "Go Home Now"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Go Now'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sentença de 100 caracteres (limite superior de len(sentence)) formada por palavras de comprimento 2",
+   "entrada": {
+    "args": [
+     "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Sentença vazia está fora da restrição 1 <= len(sentence)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Sentença contendo dígitos viola a restrição 'contains only letters'",
+   "entrada": {
+    "args": [
+     "abc 123 de"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abc 123 de'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

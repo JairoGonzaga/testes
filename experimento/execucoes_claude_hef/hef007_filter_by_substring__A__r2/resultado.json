@@ -1,0 +1,165 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 12,
+ "n_validos": 11,
+ "falsos_alarmes": 0.08333333333333333,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_lista_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_exemplo_da_docstring_filtra_por_a": "passed",
+  "test_gerado.py::test_r1_preserva_ordem_original": "failed",
+  "test_gerado.py::test_r1_nenhuma_string_contem_a_substring_retorna_vazia": "passed",
+  "test_gerado.py::test_r1_todas_as_strings_contem_a_substring": "passed",
+  "test_gerado.py::test_r1_substring_no_meio_da_string_e_considerada": "passed",
+  "test_gerado.py::test_r1_substring_igual_a_string_inteira_e_considerada": "passed",
+  "test_gerado.py::test_r1_comparacao_e_sensivel_a_maiusculas": "passed",
+  "test_gerado.py::test_r1_string_vazia_na_lista_so_e_mantida_se_substring_vazia": "passed",
+  "test_gerado.py::test_r1_substring_vazia_e_contida_em_qualquer_string": "passed",
+  "test_gerado.py::test_r1_repeticoes_na_lista_sao_mantidas": "passed",
+  "test_gerado.py::test_r1_nao_modifica_lista_de_entrada": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_preserva_ordem_original": "def test_r1_preserva_ordem_original():\n        entrada = ['zeta_a', 'beta', 'alfa_a', 'gama_a']\n>       assert filter_by_substring(entrada, 'a') == ['zeta_a', 'alfa_a', 'gama_a']\nE       AssertionError: assert ['zeta_a', 'b..._a', 'gama_a'] == ['zeta_a', 'alfa_a', 'gama_a']\nE         \nE         At index 1 diff: 'beta' != 'alfa_a'\nE         Left contains one more item: 'gama_a'\nE         Use -v to get more diff\n\ntest_gerado.py:20: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_lista_vazia_retorna_lista_vazia": [
+   {
+    "strings": [],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_da_docstring_filtra_por_a": [
+   {
+    "strings": [
+     "abc",
+     "bacd",
+     "cde",
+     "array"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_preserva_ordem_original": [
+   {
+    "strings": [
+     "zeta_a",
+     "beta",
+     "alfa_a",
+     "gama_a"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_nenhuma_string_contem_a_substring_retorna_vazia": [
+   {
+    "strings": [
+     "abc",
+     "bacd",
+     "cde"
+    ],
+    "substring": "xyz"
+   }
+  ],
+  "test_gerado.py::test_r1_todas_as_strings_contem_a_substring": [
+   {
+    "strings": [
+     "abc",
+     "bacd",
+     "array"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_no_meio_da_string_e_considerada": [
+   {
+    "strings": [
+     "xxbyy",
+     "b",
+     "bxx",
+     "xxx"
+    ],
+    "substring": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_igual_a_string_inteira_e_considerada": [
+   {
+    "strings": [
+     "abc",
+     "xyz"
+    ],
+    "substring": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_comparacao_e_sensivel_a_maiusculas": [
+   {
+    "strings": [
+     "Abc",
+     "abc"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_na_lista_so_e_mantida_se_substring_vazia": [
+   {
+    "strings": [
+     "",
+     "a"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_substring_vazia_e_contida_em_qualquer_string": [
+   {
+    "strings": [
+     "abc",
+     "",
+     "xyz"
+    ],
+    "substring": ""
+   }
+  ],
+  "test_gerado.py::test_r1_repeticoes_na_lista_sao_mantidas": [
+   {
+    "strings": [
+     "a",
+     "b",
+     "a",
+     "c",
+     "a"
+    ],
+    "substring": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_nao_modifica_lista_de_entrada": [
+   {
+    "strings": [
+     "abc",
+     "bacd",
+     "cde",
+     "array"
+    ],
+    "substring": "a"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 1,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

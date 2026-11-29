@@ -1,0 +1,448 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: remove strings de tamanho ímpar e ordena o restante",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "a",
+      "aaa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: mantém apenas strings de tamanho par, ordenadas",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "a",
+      "aaa",
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'cd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação ascendente por tamanho entre strings de tamanhos pares diferentes",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "ab",
+      "abcdef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'abcd', 'abcdef']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de mesmo tamanho devem ser ordenadas alfabeticamente",
+   "entrada": {
+    "args": [
+     [
+      "dd",
+      "bb",
+      "cc",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa', 'bb', 'cc', 'dd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com duplicatas deve manter as duplicatas na saída",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "bb",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa', 'aa', 'bb']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings de tamanho ímpar: resultado deve ser lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bbb",
+      "ccccc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings de tamanho par: nenhuma removida, apenas ordenadas",
+   "entrada": {
+    "args": [
+     [
+      "zz",
+      "aa",
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa', 'bb', 'zz']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Combinação de duplicatas, tamanhos mistos e ordem alfabética",
+   "entrada": {
+    "args": [
+     [
+      "ba",
+      "ab",
+      "a",
+      "ab",
+      "xyz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'ab', 'ba']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento de tamanho par é mantida",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento de tamanho ímpar é removida",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia (tamanho 0, par) é mantida e aparece primeiro",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "",
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['', 'ab', 'cd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira entre tamanho ímpar 1 e par 2 na mesma lista",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bb",
+      "c",
+      "dd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['bb', 'dd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira entre tamanho par 2 e ímpar 3 na mesma lista",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab",
+      "xyz",
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'cd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings de tamanho 1 (menor ímpar) e 2 (menor par) em conjunto",
+   "entrada": {
+    "args": [
+     [
+      "b",
+      "aa",
+      "c",
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa', 'bb']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas duas strings iguais de tamanho par",
+   "entrada": {
+    "args": [
+     [
+      "xx",
+      "xx"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['xx', 'xx']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação alfabética usa ordem lexicográfica padrão com letras maiúsculas e minúsculas",
+   "entrada": {
+    "args": [
+     [
+      "bB",
+      "Ab",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['Ab', 'aa', 'bB']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista original não deve ser alterada pela função (entrada preservada)",
+   "entrada": {
+    "args": [
+     [
+      "dd",
+      "a",
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['bb', 'dd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parâmetro passado por kwargs com nome lst",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "lst": [
+      "cc",
+      "a",
+      "bb"
+     ]
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "['bb', 'cc']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa com muitos elementos de tamanhos variados e duplicatas",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "c",
+      "de",
+      "f",
+      "ab",
+      "gh",
+      "ijk",
+      "lm"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'ab', 'de', 'gh', 'lm']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com caracteres não alfabéticos, mantendo a regra de tamanho",
+   "entrada": {
+    "args": [
+     [
+      "a b",
+      "12",
+      "x!"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['12', 'x!']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

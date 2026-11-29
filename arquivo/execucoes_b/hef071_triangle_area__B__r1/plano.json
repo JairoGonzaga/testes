@@ -1,0 +1,208 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo 3-4-5 é válido; área = 6.00",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6.0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lados que não formam triângulo (1+2<10) retornam -1",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo equilátero 2-2-2 é válido; área = sqrt(3) ≈ 1.73 arredondada a 2 casas",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.73
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo isósceles 5-5-6 é válido; área = 12.00",
+   "entrada": {
+    "args": [
+     5,
+     5,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos lados não altera o resultado (5-4-3 equivale a 3-4-5)",
+   "entrada": {
+    "args": [
+     5,
+     4,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de dois lados igual ao terceiro (1+2=3) não forma triângulo válido; retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de dois lados igual ao terceiro com outra combinação (3+4=7) retorna -1",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima do limite: 2+2>3 forma triângulo válido; área de 2-2-3 = 1.98",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.98
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Um lado nulo não forma triângulo; retorna -1",
+   "entrada": {
+    "args": [
+     0,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado negativo não forma triângulo; retorna -1",
+   "entrada": {
+    "args": [
+     -3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Todos os lados nulos não formam triângulo; retorna -1",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Arredondamento a 2 casas decimais: área de 2-3-4 ≈ 2.9047 é retornada como 2.90",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2^3 mod 5 = 3",
+   "entrada": {
+    "args": [
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com expoente grande: 2^1101 mod 101 = 2",
+   "entrada": {
+    "args": [
+     1101,
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Expoente zero: 2^0 = 1, resultado 1 independente do módulo",
+   "entrada": {
+    "args": [
+     0,
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2^3 mod 11 = 8",
+   "entrada": {
+    "args": [
+     3,
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 2^100 mod 101 = 1",
+   "entrada": {
+    "args": [
+     100,
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Expoente 1: 2^1 mod p = 2 para p > 2",
+   "entrada": {
+    "args": [
+     1,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Módulo 1: qualquer valor módulo 1 é 0",
+   "entrada": {
+    "args": [
+     5,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Expoente com resultado conhecido: 2^10 = 1024, 1024 mod 1000 = 24",
+   "entrada": {
+    "args": [
+     10,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Expoente muito grande (além de 2^64) sem overflow: resultado deve estar em [0, p)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**18"
+     },
+     1000000007
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 445582097
+   }
+  }
+ ]
+}

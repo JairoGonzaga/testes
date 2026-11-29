@@ -1,0 +1,143 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 18,
+ "n_validos": 16,
+ "falsos_alarmes": 0.1111111111111111,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_palavra_unica_ja_ordenada_permanece_igual": "passed",
+  "test_gerado.py::test_r1_palavra_unica_e_reordenada_por_ascii": "passed",
+  "test_gerado.py::test_r1_frase_com_pontuacao_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_ordenacao_usa_valor_ascii_maiusculas_antes_de_minusculas": "passed",
+  "test_gerado.py::test_r1_ordenacao_com_digitos_e_simbolos_por_valor_ascii": "passed",
+  "test_gerado.py::test_r1_caracteres_repetidos_sao_mantidos_e_ordenados": "passed",
+  "test_gerado.py::test_r1_espacos_simples_entre_palavras_sao_preservados": "failed",
+  "test_gerado.py::test_r1_multiplos_espacos_consecutivos_sao_preservados": "passed",
+  "test_gerado.py::test_r1_espacos_no_inicio_e_no_fim_sao_preservados": "passed",
+  "test_gerado.py::test_r1_somente_espacos_permanece_igual": "passed",
+  "test_gerado.py::test_r1_string_vazia_retorna_string_vazia": "passed",
+  "test_gerado.py::test_r1_um_unico_caractere_permanece_igual": "passed",
+  "test_gerado.py::test_r1_palavra_ja_em_ordem_crescente_ascii_permanece_igual": "passed",
+  "test_gerado.py::test_r1_palavra_em_ordem_decrescente_e_totalmente_ordenada": "passed",
+  "test_gerado.py::test_r1_ordem_das_palavras_nao_e_alterada": "failed",
+  "test_gerado.py::test_r1_exemplos_da_docstring_parametrizados[Hi-Hi]": "passed",
+  "test_gerado.py::test_r1_exemplos_da_docstring_parametrizados[hello-ehllo]": "passed",
+  "test_gerado.py::test_r1_exemplos_da_docstring_parametrizados[Hello World!!!-Hello !!!Wdlor]": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_espacos_simples_entre_palavras_sao_preservados": "def test_r1_espacos_simples_entre_palavras_sao_preservados():\n>       assert anti_shuffle('hello world') == 'ehllo dlrow'\nE       AssertionError: assert 'ehllo dlorw' == 'ehllo dlrow'\nE         \nE         - ehllo dlrow\nE         ?          -\nE         + ehllo dlorw\nE         ?         +\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_r1_ordem_das_palavras_nao_e_alterada": "def test_r1_ordem_das_palavras_nao_e_alterada():\n        # Cada palavra é ordenada internamente, mas a sequência de palavras\n        # permanece a mesma\n>       assert anti_shuffle('zebra apple') == 'abeprz aelpp'\nE       AssertionError: assert 'aberz aelpp' == 'abeprz aelpp'\nE         \nE         - abeprz aelpp\nE         ?    -\nE         + aberz aelpp\n\ntest_gerado.py:80: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_palavra_unica_ja_ordenada_permanece_igual": [
+   {
+    "s": "Hi"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_unica_e_reordenada_por_ascii": [
+   {
+    "s": "hello"
+   }
+  ],
+  "test_gerado.py::test_r1_frase_com_pontuacao_exemplo_da_docstring": [
+   {
+    "s": "Hello World!!!"
+   }
+  ],
+  "test_gerado.py::test_r1_ordenacao_usa_valor_ascii_maiusculas_antes_de_minusculas": [
+   {
+    "s": "aB"
+   }
+  ],
+  "test_gerado.py::test_r1_ordenacao_com_digitos_e_simbolos_por_valor_ascii": [
+   {
+    "s": "a9!0"
+   }
+  ],
+  "test_gerado.py::test_r1_caracteres_repetidos_sao_mantidos_e_ordenados": [
+   {
+    "s": "banana"
+   }
+  ],
+  "test_gerado.py::test_r1_espacos_simples_entre_palavras_sao_preservados": [
+   {
+    "s": "hello world"
+   }
+  ],
+  "test_gerado.py::test_r1_multiplos_espacos_consecutivos_sao_preservados": [
+   {
+    "s": "hi  there"
+   }
+  ],
+  "test_gerado.py::test_r1_espacos_no_inicio_e_no_fim_sao_preservados": [
+   {
+    "s": " hello "
+   }
+  ],
+  "test_gerado.py::test_r1_somente_espacos_permanece_igual": [
+   {
+    "s": "   "
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_retorna_string_vazia": [
+   {
+    "s": ""
+   }
+  ],
+  "test_gerado.py::test_r1_um_unico_caractere_permanece_igual": [
+   {
+    "s": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_ja_em_ordem_crescente_ascii_permanece_igual": [
+   {
+    "s": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_em_ordem_decrescente_e_totalmente_ordenada": [
+   {
+    "s": "zyx"
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_das_palavras_nao_e_alterada": [
+   {
+    "s": "zebra apple"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplos_da_docstring_parametrizados[Hi-Hi]": [
+   {
+    "s": "Hi"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplos_da_docstring_parametrizados[hello-ehllo]": [
+   {
+    "s": "hello"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplos_da_docstring_parametrizados[Hello World!!!-Hello !!!Wdlor]": [
+   {
+    "s": "Hello World!!!"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 3,
+  "equivalentes": 0,
+  "mortos": 3,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

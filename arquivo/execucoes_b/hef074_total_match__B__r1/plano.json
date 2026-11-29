@@ -1,0 +1,232 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas listas vazias: ambas têm 0 caracteres, empate, retorna a primeira (vazia)",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 6 caracteres e lst2 tem 4 (hI, Hi), lst2 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "Hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hI",
+     "Hi"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 7 caracteres e lst2 tem 8, lst1 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hi",
+      "hi",
+      "admin",
+      "project"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hi",
+     "admin"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 7 caracteres e lst2 tem 6, lst2 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "hi",
+      "hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hI",
+     "hi",
+     "hi"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst1 tem 1 caractere e lst2 tem 5, lst1 é menor e é retornada",
+   "entrada": {
+    "args": [
+     [
+      "4"
+     ],
+     [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "4"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de caracteres com listas de tamanhos diferentes: ambas somam 2 caracteres, deve retornar a primeira lista",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate com a segunda lista de tamanho diferente: lst1 tem 2 caracteres e lst2 tem 2, retorna a primeira",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia contra lista com conteúdo: lst1 tem 0 caracteres e lst2 tem 1, lst1 (vazia) é retornada",
+   "entrada": {
+    "args": [
+     [],
+     [
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia contra lista com conteúdo, invertida: lst2 vazia tem 0 caracteres, é retornada",
+   "entrada": {
+    "args": [
+     [
+      "a"
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings vazias contam como zero caracteres: lst1 tem 0 e lst2 tem 0, empate, retorna a primeira",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     ""
+    ]
+   }
+  }
+ ]
+}

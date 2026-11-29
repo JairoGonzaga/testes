@@ -1,0 +1,130 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com mais caracteres únicos (string, 6) vence as demais da lista",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "of",
+      "string"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "string"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate em caracteres únicos (name e enam, ambas com 4): retorna a que vem primeiro lexicograficamente ('enam')",
+   "entrada": {
+    "args": [
+     [
+      "name",
+      "enam",
+      "game"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "enam"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com repetições (aaaaaaa, 1 caractere único) não vence palavras com mais caracteres únicos (bb e cc também têm 1, mas aaaaaaa é 'primeira' lexicograficamente entre os de maior contagem apenas se empatarem); aqui todas têm contagem 1, então deve retornar a lexicograficamente menor",
+   "entrada": {
+    "args": [
+     [
+      "aaaaaaa",
+      "bb",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaaaaa"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única palavra retorna essa palavra",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Desempate lexicográfico entre palavras com mesma quantidade de caracteres únicos, independente da ordem na lista",
+   "entrada": {
+    "args": [
+     [
+      "zyx",
+      "abc",
+      "mno"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavras que diferem apenas por repetição: 'abcabc' tem 3 únicos, 'abcd' tem 4 — vence 'abcd'",
+   "entrada": {
+    "args": [
+     [
+      "abcabc",
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcd"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: nenhuma palavra disponível para retornar",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  }
+ ]
+}

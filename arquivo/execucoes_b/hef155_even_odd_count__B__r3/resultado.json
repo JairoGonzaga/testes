@@ -1,0 +1,121 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 11,
+ "n_validos": 0,
+ "falsos_alarmes": 1.0,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "failed",
+  "test_gerado.py::test_c2_r1": "failed",
+  "test_gerado.py::test_c3_r1": "failed",
+  "test_gerado.py::test_c4_r1": "failed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "failed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c1_r1": "def test_c1_r1():\n        # [R1/normal] Exemplo da docstring com número negativo: -12 tem 1 dígito par (2) e 1 dígito ímpar (1), o sinal é ignorado\n>       assert even_odd_count(-12) == [1, 1]\nE       assert (1, 1) == [1, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:12: AssertionError",
+  "test_gerado.py::test_c2_r1": "def test_c2_r1():\n        # [R1/normal] Exemplo da docstring com número positivo: 123 tem 1 dígito par (2) e 2 dígitos ímpares (1 e 3)\n>       assert even_odd_count(123) == [1, 2]\nE       assert (1, 2) == [1, 2]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:17: AssertionError",
+  "test_gerado.py::test_c3_r1": "def test_c3_r1():\n        # [R1/normal] Número com apenas dígitos pares: 246 tem 3 pares e 0 ímpares\n>       assert even_odd_count(246) == [3, 0]\nE       assert (3, 0) == [3, 0]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:22: AssertionError",
+  "test_gerado.py::test_c4_r1": "def test_c4_r1():\n        # [R1/normal] Número com apenas dígitos ímpares: 135 tem 0 pares e 3 ímpares\n>       assert even_odd_count(135) == [0, 3]\nE       assert (0, 3) == [0, 3]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:27: AssertionError",
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/fronteira] Zero: o dígito 0 é par, logo o resultado é (1, 0)\n>       assert even_odd_count(0) == [1, 0]\nE       assert (1, 0) == [1, 0]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/fronteira] Um dígito ímpar isolado: 7 resulta em (0, 1)\n>       assert even_odd_count(7) == [0, 1]\nE       assert (0, 1) == [0, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/fronteira] Um dígito par isolado: 8 resulta em (1, 0)\n>       assert even_odd_count(8) == [1, 0]\nE       assert (1, 0) == [1, 0]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/fronteira] Negativo de um dígito: -5 resulta em (0, 1), confirmando que o sinal não altera a contagem\n>       assert even_odd_count(-5) == [0, 1]\nE       assert (0, 1) == [0, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/normal] Zeros internos e finais contam como dígitos pares: 1000 tem 3 pares (0,0,0) e 1 ímpar (1)\n>       assert even_odd_count(1000) == [3, 1]\nE       assert (3, 1) == [3, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:52: AssertionError",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/normal] Número grande com muitos dígitos: 1234567890 tem 5 pares (2,4,6,8,0) e 5 ímpares (1,3,5,7,9)\n>       assert even_odd_count(1234567890) == [5, 5]\nE       assert (5, 5) == [5, 5]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/normal] Negativo com dígitos repetidos: -2222 tem 4 pares e 0 ímpares\n>       assert even_odd_count(-2222) == [4, 0]\nE       assert (4, 0) == [4, 0]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:62: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "num": -12
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "num": 123
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "num": 246
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "num": 135
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "num": 0
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "num": 7
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "num": 8
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "num": -5
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "num": 1000
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "num": 1234567890
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "num": -2222
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": null,
+ "defeitos": {
+  "d1_humanevalfix": false
+ },
+ "deteccao_defeitos": 0.0,
+ "mutantes": {
+  "total": 10,
+  "equivalentes": 0,
+  "mortos": 0,
+  "sobreviventes": [
+   "m001",
+   "m002",
+   "m003",
+   "m004",
+   "m005",
+   "m006",
+   "m007",
+   "m008",
+   "m009",
+   "m010"
+  ]
+ },
+ "mutation_score": 0.0
+}

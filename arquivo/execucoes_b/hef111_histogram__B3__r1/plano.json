@@ -1,0 +1,346 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras aparecem uma única vez: todas devem ser retornadas com contagem 1",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 1, 'b': 1, 'c': 1}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras empatadas com a maior frequência (2) devem ser ambas retornadas",
+   "entrada": {
+    "args": [
+     "a b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras empatadas com frequência 2, com uma letra menos frequente intercalada, que deve ser excluída",
+   "entrada": {
+    "args": [
+     "a b c a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única letra com a maior frequência absoluta",
+   "entrada": {
+    "args": [
+     "b b b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'b': 4}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar dicionário vazio",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra isolada",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 1}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra repetida várias vezes",
+   "entrada": {
+    "args": [
+     "a a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 3}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas ocorrências da mesma letra; contagem mínima para repetição",
+   "entrada": {
+    "args": [
+     "a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Três letras empatadas com frequência máxima 2 e uma letra com frequência 1",
+   "entrada": {
+    "args": [
+     "a a b b c c d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2, 'c': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate entre letras com frequência 1 quando todas são distintas com uma única repetição",
+   "entrada": {
+    "args": [
+     "x y x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'x': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra máxima aparece no início, meio e fim da sequência",
+   "entrada": {
+    "args": [
+     "q z q w q"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'q': 3}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras empatadas com frequência 3 entre letras de frequência menor",
+   "entrada": {
+    "args": [
+     "a a a b b c c c d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 3, 'c': 3}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras do alfabeto menor com frequência igual a 1",
+   "entrada": {
+    "args": [
+     "a b c d e f g"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 1, 'b': 1, 'c': 1, 'd': 1, 'e': 1, 'f': 1, 'g': 1}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra máxima única com frequência maior que as demais",
+   "entrada": {
+    "args": [
+     "a b a c a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 3}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três letras empatadas com a frequência máxima de 2",
+   "entrada": {
+    "args": [
+     "a b c a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 2, 'b': 2, 'c': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaçamento simples: entrada com um espaço entre letras de frequência 1 cada",
+   "entrada": {
+    "args": [
+     "m n"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'m': 1, 'n': 1}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras repetidas consecutivamente em blocos com empate entre dois grupos",
+   "entrada": {
+    "args": [
+     "h h e e l l"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'h': 2, 'e': 2, 'l': 2}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior frequência de 4 compartilhada por duas letras",
+   "entrada": {
+    "args": [
+     "a a a a b b b b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'a': 4, 'b': 4}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra com frequência 5 vence letras com frequência 2 e 1",
+   "entrada": {
+    "args": [
+     "k k k k k m m n"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{'k': 5}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None: regras não definem o comportamento; teste de robustez a tipo não suportado",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "None"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "{}",
+    "retorno_tipo": "dict",
+    "aprox": false
+   }
+  }
+ ]
+}

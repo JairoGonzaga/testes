@@ -1,0 +1,490 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: soma apenas de elementos com até dois dígitos nos primeiros k=4 elementos (21 + 3)",
+   "entrada": {
+    "args": [
+     [
+      111,
+      21,
+      3,
+      4000,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos com um dígito nos primeiros k; soma simples",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum elemento dos primeiros k tem até dois dígitos; retorno deve ser 0",
+   "entrada": {
+    "args": [
+     [
+      100,
+      200,
+      300
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos além da posição k com até dois dígitos não devem ser somados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      100,
+      5,
+      6
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas o primeiro elemento é considerado com k=1",
+   "entrada": {
+    "args": [
+     [
+      7,
+      8,
+      9
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de elementos válidos e inválidos dentro dos primeiros k",
+   "entrada": {
+    "args": [
+     [
+      10,
+      500,
+      20,
+      3000,
+      30
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 60
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com exatamente dois dígitos (99) é incluído na soma",
+   "entrada": {
+    "args": [
+     [
+      99,
+      100
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 99
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior de dois dígitos: 99 incluído e 100 (três dígitos) excluído",
+   "entrada": {
+    "args": [
+     [
+      100,
+      99,
+      100
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 99
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior de um dígito: 0 é um elemento com no máximo dois dígitos",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de posição: k igual a len(arr) soma todos os elementos válidos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      22,
+      333
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 23
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de posição: k=len(arr)-1 deixa de fora o último elemento válido",
+   "entrada": {
+    "args": [
+     [
+      1,
+      22,
+      5
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 23
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de tamanho mínimo (1 elemento) com k=1 e elemento válido",
+   "entrada": {
+    "args": [
+     [
+      42
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 42
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array de tamanho mínimo (1 elemento) com elemento de três dígitos",
+   "entrada": {
+    "args": [
+     [
+      1000
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos com até dois dígitos (em valor absoluto) são considerados",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -99,
+      -100,
+      3
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array de tamanho máximo (100 elementos) com k=100 e todos os elementos válidos",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1]*100"
+     },
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 100
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array de tamanho máximo com k=1 considera somente o primeiro elemento",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[9]+[1]*99"
+     },
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Array com todos os elementos de três dígitos retorna 0",
+   "entrada": {
+    "args": [
+     [
+      100,
+      200,
+      300,
+      400
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos repetidos com até dois dígitos são somados individualmente",
+   "entrada": {
+    "args": [
+     [
+      11,
+      11,
+      11,
+      11
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 44
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de elementos válidos em posições intercaladas dentro de k",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1000,
+      2,
+      2000,
+      3,
+      3000
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor zero dentro dos primeiros k contribui com zero para a soma",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      12,
+      500
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativos e positivos válidos somados juntos",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      15,
+      -200,
+      30
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 35
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k igual a zero está fora da restrição 1 <= k",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "k maior que len(arr) está fora da restrição k <= len(arr)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Array vazio está fora da restrição 1 <= len(arr)",
+   "entrada": {
+    "args": [
+     [],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único colchete de abertura sem fechamento deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "<"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par simples de abertura e fechamento deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência com pares aninhados e consecutivos balanceados deve retornar True (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "<<><>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento antes de qualquer abertura deve retornar False (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "><<>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui colchetes, logo todo colchete de abertura (nenhum) tem correspondente; deve retornar True",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas um colchete de fechamento sem abertura deve retornar False",
+   "entrada": {
+    "args": [
+     ">"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas aberturas seguidas sem fechamento deve retornar False",
+   "entrada": {
+    "args": [
+     "<<"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas aberturas seguidas de dois fechamentos deve retornar True",
+   "entrada": {
+    "args": [
+     "<<>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pares consecutivos balanceados deve retornar True",
+   "entrada": {
+    "args": [
+     "<><>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois fechamentos e uma abertura, com saldo final incorreto, deve retornar False",
+   "entrada": {
+    "args": [
+     "<><>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par balanceado seguido de fechamento extra deve retornar False",
+   "entrada": {
+    "args": [
+     "<>>"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento precedendo abertura, mesmo com saldo final zero, deve retornar False",
+   "entrada": {
+    "args": [
+     "><"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  }
+ ]
+}

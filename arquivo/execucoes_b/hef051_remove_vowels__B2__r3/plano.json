@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "remove vogais minúsculas de 'abcdef'",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bcdf"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string composta apenas de vogais resulta em string vazia",
+   "entrada": {
+    "args": [
+     "aaaaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "vogais maiúsculas e minúsculas são removidas, consoantes maiúsculas são preservadas",
+   "entrada": {
+    "args": [
+     "aaBAA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "B"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string sem vogais é retornada inalterada",
+   "entrada": {
+    "args": [
+     "zbcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zbcd"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "quebra de linha é preservada e vogais são removidas de ambos os lados",
+   "entrada": {
+    "args": [
+     "abcdef\nghijklm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bcdf\nghjklm"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string com somente consoantes maiúsculas permanece inalterada",
+   "entrada": {
+    "args": [
+     "BCDFG"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "BCDFG"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "somente vogais maiúsculas são removidas",
+   "entrada": {
+    "args": [
+     "AEIOU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "vogais minúsculas isoladas são removidas",
+   "entrada": {
+    "args": [
+     "aeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "vogais intercaladas com consoantes são removidas mantendo a ordem das consoantes",
+   "entrada": {
+    "args": [
+     "banana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bnn"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "espaços e pontuação não são vogais e são preservados",
+   "entrada": {
+    "args": [
+     "Olá, mundo!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "l, mnd!"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "dígitos e símbolos são preservados, apenas vogais são removidas",
+   "entrada": {
+    "args": [
+     "a1e2i3o4u5"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12345"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "letra 'y' não é vogal segundo a regra e é preservada",
+   "entrada": {
+    "args": [
+     "yes"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ys"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string de uma única vogal minúscula resulta em vazio",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string de uma única consoante é retornada inalterada",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "b"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string de uma única vogal maiúscula resulta em vazio",
+   "entrada": {
+    "args": [
+     "E"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "múltiplas quebras de linha e vogais em linhas diferentes são tratadas corretamente",
+   "entrada": {
+    "args": [
+     "ae\nio\nxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "\n\nxyz"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "vogais no início e no fim da string são removidas",
+   "entrada": {
+    "args": [
+     "aBc e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Bc "
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "vogais acentuadas não são listadas como vogais e são preservadas",
+   "entrada": {
+    "args": [
+     "áé"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "áé"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string longa mista com vogais em posições variadas",
+   "entrada": {
+    "args": [
+     "Programação em Python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Prgrmção m Pythn"
+   }
+  }
+ ]
+}

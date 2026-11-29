@@ -1,0 +1,169 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista crescente com passo constante deve ser reescalada para [0,1] linearmente",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos: o menor vira 0 e o maior vira 1",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Menor valor na primeira posição e maior no meio: transformação linear preserva a ordem relativa",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      5.0,
+      10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores fora de ordem: a transformação não depende da ordem de entrada, apenas do mínimo e máximo",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      1.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     0.0,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos: o menor (negativo) deve virar 0 e o maior deve virar 1",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      -5.0,
+      0.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores decimais com mínimo e máximo não inteiros",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      1.5,
+      2.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos repetidos entre o mínimo e o máximo mantém valores proporcionais",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      3.0,
+      3.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     0.5,
+     1.0
+    ]
+   }
+  }
+ ]
+}

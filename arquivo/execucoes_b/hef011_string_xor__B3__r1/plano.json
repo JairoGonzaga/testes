@@ -1,0 +1,346 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: XOR bit a bit de '010' e '110' resulta em '100'",
+   "entrada": {
+    "args": [
+     "010",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'100'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings idênticas de um bit: XOR de '1' com '1'",
+   "entrada": {
+    "args": [
+     "1",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um bit zero e um bit um: XOR de '0' com '1'",
+   "entrada": {
+    "args": [
+     "0",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambos os bits zero: XOR de '0' com '0'",
+   "entrada": {
+    "args": [
+     "0",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de mesmo tamanho com todos os bits diferentes",
+   "entrada": {
+    "args": [
+     "1111",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1111'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de mesmo tamanho iguais resultam em zeros",
+   "entrada": {
+    "args": [
+     "1011",
+     "1011"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0000'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com a string de todos os zeros mantém a outra string",
+   "entrada": {
+    "args": [
+     "1010",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1010'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Padrão alternado de bits com outro padrão alternado",
+   "entrada": {
+    "args": [
+     "0101",
+     "1010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1111'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de 8 bits com resultado misto",
+   "entrada": {
+    "args": [
+     "11001010",
+     "10101100"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'01100110'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings mais longas com um único bit diferente",
+   "entrada": {
+    "args": [
+     "100000",
+     "100001"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'000001'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comutatividade: inverter a ordem dos argumentos do exemplo",
+   "entrada": {
+    "args": [
+     "110",
+     "010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'100'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento de 3 bits com todos os bits iguais a um",
+   "entrada": {
+    "args": [
+     "111",
+     "111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'000'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: strings vazias produzem string vazia",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de tamanho: uma string vazia e uma não vazia exigem tratamento de comprimento",
+   "entrada": {
+    "args": [
+     "",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de tamanho: string não vazia contra string vazia (ordem invertida)",
+   "entrada": {
+    "args": [
+     "101",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de comprimento: um bit de cada lado com valores diferentes",
+   "entrada": {
+    "args": [
+     "1",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite de comprimento: strings de 2 bits com valores distintos",
+   "entrada": {
+    "args": [
+     "10",
+     "01"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'11'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com caractere fora do domínio binário na primeira string",
+   "entrada": {
+    "args": [
+     "012",
+     "101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'111'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com letra fora do domínio binário na segunda string",
+   "entrada": {
+    "args": [
+     "101",
+     "1a0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'011'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

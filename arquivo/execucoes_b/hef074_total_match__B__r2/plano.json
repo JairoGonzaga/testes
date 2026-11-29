@@ -1,0 +1,230 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambas as listas vazias: total de caracteres igual (0 = 0), deve retornar a primeira lista (vazia)",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 tem total de caracteres (2+5=7) maior que lst2 (2+2=4); deve retornar lst2 (menor total), ignorando maiúsculas/minúsculas no conteúdo",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "Hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hI",
+     "Hi"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 tem total menor (7) que lst2 (2+2+5+7=16); deve retornar lst1",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hi",
+      "hi",
+      "admin",
+      "project"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hi",
+     "admin"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 total 7 e lst2 total 6 (2+2+2); lst2 é menor e deve ser retornada, mesmo com mais elementos",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "hi",
+      "hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hI",
+     "hi",
+     "hi"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 total 1 e lst2 total 5 (1+1+1+1+1); lst1 é menor e deve ser retornada",
+   "entrada": {
+    "args": [
+     [
+      "4"
+     ],
+     [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "4"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Totais de caracteres iguais (3 = 3) com listas de tamanhos diferentes; deve retornar a primeira lista (lst1)",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Totais iguais (2 = 2) com listas de mesmo tamanho; deve retornar a primeira lista",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     [
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma lista vazia contra uma lista com conteúdo: total 0 < total > 0; deve retornar a lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     [
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia como lst2 contra lst1 com caracteres; lst2 tem total menor e deve ser retornada",
+   "entrada": {
+    "args": [
+     [
+      "a"
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings vazias contam zero caracteres: lst1 total 0 e lst2 total 0 (empate); deve retornar a primeira lista",
+   "entrada": {
+    "args": [
+     [
+      ""
+     ],
+     [
+      "",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     ""
+    ]
+   }
+  }
+ ]
+}

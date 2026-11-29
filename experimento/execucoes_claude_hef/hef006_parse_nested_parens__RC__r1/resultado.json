@@ -1,0 +1,188 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 24,
+ "n_validos": 24,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_docstring_example": "passed",
+  "test_gerado.py::test_r1_empty_string_returns_empty_list": "passed",
+  "test_gerado.py::test_r1_only_spaces_returns_empty_list": "passed",
+  "test_gerado.py::test_r1_multiple_consecutive_spaces_are_ignored": "passed",
+  "test_gerado.py::test_r1_leading_and_trailing_spaces_are_ignored": "passed",
+  "test_gerado.py::test_r1_single_pair_returns_depth_one": "passed",
+  "test_gerado.py::test_r1_single_group_depth_one_multiple_pairs": "passed",
+  "test_gerado.py::test_r1_single_group_depth_two": "passed",
+  "test_gerado.py::test_r1_single_group_depth_three": "passed",
+  "test_gerado.py::test_r1_max_depth_in_middle_of_group": "passed",
+  "test_gerado.py::test_r1_multiple_groups_various_depths": "passed",
+  "test_gerado.py::test_r1_only_closing_parens_returns_zero": "passed",
+  "test_gerado.py::test_r1_unclosed_open_parens_still_counts_depth": "passed",
+  "test_gerado.py::test_r1_non_paren_characters_decrement_depth": "passed",
+  "test_gerado.py::test_r1_non_paren_token_is_a_group": "passed",
+  "test_gerado.py::test_r1_tab_is_not_a_separator": "passed",
+  "test_gerado.py::test_r1_newline_is_not_a_separator": "passed",
+  "test_gerado.py::test_r1_deep_nesting": "passed",
+  "test_gerado.py::test_r1_deep_and_shallow_groups_mixed": "passed",
+  "test_gerado.py::test_r1_return_type_is_list_of_int": "passed",
+  "test_gerado.py::test_r1_result_order_matches_input_order": "passed",
+  "test_gerado.py::test_r1_result_length_equals_number_of_nonempty_groups": "passed",
+  "test_gerado.py::test_r1_only_open_parens_single_group": "passed",
+  "test_gerado.py::test_r1_depth_is_maximum_not_pair_count": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_docstring_example": [
+   {
+    "paren_string": "(()()) ((())) () ((())()())"
+   }
+  ],
+  "test_gerado.py::test_r1_empty_string_returns_empty_list": [
+   {
+    "paren_string": ""
+   }
+  ],
+  "test_gerado.py::test_r1_only_spaces_returns_empty_list": [
+   {
+    "paren_string": "   "
+   }
+  ],
+  "test_gerado.py::test_r1_multiple_consecutive_spaces_are_ignored": [
+   {
+    "paren_string": "(())    ()"
+   }
+  ],
+  "test_gerado.py::test_r1_leading_and_trailing_spaces_are_ignored": [
+   {
+    "paren_string": "  (()) ()  "
+   }
+  ],
+  "test_gerado.py::test_r1_single_pair_returns_depth_one": [
+   {
+    "paren_string": "()"
+   }
+  ],
+  "test_gerado.py::test_r1_single_group_depth_one_multiple_pairs": [
+   {
+    "paren_string": "()()()"
+   }
+  ],
+  "test_gerado.py::test_r1_single_group_depth_two": [
+   {
+    "paren_string": "(())"
+   }
+  ],
+  "test_gerado.py::test_r1_single_group_depth_three": [
+   {
+    "paren_string": "((()))"
+   }
+  ],
+  "test_gerado.py::test_r1_max_depth_in_middle_of_group": [
+   {
+    "paren_string": "(()(()))()"
+   },
+   {
+    "paren_string": "(()(()))"
+   }
+  ],
+  "test_gerado.py::test_r1_multiple_groups_various_depths": [
+   {
+    "paren_string": "((((())))) (()) ()"
+   }
+  ],
+  "test_gerado.py::test_r1_only_closing_parens_returns_zero": [
+   {
+    "paren_string": ")))"
+   }
+  ],
+  "test_gerado.py::test_r1_unclosed_open_parens_still_counts_depth": [
+   {
+    "paren_string": "((("
+   }
+  ],
+  "test_gerado.py::test_r1_non_paren_characters_decrement_depth": [
+   {
+    "paren_string": "(a)"
+   }
+  ],
+  "test_gerado.py::test_r1_non_paren_token_is_a_group": [
+   {
+    "paren_string": "x"
+   }
+  ],
+  "test_gerado.py::test_r1_tab_is_not_a_separator": [
+   {
+    "paren_string": "(())\t()"
+   }
+  ],
+  "test_gerado.py::test_r1_newline_is_not_a_separator": [
+   {
+    "paren_string": "(())\n()"
+   }
+  ],
+  "test_gerado.py::test_r1_deep_nesting": [
+   {
+    "paren_string": "(((((((((((((((((((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))))))))))))))))))"
+   }
+  ],
+  "test_gerado.py::test_r1_deep_and_shallow_groups_mixed": [
+   {
+    "paren_string": "(((((((((((((((((((()))))))))))))))))))) ()"
+   }
+  ],
+  "test_gerado.py::test_r1_return_type_is_list_of_int": [
+   {
+    "paren_string": "(()) ()"
+   }
+  ],
+  "test_gerado.py::test_r1_result_order_matches_input_order": [
+   {
+    "paren_string": "() (()) ((()))"
+   },
+   {
+    "paren_string": "((())) (()) ()"
+   }
+  ],
+  "test_gerado.py::test_r1_result_length_equals_number_of_nonempty_groups": [
+   {
+    "paren_string": "() () () ()"
+   },
+   {
+    "paren_string": "()  ()"
+   }
+  ],
+  "test_gerado.py::test_r1_only_open_parens_single_group": [
+   {
+    "paren_string": "(((()"
+   }
+  ],
+  "test_gerado.py::test_r1_depth_is_maximum_not_pair_count": [
+   {
+    "paren_string": "()()()()"
+   },
+   {
+    "paren_string": "(()())"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 1,
+  "mortos": 8,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

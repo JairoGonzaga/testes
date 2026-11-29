@@ -1,0 +1,344 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: vogal 'u' entre consoantes 'r' e 'g' no sufixo 'urt'",
+   "entrada": {
+    "args": [
+     "yogurt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'u'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com letras maiúsculas: vogal 'U' entre 'L' e 'L'",
+   "entrada": {
+    "args": [
+     "FULL"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'U'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring sem vogal entre consoantes: 'quick' só tem 'ui' adjacentes ao 'q' e ao 'c'",
+   "entrada": {
+    "args": [
+     "quick"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com palavra de duas letras, sem espaço para vogal interna",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal entre consoantes no meio da palavra: 'a' entre 'b' e 'c'",
+   "entrada": {
+    "args": [
+     "bac"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'a'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas vogais entre consoantes; deve retornar a mais à direita ('o' em 'cot' ao invés de 'a'... ) usando 'banana'",
+   "entrada": {
+    "args": [
+     "banana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'a'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais em sequência entre consoantes: 'ou' em 'cloud', retorna a vogal mais à direita que cumpre a condição",
+   "entrada": {
+    "args": [
+     "cloud"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra composta só de consoantes, nenhuma vogal presente",
+   "entrada": {
+    "args": [
+     "rhythm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal entre consoantes perto do fim: 'e' entre 'n' e 'd' em 'bend'",
+   "entrada": {
+    "args": [
+     "bend"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'e'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal maiúscula entre consoantes minúsculas, respeitando sensibilidade a caixa",
+   "entrada": {
+    "args": [
+     "hEllo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'E'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na primeira posição não conta; palavra 'apple' tem 'a' inicial ignorado",
+   "entrada": {
+    "args": [
+     "apple"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na última posição não conta; palavra 'tree' tem vogal final ignorada",
+   "entrada": {
+    "args": [
+     "tree"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra: não há consoantes em ambos os lados",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única consoante, sem vogais",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal entre duas consoantes no limite inferior de tamanho (três letras)",
+   "entrada": {
+    "args": [
+     "ptk"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: não há vogal a encontrar",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas vogais adjacentes sem consoante entre elas em posição interna",
+   "entrada": {
+    "args": [
+     "aeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal interna logo após uma vogal inicial, com consoantes nos extremos internos: 'a' em 'bab' ",
+   "entrada": {
+    "args": [
+     "bab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'a'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal interna logo antes de uma vogal final, sem consoante imediatamente à direita",
+   "entrada": {
+    "args": [
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada contendo dígito: fora do domínio de letras inglesas declarado nas regras",
+   "entrada": {
+    "args": [
+     "ab1cd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

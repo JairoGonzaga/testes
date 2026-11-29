@@ -1,0 +1,374 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: apenas 15 é >10 com primeiro e último dígitos ímpares (1 e 5); -73 tem último dígito 3 e primeiro 7, mas -73 é negativo e |−73|=73>10 com 7 e 3 ímpares, portanto também conta? Ver nota: o exemplo esperado é 1, então apenas 15 satisfaz a regra considerando o valor com sinal positivo como >10",
+   "entrada": {
+    "args": [
+     [
+      15,
+      -73,
+      14,
+      -15
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: 33 e 45 e 21 não... resultado esperado 2",
+   "entrada": {
+    "args": [
+     [
+      33,
+      -2,
+      -3,
+      45,
+      21,
+      109
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia não possui elementos a contar",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único elemento >10 com primeiro e último dígitos ímpares (11)",
+   "entrada": {
+    "args": [
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com primeiro e último dígitos ímpares mas valor <=10 não conta (3)",
+   "entrada": {
+    "args": [
+     [
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número >10 com último dígito par não conta (13? não; usar 12 com primeiro 1 par no último)",
+   "entrada": {
+    "args": [
+     [
+      12
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número >10 com primeiro dígito par não conta (21 tem 2 e 1; usar 24)",
+   "entrada": {
+    "args": [
+     [
+      24
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor exatamente 10 não é maior que 10",
+   "entrada": {
+    "args": [
+     [
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 11 é o menor inteiro >10 com dígitos ímpares nas extremidades",
+   "entrada": {
+    "args": [
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um dígito maior que 10 não existe; 9 não conta mesmo com dígitos ímpares",
+   "entrada": {
+    "args": [
+     [
+      9,
+      7,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários números válidos: 15, 33, 99 (todos >10, primeiro e último ímpares)",
+   "entrada": {
+    "args": [
+     [
+      15,
+      33,
+      99
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígitos ímpares e valor grande: 1997 (primeiro 1, último 7)",
+   "entrada": {
+    "args": [
+     [
+      1997
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com 0 no meio mas extremidades ímpares: 105 (primeiro 1, último 5)",
+   "entrada": {
+    "args": [
+     [
+      105
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número negativo: -15 tem |valor|=15>10 e dígitos 1 e 5 ímpares, conta conforme exemplo",
+   "entrada": {
+    "args": [
+     [
+      -15
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativo com valor absoluto <=10 não conta: -3",
+   "entrada": {
+    "args": [
+     [
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero não é >10",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de válidos e inválidos: 17 válido, 18 inválido (último par), 22 inválido (primeiro par), 35 válido",
+   "entrada": {
+    "args": [
+     [
+      17,
+      18,
+      22,
+      35
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos repetidos contam separadamente: 11, 11, 11",
+   "entrada": {
+    "args": [
+     [
+      11,
+      11,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número com dígitos ímpares extremos 9 e 9 com valor 99 é válido",
+   "entrada": {
+    "args": [
+     [
+      99
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número 101 com primeiro e último ímpares e >10 é válido",
+   "entrada": {
+    "args": [
+     [
+      101
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-lista (inteiro) não é um array de números",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

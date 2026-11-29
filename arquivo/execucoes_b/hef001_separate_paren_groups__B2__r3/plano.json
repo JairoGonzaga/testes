@@ -1,0 +1,358 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: três grupos balanceados separados por espaços são devolvidos como strings sem espaços",
+   "entrada": {
+    "args": [
+     "( ) (( )) (( )( ))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())",
+     "(()())"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único grupo simples sem espaços",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois grupos simples consecutivos sem espaços entre eles",
+   "entrada": {
+    "args": [
+     "()()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com aninhamento profundo de três níveis",
+   "entrada": {
+    "args": [
+     "((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "((()))"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo aninhado seguido de grupo simples, com espaços",
+   "entrada": {
+    "args": [
+     "(()) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo simples seguido de grupo aninhado, com espaços",
+   "entrada": {
+    "args": [
+     "() (())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos com espaços internos a cada grupo; os espaços devem ser ignorados",
+   "entrada": {
+    "args": [
+     "( ( ) )"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários espaços consecutivos entre grupos devem ser tratados como separadores ignorados",
+   "entrada": {
+    "args": [
+     "()    (())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços no início e no fim da string são ignorados",
+   "entrada": {
+    "args": [
+     "   () (())   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quatro grupos balanceados separados entre si",
+   "entrada": {
+    "args": [
+     "() (()) ((())) (())()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())",
+     "((()))",
+     "(())()"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com dois filhos aninhados, formando estrutura mista",
+   "entrada": {
+    "args": [
+     "(()())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(()())"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos aninhados sequenciais em diferentes profundidades",
+   "entrada": {
+    "args": [
+     "(()()) ((())) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(()())",
+     "((()))",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém grupos e deve resultar em lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String composta apenas por espaços não contém grupos, resultando em lista vazia",
+   "entrada": {
+    "args": [
+     "     "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo de tamanho mínimo: par de parênteses sem nada dentro, sem espaços ao redor",
+   "entrada": {
+    "args": [
+     "()()()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "()",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo mínimo com espaço entre os parênteses; o espaço é ignorado e o grupo resulta em '()'",
+   "entrada": {
+    "args": [
+     "( )"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira de separação: grupo que termina imediatamente antes do início do próximo, sem espaço",
+   "entrada": {
+    "args": [
+     "(())()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de um único par com espaço apenas à direita",
+   "entrada": {
+    "args": [
+     "() "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com muitos níveis de aninhamento sem separação entre grupos",
+   "entrada": {
+    "args": [
+     "(((())))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(((())))"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Muitos grupos simples em sequência com espaços irregulares",
+   "entrada": {
+    "args": [
+     "()  ()   ()    ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "()",
+     "()",
+     "()"
+    ]
+   }
+  }
+ ]
+}

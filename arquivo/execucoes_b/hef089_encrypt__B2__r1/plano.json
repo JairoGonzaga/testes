@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'hi' desloca cada letra 4 posições (2*2) para frente, resultando em 'lm'",
+   "entrada": {
+    "args": [
+     "hi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "lm"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com alfabeto inteiro de letras consecutivas: 'asdfghjkl' resulta em 'ewhjklnop'",
+   "entrada": {
+    "args": [
+     "asdfghjkl"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ewhjklnop"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'gf' resulta em 'kj'",
+   "entrada": {
+    "args": [
+     "gf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "kj"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'et' resulta em 'ix'",
+   "entrada": {
+    "args": [
+     "et"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ix"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia devolve string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caractere único 'a' desloca 4 posições para 'e'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'z' deve dar a volta no alfabeto: z+4 = 'd'",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "d"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'w' é o último caso que não dá volta com deslocamento de 4: w+4 = 'a'",
+   "entrada": {
+    "args": [
+     "w"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'v' (uma antes de 'w') desloca para 'z', sem dar a volta",
+   "entrada": {
+    "args": [
+     "v"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'x' (uma depois de 'w') dá a volta: x+4 = 'b'",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "b"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primeira letra 'a' com deslocamento de 4 chega a 'e', dentro do alfabeto",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras 'y' e 'z' juntas com volta: 'yz' resulta em 'cd'",
+   "entrada": {
+    "args": [
+     "yz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "cd"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'abc' desloca cada caractere: 'efg'",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efg"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'xyz' inteira com volta: 'bcd'",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bcd"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alfabeto completo: cada letra desloca 4, produzindo 'efghijklmnopqrstuvwxyzabcd'",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efghijklmnopqrstuvwxyzabcd"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas mantêm o caso? Não definido pelas regras; caso omitido. Teste com string minúscula 'hello' para verificar deslocamento de múltiplas letras: 'lipps'",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "lipps"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com letras repetidas: 'aaa' resulta em 'eee'",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "eee"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'zzz' com volta em todas as posições: 'ddd'",
+   "entrada": {
+    "args": [
+     "zzz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ddd"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'mundo' desloca cada letra 4 posições: 'qyzsr'",
+   "entrada": {
+    "args": [
+     "mundo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "qyzsr"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'python' desloca cada letra 4 posições: 'tcxlrs'",
+   "entrada": {
+    "args": [
+     "python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tcxlrs"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'teste' desloca cada letra 4 posições: 'xiwxi'",
+   "entrada": {
+    "args": [
+     "teste"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xiwxi"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'qwerty' desloca cada letra 4 posições com volta: 'uaivxc'",
+   "entrada": {
+    "args": [
+     "qwerty"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "uaivxc"
+   }
+  }
+ ]
+}

@@ -1,0 +1,458 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista mista com string, float e inteiro: apenas o inteiro deve permanecer",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      3.14,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista só de inteiros: todos devem ser mantidos na mesma ordem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista com inteiros e tipos não inteiros (str, dict, list): só inteiros são mantidos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      "abc",
+      {},
+      []
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista sem nenhum inteiro (apenas strings e floats): resultado deve ser vazio",
+   "entrada": {
+    "args": [
+     [
+      "x",
+      "y",
+      1.5,
+      2.25
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista vazia: resultado deve ser lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "inteiros repetidos devem ser preservados (filtro não remove duplicatas)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      "a",
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 4, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "inteiros negativos são inteiros e devem ser mantidos",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      "z",
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-1, 0, -7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "zero é inteiro e deve ser mantido; strings e floats com valor zero não",
+   "entrada": {
+    "args": [
+     [
+      0,
+      "0",
+      0.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "ordem original dos inteiros deve ser respeitada no resultado",
+   "entrada": {
+    "args": [
+     [
+      9,
+      "a",
+      2,
+      null,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[9, 2, 5]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista com inteiros e string numérica: apenas os inteiros são mantidos",
+   "entrada": {
+    "args": [
+     [
+      1,
+      "2",
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "lista com um único inteiro: resultado deve conter exatamente esse inteiro",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[42]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "lista com um único elemento não inteiro: resultado deve ser vazio",
+   "entrada": {
+    "args": [
+     [
+      "solo"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "inteiros -1 e 1 ao lado de floats 0.0 e 1.0: apenas os inteiros são mantidos",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      1,
+      0.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[-1, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "inteiros grandes junto com string de mesmo valor: apenas o inteiro é mantido",
+   "entrada": {
+    "args": [
+     [
+      1000000,
+      "1000000",
+      999999999
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1000000, 999999999]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "primeiro e último elementos são inteiros, meio é string: bordas devem ser mantidas",
+   "entrada": {
+    "args": [
+     [
+      7,
+      "m",
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7, 8]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "valor None (não inteiro) em meio a inteiros: deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      1,
+      null,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "tupla dentro da lista (não é inteiro): deve ser descartada",
+   "entrada": {
+    "args": [
+     [
+      3,
+      {
+       "$expr": "(1, 2)"
+      },
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "set dentro da lista (não é inteiro): deve ser descartado",
+   "entrada": {
+    "args": [
+     [
+      5,
+      {
+       "$expr": "{1, 2}"
+      },
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "float inf e nan (não inteiros) devem ser descartados",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "float('inf')"
+      },
+      10,
+      {
+       "$expr": "float('nan')"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[10]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "bytes e str numéricas não são inteiros: devem ser descartadas",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "b'12'"
+      },
+      "12",
+      12
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[12]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "lista aninhada contendo inteiros não deve ter seus inteiros internos promovidos ao nível superior",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

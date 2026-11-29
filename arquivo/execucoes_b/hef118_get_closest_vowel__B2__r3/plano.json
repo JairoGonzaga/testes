@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'u' entre 'g' e 'r' no lado direito da palavra",
+   "entrada": {
+    "args": [
+     "yogurt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com caixa alta: 'U' entre 'L' e 'L'",
+   "entrada": {
+    "args": [
+     "FULL"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "U"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhuma vogal entre consoantes no lado direito, retorna string vazia",
+   "entrada": {
+    "args": [
+     "quick"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: palavra de duas letras, sem vogal válida, retorna string vazia",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal única entre duas consoantes no meio da palavra",
+   "entrada": {
+    "args": [
+     "bad"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deve retornar a vogal mais à direita quando há mais de uma candidata entre consoantes",
+   "entrada": {
+    "args": [
+     "bamboo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "o"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal entre consoantes mais à direita, com vogais anteriores também entre consoantes",
+   "entrada": {
+    "args": [
+     "strengthen"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal 'e' entre 'l' e 'p' no lado direito, ignorando vogais à esquerda",
+   "entrada": {
+    "args": [
+     "alpe"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal minúscula 'i' entre consoantes 'n' e 'g' no lado direito",
+   "entrada": {
+    "args": [
+     "ring"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "i"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso sensível a caixa: 'O' maiúsculo entre consoantes minúsculas é retornado como 'O'",
+   "entrada": {
+    "args": [
+     "bOb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "O"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso sensível a caixa: vogal minúscula entre consoantes maiúsculas é retornada em minúscula",
+   "entrada": {
+    "args": [
+     "BAt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra em que a única vogal interna está entre consoantes após vogal inicial",
+   "entrada": {
+    "args": [
+     "apple"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na primeira posição não conta, mesmo que seguida de consoantes",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na última posição não conta, mesmo que precedida de consoantes",
+   "entrada": {
+    "args": [
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na segunda posição com consoante antes e depois é o menor caso válido",
+   "entrada": {
+    "args": [
+     "bab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na penúltima posição não tem consoante à direita, logo não conta",
+   "entrada": {
+    "args": [
+     "abe"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de uma letra consoante não tem vogal válida",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de uma letra vogal não conta por estar no início e no fim",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra vazia não contém vogal válida",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra somente com vogais não tem consoantes, retorna string vazia",
+   "entrada": {
+    "args": [
+     "aeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra somente com consoantes não tem vogais, retorna string vazia",
+   "entrada": {
+    "args": [
+     "bcdfg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogal entre consoantes após sequência de vogais consecutivas à direita: a vogal isolada entre consoantes é retornada",
+   "entrada": {
+    "args": [
+     "aabbeecc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  }
+ ]
+}

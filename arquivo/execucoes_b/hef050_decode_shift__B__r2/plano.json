@@ -1,0 +1,109 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string codificada por encode_shift com letras minúsculas simples (fwkl -> abcd deslocado de 5)",
+   "entrada": {
+    "args": [
+     "fwkl"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcd"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica a palavra 'hello' codificada, verificando o retorno da operação inversa",
+   "entrada": {
+    "args": [
+     "mjqqt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Decodifica a letra 'a' codificada, que é o início do alfabeto, exigindo a volta circular (f -> a)",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Decodifica a letra 'z' codificada, verificando o limite superior do alfabeto (e -> z)",
+   "entrada": {
+    "args": [
+     "e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Decodifica a string vazia, que deve retornar string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string que, codificada, contém todas as letras do alfabeto, verificando a inversão completa",
+   "entrada": {
+    "args": [
+     "fghijklmnopqrstuvwxyzabcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijklmnopqrstuvwxyz"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Verifica a propriedade de ida e volta: decodificar a versão codificada de 'thequickbrownfox' retorna a string original",
+   "entrada": {
+    "args": [
+     "ymjvzsijgwtrsktaj"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "thequickbrownfox"
+   }
+  }
+ ]
+}

@@ -1,0 +1,481 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: maior primo é 181, soma dos dígitos 10",
+   "entrada": {
+    "args": [
+     [
+      0,
+      3,
+      2,
+      1,
+      3,
+      5,
+      7,
+      4,
+      5,
+      5,
+      5,
+      2,
+      181,
+      32,
+      4,
+      32,
+      3,
+      2,
+      32,
+      324,
+      4,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: maior primo é 4597, soma dos dígitos 25",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      1,
+      8,
+      2,
+      4597,
+      2,
+      1,
+      3,
+      40,
+      1,
+      2,
+      1,
+      2,
+      4,
+      2,
+      5,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 25
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 3 da docstring: maior primo é 5107, soma dos dígitos 13",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      1,
+      32,
+      5107,
+      34,
+      83278,
+      109,
+      163,
+      23,
+      2323,
+      32,
+      30,
+      1,
+      9,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 13
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 4 da docstring: maior primo é 99? não — maior primo é 83, soma dos dígitos 11",
+   "entrada": {
+    "args": [
+     [
+      0,
+      724,
+      32,
+      71,
+      99,
+      32,
+      6,
+      0,
+      5,
+      91,
+      83,
+      0,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 11
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 5 da docstring: único primo relevante é 3, soma dos dígitos 3",
+   "entrada": {
+    "args": [
+     [
+      0,
+      81,
+      12,
+      3,
+      1,
+      21
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 6 da docstring: maior primo é 7, soma dos dígitos 7",
+   "entrada": {
+    "args": [
+     [
+      0,
+      8,
+      1,
+      2,
+      1,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento primo",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único primo de dois dígitos: soma dos dígitos de 97 é 16",
+   "entrada": {
+    "args": [
+     [
+      97
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 16
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor primo possível (2) entre não-primos; soma dos dígitos 2",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      4,
+      6,
+      8,
+      9,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número 1 não é primo; lista só com 1 e 0 não tem primos",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior primo aparece em posição final; valida que não é o primeiro encontrado",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      5,
+      7,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maior primo (11) não está no início: resposta soma dígitos de 11 = 2",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      5,
+      7,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primos repetidos: maior primo 13, soma dos dígitos 4",
+   "entrada": {
+    "args": [
+     [
+      13,
+      13,
+      5,
+      5,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com primo grande de três dígitos: 997 soma 25",
+   "entrada": {
+    "args": [
+     [
+      4,
+      6,
+      997,
+      100,
+      50
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 25
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primo com dígitos iguais: 111 não é primo (3x37); maior primo 109 soma 10",
+   "entrada": {
+    "args": [
+     [
+      111,
+      109,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com apenas um primo grande de dígitos variados: 1009 soma 10",
+   "entrada": {
+    "args": [
+     [
+      1009,
+      1000,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de compostos e um primo: único primo 7 soma 7",
+   "entrada": {
+    "args": [
+     [
+      4,
+      6,
+      8,
+      9,
+      10,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com zero e negativos: negativos não são primos, maior primo 5 soma 5",
+   "entrada": {
+    "args": [
+     [
+      -7,
+      -3,
+      0,
+      5,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia não contém primo; comportamento de erro esperado",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista sem nenhum primo (somente compostos e não-primos)",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      4,
+      6,
+      8,
+      9,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primo grande 10**6+3 (1000003 é primo) soma dos dígitos 4",
+   "entrada": {
+    "args": [
+     [
+      1000003,
+      4,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  }
+ ]
+}

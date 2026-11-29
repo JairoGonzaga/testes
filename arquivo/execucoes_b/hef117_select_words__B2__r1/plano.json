@@ -1,0 +1,385 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: palavra 'little' tem 4 consoantes (l,t,l,t)",
+   "entrada": {
+    "args": [
+     "Mary had a little lamb",
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "little"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Mary' e 'lamb' têm 3 consoantes, mantendo a ordem original",
+   "entrada": {
+    "args": [
+     "Mary had a little lamb",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Mary",
+     "lamb"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhuma palavra com exatamente 2 consoantes resulta em lista vazia",
+   "entrada": {
+    "args": [
+     "simple white space",
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'world' tem 4 consoantes",
+   "entrada": {
+    "args": [
+     "Hello world",
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "world"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Uncle' tem 3 consoantes (n,c,l); 'sam' também tem 2 (s,m) e não entra",
+   "entrada": {
+    "args": [
+     "Uncle sam",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Uncle"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     "",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra composta apenas de vogais tem 0 consoantes e deve ser selecionada com n=0",
+   "entrada": {
+    "args": [
+     "aeiou",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aeiou"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra composta apenas de vogais não deve ser selecionada com n=1",
+   "entrada": {
+    "args": [
+     "aeiou",
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas e minúsculas contam igualmente como consoantes ('BCD' tem 3)",
+   "entrada": {
+    "args": [
+     "BCD xyz",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "BCD",
+     "xyz"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais maiúsculas não contam como consoantes: 'AEI' tem 0",
+   "entrada": {
+    "args": [
+     "AEI bcd",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "AEI"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de uma única letra consoante tem 1 consoante",
+   "entrada": {
+    "args": [
+     "b",
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de uma única vogal não tem consoantes e não é selecionada com n=1",
+   "entrada": {
+    "args": [
+     "a",
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras da string atendem ao critério e a ordem original é preservada",
+   "entrada": {
+    "args": [
+     "bcd fgh jkl",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "bcd",
+     "fgh",
+     "jkl"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma palavra atende ao critério resultando em lista vazia",
+   "entrada": {
+    "args": [
+     "ab ea ou",
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com muitas consoantes sendo selecionada corretamente com n alto",
+   "entrada": {
+    "args": [
+     "strengths ab",
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "strengths"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: n=0 com string vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     "",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: n=0 com palavras que possuem consoantes não seleciona nenhuma",
+   "entrada": {
+    "args": [
+     "bcd fgh",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: palavra com exatamente n consoantes é incluída (n=3 em 'bcd')",
+   "entrada": {
+    "args": [
+     "bcd",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "bcd"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: palavra com n-1 consoantes não é incluída (n=3 em 'bc')",
+   "entrada": {
+    "args": [
+     "bc",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: palavra com n+1 consoantes não é incluída (n=3 em 'bcdf')",
+   "entrada": {
+    "args": [
+     "bcdf",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n maior que o número de letras de qualquer palavra resulta em lista vazia",
+   "entrada": {
+    "args": [
+     "abc def",
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplos espaços entre palavras são tratados sem gerar palavras vazias",
+   "entrada": {
+    "args": [
+     "bcd   fgh",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "bcd",
+     "fgh"
+    ]
+   }
+  }
+ ]
+}

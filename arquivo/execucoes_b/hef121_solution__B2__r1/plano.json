@@ -1,0 +1,429 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: elementos ímpares em posições pares (índices 0 e 2) são 5 e 7, soma 12",
+   "entrada": {
+    "args": [
+     [
+      5,
+      8,
+      7,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos ímpares, posições pares 0,2,4 somam 3+3+3",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3,
+      3,
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: posição 0 é par mas 30 é par; posição 2 é 24 (par); nenhum ímpar em posição par, retorno 0",
+   "entrada": {
+    "args": [
+     [
+      30,
+      13,
+      24,
+      321
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um único elemento ímpar, na posição 0 (par), deve ser somado",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um único elemento par, na posição 0, não é somado",
+   "entrada": {
+    "args": [
+     [
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de dois elementos ímpares: só a posição 0 é par, soma apenas o primeiro",
+   "entrada": {
+    "args": [
+     [
+      1,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de dois elementos: ímpar na posição 1 (ímpar) não entra",
+   "entrada": {
+    "args": [
+     [
+      2,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente elementos pares: nenhum ímpar, resultado zero",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      6,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente elementos ímpares com lista de tamanho par: soma das posições 0 e 2",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ímpar em posição par no início e no fim, pares no meio",
+   "entrada": {
+    "args": [
+     [
+      11,
+      2,
+      4,
+      6,
+      13
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ímpares apenas em posições ímpares não contam",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura: ímpares nas posições pares 0, 2, 4 somam 1+5+9",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      5,
+      4,
+      9,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos ímpares em posição par são somados com sinal",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      4,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -8
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero em posição par não altera a soma; ímpar em posição par é somado",
+   "entrada": {
+    "args": [
+     [
+      0,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes ímpares em posições pares",
+   "entrada": {
+    "args": [
+     [
+      1001,
+      0,
+      999
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2000
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho par com ímpar apenas na última posição ímpar (não soma)",
+   "entrada": {
+    "args": [
+     [
+      2,
+      2,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa alternando par/ímpar começando por par: ímpares em posições ímpares, retorno 0",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1,
+      4,
+      3,
+      6,
+      5,
+      8,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa alternando começando por ímpar: soma dos ímpares nas posições pares",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 16
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos ímpares com mais de dois valores em posições pares, incluindo repetidos",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 21
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos ímpares apenas nas posições pares de uma lista de tamanho ímpar grande",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor zero em todas as posições retorna zero",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

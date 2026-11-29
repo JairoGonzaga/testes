@@ -1,0 +1,422 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista com negativos e positivos; a e b devem ser o maior negativo e o menor positivo",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      1,
+      3,
+      5,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com lista vazia: sem negativos nem positivos",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, None)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas o zero: não é negativo nem positivo, retorna (None, None)",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, None)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente positivos: a é None e b é o menor positivo",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente negativos: b é None e a é o maior negativo (o mais próximo de zero)",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -1,
+      -2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-1, None)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único negativo: a é esse próprio valor e b é None",
+   "entrada": {
+    "args": [
+     [
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-5, None)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único positivo: b é esse próprio valor e a é None",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, 5)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero misturado com negativos e positivos: zero é ignorado, não vira b",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -2,
+      0,
+      4,
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-2, 4)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior dos positivos: 1 é o menor inteiro positivo e deve ser b",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior dos negativos: -1 é o maior negativo e deve ser a",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-1, None)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Negativo de maior magnitude vs. menor: -10 não é o maior negativo, -1 é",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -1,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-1, None)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos entre positivos e negativos",
+   "entrada": {
+    "args": [
+     [
+      4,
+      -4,
+      4,
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-4, 4)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem da lista não deve influenciar o resultado (menor positivo no meio)",
+   "entrada": {
+    "args": [
+     [
+      9,
+      -9,
+      2,
+      -3,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-3, 2)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista somente com zeros: sem negativos nem positivos",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, None)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativos e positivos com um único elemento de cada sinal",
+   "entrada": {
+    "args": [
+     [
+      -8,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-8, 8)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho dois, ambos negativos",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      -9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-2, None)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de tamanho dois, ambos positivos",
+   "entrada": {
+    "args": [
+     [
+      7,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, 3)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com grande faixa de valores; menor positivo e maior negativo corretos",
+   "entrada": {
+    "args": [
+     [
+      100,
+      -100,
+      50,
+      -50,
+      25
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-50, 25)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Positivos e negativos alternados, com zero no início",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -1,
+      1,
+      -2,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-1, 1)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único zero e um positivo: b é o positivo e a é None",
+   "entrada": {
+    "args": [
+     [
+      0,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(None, 6)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  }
+ ]
+}

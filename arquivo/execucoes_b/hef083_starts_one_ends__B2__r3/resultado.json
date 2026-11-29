@@ -1,0 +1,175 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 21,
+ "n_validos": 5,
+ "falsos_alarmes": 0.7619047619047619,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "failed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "failed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "failed",
+  "test_gerado.py::test_c14_r1": "failed",
+  "test_gerado.py::test_c15_r1": "failed",
+  "test_gerado.py::test_c16_r1": "failed",
+  "test_gerado.py::test_c17_r1": "failed",
+  "test_gerado.py::test_c18_r1": "failed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c4_r1": "def test_c4_r1():\n        # [R1/normal] n=4: 1000 começam com 1 mais 720 terminam com 1 sem começar com 1 = 1720 (fórmula 2*10^(n-1) - 8*10^(n-2))\n>       assert starts_one_ends(4) == 1720\nE       assert 1800 == 1720\nE        +  where 1800 = starts_one_ends(4)\n\ntest_gerado.py:27: AssertionError",
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/normal] n=5: 10000 começam com 1 mais 7200 terminam com 1 sem começar com 1 = 17200\n>       assert starts_one_ends(5) == 17200\nE       assert 18000 == 17200\nE        +  where 18000 = starts_one_ends(5)\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] n=6: aplicação da fórmula 2*10^5 - 8*10^4 = 120000\n>       assert starts_one_ends(6) == 172000\nE       assert 180000 == 172000\nE        +  where 180000 = starts_one_ends(6)\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/normal] n=7: aplicação da fórmula 2*10^6 - 8*10^5 = 1200000 (contagem para 7 dígitos)\n>       assert starts_one_ends(7) == 1720000\nE       assert 1800000 == 1720000\nE        +  where 1800000 = starts_one_ends(7)\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/normal] n=8: aplicação da fórmula 2*10^7 - 8*10^6 = 12000000 (contagem para 8 dígitos)\n>       assert starts_one_ends(8) == 17200000\nE       assert 18000000 == 17200000\nE        +  where 18000000 = starts_one_ends(8)\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/normal] n=10: fórmula 2*10^9 - 8*10^8 = 1200000000 (valor grande)\n>       assert starts_one_ends(10) == 1720000000\nE       assert 1800000000 == 1720000000\nE        +  where 1800000000 = starts_one_ends(10)\n\ntest_gerado.py:52: AssertionError",
+  "test_gerado.py::test_c12_r1": "def test_c12_r1():\n        # [R1/normal] n=20: aplica a fórmula 2*10^19 - 8*10^18 = 12*10^18 para número longo de dígitos\n>       assert starts_one_ends(20) == 2*10**19 - 8*10**18\nE       assert 18000000000000000000 == ((2 * (10 ** 19)) - (8 * (10 ** 18)))\nE        +  where 18000000000000000000 = starts_one_ends(20)\n\ntest_gerado.py:67: AssertionError",
+  "test_gerado.py::test_c13_r1": "def test_c13_r1():\n        # [R1/normal] n=30: valor grande de 30 dígitos pela fórmula 2*10^29 - 8*10^28\n>       assert starts_one_ends(30) == 2*10**29 - 8*10**28\nE       assert 180000000000000000000000000000 == ((2 * (10 ** 29)) - (8 * (10 ** 28)))\nE        +  where 180000000000000000000000000000 = starts_one_ends(30)\n\ntest_gerado.py:72: AssertionError",
+  "test_gerado.py::test_c14_r1": "def test_c14_r1():\n        # [R1/normal] n=50: valor de 50 dígitos verificando que não há estouro\n>       assert starts_one_ends(50) == 2*10**49 - 8*10**48\nE       assert 180000000000000000...0000000000000000000 == ((2 * (10 ** 49)) - (8 * (10 ** 48)))\nE        +  where 180000000000000000...0000000000000000000 = starts_one_ends(50)\n\ntest_gerado.py:77: AssertionError",
+  "test_gerado.py::test_c15_r1": "def test_c15_r1():\n        # [R1/normal] n=100: valor de 100 dígitos com inteiros arbitrários\n>       assert starts_one_ends(100) == 2*10**99 - 8*10**98\nE       assert 180000000000000000...0000000000000000000 == ((2 * (10 ** 99)) - (8 * (10 ** 98)))\nE        +  where 180000000000000000...0000000000000000000 = starts_one_ends(100)\n\ntest_gerado.py:82: AssertionError",
+  "test_gerado.py::test_c16_r1": "def test_c16_r1():\n        # [R1/normal] n=9: fórmula 2*10^8 - 8*10^7 = 120000000 para 9 dígitos\n>       assert starts_one_ends(9) == 172000000\nE       assert 180000000 == 172000000\nE        +  where 180000000 = starts_one_ends(9)\n\ntest_gerado.py:87: AssertionError",
+  "test_gerado.py::test_c17_r1": "def test_c17_r1():\n        # [R1/normal] n=12: fórmula 2*10^11 - 8*10^10 para 12 dígitos\n>       assert starts_one_ends(12) == 2*10**11 - 8*10**10\nE       assert 180000000000 == ((2 * (10 ** 11)) - (8 * (10 ** 10)))\nE        +  where 180000000000 = starts_one_ends(12)\n\ntest_gerado.py:92: AssertionError",
+  "test_gerado.py::test_c18_r1": "def test_c18_r1():\n        # [R1/normal] n=15: fórmula 2*10^14 - 8*10^13 para 15 dígitos\n>       assert starts_one_ends(15) == 2*10**14 - 8*10**13\nE       assert 180000000000000 == ((2 * (10 ** 14)) - (8 * (10 ** 13)))\nE        +  where 180000000000000 = starts_one_ends(15)\n\ntest_gerado.py:97: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/invalida] n=0 não é inteiro positivo; a regra exige positivo\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:102: Failed",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/invalida] n negativo não é inteiro positivo\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:108: Failed",
+  "test_gerado.py::test_c21_r1": "def test_c21_r1():\n        # [R1/invalida] n não inteiro (float) viola a especificação de inteiro positivo\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntest_gerado.py:114: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "n": 7
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "n": 8
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "n": 10
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "n": 20
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "n": 30
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "n": 50
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "n": 100
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "n": 9
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "n": 12
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "n": 15
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "n": 0
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "n": -1
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "n": 2.5
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 0,
+  "mortos": 9,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

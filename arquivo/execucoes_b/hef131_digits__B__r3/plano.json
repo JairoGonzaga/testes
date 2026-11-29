@@ -1,0 +1,156 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único dígito ímpar devolve ele mesmo como produto",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único dígito par, sem dígitos ímpares, devolve 0",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: produto dos dígitos ímpares 2, 3 e 5 em 235 é 15",
+   "entrada": {
+    "args": [
+     235
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com todos os dígitos ímpares: produto de 1, 3 e 5 é 15",
+   "entrada": {
+    "args": [
+     135
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com todos os dígitos pares devolve 0",
+   "entrada": {
+    "args": [
+     2468
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos pares são ignorados: apenas o 5 e o 7 entram no produto, resultando em 35",
+   "entrada": {
+    "args": [
+     5274
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 35
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos ímpares repetidos entram no produto: 3*3*3 = 27",
+   "entrada": {
+    "args": [
+     333
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 27
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor entrada positiva possível com um dígito ímpar, o próprio 1",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero à direita e à esquerda de um dígito ímpar não altera o produto (10 tem dígito ímpar 1 e dígito par 0, resultando em 1)",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número grande com dígitos ímpares e pares misturados, verificando o produto sem overflow",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**20 + 1"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  }
+ ]
+}

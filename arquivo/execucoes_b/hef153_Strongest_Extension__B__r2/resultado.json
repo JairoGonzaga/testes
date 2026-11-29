@@ -1,0 +1,154 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 12,
+ "n_validos": 11,
+ "falsos_alarmes": 0.08333333333333333,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c12_r1": " given by the fraction CAP - SM.\n        You should find the strongest extension and return a string in this\n        format: ClassName.StrongestExtensionName.\n        If there are two or more extensions with the same strength, you should\n        choose the one that comes first in the list.\n        For example, if you are given \"Slices\" as the class and a list of the\n        extensions: ['SErviNGSliCes', 'Cheese', 'StuFfed'] then you should\n        return 'Slices.SErviNGSliCes' since 'SErviNGSliCes' is the strongest extension\n        (its strength is -1).\n        Example:\n        for Strongest_Extension('my_class', ['AA', 'Be', 'CC']) == 'my_class.AA'\n        \"\"\"\n>       strong = extensions[0]\n                 ^^^^^^^^^^^^^\nE       IndexError: list index out of range\n\nalvo.py:20: IndexError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "class_name": "Slices",
+    "extensions": [
+     "SErviNGSliCes",
+     "Cheese",
+     "StuFfed"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "class_name": "my_class",
+    "extensions": [
+     "AA",
+     "Be",
+     "CC"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "class_name": "Foo",
+    "extensions": [
+     "abc",
+     "ABcd",
+     "A"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "class_name": "Bar",
+    "extensions": [
+     "xyz",
+     "QWE"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "class_name": "Baz",
+    "extensions": [
+     "abc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "class_name": "K",
+    "extensions": [
+     "Ab",
+     "Cd"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "class_name": "K",
+    "extensions": [
+     "Cd",
+     "Ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "class_name": "Solo",
+    "extensions": [
+     "A"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "class_name": "Solo",
+    "extensions": [
+     "abcdef"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "class_name": "M",
+    "extensions": [
+     "AAbb",
+     "Ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "class_name": "N",
+    "extensions": [
+     "A1_2",
+     "B"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "class_name": "Empty",
+    "extensions": []
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 13,
+  "equivalentes": 1,
+  "mortos": 10,
+  "sobreviventes": [
+   "m003",
+   "m008"
+  ]
+ },
+ "mutation_score": 0.8333333333333334
+}

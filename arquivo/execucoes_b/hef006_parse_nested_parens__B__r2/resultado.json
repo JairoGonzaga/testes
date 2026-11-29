@@ -1,0 +1,84 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 8,
+ "n_validos": 7,
+ "falsos_alarmes": 0.125,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/fronteira] Grupo com profundidade máxima no meio, não no início, e retorno ao nível zero antes do fim\n>       assert parse_nested_parens('(()(()))()') == [3, 1]\nE       assert [3] == [3, 1]\nE         \nE         Right contains one more item: 1\nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "paren_string": "(()()) ((())) () ((())()())"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "paren_string": "(()())"
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "paren_string": "((()))"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "paren_string": "()"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "paren_string": "() () ()"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "paren_string": ""
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "paren_string": "(((((())))))"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "paren_string": "(()(()))()"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 1,
+  "mortos": 7,
+  "sobreviventes": [
+   "m007"
+  ]
+ },
+ "mutation_score": 0.875
+}

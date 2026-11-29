@@ -1,0 +1,482 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena pelo número de bits 1 e depois pelo valor decimal",
+   "entrada": {
+    "args": [
+     [
+      1,
+      5,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com zero: 0 (zero bits 1) vem primeiro",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordena pela quantidade de bits 1 (ex.: 3 tem 2 bits, 4 tem 1 bit), não pelo valor decimal",
+   "entrada": {
+    "args": [
+     [
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesma quantidade de bits 1 (1 bit): desempate pelo valor decimal crescente (1, 2, 4, 8)",
+   "entrada": {
+    "args": [
+     [
+      8,
+      4,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesma quantidade de bits 1 (2 bits): desempate pelo valor decimal (3=0b11, 5=0b101, 6=0b110)",
+   "entrada": {
+    "args": [
+     [
+      6,
+      5,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso misto: critério primário (bits 1) e secundário (decimal) combinados",
+   "entrada": {
+    "args": [
+     [
+      7,
+      1,
+      3,
+      12,
+      5,
+      16,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     16,
+     3,
+     5,
+     6,
+     12,
+     7
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada permanece igual",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1,
+      2,
+      4,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     2,
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem decrescente de valor com mesma contagem de bits é reordenada crescentemente",
+   "entrada": {
+    "args": [
+     [
+      15,
+      14,
+      13,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     11,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos são mantidos e agrupados corretamente",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento retorna o mesmo elemento",
+   "entrada": {
+    "args": [
+     [
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     42
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas zero: permanece zero",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores 0 e 1 (menor contagem de bits, dois lados do limite)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Potências de dois têm exatamente 1 bit 1; ordenadas por valor",
+   "entrada": {
+    "args": [
+     [
+      1024,
+      2,
+      512,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     512,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número com todos os bits 1 (2^k - 1) tem a maior contagem; ex.: 255 (8 bits) vem depois de 127 (7 bits)",
+   "entrada": {
+    "args": [
+     [
+      255,
+      127,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     127,
+     255
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grandes inteiros não negativos são tratados corretamente",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**18"
+      },
+      {
+       "$expr": "2**63 - 1"
+      },
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     {
+      "$expr": "10**18"
+     },
+     {
+      "$expr": "2**63 - 1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários grupos de contagem de bits, cada um ordenado por valor",
+   "entrada": {
+    "args": [
+     [
+      10,
+      9,
+      6,
+      5,
+      3,
+      12
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     5,
+     6,
+     9,
+     10,
+     12
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem independente da entrada: permutação de C1 produz o mesmo resultado",
+   "entrada": {
+    "args": [
+     [
+      4,
+      3,
+      2,
+      5,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma lista de inteiros (comportamento fora das regras; não definido)",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Número negativo viola a precondição de inteiros não negativos",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

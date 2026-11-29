@@ -1,0 +1,364 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: colchetes aninhados válidos retornam True",
+   "entrada": {
+    "args": [
+     "[[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: subsequência válida com aninhamento após sequência de pares retorna True",
+   "entrada": {
+    "args": [
+     "[[][]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: aninhamento seguido de abertura sem fechamento ainda contém subsequência aninhada válida",
+   "entrada": {
+    "args": [
+     "[[]][["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: muitos fechamentos antes de aberturas, sem subsequência aninhada, retorna False",
+   "entrada": {
+    "args": [
+     "[]]]]]]][[[[[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: pares sequenciais sem aninhamento retornam False",
+   "entrada": {
+    "args": [
+     "[][]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: par único não possui subsequência aninhada, retorna False",
+   "entrada": {
+    "args": [
+     "[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento de três níveis retorna True",
+   "entrada": {
+    "args": [
+     "[[[]]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento no final da cadeia de pares sequenciais retorna True",
+   "entrada": {
+    "args": [
+     "[][[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento no início seguido de par sequencial retorna True",
+   "entrada": {
+    "args": [
+     "[[]][]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários pares sequenciais sem nenhum aninhamento retornam False",
+   "entrada": {
+    "args": [
+     "[][][][]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas aberturas, sem fechamentos, não formam subsequência válida aninhada, retorna False",
+   "entrada": {
+    "args": [
+     "[[[["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas fechamentos, sem aberturas, retorna False",
+   "entrada": {
+    "args": [
+     "]]]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Fechamento antes de abertura seguido de aninhamento válido posterior retorna True",
+   "entrada": {
+    "args": [
+     "]][[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aninhamento ocorrendo após vários pares independentes retorna True",
+   "entrada": {
+    "args": [
+     "[][][[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas aberturas seguidas de dois fechamentos formam aninhamento e retornam True",
+   "entrada": {
+    "args": [
+     "[[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par interno dentro de par externo com conteúdo extra à direita retorna True",
+   "entrada": {
+    "args": [
+     "[[]][]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia não contém subsequência aninhada, retorna False",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único colchete de abertura não forma aninhamento, retorna False",
+   "entrada": {
+    "args": [
+     "["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único colchete de fechamento não forma aninhamento, retorna False",
+   "entrada": {
+    "args": [
+     "]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor entrada com aninhamento válido ('[[]]' tem 4 caracteres) retorna True, limite inferior do caso positivo",
+   "entrada": {
+    "args": [
+     "[[]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Três caracteres com par e abertura extra, sem aninhamento, retorna False",
+   "entrada": {
+    "args": [
+     "[]["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Três caracteres formando aninhamento incompleto, retorna False",
+   "entrada": {
+    "args": [
+     "[[]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Aninhamento de quatro níveis retorna True",
+   "entrada": {
+    "args": [
+     "[[[[]]]]"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é string, a função deve levantar TypeError ao processá-la",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: letras repetidas em caixas diferentes contam como o mesmo caractere (x/X, y/Y, z/Z), resultando em 3 distintos",
+   "entrada": {
+    "args": [
+     "xyzXYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'J','e','r','y' são distintos e o 'r' se repete, resultando em 4 distintos",
+   "entrada": {
+    "args": [
+     "Jerry"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém caracteres, portanto zero caracteres distintos",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere resulta em exatamente 1 caractere distinto",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os caracteres são iguais ignorando caixa ('aAaA'), contando como um único distinto",
+   "entrada": {
+    "args": [
+     "aAaA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres sem letras repetidos todos distintos entre si (sem caixa envolvida)",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúsculas e minúsculas de letras diferentes são unificadas mesmo quando todas aparecem em caixa alternada: 'AbCdEf' tem 6 letras sem repetição após normalização",
+   "entrada": {
+    "args": [
+     "AbCdEf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (dígitos, espaços, pontuação) também são contados como caracteres distintos",
+   "entrada": {
+    "args": [
+     "a1 a1!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  }
+ ]
+}

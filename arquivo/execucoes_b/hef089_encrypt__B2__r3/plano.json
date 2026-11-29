@@ -1,0 +1,349 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'hi' desloca cada letra 4 posições (2*2) para frente: h->l, i->m",
+   "entrada": {
+    "args": [
+     "hi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "lm"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'asdfghjkl' deslocado 4 posições",
+   "entrada": {
+    "args": [
+     "asdfghjkl"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ewhjklnop"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'gf' deslocado 4 posições",
+   "entrada": {
+    "args": [
+     "gf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "kj"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'et' deslocado 4 posições",
+   "entrada": {
+    "args": [
+     "et"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ix"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'a' simples desloca para 'e'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'z' dá a volta no alfabeto: z->d",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "d"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letras 'v','w','x','y','z' (que ultrapassam o fim do alfabeto) são rotacionadas circularmente",
+   "entrada": {
+    "args": [
+     "vwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zabcd"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'u' é a última que não dá a volta: u->y",
+   "entrada": {
+    "args": [
+     "u"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "y"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'v' é a primeira que dá a volta: v->z",
+   "entrada": {
+    "args": [
+     "v"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maiúscula 'A' é tratada como o alfabeto (ou preservada) conforme regra; caso com letras minúsculas apenas é o padrão, aqui verifica string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alfabeto completo: cada letra desloca 4 posições",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efghijklmnopqrstuvwxyzabcd"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'hello' cifrada letra a letra",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "lipps"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'python' cifrada letra a letra",
+   "entrada": {
+    "args": [
+     "python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tcxlsr"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'b' desloca para 'f'",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "f"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'm' desloca para 'q'",
+   "entrada": {
+    "args": [
+     "m"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "q"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra 'n' desloca para 'r'",
+   "entrada": {
+    "args": [
+     "n"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "r"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'abc' desloca para 'efg'",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "efg"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'xyz' dá a volta: xyz->bcd",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bcd"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'zebra' cifrada",
+   "entrada": {
+    "args": [
+     "zebra"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "dicfe"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'secret' cifrada",
+   "entrada": {
+    "args": [
+     "secret"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "wigvix"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'code' cifrada",
+   "entrada": {
+    "args": [
+     "code"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "gsvi"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'test' cifrada",
+   "entrada": {
+    "args": [
+     "test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xiwx"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra 'shift' cifrada",
+   "entrada": {
+    "args": [
+     "shift"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "wlmyj"
+   }
+  }
+ ]
+}

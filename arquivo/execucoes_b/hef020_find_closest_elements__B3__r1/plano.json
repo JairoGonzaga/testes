@@ -1,0 +1,422 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo está no meio da lista, com diferença pequena e não trivial",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(2.0, 2.2)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos: o par mais próximo é uma duplicata exata",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(2.0, 2.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mínima com exatamente dois elementos",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 3.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Os dois números mais próximos aparecem no início da lista",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.1,
+      5.0,
+      9.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 1.1)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Os dois números mais próximos aparecem no final da lista",
+   "entrada": {
+    "args": [
+     [
+      10.0,
+      2.0,
+      7.0,
+      7.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(7.0, 7.5)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo é o de maior valor, em ordem decrescente na entrada",
+   "entrada": {
+    "args": [
+     [
+      9.0,
+      5.0,
+      2.0,
+      0.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0.0, 2.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos: par mais próximo entre negativos",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      -3.0,
+      -2.9,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-3.0, -2.9)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de negativos e positivos; par próximo cruza o zero",
+   "entrada": {
+    "args": [
+     [
+      -0.5,
+      3.0,
+      0.4,
+      8.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-0.5, 0.4)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero e valor muito pequeno positivo são o par mais próximo",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      0.001,
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0.0, 0.001)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números inteiros passados como int (tipo aceito pela lista numérica)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      8,
+      15,
+      16,
+      23,
+      42
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(15, 16)",
+    "retorno_tipo": "tuple",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes próximos entre si, diferença pequena em magnitude alta",
+   "entrada": {
+    "args": [
+     [
+      1000.0,
+      2000.0,
+      1000.5,
+      3000.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1000.0, 1000.5)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem de entrada invertida em relação à ordem de retorno esperada",
+   "entrada": {
+    "args": [
+     [
+      2.2,
+      5.0,
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(2.0, 2.2)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três elementos iguais: qualquer par de duplicatas é o mais próximo",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      3.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(3.0, 3.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com números quase equidistantes, diferença mínima clara",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      4.0,
+      7.0,
+      7.3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(7.0, 7.3)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: lista de exatamente dois elementos iguais",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(5.0, 5.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: lista de dois elementos com um negativo e um positivo",
+   "entrada": {
+    "args": [
+     [
+      -1.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-1.0, 1.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: diferença entre pares é idêntica; deve retornar um dos pares válidos",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 2.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: floats muito próximos entre si mas não idênticos",
+   "entrada": {
+    "args": [
+     [
+      0.1,
+      0.2,
+      0.30000001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0.1, 0.2)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada inválida: lista contendo infinito, valor fora do domínio numérico finito",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      {
+       "$expr": "float('inf')"
+      },
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 2.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  }
+ ]
+}

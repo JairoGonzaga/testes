@@ -1,0 +1,185 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: a menor soma de sub-array em [2, 3, 4, 1, 2, 4] é 1 (sub-array [1])",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      4,
+      1,
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: todos os elementos negativos; a menor soma é a do sub-array completo [-1, -2, -3] = -6",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -6
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array com um único elemento positivo; o único sub-array não vazio é o próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Array com um único elemento negativo; o único sub-array não vazio é o próprio elemento",
+   "entrada": {
+    "args": [
+     [
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -7
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de positivos e negativos; o sub-array de menor soma é [-5, 2] com soma -3, ou [-5] com soma -5, sendo -5 o mínimo",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -5,
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -5
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sub-array de menor soma no meio do array: [-4, -2] soma -6, menor que qualquer elemento isolado",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -4,
+      -2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -6
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais e positivos; o mínimo é o próprio valor",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zeros e positivos; o mínimo é 0 (sub-array [0])",
+   "entrada": {
+    "args": [
+     [
+      0,
+      3,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes que excedem o intervalo de 32 bits, verificando que a soma é exata",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "-10**12"
+      },
+      {
+       "$expr": "10**12"
+      },
+      {
+       "$expr": "-10**12"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "-10**12 - 10**12 - 10**12"
+    }
+   }
+  }
+ ]
+}

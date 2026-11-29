@@ -1,0 +1,405 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: média 2.5, desvios 1.5,0.5,0.5,1.5, MAD 1.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento: média igual ao elemento, desvio zero",
+   "entrada": {
+    "args": [
+     [
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores idênticos: todos iguais à média, MAD zero",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      3.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois valores simétricos: média 1.0, desvios 1 e 1, MAD 1.0",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores inteiros em lista de floats: média 3.0, desvios 2,1,0,1,2, MAD 1.2",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.2
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos: média -2.0, desvios 1,0,1, MAD 2/3",
+   "entrada": {
+    "args": [
+     [
+      -3.0,
+      -2.0,
+      -1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.6666666666666666
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de negativos e positivos: média 0.0, desvios 2,1,0,1,2, MAD 1.2",
+   "entrada": {
+    "args": [
+     [
+      -2.0,
+      -1.0,
+      0.0,
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.2
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores fracionários: média 0.5, desvios 0.5 e 0.5, MAD 0.5",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor atípico grande: média 22.0, desvios 21,1,1,1,1,... MAD 4.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      100.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 31.2
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos elementos não altera o resultado (mesmo conjunto do C1 embaralhado)",
+   "entrada": {
+    "args": [
+     [
+      4.0,
+      1.0,
+      3.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes com diferença pequena: média 1e6, desvios 1, MAD 1.0",
+   "entrada": {
+    "args": [
+     [
+      999999.0,
+      1000001.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três valores assimétricos: média 2.0, desvios 1,0,4, MAD 5/3",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      6.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.6666666666666667
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros Python como entrada (aceitos como números): mesmo caso do exemplo",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número de elementos com desvio não nulo (dois elementos distintos próximos de zero)",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      0.001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0005
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de dois elementos iguais no limite inferior de tamanho com resultado zero",
+   "entrada": {
+    "args": [
+     [
+      7.0,
+      7.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um elemento zero: média zero, MAD zero",
+   "entrada": {
+    "args": [
+     [
+      0.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores muito pequenos próximos de zero (floats de magnitude 1e-9)",
+   "entrada": {
+    "args": [
+     [
+      1e-09,
+      3e-09
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1e-09
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: média indefinida, comportamento de erro previsto pelas regras (divisão por zero)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ZeroDivisionError"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista contendo NaN: resultado não é um número válido, propagação de NaN",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      {
+       "$expr": "float('nan')"
+      },
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "float('nan')"
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista contendo infinito: média e desvios infinitos, MAD infinito",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      {
+       "$expr": "float('inf')"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "float('inf')"
+    }
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Elemento não numérico (string) na lista: operação aritmética inválida",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      "a",
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

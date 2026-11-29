@@ -1,0 +1,221 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista de 3 elementos, pares em índices 0 e 2 já estão ordenados e permanecem iguais; índice ímpar 1 é preservado",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: valores pares (5, 3) são ordenados para (3, 5), enquanto índices ímpares (6, 4) permanecem na mesma posição",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     6,
+     5,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: não há índices pares nem ímpares, o retorno deve ser uma lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento: o único índice é par (0) e ordenar um elemento não altera a lista",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos em ordem decrescente: apenas o índice 0 é par, portanto a lista não muda",
+   "entrada": {
+    "args": [
+     [
+      9,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com quantidade ímpar de elementos pares fora de ordem: os valores nos índices pares (8, 2, 6, 1, 5) devem ser ordenados mantendo os índices ímpares (0, 0) no lugar",
+   "entrada": {
+    "args": [
+     [
+      8,
+      0,
+      2,
+      0,
+      6,
+      0,
+      1,
+      0,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     0,
+     2,
+     0,
+     5,
+     0,
+     6,
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores em índices ímpares são preservados mesmo que sejam menores que os valores pares; apenas os índices pares são ordenados entre si",
+   "entrada": {
+    "args": [
+     [
+      10,
+      1,
+      3,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     1,
+     10,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos nos índices pares: a ordenação deve manter a multiplicidade dos valores",
+   "entrada": {
+    "args": [
+     [
+      4,
+      9,
+      4,
+      9,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     9,
+     4,
+     9,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos nos índices pares devem ser ordenados corretamente pela ordem numérica",
+   "entrada": {
+    "args": [
+     [
+      3,
+      0,
+      -5,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -5,
+     0,
+     3,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

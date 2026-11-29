@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String apenas com dígitos não possui letras, portanto deve ser invertida",
+   "entrada": {
+    "args": [
+     "1234"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "4321"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras minúsculas devem ser convertidas para maiúsculas",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AB"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras têm o caso invertido e caracteres não alfabéticos são mantidos, mesmo com letras de casos mistos",
+   "entrada": {
+    "args": [
+     "#a@C"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "#A@c"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém letras, portanto a inversão de uma string vazia resulta em string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra minúscula deve ter o caso invertido",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra maiúscula deve ter o caso invertido",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente com símbolos não possui letras, deve ser invertida e os símbolos mantidos",
+   "entrada": {
+    "args": [
+     "#@!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "!@#"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços são mantidos na posição original quando há letras, apenas o caso das letras é invertido",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A B"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com letras acentuadas e mistas deve ter o caso invertido nas letras",
+   "entrada": {
+    "args": [
+     "aBc1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AbC1"
+   }
+  }
+ ]
+}

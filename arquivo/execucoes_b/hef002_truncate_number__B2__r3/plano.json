@@ -1,0 +1,323 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: parte decimal de 3.5 é 0.5",
+   "entrada": {
+    "args": [
+     3.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 1.25 é 0.25",
+   "entrada": {
+    "args": [
+     1.25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.25
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 10.75 é 0.75",
+   "entrada": {
+    "args": [
+     10.75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.75
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 100.125 é 0.125",
+   "entrada": {
+    "args": [
+     100.125
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.125
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 2.9 é 0.9 (leftover sempre menor que 1)",
+   "entrada": {
+    "args": [
+     2.9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.9
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 7.0 é 0.0 (sem parte fracionária)",
+   "entrada": {
+    "args": [
+     7.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 5 inteiro é 0",
+   "entrada": {
+    "args": [
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 1000000.5 é 0.5",
+   "entrada": {
+    "args": [
+     1000000.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 12.345 é 0.345 (aprox.)",
+   "entrada": {
+    "args": [
+     12.345
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.345
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 0.75 é 0.75 (número menor que 1)",
+   "entrada": {
+    "args": [
+     0.75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.75
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor zero: parte inteira 0 e parte decimal 0.0",
+   "entrada": {
+    "args": [
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior da parte decimal: 0.001 deve retornar 0.001",
+   "entrada": {
+    "args": [
+     0.001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.001
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Próximo de 1 pelo lado inferior: 4.999 deve retornar 0.999",
+   "entrada": {
+    "args": [
+     4.999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.999
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor exatamente inteiro 1.0 retorna parte decimal 0.0 (leftover estritamente menor que 1)",
+   "entrada": {
+    "args": [
+     1.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima de inteiro 2.000001 retorna 0.000001",
+   "entrada": {
+    "args": [
+     2.000001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1e-06
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número grande com fração: 10**15 + 0.5 retorna 0.5",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**15 + 0.5"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número grande sem fração: 10**15 (inteiro) retorna 0",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**15"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Parte decimal de 3.0000001 retorna 0.0000001",
+   "entrada": {
+    "args": [
+     3.0000001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1e-07
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Parte decimal de 0.5 retorna 0.5",
+   "entrada": {
+    "args": [
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Parte decimal de 99.99 retorna 0.99",
+   "entrada": {
+    "args": [
+     99.99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.99
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parte decimal de 123456.789 retorna 0.789 (aprox.)",
+   "entrada": {
+    "args": [
+     123456.789
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.789
+   }
+  }
+ ]
+}

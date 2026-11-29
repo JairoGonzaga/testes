@@ -1,0 +1,135 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única string com 4 dígitos ímpares (1,3,5,7) em '1234567' deve gerar a frase com 4 substituído em todas as posições",
+   "entrada": {
+    "args": [
+     [
+      "1234567"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 4n the str4ng 4 of the 4nput."
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings na lista: a primeira com 1 dígito ímpar e a segunda com 8; cada saída deve refletir sua própria contagem e a ordem deve ser preservada",
+   "entrada": {
+    "args": [
+     [
+      "3",
+      "11111111"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput.",
+     "the number of odd elements 8n the str8ng 8 of the 8nput."
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia deve retornar lista vazia, pois há um elemento de saída para cada elemento de entrada",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com todos os dígitos pares (contagem de ímpares = 0) deve gerar a frase com 0 nas três posições",
+   "entrada": {
+    "args": [
+     [
+      "02468"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único dígito ímpar '7' deve gerar contagem 1 nas três posições",
+   "entrada": {
+    "args": [
+     [
+      "7"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput."
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia (sem dígitos, contagem 0) deve gerar a frase com 0 nas três posições",
+   "entrada": {
+    "args": [
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Contagem com dois dígitos (todos os 10 dígitos com 5 ímpares) deve substituir o número 5 corretamente nas três posições",
+   "entrada": {
+    "args": [
+     [
+      "1122334455"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 5n the str5ng 5 of the 5nput."
+    ]
+   }
+  }
+ ]
+}

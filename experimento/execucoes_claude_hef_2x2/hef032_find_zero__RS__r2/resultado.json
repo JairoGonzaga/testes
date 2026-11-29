@@ -1,0 +1,313 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 35,
+ "n_validos": 34,
+ "falsos_alarmes": 0.02857142857142857,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_linear_positive_root_from_docstring": "passed",
+  "test_gerado.py::test_r1_cubic_root_from_docstring": "passed",
+  "test_gerado.py::test_r1_returned_value_is_root_linear": "passed",
+  "test_gerado.py::test_r1_returned_value_is_root_cubic": "passed",
+  "test_gerado.py::test_r1_returns_single_float_not_list": "passed",
+  "test_gerado.py::test_r1_returns_only_one_root_when_many_exist": "passed",
+  "test_gerado.py::test_r1_root_precision_is_within_tolerance": "passed",
+  "test_gerado.py::test_r1_bracket_opposite_signs_at_initial_bounds_no_expansion": "passed",
+  "test_gerado.py::test_r1_bracket_linear_crossing_at_origin_offset": "passed",
+  "test_gerado.py::test_r1_expansion_needed_for_root_outside_initial_interval": "passed",
+  "test_gerado.py::test_r1_expansion_linear_negative_root": "passed",
+  "test_gerado.py::test_r1_expansion_root_far_away": "passed",
+  "test_gerado.py::test_r1_expansion_quadratic_bracketing": "passed",
+  "test_gerado.py::test_r1_bisection_updates_begin_branch": "passed",
+  "test_gerado.py::test_r1_bisection_updates_end_branch": "passed",
+  "test_gerado.py::test_r1_convergence_tolerance_result_is_precise": "passed",
+  "test_gerado.py::test_r1_convergence_terminates_for_simple_root": "passed",
+  "test_gerado.py::test_r1_root_exactly_at_initial_begin_boundary": "passed",
+  "test_gerado.py::test_r1_root_exactly_at_initial_end_boundary": "passed",
+  "test_gerado.py::test_r1_root_at_zero_with_constant_term_zero": "passed",
+  "test_gerado.py::test_r1_quadratic_with_root_at_zero_double": "failed",
+  "test_gerado.py::test_r1_negative_leading_coefficient": "passed",
+  "test_gerado.py::test_r1_fractional_coefficients": "passed",
+  "test_gerado.py::test_r1_large_coefficients_root_found": "passed",
+  "test_gerado.py::test_r1_small_coefficients_root_found": "passed",
+  "test_gerado.py::test_r1_higher_degree_polynomial_root": "passed",
+  "test_gerado.py::test_r1_empty_list_raises_error": "passed",
+  "test_gerado.py::test_r1_single_constant_nonzero_returns_initial_begin": "passed",
+  "test_gerado.py::test_r1_odd_number_of_coefficients_linear_case": "passed",
+  "test_gerado.py::test_r1_largest_coefficient_is_zero_still_finds_root": "passed",
+  "test_gerado.py::test_poly_evaluates_linear_polynomial": "passed",
+  "test_gerado.py::test_poly_evaluates_cubic_polynomial_docstring_example": "passed",
+  "test_gerado.py::test_poly_empty_list_returns_zero": "passed",
+  "test_gerado.py::test_poly_constant_term_only": "passed",
+  "test_gerado.py::test_poly_zero_point_uses_constant_term": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_quadratic_with_root_at_zero_double": "\ntest_gerado.py:170: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nalvo.py:26: in find_zero\n    while poly(xs, begin) * poly(xs, end) > 0:\n          ^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nxs = [0, 0, 1], x = -1.3407807929942597e+154\n\n    def poly(xs: list, x: float):\n        \"\"\"\n        Evaluates polynomial with coefficients xs at point x.\n        return xs[0] + xs[1] * x + xs[1] * x^2 + .... xs[n] * x^n\n        \"\"\"\n>       return sum([coeff * math.pow(x, i) for i, coeff in enumerate(xs)])\n                            ^^^^^^^^^^^^^^\nE       OverflowError: math range error\n\nalvo.py:10: OverflowError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_linear_positive_root_from_docstring": [
+   {
+    "xs": [
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_cubic_root_from_docstring": [
+   {
+    "xs": [
+     -6,
+     11,
+     -6,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_returned_value_is_root_linear": [
+   {
+    "xs": [
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_returned_value_is_root_cubic": [
+   {
+    "xs": [
+     -6,
+     11,
+     -6,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_returns_single_float_not_list": [
+   {
+    "xs": [
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_returns_only_one_root_when_many_exist": [
+   {
+    "xs": [
+     -6,
+     11,
+     -6,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_root_precision_is_within_tolerance": [
+   {
+    "xs": [
+     -6,
+     11,
+     -6,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_bracket_opposite_signs_at_initial_bounds_no_expansion": [
+   {
+    "xs": [
+     0,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_bracket_linear_crossing_at_origin_offset": [
+   {
+    "xs": [
+     -0.5,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_expansion_needed_for_root_outside_initial_interval": [
+   {
+    "xs": [
+     -10,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_expansion_linear_negative_root": [
+   {
+    "xs": [
+     5,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_expansion_root_far_away": [
+   {
+    "xs": [
+     -100,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_expansion_quadratic_bracketing": [
+   {
+    "xs": [
+     -4,
+     0,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_bisection_updates_begin_branch": [
+   {
+    "xs": [
+     -0.3,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_bisection_updates_end_branch": [
+   {
+    "xs": [
+     0.3,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_convergence_tolerance_result_is_precise": [
+   {
+    "xs": [
+     -2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_convergence_terminates_for_simple_root": [
+   {
+    "xs": [
+     -7,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_root_exactly_at_initial_begin_boundary": [
+   {
+    "xs": [
+     1,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_root_exactly_at_initial_end_boundary": [
+   {
+    "xs": [
+     -1,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_root_at_zero_with_constant_term_zero": [
+   {
+    "xs": [
+     0,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_quadratic_with_root_at_zero_double": [
+   {
+    "xs": [
+     0,
+     0,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negative_leading_coefficient": [
+   {
+    "xs": [
+     3,
+     -2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_fractional_coefficients": [
+   {
+    "xs": [
+     0.5,
+     -0.25
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_large_coefficients_root_found": [
+   {
+    "xs": [
+     -1000,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_small_coefficients_root_found": [
+   {
+    "xs": [
+     -0.001,
+     0.01
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_higher_degree_polynomial_root": [
+   {
+    "xs": [
+     -16,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_empty_list_raises_error": [
+   {
+    "xs": []
+   }
+  ],
+  "test_gerado.py::test_r1_odd_number_of_coefficients_linear_case": [
+   {
+    "xs": [
+     -4,
+     0,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_largest_coefficient_is_zero_still_finds_root": [
+   {
+    "xs": [
+     2,
+     3,
+     0
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 13,
+  "equivalentes": 3,
+  "mortos": 10,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

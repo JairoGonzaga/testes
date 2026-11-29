@@ -1,0 +1,13 @@
+def change_base(x: int, base: int):
+    """Change numerical base of input number x to base.
+    return string representation after the conversion.
+    base numbers are less than 10.
+    """
+    if x == 0:
+        return "0"
+    digits = []
+    n = x
+    while n > 0:
+        digits.append(str(n % base))
+        n //= base
+    return "".join(reversed(digits))

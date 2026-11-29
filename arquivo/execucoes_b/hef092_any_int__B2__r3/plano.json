@@ -1,0 +1,420 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dos números é a soma dos outros dois (z = x + y), todos inteiros positivos",
+   "entrada": {
+    "args": [
+     5,
+     2,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dos números é a soma dos outros dois com negativo (y = x + z), todos inteiros",
+   "entrada": {
+    "args": [
+     3,
+     -2,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeiro argumento é soma dos outros dois (x = y + z)",
+   "entrada": {
+    "args": [
+     7,
+     2,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum número é soma dos outros dois, todos inteiros",
+   "entrada": {
+    "args": [
+     3,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros sem relação de soma (1, 2, 4)",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos zeros: 0 = 0 + 0 é verdadeiro e são inteiros",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com dois negativos: -4 = -1 + -3",
+   "entrada": {
+    "args": [
+     -4,
+     -1,
+     -3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros negativos sem relação de soma",
+   "entrada": {
+    "args": [
+     -1,
+     -2,
+     -4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma com zero: 5 = 5 + 0",
+   "entrada": {
+    "args": [
+     5,
+     0,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes inteiros que satisfazem a soma",
+   "entrada": {
+    "args": [
+     1000000,
+     250000,
+     750000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes inteiros sem relação de soma",
+   "entrada": {
+    "args": [
+     1000000,
+     250000,
+     750001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Os três iguais e não nulos: 2 != 2+2, nenhuma soma válida",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma válida no limite: quase-soma com diferença de 1 deve ser falsa",
+   "entrada": {
+    "args": [
+     5,
+     2,
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença de 1 no lado oposto da soma (z = x + y + 1 é falso)",
+   "entrada": {
+    "args": [
+     4,
+     2,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma exata com negativo no limite (1 = 3 + (-2))",
+   "entrada": {
+    "args": [
+     1,
+     3,
+     -2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Um argumento float inteiro-valorado (5.0) não é inteiro pelo tipo; soma válida com float deve ser False",
+   "entrada": {
+    "args": [
+     5.0,
+     2,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Float não inteiro (3.6) com -2.2 e 2: exemplo da docstring, deve ser False",
+   "entrada": {
+    "args": [
+     3.6,
+     -2.2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Float não inteiro em posição do meio, mesmo que a soma coincida",
+   "entrada": {
+    "args": [
+     1,
+     0.5,
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Um dos números é float (3.0) embora a relação de soma exista",
+   "entrada": {
+    "args": [
+     3.0,
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada string não é inteiro; deve retornar False",
+   "entrada": {
+    "args": [
+     "5",
+     2,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Booleano True é tratado como não-inteiro neste contexto; deve retornar False",
+   "entrada": {
+    "args": [
+     true,
+     0,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Infinito não é inteiro; deve retornar False",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "float('inf')"
+     },
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "NaN não é inteiro; deve retornar False",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "float('nan')"
+     },
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiros muito grandes (além de 2^63) que satisfazem a soma",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     },
+     {
+      "$expr": "10**30 - 1"
+     },
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

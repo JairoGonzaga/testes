@@ -1,0 +1,373 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 52,
+ "n_validos": 48,
+ "falsos_alarmes": 0.07692307692307693,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_yogurt_retorna_u": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_full_maiuscula_retorna_U": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_quick_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_ab_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_0_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_1_consoante_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_1_vogal_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_2_consoante_consoante_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_2_vogal_consoante_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_2_consoante_vogal_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_2_vogal_vogal_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_3_consoante_vogal_consoante_retorna_vogal": "passed",
+  "test_gerado.py::test_r1_comprimento_3_consoante_vogal_consoante_maiuscula_retorna_vogal": "passed",
+  "test_gerado.py::test_r1_comprimento_3_vogal_consoante_consoante_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_3_consoante_consoante_vogal_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_3_tres_vogais_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_comprimento_3_tres_consoantes_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_vogal_no_indice_1_com_consoantes_nos_lados_retorna_vogal": "passed",
+  "test_gerado.py::test_r1_vogal_na_ultima_posicao_nao_conta": "passed",
+  "test_gerado.py::test_r1_vogal_na_primeira_posicao_nao_conta": "passed",
+  "test_gerado.py::test_r1_vogal_no_penultimo_indice_nao_conta_se_seguida_de_vogal_ou_final": "passed",
+  "test_gerado.py::test_r1_vogal_no_penultimo_indice_com_consoante_final_conta": "passed",
+  "test_gerado.py::test_r1_vogal_no_segundo_indice_com_consoantes_conta": "passed",
+  "test_gerado.py::test_r1_consoante_entre_consoantes_nao_e_vogal_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_consoante_maiuscula_entre_consoantes_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_todas_as_vogais_minusculas_reconhecidas_em_contexto_consoante": "passed",
+  "test_gerado.py::test_r1_todas_as_vogais_maiusculas_reconhecidas_em_contexto_consoante": "passed",
+  "test_gerado.py::test_r1_vogal_com_vogal_a_direita_nao_conta": "failed",
+  "test_gerado.py::test_r1_vogal_com_vogal_a_esquerda_nao_conta": "failed",
+  "test_gerado.py::test_r1_vogal_com_vogais_dos_dois_lados_nao_conta": "passed",
+  "test_gerado.py::test_r1_vogal_com_consoante_dos_dois_lados_conta": "passed",
+  "test_gerado.py::test_r1_vogal_entre_consoantes_com_vogal_mais_a_direita_pula_para_consoante_valida": "passed",
+  "test_gerado.py::test_r1_vogal_mais_a_direita_invalida_busca_proxima_valida": "passed",
+  "test_gerado.py::test_r1_retorna_vogal_mais_a_direita_quando_ha_varias_validas": "passed",
+  "test_gerado.py::test_r1_retorna_vogal_mais_a_direita_distinta": "passed",
+  "test_gerado.py::test_r1_ignora_vogal_direita_invalida_e_retorna_esquerda_valida": "passed",
+  "test_gerado.py::test_r1_case_sensitive_maiuscula_no_meio_retorna_maiuscula": "passed",
+  "test_gerado.py::test_r1_case_sensitive_mistura_retorna_caractere_exato": "passed",
+  "test_gerado.py::test_r1_case_sensitive_vogal_minuscula_nao_confunde_com_maiuscula": "passed",
+  "test_gerado.py::test_r1_consoante_maiuscula_nao_e_vogal_mesmo_com_vizinhos": "passed",
+  "test_gerado.py::test_r1_letra_y_nao_e_vogal_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_letra_y_maiuscula_nao_e_vogal_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_vogal_O_maiuscula_reconhecida": "passed",
+  "test_gerado.py::test_r1_vogal_I_maiuscula_reconhecida": "passed",
+  "test_gerado.py::test_r1_vogal_U_maiuscula_reconhecida": "passed",
+  "test_gerado.py::test_r1_vogal_E_maiuscula_reconhecida": "passed",
+  "test_gerado.py::test_r1_vogal_A_maiuscula_reconhecida": "passed",
+  "test_gerado.py::test_r1_palavra_longa_sem_vogal_valida_retorna_vazio": "failed",
+  "test_gerado.py::test_r1_palavra_longa_com_vogal_valida_no_meio": "failed",
+  "test_gerado.py::test_r1_palavra_com_vogais_consecutivas_no_fim_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_palavra_toda_vogal_retorna_vazio": "passed",
+  "test_gerado.py::test_r1_palavra_alternada_retorna_vogal_mais_a_direita_valida": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_vogal_com_vogal_a_direita_nao_conta": "def test_r1_vogal_com_vogal_a_direita_nao_conta():\n        # word[i+1] é vogal -> condição falsa\n>       assert get_closest_vowel(\"bbab\") == \"\"\nE       AssertionError: assert 'a' == ''\nE         \nE         + a\n\ntest_gerado.py:141: AssertionError",
+  "test_gerado.py::test_r1_vogal_com_vogal_a_esquerda_nao_conta": "def test_r1_vogal_com_vogal_a_esquerda_nao_conta():\n        # word[i-1] é vogal -> condição falsa\n>       assert get_closest_vowel(\"babb\") == \"\"\nE       AssertionError: assert 'a' == ''\nE         \nE         + a\n\ntest_gerado.py:146: AssertionError",
+  "test_gerado.py::test_r1_palavra_longa_sem_vogal_valida_retorna_vazio": "def test_r1_palavra_longa_sem_vogal_valida_retorna_vazio():\n>       assert get_closest_vowel(\"strengths\") == \"\"\nE       AssertionError: assert 'e' == ''\nE         \nE         + e\n\ntest_gerado.py:236: AssertionError",
+  "test_gerado.py::test_r1_palavra_longa_com_vogal_valida_no_meio": "def test_r1_palavra_longa_com_vogal_valida_no_meio():\n>       assert get_closest_vowel(\"programmer\") == \"a\"\nE       AssertionError: assert 'e' == 'a'\nE         \nE         - a\nE         + e\n\ntest_gerado.py:240: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_yogurt_retorna_u": [
+   {
+    "word": "yogurt"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_full_maiuscula_retorna_U": [
+   {
+    "word": "FULL"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_quick_retorna_vazio": [
+   {
+    "word": "quick"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_ab_retorna_vazio": [
+   {
+    "word": "ab"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_0_retorna_vazio": [
+   {
+    "word": ""
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_1_consoante_retorna_vazio": [
+   {
+    "word": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_1_vogal_retorna_vazio": [
+   {
+    "word": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_2_consoante_consoante_retorna_vazio": [
+   {
+    "word": "bc"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_2_vogal_consoante_retorna_vazio": [
+   {
+    "word": "ab"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_2_consoante_vogal_retorna_vazio": [
+   {
+    "word": "ba"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_2_vogal_vogal_retorna_vazio": [
+   {
+    "word": "ae"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_3_consoante_vogal_consoante_retorna_vogal": [
+   {
+    "word": "bab"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_3_consoante_vogal_consoante_maiuscula_retorna_vogal": [
+   {
+    "word": "BAB"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_3_vogal_consoante_consoante_retorna_vazio": [
+   {
+    "word": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_3_consoante_consoante_vogal_retorna_vazio": [
+   {
+    "word": "bca"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_3_tres_vogais_retorna_vazio": [
+   {
+    "word": "aei"
+   }
+  ],
+  "test_gerado.py::test_r1_comprimento_3_tres_consoantes_retorna_vazio": [
+   {
+    "word": "bcd"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_no_indice_1_com_consoantes_nos_lados_retorna_vogal": [
+   {
+    "word": "xax"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_na_ultima_posicao_nao_conta": [
+   {
+    "word": "bcdea"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_na_primeira_posicao_nao_conta": [
+   {
+    "word": "abcd"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_no_penultimo_indice_nao_conta_se_seguida_de_vogal_ou_final": [
+   {
+    "word": "bcdae"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_no_penultimo_indice_com_consoante_final_conta": [
+   {
+    "word": "bcdab"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_no_segundo_indice_com_consoantes_conta": [
+   {
+    "word": "bab"
+   }
+  ],
+  "test_gerado.py::test_r1_consoante_entre_consoantes_nao_e_vogal_retorna_vazio": [
+   {
+    "word": "bcd"
+   }
+  ],
+  "test_gerado.py::test_r1_consoante_maiuscula_entre_consoantes_retorna_vazio": [
+   {
+    "word": "BCD"
+   }
+  ],
+  "test_gerado.py::test_r1_todas_as_vogais_minusculas_reconhecidas_em_contexto_consoante": [
+   {
+    "word": "bab"
+   },
+   {
+    "word": "beb"
+   },
+   {
+    "word": "bib"
+   },
+   {
+    "word": "bob"
+   },
+   {
+    "word": "bub"
+   }
+  ],
+  "test_gerado.py::test_r1_todas_as_vogais_maiusculas_reconhecidas_em_contexto_consoante": [
+   {
+    "word": "BAB"
+   },
+   {
+    "word": "BEB"
+   },
+   {
+    "word": "BIB"
+   },
+   {
+    "word": "BOB"
+   },
+   {
+    "word": "BUB"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_com_vogal_a_direita_nao_conta": [
+   {
+    "word": "bbab"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_com_vogal_a_esquerda_nao_conta": [
+   {
+    "word": "babb"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_com_vogais_dos_dois_lados_nao_conta": [
+   {
+    "word": "baeb"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_com_consoante_dos_dois_lados_conta": [
+   {
+    "word": "xbaxb"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_entre_consoantes_com_vogal_mais_a_direita_pula_para_consoante_valida": [
+   {
+    "word": "yogurt"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_mais_a_direita_invalida_busca_proxima_valida": [
+   {
+    "word": "bobe"
+   }
+  ],
+  "test_gerado.py::test_r1_retorna_vogal_mais_a_direita_quando_ha_varias_validas": [
+   {
+    "word": "bababa"
+   }
+  ],
+  "test_gerado.py::test_r1_retorna_vogal_mais_a_direita_distinta": [
+   {
+    "word": "bebobu"
+   }
+  ],
+  "test_gerado.py::test_r1_ignora_vogal_direita_invalida_e_retorna_esquerda_valida": [
+   {
+    "word": "xoxu"
+   }
+  ],
+  "test_gerado.py::test_r1_case_sensitive_maiuscula_no_meio_retorna_maiuscula": [
+   {
+    "word": "bUb"
+   }
+  ],
+  "test_gerado.py::test_r1_case_sensitive_mistura_retorna_caractere_exato": [
+   {
+    "word": "FuLL"
+   }
+  ],
+  "test_gerado.py::test_r1_case_sensitive_vogal_minuscula_nao_confunde_com_maiuscula": [
+   {
+    "word": "BaB"
+   }
+  ],
+  "test_gerado.py::test_r1_consoante_maiuscula_nao_e_vogal_mesmo_com_vizinhos": [
+   {
+    "word": "BCDB"
+   }
+  ],
+  "test_gerado.py::test_r1_letra_y_nao_e_vogal_retorna_vazio": [
+   {
+    "word": "byb"
+   }
+  ],
+  "test_gerado.py::test_r1_letra_y_maiuscula_nao_e_vogal_retorna_vazio": [
+   {
+    "word": "BYB"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_O_maiuscula_reconhecida": [
+   {
+    "word": "BOB"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_I_maiuscula_reconhecida": [
+   {
+    "word": "BIB"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_U_maiuscula_reconhecida": [
+   {
+    "word": "BUB"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_E_maiuscula_reconhecida": [
+   {
+    "word": "BEB"
+   }
+  ],
+  "test_gerado.py::test_r1_vogal_A_maiuscula_reconhecida": [
+   {
+    "word": "BAB"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_longa_sem_vogal_valida_retorna_vazio": [
+   {
+    "word": "strengths"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_longa_com_vogal_valida_no_meio": [
+   {
+    "word": "programmer"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_com_vogais_consecutivas_no_fim_retorna_vazio": [
+   {
+    "word": "bcdeeeee"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_toda_vogal_retorna_vazio": [
+   {
+    "word": "aeiouAEIOU"
+   }
+  ],
+  "test_gerado.py::test_r1_palavra_alternada_retorna_vogal_mais_a_direita_valida": [
+   {
+    "word": "bababa"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 26,
+  "equivalentes": 5,
+  "mortos": 21,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

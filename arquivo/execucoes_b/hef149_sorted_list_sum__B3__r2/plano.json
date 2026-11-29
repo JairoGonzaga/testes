@@ -1,0 +1,462 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: remove palavra de tamanho ímpar e mantém apenas pares",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "a",
+      "aaa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: remove ímpares e ordena pelos pares restantes",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "a",
+      "aaa",
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'cd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todas as palavras de tamanho par, em ordem já crescente de tamanho",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "bbbb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa', 'bbbb']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com todas as palavras de tamanho ímpar, resultado deve ser vazio",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bbb",
+      "ccccc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma única palavra de tamanho par",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma única palavra de tamanho ímpar",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra vazia (tamanho 0, par) deve ser mantida",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavras de tamanho 1 e 2 juntas: só a de tamanho 2 permanece",
+   "entrada": {
+    "args": [
+     [
+      "x",
+      "yz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['yz']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas devem ser mantidas no resultado",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "aa",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['aa', 'aa']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de mesmo tamanho par devem ser ordenadas alfabeticamente",
+   "entrada": {
+    "args": [
+     [
+      "dd",
+      "ab",
+      "cc",
+      "ba"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'ba', 'cc', 'dd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação por tamanho crescente antes da alfabética: palavra curta vem antes da longa mesmo que seja alfabeticamente posterior",
+   "entrada": {
+    "args": [
+     [
+      "zz",
+      "aaaa",
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['bb', 'zz', 'aaaa']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de tamanhos pares desordenados, verificando ordenação completa",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "xy",
+      "mnop",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'xy', 'abcd', 'mnop']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas de palavras pares com outras de tamanho diferente",
+   "entrada": {
+    "args": [
+     [
+      "bb",
+      "aaaa",
+      "bb",
+      "aaaa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['bb', 'bb', 'aaaa', 'aaaa']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com letras maiúsculas e minúsculas no mesmo tamanho par, ordenação alfabética",
+   "entrada": {
+    "args": [
+     [
+      "bB",
+      "Aa",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['Aa', 'ab', 'bB']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista com vários tamanhos ímpares e pares em ordem embaralhada",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab",
+      "abcde",
+      "abcd",
+      "a",
+      "abcdef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'abcd', 'abcdef']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas palavras iguais de tamanho ímpar: resultado vazio",
+   "entrada": {
+    "args": [
+     [
+      "zzz",
+      "zzz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavras de tamanho par 2 e 4 em ordem invertida na entrada",
+   "entrada": {
+    "args": [
+     [
+      "cccc",
+      "dd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['dd', 'cccc']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (espaço e dígito) contam como caractere",
+   "entrada": {
+    "args": [
+     [
+      "a1",
+      "b 2",
+      "c"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a1']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com várias palavras pares do mesmo tamanho, ordenadas alfabeticamente com duplicatas",
+   "entrada": {
+    "args": [
+     [
+      "cd",
+      "ab",
+      "cd",
+      "ab",
+      "ef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'ab', 'cd', 'cd', 'ef']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com palavras de tamanho 0 e de tamanho par maior misturadas",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "abcd",
+      "",
+      "ef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['', '', 'ef', 'abcd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de tamanho par longo junto com curta de tamanho ímpar",
+   "entrada": {
+    "args": [
+     [
+      "abcdefgh",
+      "xyz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abcdefgh']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 22,
+ "n_validos": 10,
+ "falsos_alarmes": 0.5454545454545454,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "failed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "failed",
+  "test_gerado.py::test_c14_r1": "failed",
+  "test_gerado.py::test_c15_r1": "failed",
+  "test_gerado.py::test_c16_r1": "failed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "failed",
+  "test_gerado.py::test_c22_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c8_r1": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = 'ação'\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^^^^^^^^^^\nE       UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)\n\nalvo.py:11: UnicodeEncodeError",
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/normal] Hash MD5 de string com caracteres especiais e pontuação\n>       assert string_to_md5('!@#$%^&*()') == '!@#$%^&*()'\nE       AssertionError: assert '05b28d17a7b6...e5d8cc43a8bf7' == '!@#$%^&*()'\nE         \nE         - !@#$%^&*()\nE         + 05b28d17a7b6e7024b6e5d8cc43a8bf7\n\ntest_gerado.py:52: AssertionError",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/normal] Hash MD5 de string com quebra de linha\n>       assert string_to_md5('linha1\\nlinha2') == 'linha1\\nlinha2'\nE       AssertionError: assert '7e32570356d3...41d64399faa04' == 'linha1\\nlinha2'\nE         \nE         + 7e32570356d3889f5fb41d64399faa04\nE         - linha1\nE         - linha2\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c12_r1": "def test_c12_r1():\n        # [R1/normal] Duas strings diferentes produzem hashes diferentes (mesmo tamanho de entrada, 'ab' vs 'ba')\n>       assert string_to_md5('ab') == 'ab'\nE       AssertionError: assert '187ef4436122...0dc2b92f0eba0' == 'ab'\nE         \nE         - ab\nE         + 187ef4436122d1cc2f40dc2b92f0eba0\n\ntest_gerado.py:67: AssertionError",
+  "test_gerado.py::test_c13_r1": "def test_c13_r1():\n        # [R1/normal] Hash MD5 é sensível a maiúsculas e minúsculas ('Hello world' vs 'hello world')\n>       assert string_to_md5('hello world') == 'hello world'\nE       AssertionError: assert '5eb63bbbe01e...b22bb8f5acdc3' == 'hello world'\nE         \nE         - hello world\nE         + 5eb63bbbe01eeed093cb22bb8f5acdc3\n\ntest_gerado.py:72: AssertionError",
+  "test_gerado.py::test_c14_r1": "def test_c14_r1():\n        # [R1/fronteira] Entrada de tamanho mínimo não vazio (um caractere) — limite inferior da regra de string vazia\n>       assert string_to_md5('x') == 'x'\nE       AssertionError: assert '9dd4e461268c...8564e155c67a6' == 'x'\nE         \nE         - x\nE         + 9dd4e461268c8034f5c8564e155c67a6\n\ntest_gerado.py:77: AssertionError",
+  "test_gerado.py::test_c15_r1": "def test_c15_r1():\n        # [R1/fronteira] String contendo apenas espaços não é vazia e deve retornar hash\n>       assert string_to_md5('   ') == '   '\nE       AssertionError: assert '628631f07321...76c200c855e1b' == '   '\nE         \nE         Strings contain only whitespace, escaping them using repr()\nE         - '   '\nE         + '628631f07321b22d8c176c200c855e1b'\n\ntest_gerado.py:82: AssertionError",
+  "test_gerado.py::test_c16_r1": "tionError: assert 'cabe45dcc9ae...6600cca6b8ba8' == 'aaaaaaaaaaaa...aaaaaaaaaaaaa'\nE         \nE         - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\ntest_gerado.py:87: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/normal] Hash MD5 de string com tabulação e espaços\n>       assert string_to_md5('\\t \\t') == '\\t \\t'\nE       AssertionError: assert 'de0c9aacde97...d284cc2899771' == '\\t \\t'\nE         \nE         Strings contain only whitespace, escaping them using repr()\nE         - '\\t \\t'\nE         + 'de0c9aacde977111a98d284cc2899771'\n\ntest_gerado.py:102: AssertionError",
+  "test_gerado.py::test_c20_r1": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = 'coração'\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^^^^^^^^^^\nE       UnicodeEncodeError: 'ascii' codec can't encode characters in position 4-5: ordinal not in range(128)\n\nalvo.py:11: UnicodeEncodeError",
+  "test_gerado.py::test_c21_r1": "def test_c21_r1():\n        # [R1/invalida] Entrada None não é string; a função não define retorno para esse caso, então deve levantar exceção\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntest_gerado.py:112: Failed",
+  "test_gerado.py::test_c22_r1": "_to_md5(123)\n\ntest_gerado.py:119: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = 123\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^\nE       AttributeError: 'int' object has no attribute 'encode'\n\nalvo.py:11: AttributeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "text": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "text": "abc"
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "text": "a"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "text": "message digest"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "text": "The quick brown fox jumps over the lazy dog"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "text": " "
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "text": "123456"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "text": "ação"
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "text": "!@#$%^&*()"
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "text": "linha1\nlinha2"
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "text": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "text": "ab"
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "text": "hello world"
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "text": "x"
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "text": "   "
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "text": ""
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "text": " "
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "text": "\t \t"
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "text": "coração"
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "text": null
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "text": 123
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 1,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

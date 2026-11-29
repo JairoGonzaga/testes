@@ -1,0 +1,161 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 20,
+ "n_validos": 20,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_whole_note_isolada": "passed",
+  "test_gerado.py::test_r1_half_note_isolada": "passed",
+  "test_gerado.py::test_r1_quarter_note_isolada": "passed",
+  "test_gerado.py::test_r1_apenas_whole_notes": "passed",
+  "test_gerado.py::test_r1_apenas_half_notes": "passed",
+  "test_gerado.py::test_r1_apenas_quarter_notes": "passed",
+  "test_gerado.py::test_r1_ordem_preservada": "passed",
+  "test_gerado.py::test_r1_string_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_apenas_espacos_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_espacos_extras_sao_ignorados": "passed",
+  "test_gerado.py::test_r1_espaco_inicial_e_final": "passed",
+  "test_gerado.py::test_r1_token_desconhecido_levanta_keyerror": "passed",
+  "test_gerado.py::test_r1_token_parcialmente_valido_levanta_keyerror": "passed",
+  "test_gerado.py::test_r1_token_com_ordem_invertida_levanta_keyerror": "passed",
+  "test_gerado.py::test_r1_token_valido_seguido_de_invalido_levanta_keyerror": "passed",
+  "test_gerado.py::test_r1_maiusculas_levantam_keyerror": "passed",
+  "test_gerado.py::test_r1_tabulacao_nao_e_separador_levanta_keyerror": "passed",
+  "test_gerado.py::test_r1_quebra_de_linha_nao_e_separador_levanta_keyerror": "passed",
+  "test_gerado.py::test_r1_retorno_e_lista_de_inteiros": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": [
+   {
+    "music_string": "o o| .| o| o| .| .| .| .| o o"
+   }
+  ],
+  "test_gerado.py::test_r1_whole_note_isolada": [
+   {
+    "music_string": "o"
+   }
+  ],
+  "test_gerado.py::test_r1_half_note_isolada": [
+   {
+    "music_string": "o|"
+   }
+  ],
+  "test_gerado.py::test_r1_quarter_note_isolada": [
+   {
+    "music_string": ".|"
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_whole_notes": [
+   {
+    "music_string": "o o o"
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_half_notes": [
+   {
+    "music_string": "o| o|"
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_quarter_notes": [
+   {
+    "music_string": ".| .| .|"
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_preservada": [
+   {
+    "music_string": ".| o| o"
+   },
+   {
+    "music_string": "o .| o|"
+   }
+  ],
+  "test_gerado.py::test_r1_string_vazia_retorna_lista_vazia": [
+   {
+    "music_string": ""
+   }
+  ],
+  "test_gerado.py::test_r1_apenas_espacos_retorna_lista_vazia": [
+   {
+    "music_string": " "
+   },
+   {
+    "music_string": "   "
+   }
+  ],
+  "test_gerado.py::test_r1_espacos_extras_sao_ignorados": [
+   {
+    "music_string": " o  o| "
+   },
+   {
+    "music_string": "o   .|"
+   }
+  ],
+  "test_gerado.py::test_r1_espaco_inicial_e_final": [
+   {
+    "music_string": " o "
+   }
+  ],
+  "test_gerado.py::test_r1_token_desconhecido_levanta_keyerror": [
+   {
+    "music_string": "x"
+   }
+  ],
+  "test_gerado.py::test_r1_token_parcialmente_valido_levanta_keyerror": [
+   {
+    "music_string": "o||"
+   }
+  ],
+  "test_gerado.py::test_r1_token_com_ordem_invertida_levanta_keyerror": [
+   {
+    "music_string": "|o"
+   }
+  ],
+  "test_gerado.py::test_r1_token_valido_seguido_de_invalido_levanta_keyerror": [
+   {
+    "music_string": "o o| x .|"
+   }
+  ],
+  "test_gerado.py::test_r1_maiusculas_levantam_keyerror": [
+   {
+    "music_string": "O"
+   }
+  ],
+  "test_gerado.py::test_r1_tabulacao_nao_e_separador_levanta_keyerror": [
+   {
+    "music_string": "o\to|"
+   }
+  ],
+  "test_gerado.py::test_r1_quebra_de_linha_nao_e_separador_levanta_keyerror": [
+   {
+    "music_string": "o\no|"
+   }
+  ],
+  "test_gerado.py::test_r1_retorno_e_lista_de_inteiros": [
+   {
+    "music_string": "o o| .|"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 7,
+  "equivalentes": 0,
+  "mortos": 7,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

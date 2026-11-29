@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "String de tamanho 1 (menor que 3) deve ser não feliz",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "String de tamanho 2 (menor que 3) deve ser não feliz mesmo com letras distintas",
+   "entrada": {
+    "args": [
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de tamanho 2 com letras distintas ainda não é feliz, pois o tamanho mínimo é 3",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Tamanho exatamente 3 com três letras distintas é feliz (limite inferior do tamanho)",
+   "entrada": {
+    "args": [
+     "adb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Tamanho 4 com todas as letras de cada trinca distintas é feliz",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Trinca consecutiva com letras repetidas não é feliz (aabb: 'aab' tem repetição)",
+   "entrada": {
+    "args": [
+     "aabb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Repetição em trinca consecutiva no final da string torna a string não feliz (xyy)",
+   "entrada": {
+    "args": [
+     "xyy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras repetidas que não estão em trinca consecutiva (a...a separadas por distância 3) mantêm a string feliz",
+   "entrada": {
+    "args": [
+     "abca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Repetição de letra em posições de trinca consecutiva ('abb' no meio) torna a string não feliz",
+   "entrada": {
+    "args": [
+     "abbcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as trincas consecutivas distintas em string longa resultam em feliz",
+   "entrada": {
+    "args": [
+     "abcabcabc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

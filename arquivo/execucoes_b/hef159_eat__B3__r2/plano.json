@@ -1,0 +1,498 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: eat(5, 6, 10) -> [11, 4]",
+   "entrada": {
+    "args": [
+     5,
+     6,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[11, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: eat(4, 8, 9) -> [12, 1]",
+   "entrada": {
+    "args": [
+     4,
+     8,
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[12, 1]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: eat(1, 10, 10) -> [11, 0] (estoque exatamente igual ao necessário)",
+   "entrada": {
+    "args": [
+     1,
+     10,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[11, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: eat(2, 11, 5) -> [7, 0] (estoque insuficiente, come tudo)",
+   "entrada": {
+    "args": [
+     2,
+     11,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso simples com números pequenos: come 2 com estoque sobrando",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 3]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com estoque suficiente e sobra maior que zero",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7, 16]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com estoque insuficiente em valores pequenos",
+   "entrada": {
+    "args": [
+     3,
+     5,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com entradas de magnitude média, estoque suficiente",
+   "entrada": {
+    "args": [
+     100,
+     50,
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[150, 150]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com entradas de magnitude média, estoque insuficiente",
+   "entrada": {
+    "args": [
+     100,
+     50,
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[130, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uso de argumentos nomeados em ordem diferente da assinatura",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "number": 5,
+     "need": 6,
+     "remaining": 10
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "[11, 4]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Argumentos nomeados com estoque insuficiente",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "number": 2,
+     "need": 11,
+     "remaining": 5
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "[7, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: number = 0, need = 0, remaining = 0",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[0, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: need = 0 com estoque disponível, não come nada",
+   "entrada": {
+    "args": [
+     4,
+     0,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 7]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: remaining = 0 com need > 0, nada a comer",
+   "entrada": {
+    "args": [
+     4,
+     3,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: number = 0 com comida normal",
+   "entrada": {
+    "args": [
+     0,
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[3, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: valores iguais a 1000, need exatamente igual ao estoque",
+   "entrada": {
+    "args": [
+     1000,
+     1000,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2000, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: need = 1000 com estoque insuficiente",
+   "entrada": {
+    "args": [
+     0,
+     1000,
+     999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[999, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior: number = 1000 com need = 0",
+   "entrada": {
+    "args": [
+     1000,
+     0,
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1000, 1000]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Estoque exatamente igual à fome, valores pequenos",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Estoque exatamente uma unidade menor que a fome",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[4, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "number negativo, fora da restrição 0 <= number",
+   "entrada": {
+    "args": [
+     -1,
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[2, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "need negativo, fora da restrição 0 <= need",
+   "entrada": {
+    "args": [
+     2,
+     -1,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 6]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "remaining negativo, fora da restrição 0 <= remaining",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "number acima do limite 1000",
+   "entrada": {
+    "args": [
+     1001,
+     3,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[1004, 2]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "need acima do limite 1000",
+   "entrada": {
+    "args": [
+     2,
+     1001,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[7, 0]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C26",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "remaining acima do limite 1000",
+   "entrada": {
+    "args": [
+     2,
+     3,
+     1001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[5, 998]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

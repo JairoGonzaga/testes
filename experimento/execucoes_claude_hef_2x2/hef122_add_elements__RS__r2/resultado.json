@@ -1,0 +1,656 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 39,
+ "n_validos": 38,
+ "falsos_alarmes": 0.02564102564102564,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_k_igual_a_um_elemento_com_dois_digitos": "passed",
+  "test_gerado.py::test_r1_k_igual_a_um_elemento_com_tres_digitos": "passed",
+  "test_gerado.py::test_r1_k_igual_a_um_elemento_com_um_digito": "passed",
+  "test_gerado.py::test_r1_k_igual_a_len_arr_soma_todos_validos": "passed",
+  "test_gerado.py::test_r1_k_menor_que_len_ignora_elementos_alem_de_k": "passed",
+  "test_gerado.py::test_r1_k_um_com_primeiro_elemento_valido_ignora_resto": "passed",
+  "test_gerado.py::test_r1_limite_superior_99_incluido": "passed",
+  "test_gerado.py::test_r1_limite_inferior_100_excluido": "passed",
+  "test_gerado.py::test_r1_limite_10_incluido": "passed",
+  "test_gerado.py::test_r1_limite_9_incluido": "passed",
+  "test_gerado.py::test_r1_limite_negativo_dois_digitos_incluido": "passed",
+  "test_gerado.py::test_r1_limite_negativo_um_digito_incluido": "passed",
+  "test_gerado.py::test_r1_limite_negativo_10_incluido": "passed",
+  "test_gerado.py::test_r1_zero_incluido": "passed",
+  "test_gerado.py::test_r1_mistura_limites_de_digitos": "passed",
+  "test_gerado.py::test_r1_negativos_e_positivos_misturados": "passed",
+  "test_gerado.py::test_r1_todos_elementos_excluidos_retorna_zero": "passed",
+  "test_gerado.py::test_r1_todos_elementos_validos_soma_total": "passed",
+  "test_gerado.py::test_r1_lista_com_elementos_repetidos": "passed",
+  "test_gerado.py::test_r1_k_fatia_nao_altera_entrada_original": "passed",
+  "test_gerado.py::test_r1_k_maior_que_len_arr_usa_fatia_sem_erro": "passed",
+  "test_gerado.py::test_r2_k_zero_retorna_zero": "passed",
+  "test_gerado.py::test_r2_k_negativo_fatia_do_final": "passed",
+  "test_gerado.py::test_r2_k_negativo_maior_que_len_retorna_zero": "passed",
+  "test_gerado.py::test_r2_arr_vazio_retorna_zero": "passed",
+  "test_gerado.py::test_r2_arr_vazio_com_k_zero_retorna_zero": "passed",
+  "test_gerado.py::test_r2_limite_len_arr_100_valido": "passed",
+  "test_gerado.py::test_r2_len_arr_101_ainda_processa_sem_validar": "passed",
+  "test_gerado.py::test_r2_k_igual_a_um_limite_inferior_valido": "passed",
+  "test_gerado.py::test_r2_k_igual_len_menos_um": "passed",
+  "test_gerado.py::test_r2_k_float_levanta_type_error": "passed",
+  "test_gerado.py::test_r2_arr_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r2_arr_nao_iteravel_com_fatia_levanta_type_error": "passed",
+  "test_gerado.py::test_r2_k_none_levanta_type_error": "failed",
+  "test_gerado.py::test_r2_elemento_nao_inteiro_string_de_dois_chars_incluido": "passed",
+  "test_gerado.py::test_r2_elemento_float_com_ate_dois_caracteres_incluido": "passed",
+  "test_gerado.py::test_r2_elemento_float_curto_incluido": "passed",
+  "test_gerado.py::test_r2_elemento_float_dois_caracteres_incluido": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r2_k_none_levanta_type_error": "def test_r2_k_none_levanta_type_error():\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntest_gerado.py:198: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": [
+   {
+    "arr": [
+     111,
+     21,
+     3,
+     4000,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "k": 4
+   }
+  ],
+  "test_gerado.py::test_r1_k_igual_a_um_elemento_com_dois_digitos": [
+   {
+    "arr": [
+     21
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_k_igual_a_um_elemento_com_tres_digitos": [
+   {
+    "arr": [
+     111
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_k_igual_a_um_elemento_com_um_digito": [
+   {
+    "arr": [
+     7
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_k_igual_a_len_arr_soma_todos_validos": [
+   {
+    "arr": [
+     1,
+     22,
+     333,
+     4,
+     55
+    ],
+    "k": 5
+   }
+  ],
+  "test_gerado.py::test_r1_k_menor_que_len_ignora_elementos_alem_de_k": [
+   {
+    "arr": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "k": 2
+   },
+   {
+    "arr": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "k": 3
+   },
+   {
+    "arr": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "k": 4
+   }
+  ],
+  "test_gerado.py::test_r1_k_um_com_primeiro_elemento_valido_ignora_resto": [
+   {
+    "arr": [
+     5,
+     100,
+     200
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_limite_superior_99_incluido": [
+   {
+    "arr": [
+     99
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_limite_inferior_100_excluido": [
+   {
+    "arr": [
+     100
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_limite_10_incluido": [
+   {
+    "arr": [
+     10
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_limite_9_incluido": [
+   {
+    "arr": [
+     9
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_limite_negativo_dois_digitos_incluido": [
+   {
+    "arr": [
+     -99
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_limite_negativo_um_digito_incluido": [
+   {
+    "arr": [
+     -9
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_limite_negativo_10_incluido": [
+   {
+    "arr": [
+     -10
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_zero_incluido": [
+   {
+    "arr": [
+     0
+    ],
+    "k": 1
+   },
+   {
+    "arr": [
+     0,
+     5
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_mistura_limites_de_digitos": [
+   {
+    "arr": [
+     9,
+     10,
+     99,
+     100,
+     999,
+     1000
+    ],
+    "k": 6
+   }
+  ],
+  "test_gerado.py::test_r1_negativos_e_positivos_misturados": [
+   {
+    "arr": [
+     -5,
+     12,
+     -100,
+     40,
+     -9
+    ],
+    "k": 5
+   }
+  ],
+  "test_gerado.py::test_r1_todos_elementos_excluidos_retorna_zero": [
+   {
+    "arr": [
+     100,
+     200,
+     300
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_r1_todos_elementos_validos_soma_total": [
+   {
+    "arr": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "k": 5
+   }
+  ],
+  "test_gerado.py::test_r1_lista_com_elementos_repetidos": [
+   {
+    "arr": [
+     11,
+     11,
+     11
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_r1_k_fatia_nao_altera_entrada_original": [
+   {
+    "arr": [
+     1,
+     2,
+     3
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_k_maior_que_len_arr_usa_fatia_sem_erro": [
+   {
+    "arr": [
+     1,
+     2,
+     3
+    ],
+    "k": 10
+   }
+  ],
+  "test_gerado.py::test_r2_k_zero_retorna_zero": [
+   {
+    "arr": [
+     1,
+     2,
+     3
+    ],
+    "k": 0
+   }
+  ],
+  "test_gerado.py::test_r2_k_negativo_fatia_do_final": [
+   {
+    "arr": [
+     1,
+     2,
+     3
+    ],
+    "k": -1
+   }
+  ],
+  "test_gerado.py::test_r2_k_negativo_maior_que_len_retorna_zero": [
+   {
+    "arr": [
+     1,
+     2,
+     3
+    ],
+    "k": -5
+   }
+  ],
+  "test_gerado.py::test_r2_arr_vazio_retorna_zero": [
+   {
+    "arr": [],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r2_arr_vazio_com_k_zero_retorna_zero": [
+   {
+    "arr": [],
+    "k": 0
+   }
+  ],
+  "test_gerado.py::test_r2_limite_len_arr_100_valido": [
+   {
+    "arr": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "k": 100
+   }
+  ],
+  "test_gerado.py::test_r2_len_arr_101_ainda_processa_sem_validar": [
+   {
+    "arr": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "k": 101
+   }
+  ],
+  "test_gerado.py::test_r2_k_igual_a_um_limite_inferior_valido": [
+   {
+    "arr": [
+     42,
+     1000
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r2_k_igual_len_menos_um": [
+   {
+    "arr": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_r2_k_float_levanta_type_error": [
+   {
+    "arr": [
+     1,
+     2,
+     3
+    ],
+    "k": 2.0
+   }
+  ],
+  "test_gerado.py::test_r2_arr_none_levanta_type_error": [
+   {
+    "arr": null,
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r2_arr_nao_iteravel_com_fatia_levanta_type_error": [
+   {
+    "arr": 5,
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r2_k_none_levanta_type_error": [
+   {
+    "arr": [
+     1,
+     2,
+     3
+    ],
+    "k": null
+   }
+  ],
+  "test_gerado.py::test_r2_elemento_nao_inteiro_string_de_dois_chars_incluido": [
+   {
+    "arr": [
+     "ab"
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r2_elemento_float_com_ate_dois_caracteres_incluido": [
+   {
+    "arr": [
+     1.5
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r2_elemento_float_curto_incluido": [
+   {
+    "arr": [
+     2.0
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r2_elemento_float_dois_caracteres_incluido": [
+   {
+    "arr": [
+     5
+    ],
+    "k": 1
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 2,
+  "equivalentes": 0,
+  "mortos": 2,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

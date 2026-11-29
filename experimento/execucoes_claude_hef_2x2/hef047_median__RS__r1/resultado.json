@@ -1,0 +1,388 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 34,
+ "n_validos": 32,
+ "falsos_alarmes": 0.058823529411764705,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_odd_length_docstring_example_returns_int": "passed",
+  "test_gerado.py::test_r1_odd_length_single_element": "passed",
+  "test_gerado.py::test_r1_odd_length_three_elements_unsorted": "passed",
+  "test_gerado.py::test_r1_odd_length_already_sorted": "passed",
+  "test_gerado.py::test_r1_odd_length_reverse_sorted": "passed",
+  "test_gerado.py::test_r1_odd_length_with_duplicates": "passed",
+  "test_gerado.py::test_r1_odd_length_with_negative_values": "passed",
+  "test_gerado.py::test_r1_odd_length_returns_original_element_type_float": "passed",
+  "test_gerado.py::test_r1_odd_length_mixed_int_float_returns_element_as_is": "passed",
+  "test_gerado.py::test_r1_odd_length_median_is_middle_index_of_sorted_list": "passed",
+  "test_gerado.py::test_r1_even_length_docstring_example_returns_float": "failed",
+  "test_gerado.py::test_r1_even_length_two_elements": "passed",
+  "test_gerado.py::test_r1_even_length_two_equal_elements": "passed",
+  "test_gerado.py::test_r1_even_length_four_elements_unsorted": "passed",
+  "test_gerado.py::test_r1_even_length_already_sorted": "passed",
+  "test_gerado.py::test_r1_even_length_reverse_sorted": "passed",
+  "test_gerado.py::test_r1_even_length_with_duplicates_in_middle": "failed",
+  "test_gerado.py::test_r1_even_length_with_negative_values": "passed",
+  "test_gerado.py::test_r1_even_length_result_is_average_of_two_middle_elements": "passed",
+  "test_gerado.py::test_r1_even_length_integer_average_is_float": "passed",
+  "test_gerado.py::test_r1_even_length_float_inputs": "passed",
+  "test_gerado.py::test_r1_empty_list_raises_index_error": "passed",
+  "test_gerado.py::test_r1_single_element_boundary_odd_branch": "passed",
+  "test_gerado.py::test_r1_two_elements_boundary_even_branch": "passed",
+  "test_gerado.py::test_r1_parity_boundary_three_then_four_elements": "passed",
+  "test_gerado.py::test_r1_parity_boundary_four_then_five_elements": "passed",
+  "test_gerado.py::test_r1_list_with_mixed_types_raises_type_error": "passed",
+  "test_gerado.py::test_r1_none_input_raises_type_error": "passed",
+  "test_gerado.py::test_r1_integer_input_raises_type_error": "passed",
+  "test_gerado.py::test_r1_string_input_is_sorted_by_characters_odd_length": "passed",
+  "test_gerado.py::test_r1_string_input_even_length_raises_type_error": "passed",
+  "test_gerado.py::test_r1_tuple_input_odd_length_returns_middle_element": "passed",
+  "test_gerado.py::test_r1_tuple_input_even_length_returns_average": "passed",
+  "test_gerado.py::test_r1_input_list_is_not_mutated": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_even_length_docstring_example_returns_float": "def test_r1_even_length_docstring_example_returns_float():\n        result = median([-10, 4, 6, 1000, 10, 20])\n>       assert result == 15.0\nE       assert 8.0 == 15.0\n\ntest_gerado.py:58: AssertionError",
+  "test_gerado.py::test_r1_even_length_with_duplicates_in_middle": "def test_r1_even_length_with_duplicates_in_middle():\n>       assert median([1, 3, 3, 6, 7, 8, 9, 10]) == 4.5\nE       assert 6.5 == 4.5\nE        +  where 6.5 = median([1, 3, 3, 6, 7, 8, ...])\n\ntest_gerado.py:87: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_odd_length_docstring_example_returns_int": [
+   {
+    "l": [
+     3,
+     1,
+     2,
+     4,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_single_element": [
+   {
+    "l": [
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_three_elements_unsorted": [
+   {
+    "l": [
+     9,
+     1,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_already_sorted": [
+   {
+    "l": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_reverse_sorted": [
+   {
+    "l": [
+     5,
+     4,
+     3,
+     2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_with_duplicates": [
+   {
+    "l": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_with_negative_values": [
+   {
+    "l": [
+     -5,
+     -1,
+     -3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_returns_original_element_type_float": [
+   {
+    "l": [
+     1.5,
+     0.5,
+     2.5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_mixed_int_float_returns_element_as_is": [
+   {
+    "l": [
+     1,
+     2.5,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_odd_length_median_is_middle_index_of_sorted_list": [
+   {
+    "l": [
+     10,
+     30,
+     20,
+     50,
+     40
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_docstring_example_returns_float": [
+   {
+    "l": [
+     -10,
+     4,
+     6,
+     1000,
+     10,
+     20
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_two_elements": [
+   {
+    "l": [
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_two_equal_elements": [
+   {
+    "l": [
+     4,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_four_elements_unsorted": [
+   {
+    "l": [
+     4,
+     1,
+     3,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_already_sorted": [
+   {
+    "l": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_reverse_sorted": [
+   {
+    "l": [
+     4,
+     3,
+     2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_with_duplicates_in_middle": [
+   {
+    "l": [
+     1,
+     3,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_with_negative_values": [
+   {
+    "l": [
+     -4,
+     -2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_result_is_average_of_two_middle_elements": [
+   {
+    "l": [
+     20,
+     9,
+     1,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_integer_average_is_float": [
+   {
+    "l": [
+     2,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_even_length_float_inputs": [
+   {
+    "l": [
+     1.0,
+     2.0,
+     3.0,
+     4.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_empty_list_raises_index_error": [
+   {
+    "l": []
+   }
+  ],
+  "test_gerado.py::test_r1_single_element_boundary_odd_branch": [
+   {
+    "l": [
+     42
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_two_elements_boundary_even_branch": [
+   {
+    "l": [
+     10,
+     20
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_parity_boundary_three_then_four_elements": [
+   {
+    "l": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "l": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_parity_boundary_four_then_five_elements": [
+   {
+    "l": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "l": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_list_with_mixed_types_raises_type_error": [
+   {
+    "l": [
+     1,
+     "a",
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_none_input_raises_type_error": [
+   {
+    "l": null
+   }
+  ],
+  "test_gerado.py::test_r1_integer_input_raises_type_error": [
+   {
+    "l": 5
+   }
+  ],
+  "test_gerado.py::test_r1_string_input_is_sorted_by_characters_odd_length": [
+   {
+    "l": "bca"
+   }
+  ],
+  "test_gerado.py::test_r1_string_input_even_length_raises_type_error": [
+   {
+    "l": "abcd"
+   }
+  ],
+  "test_gerado.py::test_r1_tuple_input_odd_length_returns_middle_element": [
+   {
+    "l": [
+     3,
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_tuple_input_even_length_returns_average": [
+   {
+    "l": [
+     4,
+     1,
+     3,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_input_list_is_not_mutated": [
+   {
+    "l": [
+     3,
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 14,
+  "equivalentes": 0,
+  "mortos": 14,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

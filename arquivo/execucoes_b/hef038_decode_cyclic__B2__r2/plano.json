@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string de comprimento 3 codificada por encode_cyclic (rotação à esquerda do grupo)",
+   "entrada": {
+    "args": [
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string de comprimento 3 com caracteres distintos",
+   "entrada": {
+    "args": [
+     "ZYX"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "XZY"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica um grupo completo seguido de um grupo parcial de 2 caracteres (que não é rotacionado)",
+   "entrada": {
+    "args": [
+     "bcaef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcef"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica um grupo parcial de 1 caractere isolado, que permanece inalterado",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string com dois grupos completos de três caracteres",
+   "entrada": {
+    "args": [
+     "bcaefd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdef"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string com três grupos completos",
+   "entrada": {
+    "args": [
+     "bcaefdhig"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghi"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string com grupos completos e um grupo final de 2 caracteres",
+   "entrada": {
+    "args": [
+     "bcaefdhgi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefhgi"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica a string codificada de um texto com espaços",
+   "entrada": {
+    "args": [
+     "ello h"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "lo he"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica caracteres numéricos em um grupo completo",
+   "entrada": {
+    "args": [
+     "231"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "123"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica caracteres especiais em um grupo completo",
+   "entrada": {
+    "args": [
+     "!a@"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a!@"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica caracteres repetidos dentro de um grupo",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaa"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica caracteres acentuados/Unicode em um grupo completo",
+   "entrada": {
+    "args": [
+     "ção"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "não"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia (nenhum grupo a decodificar)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 2 (abaixo do tamanho de grupo) permanece inalterado",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 4 é um grupo completo seguido de 1 caractere: só o primeiro grupo é decodificado",
+   "entrada": {
+    "args": [
+     "bcad"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcd"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 5 (um grupo completo mais 2 caracteres finais)",
+   "entrada": {
+    "args": [
+     "bcade"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 6 exatamente múltiplo de 3 com dois grupos completos",
+   "entrada": {
+    "args": [
+     "bcaefd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdef"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 7 com dois grupos completos e um caractere final isolado",
+   "entrada": {
+    "args": [
+     "bcaefdg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefg"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ida e volta: decodificar a codificação de 'abcdefg' recupera o original",
+   "entrada": {
+    "args": [
+     "cabdefg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefg"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica uma string longa com vários grupos completos e um resto de 1 caractere",
+   "entrada": {
+    "args": [
+     "bcaefdhgiklj m"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijk lm"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma string e deve provocar erro de tipo",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada inteira não é uma string e deve provocar erro de tipo",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 21,
+ "n_validos": 5,
+ "falsos_alarmes": 0.7619047619047619,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "failed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "failed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "failed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "failed",
+  "test_gerado.py::test_c14_r1": "failed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "failed",
+  "test_gerado.py::test_c17_r1": "failed",
+  "test_gerado.py::test_c18_r1": "failed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c1_r1": "def test_c1_r1():\n        # [R1/normal] Exemplo 1 da docstring: matriz 3x6 com x=1, coordenadas ordenadas por linha asc e coluna desc\n>       assert get_row([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], 1) == [[0, 0], [1, 4], [1, 0], [2, 5], [2, 0]]\nE       assert [(0, 0), (1, ...2, 5), (2, 0)] == [[0, 0], [1, ...2, 5], [2, 0]]\nE         \nE         At index 0 diff: (0, 0) != [0, 0]\nE         Use -v to get more diff\n\ntest_gerado.py:12: AssertionError",
+  "test_gerado.py::test_c3_r1": "def test_c3_r1():\n        # [R1/normal] Exemplo 3 da docstring: linhas vazias são ignoradas e a coordenada (2,2) é retornada\n>       assert get_row([[], [1], [1, 2, 3]], 3) == [[2, 2]]\nE       assert [(2, 2)] == [[2, 2]]\nE         \nE         At index 0 diff: (2, 2) != [2, 2]\nE         Use -v to get more diff\n\ntest_gerado.py:22: AssertionError",
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/normal] Uma única linha com uma única ocorrência de x\n>       assert get_row([[5]], 5) == [[0, 0]]\nE       assert [(0, 0)] == [[0, 0]]\nE         \nE         At index 0 diff: (0, 0) != [0, 0]\nE         Use -v to get more diff\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] Uma única linha com várias ocorrências: colunas em ordem decrescente\n>       assert get_row([[7, 1, 7, 1, 7]], 7) == [[0, 4], [0, 2], [0, 0]]\nE       assert [(0, 4), (0, 2), (0, 0)] == [[0, 4], [0, 2], [0, 0]]\nE         \nE         At index 0 diff: (0, 4) != [0, 4]\nE         Use -v to get more diff\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/normal] Ocorrências em várias linhas: ordenação primária por linha ascendente\n>       assert get_row([[2], [2], [2]], 2) == [[0, 0], [1, 0], [2, 0]]\nE       assert [(0, 0), (1, 0), (2, 0)] == [[0, 0], [1, 0], [2, 0]]\nE         \nE         At index 0 diff: (0, 0) != [0, 0]\nE         Use -v to get more diff\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/normal] Ordenação secundária: dentro de cada linha, colunas em ordem decrescente, linhas em ordem crescente\n>       assert get_row([[1, 0, 1], [0, 1, 1]], 1) == [[0, 2], [0, 0], [1, 2], [1, 1]]\nE       assert [(0, 2), (0, ...1, 2), (1, 1)] == [[0, 2], [0, ...1, 2], [1, 1]]\nE         \nE         At index 0 diff: (0, 2) != [0, 2]\nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/normal] Lista com uma linha vazia e outra não vazia contendo x\n>       assert get_row([[], [4, 4]], 4) == [[1, 1], [1, 0]]\nE       assert [(1, 1), (1, 0)] == [[1, 1], [1, 0]]\nE         \nE         At index 0 diff: (1, 1) != [1, 1]\nE         Use -v to get more diff\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/normal] Valor x zero encontrado com coordenadas corretas\n>       assert get_row([[0, 1], [1, 0]], 0) == [[1, 1], [0, 0]]\nE       assert [(0, 0), (1, 1)] == [[1, 1], [0, 0]]\nE         \nE         At index 0 diff: (0, 0) != [1, 1]\nE         Use -v to get more diff\n\ntest_gerado.py:62: AssertionError",
+  "test_gerado.py::test_c12_r1": "def test_c12_r1():\n        # [R1/normal] Valor x negativo encontrado\n>       assert get_row([[-3, 2], [4, -3]], -3) == [[1, 1], [0, 0]]\nE       assert [(0, 0), (1, 1)] == [[1, 1], [0, 0]]\nE         \nE         At index 0 diff: (0, 0) != [1, 1]\nE         Use -v to get more diff\n\ntest_gerado.py:67: AssertionError",
+  "test_gerado.py::test_c13_r1": "def test_c13_r1():\n        # [R1/normal] Linhas de tamanhos diferentes com x presente em várias delas\n>       assert get_row([[1], [2, 1, 1, 1], [3, 1]], 1) == [[0, 0], [1, 3], [1, 2], [1, 1], [2, 1]]\nE       assert [(0, 0), (1, ...1, 1), (2, 1)] == [[0, 0], [1, ...1, 1], [2, 1]]\nE         \nE         At index 0 diff: (0, 0) != [0, 0]\nE         Use -v to get more diff\n\ntest_gerado.py:72: AssertionError",
+  "test_gerado.py::test_c14_r1": "def test_c14_r1():\n        # [R1/fronteira] Ocorrência na primeira posição (linha 0, coluna 0) e última posição (última linha, última coluna)\n>       assert get_row([[9, 0], [0, 9]], 9) == [[1, 1], [0, 0]]\nE       assert [(0, 0), (1, 1)] == [[1, 1], [0, 0]]\nE         \nE         At index 0 diff: (0, 0) != [1, 1]\nE         Use -v to get more diff\n\ntest_gerado.py:77: AssertionError",
+  "test_gerado.py::test_c16_r1": "def test_c16_r1():\n        # [R1/fronteira] Valor x que aparece exatamente uma vez entre muitas linhas\n>       assert get_row([[1, 2], [3, 4], [5, 6]], 4) == [[1, 1]]\nE       assert [(1, 1)] == [[1, 1]]\nE         \nE         At index 0 diff: (1, 1) != [1, 1]\nE         Use -v to get more diff\n\ntest_gerado.py:87: AssertionError",
+  "test_gerado.py::test_c17_r1": "def test_c17_r1():\n        # [R1/normal] Elementos de tipo diferente de x (ex.: string '1') não são considerados iguais a 1\n>       assert get_row([['1', 1, '1']], 1) == [[0, 1]]\nE       assert [(0, 1)] == [[0, 1]]\nE         \nE         At index 0 diff: (0, 1) != [0, 1]\nE         Use -v to get more diff\n\ntest_gerado.py:92: AssertionError",
+  "test_gerado.py::test_c18_r1": "def test_c18_r1():\n        # [R1/normal] Ocorrências em todas as colunas de uma linha longa, ordem decrescente\n>       assert get_row([[3, 3, 3, 3, 3]], 3) == [[0, 4], [0, 3], [0, 2], [0, 1], [0, 0]]\nE       assert [(0, 4), (0, ...0, 1), (0, 0)] == [[0, 4], [0, ...0, 1], [0, 0]]\nE         \nE         At index 0 diff: (0, 4) != [0, 4]\nE         Use -v to get more diff\n\ntest_gerado.py:97: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/normal] Mistura de linhas sem x e linhas com x: somente coordenadas válidas são retornadas\n>       assert get_row([[1, 2], [3, 4], [2, 2, 1]], 2) == [[2, 1], [2, 0], [0, 1]]\nE       assert [(0, 1), (2, 1), (2, 0)] == [[2, 1], [2, 0], [0, 1]]\nE         \nE         At index 0 diff: (0, 1) != [2, 1]\nE         Use -v to get more diff\n\ntest_gerado.py:102: AssertionError",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/normal] Uma linha com x e linhas posteriores vazias\n>       assert get_row([[6, 6], [], []], 6) == [[0, 1], [0, 0]]\nE       assert [(0, 1), (0, 0)] == [[0, 1], [0, 0]]\nE         \nE         At index 0 diff: (0, 1) != [0, 1]\nE         Use -v to get more diff\n\ntest_gerado.py:107: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "lst": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      1,
+      6
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1
+     ]
+    ],
+    "x": 1
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "lst": [],
+    "x": 1
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "lst": [
+     [],
+     [
+      1
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "x": 3
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "lst": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "x": 9
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "lst": [
+     [
+      5
+     ]
+    ],
+    "x": 5
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "lst": [
+     [
+      7,
+      1,
+      7,
+      1,
+      7
+     ]
+    ],
+    "x": 7
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "lst": [
+     [
+      2
+     ],
+     [
+      2
+     ],
+     [
+      2
+     ]
+    ],
+    "x": 2
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "lst": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "x": 1
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "lst": [
+     [],
+     [],
+     []
+    ],
+    "x": 1
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "lst": [
+     [],
+     [
+      4,
+      4
+     ]
+    ],
+    "x": 4
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "lst": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "x": 0
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "lst": [
+     [
+      -3,
+      2
+     ],
+     [
+      4,
+      -3
+     ]
+    ],
+    "x": -3
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "lst": [
+     [
+      1
+     ],
+     [
+      2,
+      1,
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "x": 1
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "lst": [
+     [
+      9,
+      0
+     ],
+     [
+      0,
+      9
+     ]
+    ],
+    "x": 9
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "lst": [
+     [
+      4
+     ]
+    ],
+    "x": 5
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "lst": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "x": 4
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "lst": [
+     [
+      "1",
+      1,
+      "1"
+     ]
+    ],
+    "x": 1
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "lst": [
+     [
+      3,
+      3,
+      3,
+      3,
+      3
+     ]
+    ],
+    "x": 3
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "lst": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      2,
+      2,
+      1
+     ]
+    ],
+    "x": 2
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "lst": [
+     [
+      6,
+      6
+     ],
+     [],
+     []
+    ],
+    "x": 6
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "lst": null,
+    "x": 1
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": false
+ },
+ "deteccao_defeitos": 0.0,
+ "mutantes": {
+  "total": 4,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": [
+   "m002",
+   "m003",
+   "m004"
+  ]
+ },
+ "mutation_score": 0.25
+}

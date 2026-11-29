@@ -1,0 +1,141 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 9,
+ "n_validos": 0,
+ "falsos_alarmes": 1.0,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "failed",
+  "test_gerado.py::test_c2_r1": "failed",
+  "test_gerado.py::test_c3_r1": "failed",
+  "test_gerado.py::test_c4_r1": "failed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c1_r1": "def test_c1_r1():\n        # [R1/normal] Exemplo da docstring: o par mais próximo é (2.0, 2.2), retornado em ordem crescente\n>       assert find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2]) == [2.0, 2.2]\nE       assert (2.0, 2.2) == [2.0, 2.2]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:12: AssertionError",
+  "test_gerado.py::test_c2_r1": "def test_c2_r1():\n        # [R1/normal] Exemplo da docstring com elementos repetidos: o par mais próximo é (2.0, 2.0) (distância zero)\n>       assert find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0]) == [2.0, 2.0]\nE       assert (2.0, 2.0) == [2.0, 2.0]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:17: AssertionError",
+  "test_gerado.py::test_c3_r1": "def test_c3_r1():\n        # [R1/fronteira] Lista com exatamente dois elementos: deve retornar esses dois elementos em ordem crescente\n>       assert find_closest_elements([5.0, 1.0]) == [1.0, 5.0]\nE       assert (1.0, 5.0) == [1.0, 5.0]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:22: AssertionError",
+  "test_gerado.py::test_c4_r1": "def test_c4_r1():\n        # [R1/normal] Os dois elementos mais próximos estão no início e no fim da lista, independentemente da posição\n>       assert find_closest_elements([10.0, 50.0, 3.0, 99.0, 10.5]) == [10.0, 10.5]\nE       assert (10.0, 10.5) == [10.0, 10.5]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:27: AssertionError",
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/normal] Números negativos e positivos: o par mais próximo é (-0.5, -0.4), ordenado como (menor, maior)\n>       assert find_closest_elements([-3.0, -0.5, 4.0, -0.4, 7.0]) == [-0.5, -0.4]\nE       assert (-0.5, -0.4) == [-0.5, -0.4]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] Lista desordenada: a ordem da saída deve ser (menor, maior) mesmo quando o par aparece em ordem inversa na entrada\n>       assert find_closest_elements([9.0, 1.0, 7.0, 1.2, 4.0]) == [1.0, 1.2]\nE       assert (1.0, 1.2) == [1.0, 1.2]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/fronteira] Dois elementos iguais na lista: o par retornado deve ser (x, x)\n>       assert find_closest_elements([7.5, 2.0, 7.5]) == [7.5, 7.5]\nE       assert (7.5, 7.5) == [7.5, 7.5]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/invalida] Lista com menos de dois elementos (um único elemento) viola a precondição de comprimento mínimo\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:47: Failed",
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/invalida] Lista vazia viola a precondição de comprimento mínimo de dois elementos\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:53: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "numbers": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     2.2
+    ]
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "numbers": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     2.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "numbers": [
+     5.0,
+     1.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "numbers": [
+     10.0,
+     50.0,
+     3.0,
+     99.0,
+     10.5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "numbers": [
+     -3.0,
+     -0.5,
+     4.0,
+     -0.4,
+     7.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "numbers": [
+     9.0,
+     1.0,
+     7.0,
+     1.2,
+     4.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "numbers": [
+     7.5,
+     2.0,
+     7.5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "numbers": [
+     1.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "numbers": []
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": null,
+ "defeitos": {
+  "d1_humanevalfix": false
+ },
+ "deteccao_defeitos": 0.0,
+ "mutantes": {
+  "total": 5,
+  "equivalentes": 2,
+  "mortos": 0,
+  "sobreviventes": [
+   "m001",
+   "m002",
+   "m004"
+  ]
+ },
+ "mutation_score": 0.0
+}

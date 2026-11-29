@@ -1,0 +1,158 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: múltiplos grupos separados por espaços são separados corretamente e espaços são ignorados",
+   "entrada": {
+    "args": [
+     "( ) (( )) (( )( ))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())",
+     "(()())"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único grupo balanceado sem espaços é devolvido como uma lista com um elemento",
+   "entrada": {
+    "args": [
+     "(())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos com parênteses aninhados profundamente são preservados como um único grupo",
+   "entrada": {
+    "args": [
+     "((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "((()))"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos balanceados consecutivos sem espaços são separados em strings distintas",
+   "entrada": {
+    "args": [
+     "()()()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "()",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços em excesso (início, fim e entre parênteses de um mesmo grupo) são ignorados e não aparecem no resultado",
+   "entrada": {
+    "args": [
+     "  ( ( ) )   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém grupos, resultando em lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String composta apenas por espaços não contém grupos, resultando em lista vazia",
+   "entrada": {
+    "args": [
+     "     "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par de parênteses mínimo, sem espaços, é um grupo válido",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos com aninhamento misto (um grupo que contém outro e um grupo irmão) são separados sem quebrar a estrutura interna",
+   "entrada": {
+    "args": [
+     "(()()) ((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(()())",
+     "((()))"
+    ]
+   }
+  }
+ ]
+}

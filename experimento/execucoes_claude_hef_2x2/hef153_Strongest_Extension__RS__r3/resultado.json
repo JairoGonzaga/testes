@@ -1,0 +1,494 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 34,
+ "n_validos": 33,
+ "falsos_alarmes": 0.029411764705882353,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_slices": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_my_class": "passed",
+  "test_gerado.py::test_r1_forca_somente_maiusculas_vence_minusculas": "passed",
+  "test_gerado.py::test_r1_forca_somente_minusculas_retorna_primeira": "failed",
+  "test_gerado.py::test_r1_forca_cap_menos_sm_com_mistura": "passed",
+  "test_gerado.py::test_r1_forca_negativa_escolhe_menos_negativa": "passed",
+  "test_gerado.py::test_r1_escolhe_extensao_mais_forte_no_meio_da_lista": "passed",
+  "test_gerado.py::test_r1_escolhe_extensao_mais_forte_no_fim_da_lista": "passed",
+  "test_gerado.py::test_r1_empate_retorna_primeira_ocorrencia": "passed",
+  "test_gerado.py::test_r1_empate_entre_duas_extensoes_iguais_retorna_primeira": "passed",
+  "test_gerado.py::test_r1_empate_nao_sobrescreve_por_extensao_posterior_igual": "passed",
+  "test_gerado.py::test_r1_empate_mesma_forca_diferente_contagem_retorna_primeira": "passed",
+  "test_gerado.py::test_r1_lista_com_um_unico_elemento": "passed",
+  "test_gerado.py::test_r1_primeiro_elemento_e_o_mais_forte": "passed",
+  "test_gerado.py::test_r1_digitos_e_simbolos_nao_contam_para_forca": "passed",
+  "test_gerado.py::test_r1_digitos_nao_contam_como_minuscula_ou_maiuscula": "passed",
+  "test_gerado.py::test_r1_underscore_e_ignorado": "passed",
+  "test_gerado.py::test_r1_espacos_sao_ignorados": "passed",
+  "test_gerado.py::test_r1_letras_acentuadas_maiusculas_contam_como_cap": "passed",
+  "test_gerado.py::test_r1_letras_acentuadas_minusculas_contam_como_sm": "passed",
+  "test_gerado.py::test_r1_formato_concatenacao_com_ponto": "passed",
+  "test_gerado.py::test_r1_nome_de_classe_vazio": "passed",
+  "test_gerado.py::test_r1_extensao_vazia_retorna_classe_com_ponto_final": "passed",
+  "test_gerado.py::test_r1_extensao_vazia_nao_vence_extensao_valida_fraca": "passed",
+  "test_gerado.py::test_r1_extensao_vazia_como_primeira_com_empate": "passed",
+  "test_gerado.py::test_r1_nome_de_classe_com_espacos_e_caracteres_especiais": "passed",
+  "test_gerado.py::test_r1_lista_vazia_levanta_index_error": "passed",
+  "test_gerado.py::test_r1_none_como_lista_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_extensao_nao_string_levanta_attribute_error": "passed",
+  "test_gerado.py::test_r1_class_name_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_ordem_decrescente_de_forca": "passed",
+  "test_gerado.py::test_r1_ordem_crescente_de_forca": "passed",
+  "test_gerado.py::test_r1_lista_com_muitas_extensoes_fracas_e_uma_forte": "passed",
+  "test_gerado.py::test_r1_lista_com_muitas_extensoes_iguais_retorna_primeira": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_forca_somente_minusculas_retorna_primeira": "def test_r1_forca_somente_minusculas_retorna_primeira():\n        # força negativa; primeira é a mais forte entre minúsculas (empate -> primeira)\n>       assert Strongest_Extension(\"C\", [\"abc\", \"de\"]) == \"C.abc\"\nE       AssertionError: assert 'C.de' == 'C.abc'\nE         \nE         - C.abc\nE         + C.de\n\ntest_gerado.py:31: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_slices": [
+   {
+    "class_name": "Slices",
+    "extensions": [
+     "SErviNGSliCes",
+     "Cheese",
+     "StuFfed"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_my_class": [
+   {
+    "class_name": "my_class",
+    "extensions": [
+     "AA",
+     "Be",
+     "CC"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_forca_somente_maiusculas_vence_minusculas": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "abc",
+     "ABC"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_forca_somente_minusculas_retorna_primeira": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "abc",
+     "de"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_forca_cap_menos_sm_com_mistura": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "AAbb",
+     "AAAb"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_forca_negativa_escolhe_menos_negativa": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "abcd",
+     "abc"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_escolhe_extensao_mais_forte_no_meio_da_lista": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "aa",
+     "BBB",
+     "c"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_escolhe_extensao_mais_forte_no_fim_da_lista": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "aa",
+     "b",
+     "CCC"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_empate_retorna_primeira_ocorrencia": [
+   {
+    "class_name": "my_class",
+    "extensions": [
+     "AA",
+     "Be",
+     "CC"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_empate_entre_duas_extensoes_iguais_retorna_primeira": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "XY",
+     "XY"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_empate_nao_sobrescreve_por_extensao_posterior_igual": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "AB",
+     "CD",
+     "EF"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_empate_mesma_forca_diferente_contagem_retorna_primeira": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "AAbb",
+     "Bb"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_com_um_unico_elemento": [
+   {
+    "class_name": "Cls",
+    "extensions": [
+     "Only"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_elemento_e_o_mais_forte": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "ABCD",
+     "a",
+     "b"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_digitos_e_simbolos_nao_contam_para_forca": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "A1B2",
+     "AB"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_digitos_nao_contam_como_minuscula_ou_maiuscula": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "a",
+     "123"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_underscore_e_ignorado": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "b",
+     "_A_"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_espacos_sao_ignorados": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "A B",
+     "AB"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_letras_acentuadas_maiusculas_contam_como_cap": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "AB",
+     "ÇÃ"
+    ]
+   },
+   {
+    "class_name": "C",
+    "extensions": [
+     "ÇÃ",
+     "ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_letras_acentuadas_minusculas_contam_como_sm": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "ção",
+     "ab"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_formato_concatenacao_com_ponto": [
+   {
+    "class_name": "Foo",
+    "extensions": [
+     "BAR"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nome_de_classe_vazio": [
+   {
+    "class_name": "",
+    "extensions": [
+     "AB"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_extensao_vazia_retorna_classe_com_ponto_final": [
+   {
+    "class_name": "Cls",
+    "extensions": [
+     ""
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_extensao_vazia_nao_vence_extensao_valida_fraca": [
+   {
+    "class_name": "Cls",
+    "extensions": [
+     "ab",
+     ""
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_extensao_vazia_como_primeira_com_empate": [
+   {
+    "class_name": "Cls",
+    "extensions": [
+     "",
+     "A"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nome_de_classe_com_espacos_e_caracteres_especiais": [
+   {
+    "class_name": "My Class!",
+    "extensions": [
+     "XY"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_vazia_levanta_index_error": [
+   {
+    "class_name": "C",
+    "extensions": []
+   }
+  ],
+  "test_gerado.py::test_r1_none_como_lista_levanta_type_error": [
+   {
+    "class_name": "C",
+    "extensions": null
+   }
+  ],
+  "test_gerado.py::test_r1_extensao_nao_string_levanta_attribute_error": [
+   {
+    "class_name": "C",
+    "extensions": [
+     123
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_class_name_none_levanta_type_error": [
+   {
+    "class_name": null,
+    "extensions": [
+     "AB"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_decrescente_de_forca": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "AAA",
+     "AA",
+     "A"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_crescente_de_forca": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "A",
+     "AA",
+     "AAA"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_com_muitas_extensoes_fracas_e_uma_forte": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "ZZ",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_com_muitas_extensoes_iguais_retorna_primeira": [
+   {
+    "class_name": "C",
+    "extensions": [
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB",
+     "AB"
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 13,
+  "equivalentes": 1,
+  "mortos": 12,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

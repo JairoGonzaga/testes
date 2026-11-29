@@ -1,0 +1,137 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 10,
+ "n_validos": 8,
+ "falsos_alarmes": 0.2,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_lista_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_lista_com_um_elemento_permanece_igual": "passed",
+  "test_gerado.py::test_r1_ordena_por_soma_dos_digitos_crescente": "passed",
+  "test_gerado.py::test_r1_desempate_pela_posicao_original": "passed",
+  "test_gerado.py::test_r1_desempate_preserva_ordem_relativa_dos_iguais": "passed",
+  "test_gerado.py::test_r1_negativos_usam_soma_dos_digitos_em_modulo": "failed",
+  "test_gerado.py::test_r1_sinal_nao_altera_soma_dos_digitos": "failed",
+  "test_gerado.py::test_r1_zero_tem_soma_zero_e_vem_primeiro": "passed",
+  "test_gerado.py::test_r1_lista_com_duplicados_mantem_ordem_original_entre_iguais": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_negativos_usam_soma_dos_digitos_em_modulo": "def test_r1_negativos_usam_soma_dos_digitos_em_modulo():\n        # -12 tem soma 3 (1+2), igual à de 3; -1 tem soma 1.\n>       assert order_by_points([3, -12, -1]) == [-1, 3, -12]\nE       assert [-1, -12, 3] == [-1, 3, -12]\nE         \nE         At index 1 diff: -12 != 3\nE         Use -v to get more diff\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_r1_sinal_nao_altera_soma_dos_digitos": "def test_r1_sinal_nao_altera_soma_dos_digitos():\n        # 19 e -19 têm a mesma soma (10): desempate pela posição original.\n>       assert order_by_points([19, -19]) == [19, -19]\nE       assert [-19, 19] == [19, -19]\nE         \nE         At index 0 diff: -19 != 19\nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": [
+   {
+    "nums": [
+     1,
+     11,
+     -1,
+     -11,
+     -12
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_vazia_retorna_lista_vazia": [
+   {
+    "nums": []
+   }
+  ],
+  "test_gerado.py::test_r1_lista_com_um_elemento_permanece_igual": [
+   {
+    "nums": [
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordena_por_soma_dos_digitos_crescente": [
+   {
+    "nums": [
+     12,
+     5,
+     40,
+     100
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_desempate_pela_posicao_original": [
+   {
+    "nums": [
+     100,
+     10
+    ]
+   },
+   {
+    "nums": [
+     10,
+     100
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_desempate_preserva_ordem_relativa_dos_iguais": [
+   {
+    "nums": [
+     21,
+     3,
+     30,
+     12
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negativos_usam_soma_dos_digitos_em_modulo": [
+   {
+    "nums": [
+     3,
+     -12,
+     -1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_sinal_nao_altera_soma_dos_digitos": [
+   {
+    "nums": [
+     19,
+     -19
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_zero_tem_soma_zero_e_vem_primeiro": [
+   {
+    "nums": [
+     5,
+     0,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_com_duplicados_mantem_ordem_original_entre_iguais": [
+   {
+    "nums": [
+     11,
+     2,
+     2
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 3,
+  "mortos": 6,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

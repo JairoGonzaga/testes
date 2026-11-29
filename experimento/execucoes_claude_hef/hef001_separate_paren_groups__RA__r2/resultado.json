@@ -1,0 +1,344 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 52,
+ "n_validos": 52,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_retorna_lista": "passed",
+  "test_gerado.py::test_r1_grupo_unico_simples": "passed",
+  "test_gerado.py::test_r1_grupo_unico_aninhado": "passed",
+  "test_gerado.py::test_r1_grupo_unico_aninhado_profundo": "passed",
+  "test_gerado.py::test_r1_grupos_sem_espacos": "passed",
+  "test_gerado.py::test_r1_grupos_com_espacos_entre_eles": "passed",
+  "test_gerado.py::test_r1_varios_grupos_simples_consecutivos": "passed",
+  "test_gerado.py::test_r1_grupos_com_profundidades_diferentes": "passed",
+  "test_gerado.py::test_r1_grupo_com_multiplos_filhos_no_mesmo_nivel": "passed",
+  "test_gerado.py::test_r2_ignora_espacos_dentro_do_grupo": "passed",
+  "test_gerado.py::test_r2_ignora_espacos_no_inicio_e_no_fim": "passed",
+  "test_gerado.py::test_r2_ignora_espacos_entre_grupos_multiplos": "passed",
+  "test_gerado.py::test_r2_ignora_tabs_e_quebras_de_linha_nao_sao_removidos_mas_sao_ignorados": "passed",
+  "test_gerado.py::test_r2_somente_espacos_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r3_grupo_nao_e_quebrado_enquanto_depth_maior_que_zero": "passed",
+  "test_gerado.py::test_r3_corte_ocorre_apenas_quando_depth_volta_a_zero": "passed",
+  "test_gerado.py::test_r3_dois_grupos_adjacentes_nao_se_misturam": "passed",
+  "test_gerado.py::test_r3_grupo_de_profundidade_maxima_seguido_de_outro": "passed",
+  "test_gerado.py::test_r4_abre_parenteses_isolado_nao_gera_grupo": "passed",
+  "test_gerado.py::test_r4_varias_aberturas_sem_fechamento_nao_geram_grupo": "passed",
+  "test_gerado.py::test_r4_abertura_seguida_de_grupo_completo_sem_fechar_externo": "passed",
+  "test_gerado.py::test_r5_fechamento_sem_abertura_gera_depth_negativo_sem_emissao": "passed",
+  "test_gerado.py::test_r5_fechamento_extra_apos_grupo_valido_nao_emite_novamente": "passed",
+  "test_gerado.py::test_r6_limite_depth_exatamente_zero_emite": "passed",
+  "test_gerado.py::test_r6_limite_depth_um_nao_emite": "passed",
+  "test_gerado.py::test_r6_limite_depth_menos_um_nao_emite": "passed",
+  "test_gerado.py::test_r6_depth_retorna_a_zero_apos_subir_varias_vezes": "passed",
+  "test_gerado.py::test_r7_acumulador_limpo_entre_grupos_nao_vaza_caracteres": "passed",
+  "test_gerado.py::test_r7_acumulador_limpo_apos_grupo_profundo": "passed",
+  "test_gerado.py::test_r7_nao_ha_duplicacao_de_grupos_emitidos": "passed",
+  "test_gerado.py::test_r8_string_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r8_somente_abertura_retorna_vazio": "passed",
+  "test_gerado.py::test_r8_somente_fechamento_retorna_vazio": "passed",
+  "test_gerado.py::test_r8_caracteres_nao_parenteses_sao_ignorados_no_depth": "passed",
+  "test_gerado.py::test_r8_caracteres_nao_parenteses_sem_parenteses_retorna_vazio": "passed",
+  "test_gerado.py::test_r8_caracteres_nao_parenteses_entre_grupos_sao_removidos": "passed",
+  "test_gerado.py::test_r8_colchetes_e_chaves_sao_ignorados": "passed",
+  "test_gerado.py::test_r9_elementos_sao_strings": "passed",
+  "test_gerado.py::test_r9_ordem_de_aparicao_e_preservada": "passed",
+  "test_gerado.py::test_r9_grupos_contem_apenas_parenteses": "passed",
+  "test_gerado.py::test_r10_muitos_grupos_pequenos": "passed",
+  "test_gerado.py::test_r10_grupo_de_profundidade_grande": "passed",
+  "test_gerado.py::test_r10_grupo_grande_com_espacos_intercalados": "passed",
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[()-esperado0]": "passed",
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[(())-esperado1]": "passed",
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[()()-esperado2]": "passed",
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[( ) (( )) (( )( ))-esperado3]": "passed",
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[-esperado4]": "passed",
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[   -esperado5]": "passed",
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[(-esperado6]": "passed",
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[)-esperado7]": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": [
+   {
+    "paren_string": "( ) (( )) (( )( ))"
+   }
+  ],
+  "test_gerado.py::test_r1_retorna_lista": [
+   {
+    "paren_string": "()"
+   }
+  ],
+  "test_gerado.py::test_r1_grupo_unico_simples": [
+   {
+    "paren_string": "()"
+   }
+  ],
+  "test_gerado.py::test_r1_grupo_unico_aninhado": [
+   {
+    "paren_string": "(())"
+   }
+  ],
+  "test_gerado.py::test_r1_grupo_unico_aninhado_profundo": [
+   {
+    "paren_string": "((()))"
+   }
+  ],
+  "test_gerado.py::test_r1_grupos_sem_espacos": [
+   {
+    "paren_string": "()(())(()())"
+   }
+  ],
+  "test_gerado.py::test_r1_grupos_com_espacos_entre_eles": [
+   {
+    "paren_string": "() (()) (()())"
+   }
+  ],
+  "test_gerado.py::test_r1_varios_grupos_simples_consecutivos": [
+   {
+    "paren_string": "()()()"
+   }
+  ],
+  "test_gerado.py::test_r1_grupos_com_profundidades_diferentes": [
+   {
+    "paren_string": "(()) () ((()))"
+   }
+  ],
+  "test_gerado.py::test_r1_grupo_com_multiplos_filhos_no_mesmo_nivel": [
+   {
+    "paren_string": "(()()())"
+   }
+  ],
+  "test_gerado.py::test_r2_ignora_espacos_dentro_do_grupo": [
+   {
+    "paren_string": "( ( ) )"
+   }
+  ],
+  "test_gerado.py::test_r2_ignora_espacos_no_inicio_e_no_fim": [
+   {
+    "paren_string": "   ()   "
+   }
+  ],
+  "test_gerado.py::test_r2_ignora_espacos_entre_grupos_multiplos": [
+   {
+    "paren_string": "   ( )   ( )   "
+   }
+  ],
+  "test_gerado.py::test_r2_ignora_tabs_e_quebras_de_linha_nao_sao_removidos_mas_sao_ignorados": [
+   {
+    "paren_string": "(\t)\n(\n)"
+   }
+  ],
+  "test_gerado.py::test_r2_somente_espacos_retorna_lista_vazia": [
+   {
+    "paren_string": "     "
+   }
+  ],
+  "test_gerado.py::test_r3_grupo_nao_e_quebrado_enquanto_depth_maior_que_zero": [
+   {
+    "paren_string": "((()())())"
+   }
+  ],
+  "test_gerado.py::test_r3_corte_ocorre_apenas_quando_depth_volta_a_zero": [
+   {
+    "paren_string": "(()(()))"
+   }
+  ],
+  "test_gerado.py::test_r3_dois_grupos_adjacentes_nao_se_misturam": [
+   {
+    "paren_string": "(())(())"
+   }
+  ],
+  "test_gerado.py::test_r3_grupo_de_profundidade_maxima_seguido_de_outro": [
+   {
+    "paren_string": "((((()))))()"
+   }
+  ],
+  "test_gerado.py::test_r4_abre_parenteses_isolado_nao_gera_grupo": [
+   {
+    "paren_string": "("
+   }
+  ],
+  "test_gerado.py::test_r4_varias_aberturas_sem_fechamento_nao_geram_grupo": [
+   {
+    "paren_string": "((("
+   }
+  ],
+  "test_gerado.py::test_r4_abertura_seguida_de_grupo_completo_sem_fechar_externo": [
+   {
+    "paren_string": "(()"
+   }
+  ],
+  "test_gerado.py::test_r5_fechamento_sem_abertura_gera_depth_negativo_sem_emissao": [
+   {
+    "paren_string": ")"
+   }
+  ],
+  "test_gerado.py::test_r5_fechamento_extra_apos_grupo_valido_nao_emite_novamente": [
+   {
+    "paren_string": "())"
+   }
+  ],
+  "test_gerado.py::test_r6_limite_depth_exatamente_zero_emite": [
+   {
+    "paren_string": "()"
+   }
+  ],
+  "test_gerado.py::test_r6_limite_depth_um_nao_emite": [
+   {
+    "paren_string": "("
+   }
+  ],
+  "test_gerado.py::test_r6_limite_depth_menos_um_nao_emite": [
+   {
+    "paren_string": ")"
+   }
+  ],
+  "test_gerado.py::test_r6_depth_retorna_a_zero_apos_subir_varias_vezes": [
+   {
+    "paren_string": "(()())"
+   }
+  ],
+  "test_gerado.py::test_r7_acumulador_limpo_entre_grupos_nao_vaza_caracteres": [
+   {
+    "paren_string": "()(())"
+   }
+  ],
+  "test_gerado.py::test_r7_acumulador_limpo_apos_grupo_profundo": [
+   {
+    "paren_string": "((()))()"
+   }
+  ],
+  "test_gerado.py::test_r7_nao_ha_duplicacao_de_grupos_emitidos": [
+   {
+    "paren_string": "()()()()"
+   }
+  ],
+  "test_gerado.py::test_r8_string_vazia_retorna_lista_vazia": [
+   {
+    "paren_string": ""
+   }
+  ],
+  "test_gerado.py::test_r8_somente_abertura_retorna_vazio": [
+   {
+    "paren_string": "(((("
+   }
+  ],
+  "test_gerado.py::test_r8_somente_fechamento_retorna_vazio": [
+   {
+    "paren_string": "))))"
+   }
+  ],
+  "test_gerado.py::test_r8_caracteres_nao_parenteses_sao_ignorados_no_depth": [
+   {
+    "paren_string": "a(b)c"
+   }
+  ],
+  "test_gerado.py::test_r8_caracteres_nao_parenteses_sem_parenteses_retorna_vazio": [
+   {
+    "paren_string": "abc123"
+   }
+  ],
+  "test_gerado.py::test_r8_caracteres_nao_parenteses_entre_grupos_sao_removidos": [
+   {
+    "paren_string": "(a)(b)"
+   }
+  ],
+  "test_gerado.py::test_r8_colchetes_e_chaves_sao_ignorados": [
+   {
+    "paren_string": "[()]{}"
+   }
+  ],
+  "test_gerado.py::test_r9_elementos_sao_strings": [
+   {
+    "paren_string": "() (())"
+   }
+  ],
+  "test_gerado.py::test_r9_ordem_de_aparicao_e_preservada": [
+   {
+    "paren_string": "(()) () ((())) ()"
+   }
+  ],
+  "test_gerado.py::test_r9_grupos_contem_apenas_parenteses": [
+   {
+    "paren_string": "( a ) (( b )) "
+   }
+  ],
+  "test_gerado.py::test_r10_muitos_grupos_pequenos": [
+   {
+    "paren_string": "()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()"
+   }
+  ],
+  "test_gerado.py::test_r10_grupo_de_profundidade_grande": [
+   {
+    "paren_string": "(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))"
+   }
+  ],
+  "test_gerado.py::test_r10_grupo_grande_com_espacos_intercalados": [
+   {
+    "paren_string": "( ( ( ) ) )"
+   }
+  ],
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[()-esperado0]": [
+   {
+    "paren_string": "()"
+   }
+  ],
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[(())-esperado1]": [
+   {
+    "paren_string": "(())"
+   }
+  ],
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[()()-esperado2]": [
+   {
+    "paren_string": "()()"
+   }
+  ],
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[( ) (( )) (( )( ))-esperado3]": [
+   {
+    "paren_string": "( ) (( )) (( )( ))"
+   }
+  ],
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[-esperado4]": [
+   {
+    "paren_string": ""
+   }
+  ],
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[   -esperado5]": [
+   {
+    "paren_string": "   "
+   }
+  ],
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[(-esperado6]": [
+   {
+    "paren_string": "("
+   }
+  ],
+  "test_gerado.py::test_r10_parametrizado_casos_gerais[)-esperado7]": [
+   {
+    "paren_string": ")"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 12,
+  "equivalentes": 0,
+  "mortos": 12,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

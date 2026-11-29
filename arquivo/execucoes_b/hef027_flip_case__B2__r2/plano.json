@@ -1,0 +1,319 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Hello' vira 'hELLO'",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String toda minúscula vira toda maiúscula",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String toda maiúscula vira toda minúscula",
+   "entrada": {
+    "args": [
+     "XYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alternância de caixa em palavra mista",
+   "entrada": {
+    "args": [
+     "PyThOn"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "pYtHoN"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caixa invertida sobre palavra de uma letra minúscula",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caixa invertida sobre uma letra maiúscula",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos não são alterados",
+   "entrada": {
+    "args": [
+     "abc123"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC123"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente dígitos permanecem inalterados",
+   "entrada": {
+    "args": [
+     "2024"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "2024"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços e pontuação são preservados",
+   "entrada": {
+    "args": [
+     "Hi, There!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hI, tHERE!"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço isolado é preservado",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": " "
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Símbolos não alfabéticos são preservados",
+   "entrada": {
+    "args": [
+     "@#$%&*"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "@#$%&*"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras acentuadas maiúsculas e minúsculas têm caixa invertida",
+   "entrada": {
+    "args": [
+     "Ação"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aÇÃO"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de letras, dígitos e espaços",
+   "entrada": {
+    "args": [
+     "Abc 123 XyZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aBC 123 xYz"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aplicar a função duas vezes restaura a string original (idempotência de inversão dupla)",
+   "entrada": {
+    "args": [
+     "MiXeD Case 42"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "mIxEd cASE 42"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com quebra de linha: quebra preservada e letras invertidas",
+   "entrada": {
+    "args": [
+     "ab\nCD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AB\ncd"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caractere sem caixa (ex.: ideograma) permanece igual",
+   "entrada": {
+    "args": [
+     "中a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "中A"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra alemã ß (sem forma maiúscula simples) é preservada",
+   "entrada": {
+    "args": [
+     "straße"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "STRAßE"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase longa com múltiplas palavras",
+   "entrada": {
+    "args": [
+     "The Quick Brown Fox"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tHE qUICK bROWN fOX"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (inteiro) deve gerar erro de tipo ao tentar inverter caixa",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "AttributeError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é string e deve gerar erro",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "AttributeError"
+   }
+  }
+ ]
+}

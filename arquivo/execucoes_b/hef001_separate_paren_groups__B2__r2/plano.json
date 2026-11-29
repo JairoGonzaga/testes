@@ -1,0 +1,378 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: três grupos balanceados separados por espaços são devolvidos como strings individuais, sem espaços",
+   "entrada": {
+    "args": [
+     "( ) (( )) (( )( ))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())",
+     "(()())"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único grupo simples sem espaços retorna uma lista com esse grupo",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos sem nenhum espaço entre eles são separados corretamente",
+   "entrada": {
+    "args": [
+     "()()()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "()",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com aninhamento profundo é preservado inteiro como um único grupo",
+   "entrada": {
+    "args": [
+     "((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "((()))"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos com aninhamento misto são separados sem alterar sua estrutura interna",
+   "entrada": {
+    "args": [
+     "(()()) ((())) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(()())",
+     "((()))",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplos espaços consecutivos entre grupos são ignorados",
+   "entrada": {
+    "args": [
+     "()    (())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços no início e no fim da entrada são ignorados",
+   "entrada": {
+    "args": [
+     "   ( )   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços no meio de um grupo são removidos e o grupo resultante é balanceado",
+   "entrada": {
+    "args": [
+     "( ( ) )"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres de tabulação e quebra de linha, tratados como espaços, não aparecem no resultado",
+   "entrada": {
+    "args": [
+     "(\t)\n(())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários grupos com estruturas diferentes são todos separados na ordem de aparição",
+   "entrada": {
+    "args": [
+     "(()) () ((())) (()()())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())",
+     "()",
+     "((()))",
+     "(()()())"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada vazia não contém grupos e deve devolver lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada composta apenas por espaços não contém grupos e deve devolver lista vazia",
+   "entrada": {
+    "args": [
+     "     "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par de parênteses mais simples possível é um grupo válido",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois grupos mínimos adjacentes com um espaço entre eles são separados",
+   "entrada": {
+    "args": [
+     "() ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo com um nível de aninhamento além do mínimo é separado corretamente",
+   "entrada": {
+    "args": [
+     "(()) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos aninhados dentro de outro grupo não são separados como grupos independentes",
+   "entrada": {
+    "args": [
+     "(()()) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(()())",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo longo com vários subgrupos internos é devolvido inteiro",
+   "entrada": {
+    "args": [
+     "(()()()()) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(()()()())",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois grupos idênticos separados por espaço são devolvidos como duas strings iguais",
+   "entrada": {
+    "args": [
+     "(()) (())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(())",
+     "(())"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos com espaços entre parênteses de abertura e fechamento são normalizados sem espaços",
+   "entrada": {
+    "args": [
+     "( ( ) ( ) )  ( )"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "(()())",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com muitos grupos simples pequenos retorna todos na ordem correta",
+   "entrada": {
+    "args": [
+     "() () () () ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "()",
+     "()",
+     "()",
+     "()",
+     "()"
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorno é uma lista de strings, não uma tupla ou outro tipo",
+   "entrada": {
+    "args": [
+     "(()) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "['(())', '()']"
+    }
+   }
+  }
+ ]
+}

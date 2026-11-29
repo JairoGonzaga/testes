@@ -1,0 +1,468 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista desbalanceada com soma menor que w: deve retornar False (não é palíndroma)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista balanceada cuja soma excede w: deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista balanceada com soma menor que w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista com um único elemento balanceada e soma menor que w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista vazia é palíndroma com soma 0; com w positivo deve retornar True",
+   "entrada": {
+    "args": [
+     [],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista desbalanceada com soma excedendo w: deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista desbalanceada com soma igual a w: deve retornar False (balanceamento é necessário)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      1,
+      2
+     ],
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "palíndromo de quatro elementos com soma menor que w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "palíndromo de cinco elementos com soma menor que w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      5,
+      1,
+      0,
+      1,
+      5
+     ],
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "palíndromo com elementos zero e soma zero, w positivo: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "palíndromo com elementos negativos e soma menor que w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      2,
+      -1
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "palíndromo cuja soma é negativa e menor que w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      1,
+      -3
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "palíndromo com todos elementos iguais e soma menor que w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7,
+      7,
+      7
+     ],
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "palíndromo com soma muito acima de w: deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      10
+     ],
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista de um elemento cujo valor excede w: deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      9
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "palíndromo com soma exatamente igual a w: deve retornar True (limite inclusivo)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "palíndromo com soma uma unidade acima de w: deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "palíndromo com soma uma unidade abaixo de w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "lista vazia com w igual a zero: soma 0 <= 0, deve retornar True",
+   "entrada": {
+    "args": [
+     [],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "palíndromo de soma zero com w zero: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "palíndromo de um elemento com valor igual a w: deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "palíndromo de um elemento com valor uma unidade acima de w: deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      6
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "lista desbalanceada com soma igual a w: deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "q não é uma lista (tipo incorreto) pode levantar exceção; w é usado na comparação com soma",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "(1, 2, 1)"
+     },
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

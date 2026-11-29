@@ -1,0 +1,258 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 22,
+ "n_validos": 20,
+ "falsos_alarmes": 0.09090909090909091,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "passed",
+  "test_gerado.py::test_c21_r1": "passed",
+  "test_gerado.py::test_c22_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/normal] Ordem aleatória com quatro elementos distintos\n>       assert rescale_to_unit([7.0, 2.0, 9.0, 4.0]) == [0.2, 0.0, 1.0, 0.4]\nE       assert [0.7142857142...7142857142857] == [0.2, 0.0, 1.0, 0.4]\nE         \nE         At index 0 diff: 0.7142857142857143 != 0.2\nE         Use -v to get more diff\n\ntest_gerado.py:102: AssertionError",
+  "test_gerado.py::test_c22_r1": " _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nnumbers = [5.0]\n\n    def rescale_to_unit(numbers: List[float]) -> List[float]:\n        \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n        such that the smallest number will become 0 and the largest will become 1\n        >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n        [0.0, 0.25, 0.5, 0.75, 1.0]\n        \"\"\"\n        min_number = min(numbers)\n        max_number = max(numbers)\n>       return [(x - min_number) / (max_number - min_number) for x in numbers]\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       ZeroDivisionError: float division by zero\n\nalvo.py:13: ZeroDivisionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "numbers": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "numbers": [
+     2.0,
+     4.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "numbers": [
+     10.0,
+     -10.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "numbers": [
+     -5.0,
+     -3.0,
+     -1.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "numbers": [
+     -1.0,
+     0.0,
+     1.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "numbers": [
+     3.0,
+     1.0,
+     2.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "numbers": [
+     1.0,
+     1.0,
+     3.0,
+     3.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "numbers": [
+     0.5,
+     1.0,
+     2.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "numbers": [
+     0,
+     5,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "numbers": [
+     0.0,
+     250.0,
+     500.0,
+     1000.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "numbers": [
+     100.0,
+     150.0,
+     200.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "numbers": [
+     0.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     7.0,
+     8.0,
+     9.0,
+     10.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "numbers": [
+     1.0,
+     1.000001
+    ]
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "numbers": [
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "numbers": [
+     -2.0,
+     0.0,
+     2.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "numbers": [
+     -0.5,
+     0.0,
+     0.5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "numbers": [
+     0.0,
+     3.0,
+     6.0,
+     9.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "numbers": [
+     -1000.0,
+     0.0,
+     1000.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "numbers": [
+     7.0,
+     2.0,
+     9.0,
+     4.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "numbers": [
+     -4.0,
+     -2.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "numbers": []
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "numbers": [
+     5.0
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 3,
+  "equivalentes": 0,
+  "mortos": 3,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

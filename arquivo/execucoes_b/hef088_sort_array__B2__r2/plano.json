@@ -1,0 +1,547 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "array vazio retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "array com um único elemento retorna o próprio elemento (soma first+last = 2*5 = 10, par, ordem decrescente trivial)",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 2+5 = 7 (ímpar) -> ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      3,
+      0,
+      1,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 2+6 = 8 (par) -> ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      3,
+      0,
+      1,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "dois elementos com soma ímpar (1+2=3) -> crescente",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "dois elementos com soma par (3+3=6) -> decrescente, com valores iguais",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "dois elementos com soma par distintos (1+3=4) -> decrescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 0+1 = 1 (ímpar) -> crescente",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 0+0 = 0 (par) -> decrescente, com zeros",
+   "entrada": {
+    "args": [
+     [
+      0,
+      3,
+      1,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 4+5 = 9 (ímpar) -> crescente com repetições",
+   "entrada": {
+    "args": [
+     [
+      4,
+      2,
+      4,
+      1,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     4,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 1+1 = 2 (par) -> decrescente, todos iguais",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 10+1 = 11 (ímpar) -> crescente com valores grandes",
+   "entrada": {
+    "args": [
+     [
+      10,
+      50,
+      7,
+      100,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     7,
+     10,
+     50,
+     100
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 9+9 = 18 (par) -> decrescente com elementos repetidos",
+   "entrada": {
+    "args": [
+     [
+      9,
+      2,
+      8,
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     8,
+     2,
+     2,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 3+6 = 9 (ímpar) -> crescente com 7 elementos",
+   "entrada": {
+    "args": [
+     [
+      3,
+      9,
+      0,
+      7,
+      2,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     2,
+     3,
+     5,
+     6,
+     7,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "soma first+last = 0 (limite inferior, par) -> decrescente, zero como primeiro e último",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5,
+      2,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "soma first+last = 1 (limite, ímpar) -> crescente, primeiro 0 e último 1",
+   "entrada": {
+    "args": [
+     [
+      0,
+      9,
+      4,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     4,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "soma first+last = 2 (par, logo acima do ímpar) -> decrescente com primeiro 1 e último 1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "array de dois elementos iguais a zero (soma 0, par) -> decrescente",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "valores muito grandes com soma ímpar -> crescente",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[10**6, 3, 10**6 + 1]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "[3, 10**6, 10**6 + 1]"
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "array de tamanho 1 com valor zero -> retorna [0]",
+   "entrada": {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 7+8 = 15 (ímpar) -> crescente com 4 elementos",
+   "entrada": {
+    "args": [
+     [
+      7,
+      3,
+      1,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     3,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "soma first+last = 6+2 = 8 (par) -> decrescente com 4 elementos",
+   "entrada": {
+    "args": [
+     [
+      6,
+      3,
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6,
+     3,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "retorno é uma lista (não tupla) para entrada lista",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2
+    ]
+   }
+  }
+ ]
+}

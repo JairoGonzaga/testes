@@ -1,0 +1,214 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: vogal entre consoantes pela direita em 'yogurt' retorna 'u'",
+   "entrada": {
+    "args": [
+     "yogurt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com letras maiúsculas: 'FULL' retorna 'U'",
+   "entrada": {
+    "args": [
+     "FULL"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "U"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: nenhuma vogal entre consoantes em 'quick' retorna string vazia",
+   "entrada": {
+    "args": [
+     "quick"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de duas letras sem vogal interna retorna string vazia",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na primeira posição não conta: 'apple' não tem vogal entre consoantes válida, retorna string vazia",
+   "entrada": {
+    "args": [
+     "apple"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal na última posição não conta: palavra terminando em vogal sem vogal interna válida retorna string vazia",
+   "entrada": {
+    "args": [
+     "tree"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Vogal exatamente entre duas consoantes na extremidade direita é encontrada: 'bcd' não tem vogal, mas 'bad' tem 'a' entre 'b' e 'd'",
+   "entrada": {
+    "args": [
+     "bad"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entre duas vogais consecutivas sem consoante entre elas, a vogal não está entre duas consoantes e não é retornada; a vogal válida mais à direita é retornada",
+   "entrada": {
+    "args": [
+     "strongeau"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entre várias vogais válidas, retorna a mais próxima do lado direito",
+   "entrada": {
+    "args": [
+     "yoghurt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferenciação de caso: vogal minúscula entre consoantes maiúsculas não é reconhecida como a vogal maiúscula; a regra é sensível a maiúsculas e minúsculas, então 'bAd' retorna 'A'",
+   "entrada": {
+    "args": [
+     "bAd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com vogal maiúscula entre consoantes minúsculas é retornada como maiúscula",
+   "entrada": {
+    "args": [
+     "bEd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "E"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém vogal, retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de três letras consoante-vogal-consoante retorna a vogal central",
+   "entrada": {
+    "args": [
+     "cat"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não string (None) não é tratada pela especificação; a função deve levantar exceção ao processar None",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

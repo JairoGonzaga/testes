@@ -1,0 +1,158 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 15 em binário é 1111, com prefixo e sufixo 'db'",
+   "entrada": {
+    "args": [
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1111db"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 32 em binário é 100000, com prefixo e sufixo 'db'",
+   "entrada": {
+    "args": [
+     32
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db100000db"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número natural, zero, representado como '0' entre os delimitadores",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db0db"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor número positivo, 1, representado como '1' entre os delimitadores",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1db"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Potência de dois (2) gera '10' sem zeros à esquerda",
+   "entrada": {
+    "args": [
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db10db"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 8 gera '1000', verificando ausência de zeros à esquerda",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db1000db"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 7 gera '111', todos os caracteres são '1'",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db111db"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 255 gera oito dígitos '1' entre os delimitadores",
+   "entrada": {
+    "args": [
+     255
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db11111111db"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 1024 gera '10000000000' (um '1' seguido de dez '0')",
+   "entrada": {
+    "args": [
+     1024
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "db10000000000db"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número grande 10**30 deve retornar a representação binária exata entre os delimitadores, sem perda de precisão",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'db1100100010100001111010101100000100010001110100011000000000000000000000000000000db'"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de uma letra permanece igual",
+   "entrada": {
+    "args": [
+     "Hi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Hi"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra única é reordenada pelos valores ASCII dos caracteres",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ehllo"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cada palavra é ordenada independentemente, mantendo a ordem das palavras e espaços; pontuação é ordenada junto com as letras pelo valor ASCII",
+   "entrada": {
+    "args": [
+     "Hello World!!!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Hello !!!Wdlor"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas vêm antes das minúsculas por terem valor ASCII menor",
+   "entrada": {
+    "args": [
+     "bA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Ab"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Somente espaço é preservado, pois espaços separam palavras e devem ser mantidos",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": " "
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Múltiplos espaços consecutivos são mantidos na mesma posição",
+   "entrada": {
+    "args": [
+     "b  a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "b  a"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Espaços à esquerda e à direita são preservados nas mesmas posições",
+   "entrada": {
+    "args": [
+     " ba "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": " ab "
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras já ordenadas não são alteradas e a ordem entre palavras é mantida",
+   "entrada": {
+    "args": [
+     "abc def"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc def"
+   }
+  }
+ ]
+}

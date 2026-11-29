@@ -1,0 +1,116 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 19 frutas, 5 maçãs e 6 laranjas, deve retornar 8 mangas",
+   "entrada": {
+    "args": [
+     "5 apples and 6 oranges",
+     19
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com zero maçãs: 3 frutas, 0 maçãs e 1 laranja, deve retornar 2 mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 1 oranges",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com total grande: 100 frutas, 2 maçãs e 3 laranjas, deve retornar 95 mangas",
+   "entrada": {
+    "args": [
+     "2 apples and 3 oranges",
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 95
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com muitas maçãs: 120 frutas, 100 maçãs e 1 laranja, deve retornar 19 mangas",
+   "entrada": {
+    "args": [
+     "100 apples and 1 oranges",
+     120
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 19
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Quando o total de maçãs e laranjas é igual ao total de frutas, não há mangas: resultado 0",
+   "entrada": {
+    "args": [
+     "5 apples and 6 oranges",
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero maçãs e zero laranjas: todas as frutas são mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Total de frutas zero com zero maçãs e zero laranjas: nenhuma manga",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

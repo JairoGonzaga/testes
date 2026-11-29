@@ -1,0 +1,406 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: prefixos de 'abc' do menor para o maior",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab",
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de duas letras gera dois prefixos em ordem crescente",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de quatro letras gera quatro prefixos",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "h",
+     "he",
+     "hel",
+     "hell",
+     "hello"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra com uma única letra retorna apenas ela mesma",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não possui prefixos não vazios; retorna lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres repetidos são tratados como prefixos distintos por posição",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "aa",
+     "aaa"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços são caracteres comuns e geram prefixos normalmente",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "a ",
+     "a b"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos são tratados como caracteres comuns",
+   "entrada": {
+    "args": [
+     "123"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "1",
+     "12",
+     "123"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Símbolos de pontuação são tratados como caracteres comuns",
+   "entrada": {
+    "args": [
+     "a.b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "a.",
+     "a.b"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres acentuados e Unicode são preservados nos prefixos",
+   "entrada": {
+    "args": [
+     "çã"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ç",
+     "çã"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas e minúsculas são preservadas sem alteração",
+   "entrada": {
+    "args": [
+     "AbC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "A",
+     "Ab",
+     "AbC"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeiro elemento é sempre o primeiro caractere da entrada",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x",
+     "xy",
+     "xyz"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Último elemento é sempre a string completa",
+   "entrada": {
+    "args": [
+     "mundo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "m",
+     "mu",
+     "mun",
+     "mund",
+     "mundo"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de prefixos é igual ao comprimento da entrada (caso de 10 caracteres)",
+   "entrada": {
+    "args": [
+     "abcdefghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab",
+     "abc",
+     "abcd",
+     "abcde",
+     "abcdef",
+     "abcdefg",
+     "abcdefgh",
+     "abcdefghi",
+     "abcdefghij"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Prefixos de uma palavra com caracteres distintos ordenados por tamanho",
+   "entrada": {
+    "args": [
+     "python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "p",
+     "py",
+     "pyt",
+     "pyth",
+     "pytho",
+     "python"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com espaço no início preserva o espaço como primeiro prefixo",
+   "entrada": {
+    "args": [
+     " ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     " ",
+     " a",
+     " ab"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com caractere de nova linha é tratada como caractere comum",
+   "entrada": {
+    "args": [
+     "a\nb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "a\n",
+     "a\nb"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cada prefixo é estritamente maior que o anterior (duas letras iguais no início)",
+   "entrada": {
+    "args": [
+     "aa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "aa"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de três letras com caracteres todos distintos",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x",
+     "xy",
+     "xyz"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra longa de 20 caracteres gera exatamente 20 prefixos",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrst"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ab",
+     "abc",
+     "abcd",
+     "abcde",
+     "abcdef",
+     "abcdefg",
+     "abcdefgh",
+     "abcdefghi",
+     "abcdefghij",
+     "abcdefghijk",
+     "abcdefghijkl",
+     "abcdefghijklm",
+     "abcdefghijklmn",
+     "abcdefghijklmno",
+     "abcdefghijklmnop",
+     "abcdefghijklmnopq",
+     "abcdefghijklmnopqr",
+     "abcdefghijklmnopqrs",
+     "abcdefghijklmnopqrst"
+    ]
+   }
+  }
+ ]
+}

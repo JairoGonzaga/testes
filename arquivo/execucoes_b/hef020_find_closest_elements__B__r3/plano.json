@@ -1,0 +1,168 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: o par mais próximo é (2.0, 2.2), retornado em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.0,
+     2.2
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: elementos repetidos formam o par mais próximo (distância zero), retornado como (2.0, 2.0)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem de entrada invertida: o menor número deve vir primeiro no retorno, independentemente da posição na lista",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      1.0,
+      9.0,
+      2.2,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.0,
+     2.2
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo localizado no final da lista; retorno deve estar em ordem (menor, maior)",
+   "entrada": {
+    "args": [
+     [
+      10.0,
+      20.0,
+      30.0,
+      7.5,
+      7.7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7.5,
+     7.7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos: deve retornar esses dois elementos em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos iguais: retorna o par (x, x)",
+   "entrada": {
+    "args": [
+     [
+      4.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos e positivos misturados: o par mais próximo é identificado corretamente",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      -3.0,
+      0.5,
+      -2.9,
+      8.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -3.0,
+     -2.9
+    ]
+   }
+  }
+ ]
+}

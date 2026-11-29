@@ -1,0 +1,455 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio linear simples f(x)=1+2x, zero em x=-0.5",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio cúbico (x-1)(x-2)(x-3) com raízes 1, 2 e 3; deve retornar apenas uma delas",
+   "entrada": {
+    "args": [
+     [
+      -6,
+      11,
+      -6,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.9999999999999998",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear com coeficiente negativo f(x)=-4+2x, zero em x=2",
+   "entrada": {
+    "args": [
+     [
+      -4,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear com termo constante zero f(x)=0+3x, zero em x=0",
+   "entrada": {
+    "args": [
+     [
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quadrático f(x)=-4+x^2 com 4 coeficientes? (grau 1 com 2 coeficientes): f(x)=6+3x, zero em x=-2",
+   "entrada": {
+    "args": [
+     [
+      6,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear f(x)=5-10x, zero em x=0.5",
+   "entrada": {
+    "args": [
+     [
+      5,
+      -10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quatro coeficientes com raiz dupla: (x-1)^2(x+1)? usar f(x)=-1+x+x^2-x^3 com uma raiz real em x=1",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      1,
+      1,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.9999999962747097",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear com coeficientes fracionários f(x)=1/2 + x, zero em x=-0.5",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear com raiz grande f(x)=-100+2x, zero em x=50",
+   "entrada": {
+    "args": [
+     [
+      -100,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "50.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cúbico f(x)=-8+x^3 com 4 coeficientes e raiz real x=2",
+   "entrada": {
+    "args": [
+     [
+      -8,
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear f(x)=-3+x, zero em x=3",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Coeficientes com maior coeficiente não-nulo no último índice, linear com coeficiente líder pequeno f(x)=2-0.5x, zero em x=4",
+   "entrada": {
+    "args": [
+     [
+      2,
+      -0.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor lista de coeficientes válida (2 elementos) com coeficiente líder positivo mínimo",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Coeficiente constante próximo de zero, linear f(x)=0.001+x",
+   "entrada": {
+    "args": [
+     [
+      0.001,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-0.001",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Coeficiente líder muito pequeno mas não nulo, linear f(x)=1+0.001x",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0.001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1000.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero na origem com coeficientes depois de zero: f(x)=0+0x+1x^2+... usando 4 coeficientes f(x)=0+0+x^2+x^3 com raiz x=0",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Linear com coeficientes negativos f(x)=-2-3x, zero em x=-2/3",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-0.6666666666666667",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Coeficientes inteiros pequenos com quatro termos e raiz real em x=-1: f(x)=-1+0x+0x^2+x^3... (x^3-1 tem raiz 1) usar f(x)=1+0x+0x^2+x^3, raiz em x=-1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia: sem coeficientes, não há polinômio com zero (entrada fora do domínio definido pela regra de número par de coeficientes)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Maior coeficiente não nulo é zero: lista com último coeficiente zero, fora do domínio pela regra de maior coeficiente não nulo",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Todos os coeficientes zero, sem maior coeficiente não nulo",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quatro coeficientes com raiz real em x=2: f(x)=-2+x^... f(x)=-16+8x? usar f(x)=-8+4x+0x^2+... construindo f(x)=-2+x^3-x^3? usar f(x)=-6+5x-x^2+... simplificado: f(x)=-2+0x+0x^2+x^3 com raiz 2^(1/3)",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1.2599210498948732",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  }
+ ]
+}

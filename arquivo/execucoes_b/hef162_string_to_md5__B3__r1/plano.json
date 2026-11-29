@@ -1,0 +1,378 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Hello world' gera o hash MD5 conhecido",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'3e25960a79dbc69b674cd4ec67a72c62'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra curta simples em minúsculas",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'900150983cd24fb0d6963f7d28e17f72'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única letra",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0cc175b9c0f1b6a831c399e269772661'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos numéricos como texto",
+   "entrada": {
+    "args": [
+     "12345"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'827ccb0eea8a706c4c34a16891f84e7b'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres especiais e pontuação",
+   "entrada": {
+    "args": [
+     "!@#$%"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'507250b947cc397023a9595001fcf167'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço em branco simples como conteúdo (não é vazio)",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'7215ee9c7d9dc229d2921a40e899ec5f'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com acentuação UTF-8",
+   "entrada": {
+    "args": [
+     "olá"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab11fa17ff3337a200cb2714dbc2318c'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesmo texto em caixa diferente deve gerar hash diferente",
+   "entrada": {
+    "args": [
+     "ABC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'902fbdd2b1df0c4f70b4a5d23525e932'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase curta com espaços internos",
+   "entrada": {
+    "args": [
+     "foo bar"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'327b6f07435811239bc47e1544353273'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quebra de linha embutida no texto",
+   "entrada": {
+    "args": [
+     "linha1\nlinha2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'7e32570356d3889f5fb41d64399faa04'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto de comprimento 1 (menor entrada não vazia)",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'9dd4e461268c8034f5c8564e155c67a6'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto de dois caracteres logo acima do limite de um",
+   "entrada": {
+    "args": [
+     "xy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'3e44107170a520582ade522fa73c1d15'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto de comprimento 3 com espaço no final",
+   "entrada": {
+    "args": [
+     "ab "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'b41cc92f16ecc342798e240cc2396471'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto com apenas dois espaços (não vazio)",
+   "entrada": {
+    "args": [
+     "  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'23b58def11b45727d3351702515f86af'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "String vazia deve retornar None (caso de borda da regra)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "None",
+    "retorno_tipo": "NoneType",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Passagem do argumento por palavra-chave text",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "text": "Hello world"
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "'3e25960a79dbc69b674cd4ec67a72c62'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra-chave text com string vazia retorna None",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "text": ""
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "None",
+    "retorno_tipo": "NoneType",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com a palavra 'python' em minúsculas",
+   "entrada": {
+    "args": [
+     "python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'23eeeb4347bdd26bfc6b7ee9a3b755dd'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto longo de repetição simples",
+   "entrada": {
+    "args": [
+     "aaaaaaaaaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'e09c80c42fda55f9d992e59ca6b3307d'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com tab embutido",
+   "entrada": {
+    "args": [
+     "a\tb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'6f7f0b434651658d5d07ec3764180020'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas entradas distintas curtas para checar que hashes diferem",
+   "entrada": {
+    "args": [
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'e2fc714c4727ee9395f324cd2e7f331f'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto numérico curto diferente de '12345'",
+   "entrada": {
+    "args": [
+     "123"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'202cb962ac59075b964b07152d234b70'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

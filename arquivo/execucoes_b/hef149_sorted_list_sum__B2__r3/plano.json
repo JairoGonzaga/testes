@@ -1,0 +1,447 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da especificação: remove palavra de tamanho ímpar e retorna lista ordenada",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "a",
+      "aaa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da especificação: remove ímpares e ordena pares restantes",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "a",
+      "aaa",
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "cd"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras de tamanho ímpar são removidas, resultando em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bbb",
+      "ccccc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras de tamanho par são mantidas",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "cd",
+      "efgh"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "cd",
+     "efgh"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista ordenada por tamanho crescente (ascendente)",
+   "entrada": {
+    "args": [
+     [
+      "abcdef",
+      "ab",
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "abcd",
+     "abcdef"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de mesmo tamanho são ordenadas alfabeticamente",
+   "entrada": {
+    "args": [
+     [
+      "dd",
+      "bb",
+      "cc",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "bb",
+     "cc",
+     "dd"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação combinada: primeiro por tamanho, depois alfabética nos empates",
+   "entrada": {
+    "args": [
+     [
+      "zz",
+      "abcd",
+      "ab",
+      "yy",
+      "aa",
+      "abcdef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "ab",
+     "yy",
+     "zz",
+     "abcd",
+     "abcdef"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas são mantidas no resultado",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "aa",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "aa"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas de palavras de mesmo tamanho par são preservadas e ordenadas",
+   "entrada": {
+    "args": [
+     [
+      "bb",
+      "aa",
+      "bb",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "aa",
+     "bb",
+     "bb"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única palavra de tamanho par é mantida",
+   "entrada": {
+    "args": [
+     [
+      "xy"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xy"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única palavra de tamanho ímpar resulta em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "xyz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação alfabética é feita em ordem crescente, não decrescente",
+   "entrada": {
+    "args": [
+     [
+      "cc",
+      "ab",
+      "bc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "bc",
+     "cc"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de tamanho 0 (string vazia) é de tamanho par e deve ser mantida, vindo antes das demais",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira entre ímpar e par: tamanho 1 removido e tamanho 2 mantido",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira entre par e ímpar: tamanho 2 mantido e tamanho 3 removido",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavras de tamanho par na fronteira inferior e superior, ordenadas corretamente",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "ab",
+      "abc",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "abcd"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista não é modificada in-place de forma indevida: resultado correto mesmo com entrada desordenada e com ímpares misturados",
+   "entrada": {
+    "args": [
+     [
+      "bbbb",
+      "a",
+      "aa",
+      "ccc",
+      "dddd",
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "bb",
+     "bbbb",
+     "dddd"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com caracteres não alfabéticos são tratadas pelo tamanho e ordenadas alfabeticamente",
+   "entrada": {
+    "args": [
+     [
+      "a1",
+      "b2",
+      "c"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a1",
+     "b2"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de mesmo tamanho par em ordem alfabética inversa à entrada são reordenadas",
+   "entrada": {
+    "args": [
+     [
+      "zy",
+      "wx",
+      "yz",
+      "xw"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "wx",
+     "xw",
+     "yz",
+     "zy"
+    ]
+   }
+  }
+ ]
+}

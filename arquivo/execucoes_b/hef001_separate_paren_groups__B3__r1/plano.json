@@ -1,0 +1,412 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com três grupos de tamanhos e aninhamentos diferentes, com espaços entre eles",
+   "entrada": {
+    "args": [
+     "( ) (( )) (( )( ))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()', '(())', '(()())']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único grupo simples sem espaços",
+   "entrada": {
+    "args": [
+     "()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois grupos simples colados sem espaços",
+   "entrada": {
+    "args": [
+     "()()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()', '()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um grupo com aninhamento de profundidade dois",
+   "entrada": {
+    "args": [
+     "(())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['(())']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com aninhamento profundo de profundidade três",
+   "entrada": {
+    "args": [
+     "((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['((()))']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupos separados por espaços múltiplos e sem espaços",
+   "entrada": {
+    "args": [
+     "(()())   ((())) ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['(()())', '((()))', '()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços no início e no fim da string devem ser ignorados",
+   "entrada": {
+    "args": [
+     "   () (())   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()', '(())']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo contendo espaços internos entre parênteses deve ter os espaços removidos",
+   "entrada": {
+    "args": [
+     "( ( ) )"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['(())']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de grupos independentes de tamanhos variados, sem espaços",
+   "entrada": {
+    "args": [
+     "()(())((()))"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()', '(())', '((()))']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com dois filhos aninhados lado a lado dentro de um pai",
+   "entrada": {
+    "args": [
+     "(()())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['(()())']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: não há grupos, deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String apenas com espaços: sem grupos após ignorar espaços",
+   "entrada": {
+    "args": [
+     "     "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo mínimo de dois caracteres ao lado de outro grupo mínimo com espaço",
+   "entrada": {
+    "args": [
+     "() ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()', '()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupos que se tocam sem espaço entre eles, cada um balanceado",
+   "entrada": {
+    "args": [
+     "(())()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['(())', '()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo de aninhamento de profundidade um no limite inferior de um grupo maior",
+   "entrada": {
+    "args": [
+     "(()) ( )"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['(())', '()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único par de parênteses com espaços ao redor de cada grupo",
+   "entrada": {
+    "args": [
+     " ( ) "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Parêntese de abertura sem fechamento correspondente na string",
+   "entrada": {
+    "args": [
+     "(()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Parêntese de fechamento sem abertura correspondente",
+   "entrada": {
+    "args": [
+     "())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Parênteses que não se fecham na ordem correta, como ')(' ",
+   "entrada": {
+    "args": [
+     ")("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Grupo balanceado seguido de um parêntese de abertura isolado no final",
+   "entrada": {
+    "args": [
+     "() ("
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Grupo com aninhamento misto em duas partes separadas por espaço",
+   "entrada": {
+    "args": [
+     "((())) (()())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['((()))', '(()())']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários grupos simples separados por espaços",
+   "entrada": {
+    "args": [
+     "() () () ()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['()', '()', '()', '()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo de profundidade máxima pequena seguido de grupo simples sem espaço",
+   "entrada": {
+    "args": [
+     "((()))()"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['((()))', '()']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Grupo aninhado com fechamento a menos no meio da string",
+   "entrada": {
+    "args": [
+     "(()) ((())"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['(())']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

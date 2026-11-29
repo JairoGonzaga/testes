@@ -1,0 +1,385 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 26,
+ "n_validos": 15,
+ "falsos_alarmes": 0.4230769230769231,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "failed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "failed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "failed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "failed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "failed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "failed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "passed",
+  "test_gerado.py::test_c21_r1": "passed",
+  "test_gerado.py::test_c22_r1": "failed",
+  "test_gerado.py::test_c23_r1": "passed",
+  "test_gerado.py::test_c24_r1": "passed",
+  "test_gerado.py::test_c25_r1": "failed",
+  "test_gerado.py::test_c26_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c2_r1": "def test_c2_r1():\n        # [R1/normal] Exemplo da docstring: (-1,1) e (0,4) intersectam em (0,1), comprimento 1, nao primo -> NO\n        r = intersection((-1, 1), (0, 4))\n        assert type(r).__name__ == 'str'\n>       assert r == 'YES'\nE       AssertionError: assert 'NO' == 'YES'\nE         \nE         - YES\nE         + NO\n\ntest_gerado.py:21: AssertionError",
+  "test_gerado.py::test_c4_r1": "def test_c4_r1():\n        # [R1/normal] Exemplo da docstring: (1,3) e (2,4) intersectam em (2,3), comprimento 1, nao primo -> NO\n        r = intersection((1, 3), (2, 4))\n        assert type(r).__name__ == 'str'\n>       assert r == 'YES'\nE       AssertionError: assert 'NO' == 'YES'\nE         \nE         - YES\nE         + NO\n\ntest_gerado.py:35: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/normal] Intersecao (0,3) e (0,5) = (0,3), comprimento 3, primo -> YES\n        r = intersection((0, 3), (0, 5))\n        assert type(r).__name__ == 'str'\n>       assert r == 'NO'\nE       AssertionError: assert 'YES' == 'NO'\nE         \nE         - NO\nE         + YES\n\ntest_gerado.py:56: AssertionError",
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/normal] Intervalos identicos (1,5), comprimento 4, nao primo -> NO\n        r = intersection((1, 5), (1, 5))\n        assert type(r).__name__ == 'str'\n>       assert r == 'YES'\nE       AssertionError: assert 'NO' == 'YES'\nE         \nE         - YES\nE         + NO\n\ntest_gerado.py:70: AssertionError",
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/normal] Intersecao (0,6) com comprimento 6, nao primo -> NO\n        r = intersection((0, 6), (-2, 8))\n        assert type(r).__name__ == 'str'\n>       assert r == 'YES'\nE       AssertionError: assert 'NO' == 'YES'\nE         \nE         - YES\nE         + NO\n\ntest_gerado.py:84: AssertionError",
+  "test_gerado.py::test_c12_r1": "def test_c12_r1():\n        # [R1/normal] Intersecao (1,8) com comprimento 7, primo -> YES\n        r = intersection((1, 8), (0, 10))\n        assert type(r).__name__ == 'str'\n>       assert r == 'NO'\nE       AssertionError: assert 'YES' == 'NO'\nE         \nE         - NO\nE         + YES\n\ntest_gerado.py:91: AssertionError",
+  "test_gerado.py::test_c15_r1": "def test_c15_r1():\n        # [R1/fronteira] Fronteira: intersecao de comprimento 1 (nao primo) -> NO\n        r = intersection((0, 2), (1, 5))\n        assert type(r).__name__ == 'str'\n>       assert r == 'YES'\nE       AssertionError: assert 'NO' == 'YES'\nE         \nE         - YES\nE         + NO\n\ntest_gerado.py:112: AssertionError",
+  "test_gerado.py::test_c18_r1": "def test_c18_r1():\n        # [R1/fronteira] Fronteira: intersecao de comprimento 4 (nao primo) -> NO\n        r = intersection((0, 4), (0, 4))\n        assert type(r).__name__ == 'str'\n>       assert r == 'YES'\nE       AssertionError: assert 'NO' == 'YES'\nE         \nE         - YES\nE         + NO\n\ntest_gerado.py:133: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/fronteira] Fronteira: intersecao de comprimento 5 (primo) -> YES\n        r = intersection((0, 5), (-3, 9))\n        assert type(r).__name__ == 'str'\n>       assert r == 'NO'\nE       AssertionError: assert 'YES' == 'NO'\nE         \nE         - NO\nE         + YES\n\ntest_gerado.py:140: AssertionError",
+  "test_gerado.py::test_c22_r1": "def test_c22_r1():\n        # [R1/fronteira] Intersecao de comprimento 7 (primo) com extremos negativos: (-10,-1) e (-8,0) -> (-8,-1), comprimento 7 -> YES\n        r = intersection((-10, -1), (-8, 0))\n        assert type(r).__name__ == 'str'\n>       assert r == 'NO'\nE       AssertionError: assert 'YES' == 'NO'\nE         \nE         - NO\nE         + YES\n\ntest_gerado.py:161: AssertionError",
+  "test_gerado.py::test_c25_r1": "def test_c25_r1():\n        # [R1/normal] Intervalos sobrepostos com intersecao de comprimento 11 (primo): (0,20) e (5,16) -> YES\n        r = intersection((0, 20), (5, 16))\n        assert type(r).__name__ == 'str'\n>       assert r == 'NO'\nE       AssertionError: assert 'YES' == 'NO'\nE         \nE         - NO\nE         + YES\n\ntest_gerado.py:182: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "interval1": [
+     1,
+     2
+    ],
+    "interval2": [
+     2,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "interval1": [
+     -1,
+     1
+    ],
+    "interval2": [
+     0,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "interval1": [
+     -3,
+     -1
+    ],
+    "interval2": [
+     -5,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "interval1": [
+     1,
+     3
+    ],
+    "interval2": [
+     2,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "interval1": [
+     1,
+     2
+    ],
+    "interval2": [
+     4,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "interval1": [
+     -5,
+     -3
+    ],
+    "interval2": [
+     0,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "interval1": [
+     0,
+     3
+    ],
+    "interval2": [
+     0,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "interval1": [
+     2,
+     4
+    ],
+    "interval2": [
+     0,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "interval1": [
+     1,
+     5
+    ],
+    "interval2": [
+     1,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "interval1": [
+     0,
+     2
+    ],
+    "interval2": [
+     0,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "interval1": [
+     0,
+     6
+    ],
+    "interval2": [
+     -2,
+     8
+    ]
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "interval1": [
+     1,
+     8
+    ],
+    "interval2": [
+     0,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "interval1": [
+     3,
+     3
+    ],
+    "interval2": [
+     3,
+     6
+    ]
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "interval1": [
+     1,
+     2
+    ],
+    "interval2": [
+     2,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "interval1": [
+     0,
+     2
+    ],
+    "interval2": [
+     1,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "interval1": [
+     0,
+     2
+    ],
+    "interval2": [
+     0,
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "interval1": [
+     -1,
+     2
+    ],
+    "interval2": [
+     0,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "interval1": [
+     0,
+     4
+    ],
+    "interval2": [
+     0,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "interval1": [
+     0,
+     5
+    ],
+    "interval2": [
+     -3,
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "interval1": [
+     2,
+     2
+    ],
+    "interval2": [
+     0,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "interval1": [
+     -4,
+     -2
+    ],
+    "interval2": [
+     -2,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "interval1": [
+     -10,
+     -1
+    ],
+    "interval2": [
+     -8,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c23_r1": [
+   {
+    "interval1": [
+     2,
+     3
+    ],
+    "interval2": [
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_c24_r1": [
+   {
+    "interval1": [
+     -5,
+     5
+    ],
+    "interval2": [
+     -3,
+     -1
+    ]
+   }
+  ],
+  "test_gerado.py::test_c25_r1": [
+   {
+    "interval1": [
+     0,
+     20
+    ],
+    "interval2": [
+     5,
+     16
+    ]
+   }
+  ],
+  "test_gerado.py::test_c26_r1": [
+   {
+    "interval1": [
+     5,
+     1
+    ],
+    "interval2": [
+     0,
+     4
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 0.4,
+ "cobertura_linhas": 0.6875,
+ "defeitos": {
+  "d1_humanevalfix": false
+ },
+ "deteccao_defeitos": 0.0,
+ "mutantes": {
+  "total": 25,
+  "equivalentes": 11,
+  "mortos": 12,
+  "sobreviventes": [
+   "m005",
+   "m006"
+  ]
+ },
+ "mutation_score": 0.8571428571428571
+}

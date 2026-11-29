@@ -1,0 +1,256 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: '()(' + ')' forma '()()' balanceada, deve retornar 'Yes'",
+   "entrada": {
+    "args": [
+     [
+      "()(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ')' + ')' nunca pode ser balanceada, deve retornar 'No'",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem invertida é necessária: '(' + '()' só fica balanceada como '()(' ... na verdade '(' + ')' forma '()' balanceada, deve retornar 'Yes'",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambas as strings já balanceadas em qualquer ordem: '()' e '()' formam string boa, deve retornar 'Yes'",
+   "entrada": {
+    "args": [
+     [
+      "()",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem correta exige colocar '(' antes de ')': ')(' + '(' não pode ser balanceada em nenhuma ordem? Verifica-se: '(' + ')(' -> '()(' não; ')(' + '(' -> ')((' não; logo deve retornar 'No'",
+   "entrada": {
+    "args": [
+     [
+      ")(",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings de abertura não podem fechar parênteses, deve retornar 'No'",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings vazias concatenadas formam string vazia, que é boa (balanceada), deve retornar 'Yes'",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma string vazia e uma balanceada: concatenação é balanceada, deve retornar 'Yes'",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "(())"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma string vazia e uma desbalanceada: nenhuma ordem produz string boa, deve retornar 'No'",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "())"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings de um único caractere: '(' e ')' formam '()' boa, deve retornar 'Yes'",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois caracteres de fechamento isolados não formam string boa, deve retornar 'No'",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Parênteses aninhados: '(()' + ')' forma '(())' boa, deve retornar 'Yes'",
+   "entrada": {
+    "args": [
+     [
+      "(()",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem correta mas ordem impossível de corrigir: '))' + '((' deve retornar 'Yes' pois '((' + '))' forma '(())'",
+   "entrada": {
+    "args": [
+     [
+      "))",
+      "(("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número ímpar total de parênteses nunca é balanceado, deve retornar 'No'",
+   "entrada": {
+    "args": [
+     [
+      "(((",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  }
+ ]
+}

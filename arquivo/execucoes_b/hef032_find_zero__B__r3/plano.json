@@ -1,0 +1,116 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio linear f(x) = 1 + 2x; a raiz é -0.5 (exemplo da docstring, verificado com arredondamento a 2 casas)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -0.5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio cúbico (x-1)(x-2)(x-3) = -6 + 11x - 6x^2 + x^3; deve retornar uma das raízes (1.0) após arredondamento, conforme exemplo da docstring",
+   "entrada": {
+    "args": [
+     [
+      -6,
+      11,
+      -6,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Verifica que o valor retornado é de fato um zero do polinômio: poly(xs, x) ≈ 0 para o exemplo linear",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -0.5
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorna apenas um ponto de zero mesmo havendo várias raízes: o resultado deve ser um dos zeros (1, 2 ou 3) do polinômio (x-1)(x-2)(x-3)",
+   "entrada": {
+    "args": [
+     [
+      -6,
+      11,
+      -6,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio linear com coeficiente líder negativo: f(x) = 6 - 3x, raiz em x = 2.0",
+   "entrada": {
+    "args": [
+     [
+      6,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada com número par de coeficientes e maior coeficiente não nulo, usado como 'garantia de solução': lista de 2 coeficientes com termo independente zero, f(x) = 0 + 4x, raiz em 0.0",
+   "entrada": {
+    "args": [
+     [
+      0,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  }
+ ]
+}

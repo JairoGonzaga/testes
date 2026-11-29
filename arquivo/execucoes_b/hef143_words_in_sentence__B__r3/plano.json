@@ -1,0 +1,184 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da especificação: 'This' (4), 'is' (2), 'a' (1), 'test' (4); apenas 'is' tem comprimento primo",
+   "entrada": {
+    "args": [
+     "This is a test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "is"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da especificação: 'lets' (4), 'go' (2), 'for' (3), 'swimming' (8); 'go' e 'for' têm comprimento primo e mantêm a ordem original",
+   "entrada": {
+    "args": [
+     "lets go for swimming"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "go for"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de comprimento 2 (menor primo) deve ser incluída",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento 1 (não é primo) deve ser excluída, resultando em string vazia",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de comprimentos 4, 6, 8, 9 (não primos) são todas excluídas",
+   "entrada": {
+    "args": [
+     "abcd abcdef abcdefgh abcdefghi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de comprimentos primos 2, 3, 5, 7 são todas mantidas na ordem original",
+   "entrada": {
+    "args": [
+     "ab abc abcde abcdefg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab abc abcde abcdefg"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sentença de uma única palavra com comprimento primo é retornada sem alteração",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sentença de uma única palavra com comprimento não primo resulta em string vazia",
+   "entrada": {
+    "args": [
+     "test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem das palavras é preservada mesmo quando a ordem de comprimentos não é crescente",
+   "entrada": {
+    "args": [
+     "abc ab abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc ab abc"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com letras maiúsculas e minúsculas são tratadas da mesma forma, pelo comprimento",
+   "entrada": {
+    "args": [
+     "Hello WORLD Hi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Hello WORLD Hi"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sentença com comprimento total próximo ao limite superior (100 caracteres) processa corretamente",
+   "entrada": {
+    "args": [
+     "ab abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Sentença de comprimento 1 (limite inferior do tamanho) que é letra única retorna string vazia",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  }
+ ]
+}

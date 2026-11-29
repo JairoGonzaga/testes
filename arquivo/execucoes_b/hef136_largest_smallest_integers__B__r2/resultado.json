@@ -1,0 +1,181 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 13,
+ "n_validos": 0,
+ "falsos_alarmes": 1.0,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "failed",
+  "test_gerado.py::test_c2_r1": "failed",
+  "test_gerado.py::test_c3_r1": "failed",
+  "test_gerado.py::test_c4_r1": "failed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "failed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "failed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c1_r1": "def test_c1_r1():\n        # [R1/normal] Lista com positivos e sem negativos: a é None e b é o menor positivo (exemplo da docstring)\n>       assert largest_smallest_integers([2, 4, 1, 3, 5, 7]) == [None, 1]\nE       assert (None, 1) == [None, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:12: AssertionError",
+  "test_gerado.py::test_c2_r1": "def test_c2_r1():\n        # [R1/normal] Lista com negativos e positivos: a é o maior negativo e b é o menor positivo\n>       assert largest_smallest_integers([-3, -1, -7, 4, 2, 9]) == [-1, 2]\nE       assert (-1, 2) == [-1, 2]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:17: AssertionError",
+  "test_gerado.py::test_c3_r1": "def test_c3_r1():\n        # [R1/normal] Lista somente com negativos: b é None e a é o maior negativo\n>       assert largest_smallest_integers([-5, -2, -9]) == [-2, None]\nE       assert (-2, None) == [-2, None]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:22: AssertionError",
+  "test_gerado.py::test_c4_r1": "def test_c4_r1():\n        # [R1/fronteira] Lista vazia: ambos os valores são None\n>       assert largest_smallest_integers([]) == [None, None]\nE       assert (None, None) == [None, None]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:27: AssertionError",
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/fronteira] Lista com apenas zero: zero não é positivo nem negativo, logo ambos são None (exemplo da docstring)\n>       assert largest_smallest_integers([0]) == [None, None]\nE       assert (None, None) == [None, None]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/fronteira] Zero misturado com negativos e positivos não entra em nenhum dos dois critérios\n>       assert largest_smallest_integers([0, -4, 0, 6, 0]) == [-4, 6]\nE       assert (-4, 6) == [-4, 6]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/fronteira] Lista somente com zeros: ambos None\n>       assert largest_smallest_integers([0, 0, 0]) == [None, None]\nE       assert (None, None) == [None, None]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/fronteira] Único elemento positivo: a é None e b é esse valor\n>       assert largest_smallest_integers([7]) == [None, 7]\nE       assert (None, 7) == [None, 7]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/fronteira] Único elemento negativo: a é esse valor e b é None\n>       assert largest_smallest_integers([-7]) == [-7, None]\nE       assert (-7, None) == [-7, None]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:52: AssertionError",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/fronteira] Negativo com maior valor absoluto não é necessariamente o maior negativo: deve retornar o negativo mais próximo de zero\n>       assert largest_smallest_integers([-100, -1, -50]) == [-1, None]\nE       assert (-1, None) == [-1, None]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/fronteira] Positivo de maior valor não é o menor: deve retornar o menor positivo\n>       assert largest_smallest_integers([100, 1, 50]) == [None, 1]\nE       assert (None, 1) == [None, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:62: AssertionError",
+  "test_gerado.py::test_c12_r1": "def test_c12_r1():\n        # [R1/fronteira] Valores repetidos: o resultado é o mesmo valor\n>       assert largest_smallest_integers([-2, -2, 3, 3]) == [-2, 3]\nE       assert (-2, 3) == [-2, 3]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:67: AssertionError",
+  "test_gerado.py::test_c13_r1": "def test_c13_r1():\n        # [R1/fronteira] Valores muito grandes em módulo são tratados como quaisquer outros inteiros\n>       assert largest_smallest_integers([-10**30, 10**30, -1, 1]) == [-1, 1]\nE       assert (-1, 1) == [-1, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:72: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "lst": [
+     2,
+     4,
+     1,
+     3,
+     5,
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "lst": [
+     -3,
+     -1,
+     -7,
+     4,
+     2,
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "lst": [
+     -5,
+     -2,
+     -9
+    ]
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "lst": []
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "lst": [
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "lst": [
+     0,
+     -4,
+     0,
+     6,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "lst": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "lst": [
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "lst": [
+     -7
+    ]
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "lst": [
+     -100,
+     -1,
+     -50
+    ]
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "lst": [
+     100,
+     1,
+     50
+    ]
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "lst": [
+     -2,
+     -2,
+     3,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "lst": [
+     -1000000000000000000000000000000,
+     1000000000000000000000000000000,
+     -1,
+     1
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": null,
+ "defeitos": {
+  "d1_humanevalfix": false
+ },
+ "deteccao_defeitos": 0.0,
+ "mutantes": {
+  "total": 4,
+  "equivalentes": 0,
+  "mortos": 0,
+  "sobreviventes": [
+   "m001",
+   "m002",
+   "m003",
+   "m004"
+  ]
+ },
+ "mutation_score": 0.0
+}

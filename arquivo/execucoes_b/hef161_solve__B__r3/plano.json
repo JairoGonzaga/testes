@@ -1,0 +1,214 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente com dígitos não possui letras, portanto deve ser invertida",
+   "entrada": {
+    "args": [
+     "1234"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "4321"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras minúsculas devem virar maiúsculas",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AB"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos são mantidos e apenas as letras trocam de caixa",
+   "entrada": {
+    "args": [
+     "#a@C"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "#A@c"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas devem virar minúsculas",
+   "entrada": {
+    "args": [
+     "AB"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de caixa em palavra com letras, sem caracteres especiais",
+   "entrada": {
+    "args": [
+     "aBcD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AbCd"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos permanecem nas mesmas posições, letras trocam de caixa",
+   "entrada": {
+    "args": [
+     "a1B2c3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A1b2C3"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único caractere alfabético minúsculo",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único caractere alfabético maiúsculo",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único dígito, sem letras, deve ser invertida (permanece igual)",
+   "entrada": {
+    "args": [
+     "7"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém letras e, invertida, continua vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente com símbolos não possui letras, deve ser invertida",
+   "entrada": {
+    "args": [
+     "#@!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "!@#"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços são caracteres não alfabéticos e são mantidos; sem letras, a string é invertida",
+   "entrada": {
+    "args": [
+     "1 2 3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "3 2 1"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços são mantidos enquanto as letras trocam de caixa",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A B"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres acentuados são letras e devem trocar de caixa",
+   "entrada": {
+    "args": [
+     "é"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "É"
+   }
+  }
+ ]
+}

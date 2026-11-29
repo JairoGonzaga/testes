@@ -1,0 +1,208 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: apenas o elemento par no índice ímpar (2) é somado; 4 está no índice 0 e 6 no índice 2, ambos pares e em índices pares, logo ignorados",
+   "entrada": {
+    "args": [
+     [
+      4,
+      2,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento (índice 0, que é par): nenhum elemento está em índice ímpar, portanto o resultado é 0",
+   "entrada": {
+    "args": [
+     [
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos em índices ímpares são pares e devem ser somados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos em índices ímpares ímpares são ignorados mesmo quando há pares em índices pares",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos: apenas o índice 1 é ímpar; se for par ele é somado",
+   "entrada": {
+    "args": [
+     [
+      3,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos onde o índice 1 é ímpar e ímpar, resultado 0",
+   "entrada": {
+    "args": [
+     [
+      10,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero é par: no índice ímpar deve ser somado (resultado 0, verificando que não causa erro)",
+   "entrada": {
+    "args": [
+     [
+      5,
+      0,
+      7,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos pares em índices ímpares são somados com seu sinal",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -2,
+      3,
+      -4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -6
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de pares e ímpares em índices ímpares; somente os pares nesses índices contam",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1,
+      9,
+      2,
+      9,
+      3,
+      9,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com repetição de valores pares em índices ímpares é somada corretamente",
+   "entrada": {
+    "args": [
+     [
+      0,
+      4,
+      0,
+      4,
+      0,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  }
+ ]
+}

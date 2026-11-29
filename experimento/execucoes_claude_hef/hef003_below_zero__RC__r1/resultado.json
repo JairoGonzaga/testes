@@ -1,0 +1,253 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 23,
+ "n_validos": 23,
+ "falsos_alarmes": 0.0,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_docstring_example_all_positive_returns_false": "passed",
+  "test_gerado.py::test_r1_docstring_example_goes_negative_returns_true": "passed",
+  "test_gerado.py::test_r1_empty_list_returns_false": "passed",
+  "test_gerado.py::test_r1_only_deposits_returns_false": "passed",
+  "test_gerado.py::test_r1_single_positive_returns_false": "passed",
+  "test_gerado.py::test_r1_balance_exactly_zero_returns_false": "passed",
+  "test_gerado.py::test_r1_balance_zero_then_stays_zero_returns_false": "passed",
+  "test_gerado.py::test_r1_balance_one_above_zero_returns_false": "passed",
+  "test_gerado.py::test_r1_balance_one_below_zero_returns_true": "passed",
+  "test_gerado.py::test_r1_first_operation_negative_returns_true": "passed",
+  "test_gerado.py::test_r1_first_operation_zero_returns_false": "passed",
+  "test_gerado.py::test_r1_early_return_ignores_later_operations": "passed",
+  "test_gerado.py::test_r1_negative_then_recovers_still_returns_true": "passed",
+  "test_gerado.py::test_r1_oscillates_never_below_zero_returns_false": "passed",
+  "test_gerado.py::test_r1_individual_ops_negative_but_cumulative_nonnegative_returns_false": "passed",
+  "test_gerado.py::test_r1_cumulative_balance_triggers_only_at_correct_step": "passed",
+  "test_gerado.py::test_r1_large_positive_values_returns_false": "passed",
+  "test_gerado.py::test_r1_large_negative_value_returns_true": "passed",
+  "test_gerado.py::test_r1_float_operations_are_compared_normally": "passed",
+  "test_gerado.py::test_r1_non_list_iterable_tuple_is_accepted": "passed",
+  "test_gerado.py::test_r1_none_operation_raises_type_error": "passed",
+  "test_gerado.py::test_r1_string_operation_raises_type_error": "passed",
+  "test_gerado.py::test_r1_none_as_operations_raises_type_error": "passed"
+ },
+ "mensagens_referencia": {},
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_docstring_example_all_positive_returns_false": [
+   {
+    "operations": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_docstring_example_goes_negative_returns_true": [
+   {
+    "operations": [
+     1,
+     2,
+     -4,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_empty_list_returns_false": [
+   {
+    "operations": []
+   }
+  ],
+  "test_gerado.py::test_r1_only_deposits_returns_false": [
+   {
+    "operations": [
+     10,
+     20,
+     30
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_single_positive_returns_false": [
+   {
+    "operations": [
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_balance_exactly_zero_returns_false": [
+   {
+    "operations": [
+     5,
+     -5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_balance_zero_then_stays_zero_returns_false": [
+   {
+    "operations": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_balance_one_above_zero_returns_false": [
+   {
+    "operations": [
+     1,
+     -1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_balance_one_below_zero_returns_true": [
+   {
+    "operations": [
+     1,
+     -2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_first_operation_negative_returns_true": [
+   {
+    "operations": [
+     -1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_first_operation_zero_returns_false": [
+   {
+    "operations": [
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_early_return_ignores_later_operations": [
+   {
+    "operations": [
+     -1,
+     1000,
+     1000
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negative_then_recovers_still_returns_true": [
+   {
+    "operations": [
+     3,
+     -5,
+     10,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_oscillates_never_below_zero_returns_false": [
+   {
+    "operations": [
+     2,
+     -1,
+     2,
+     -1,
+     2,
+     -2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_individual_ops_negative_but_cumulative_nonnegative_returns_false": [
+   {
+    "operations": [
+     10,
+     -3,
+     -3,
+     -3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_cumulative_balance_triggers_only_at_correct_step": [
+   {
+    "operations": [
+     4,
+     -3,
+     -3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_large_positive_values_returns_false": [
+   {
+    "operations": [
+     1000000000,
+     1000000000
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_large_negative_value_returns_true": [
+   {
+    "operations": [
+     1000000000,
+     -1000000001
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_float_operations_are_compared_normally": [
+   {
+    "operations": [
+     1.5,
+     -2.0
+    ]
+   },
+   {
+    "operations": [
+     1.5,
+     -1.5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_non_list_iterable_tuple_is_accepted": [
+   {
+    "operations": [
+     1,
+     2,
+     -4,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_none_operation_raises_type_error": [
+   {
+    "operations": [
+     1,
+     null
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_string_operation_raises_type_error": [
+   {
+    "operations": [
+     1,
+     "2"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_none_as_operations_raises_type_error": [
+   {
+    "operations": null
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 6,
+  "equivalentes": 0,
+  "mortos": 6,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

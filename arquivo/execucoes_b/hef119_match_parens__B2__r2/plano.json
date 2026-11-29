@@ -1,0 +1,454 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: concatenar '()(' + ')' gera '()()' balanceada",
+   "entrada": {
+    "args": [
+     [
+      "()(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ')' e ')' nunca formam string balanceada",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ambas as strings vazias: concatenação vazia é balanceada",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma string vazia e uma balanceada",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma string vazia e uma desbalanceada de abertura",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'(' + ')' forma '()' balanceada",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem importa: ')' + '(' não é balanceada, mas '(' + ')' é; deve retornar Yes",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas aberturas: nenhuma ordem fecha os parênteses",
+   "entrada": {
+    "args": [
+     [
+      "((",
+      "))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Só aberturas: nunca balanceada",
+   "entrada": {
+    "args": [
+     [
+      "((",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Só fechamentos: nunca balanceada",
+   "entrada": {
+    "args": [
+     [
+      "))",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo do enunciado '(())()' é balanceada: concatenação de '(()' + ')()' ",
+   "entrada": {
+    "args": [
+     [
+      "(()",
+      ")()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "'())' não é balanceada; combinada com '(' gera '(())' balanceada na ordem certa",
+   "entrada": {
+    "args": [
+     [
+      "())",
+      "("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings, nenhuma ordem produz balanceamento (fechamentos excedem aberturas no total)",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      "))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Balanceamento de contagem mas com prefixo inválido em qualquer ordem: ')(' + '()' ... ordem '()' + ')(' não é balanceada; ')(' + '()' tampouco; deve ser No",
+   "entrada": {
+    "args": [
+     [
+      ")(",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Blocos aninhados balanceados já prontos em uma das strings",
+   "entrada": {
+    "args": [
+     [
+      "(()())",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String balanceada seguida de fechamento extra: não há ordem válida",
+   "entrada": {
+    "args": [
+     [
+      "()",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Abertura da segunda string fecha fechamento da primeira em ordem alternativa",
+   "entrada": {
+    "args": [
+     [
+      "))(",
+      "(("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings longas com balanceamento possível: '((((' + '))))'",
+   "entrada": {
+    "args": [
+     [
+      "((((",
+      "))))"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: contagem igual de '(' e ')' mas em ordem que impede balanceamento em qualquer concatenação",
+   "entrada": {
+    "args": [
+     [
+      "))",
+      "(("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: diferença de uma abertura a mais com possibilidade de balanceamento impossível (total ímpar)",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      "()"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: string única fechamento-abertura com contagem igual, ordem ')(' possível em uma concatenação com '()'",
+   "entrada": {
+    "args": [
+     [
+      ")",
+      "()("
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: uma string vazia e fechamento único: não há como balancear",
+   "entrada": {
+    "args": [
+     [
+      "",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: uma string vazia e abertura única: não há como balancear",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorno é a string 'Yes' exatamente (não booleano)",
+   "entrada": {
+    "args": [
+     [
+      "(",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Yes"
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorno é a string 'No' exatamente (não booleano)",
+   "entrada": {
+    "args": [
+     [
+      "(((",
+      ")"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "No"
+   }
+  }
+ ]
+}

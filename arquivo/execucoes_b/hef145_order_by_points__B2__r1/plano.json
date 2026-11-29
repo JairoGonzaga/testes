@@ -1,0 +1,528 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena pela soma dos dígitos, com números negativos usando os dígitos do módulo, e desempata pela ordem original",
+   "entrada": {
+    "args": [
+     [
+      1,
+      11,
+      -1,
+      -11,
+      -12
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -1,
+     -11,
+     1,
+     -12,
+     11
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia devolve lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento devolve o mesmo elemento",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação crescente simples por soma de dígitos de números positivos",
+   "entrada": {
+    "args": [
+     [
+      56,
+      14,
+      3,
+      100
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     100,
+     3,
+     14,
+     56
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos são ordenados pela soma dos dígitos de seu valor absoluto",
+   "entrada": {
+    "args": [
+     [
+      -30,
+      -2,
+      -15
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -2,
+     -15,
+     -30
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de positivos e negativos com somas de dígitos distintas",
+   "entrada": {
+    "args": [
+     [
+      -9,
+      8,
+      -7,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     6,
+     8,
+     -7,
+     -9
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate de soma de dígitos: a ordem original deve ser preservada (estabilidade)",
+   "entrada": {
+    "args": [
+     [
+      12,
+      21,
+      3,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     12,
+     21,
+     30
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate de soma entre positivo e negativo: prevalece a ordem original",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate de soma com inversão da ordem original: ambos mantêm a posição relativa original",
+   "entrada": {
+    "args": [
+     [
+      5,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     5,
+     -5
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos com a mesma soma de dígitos mantêm a ordem original",
+   "entrada": {
+    "args": [
+     [
+      3,
+      30,
+      12,
+      21,
+      -111
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     30,
+     12,
+     21,
+     -111
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero tem soma de dígitos 0 e deve vir primeiro",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero e negativos: 0 é o menor valor de soma possível",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      0,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     -10,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas zeros preserva a ordem original",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro grande com muitos dígitos é ordenado pela soma de seus dígitos",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "10**30"
+      },
+      9,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     {
+      "$expr": "10**30"
+     },
+     1,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro grande negativo: a soma usa o valor absoluto dos dígitos",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "-(10**30)"
+      },
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     {
+      "$expr": "-(10**30)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números com somas de dígitos iguais a 9 e 10 ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      19,
+      91,
+      10,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10,
+     9,
+     19,
+     91
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas são tratadas como elementos independentes e mantêm ordem relativa",
+   "entrada": {
+    "args": [
+     [
+      11,
+      2,
+      11,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     2,
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação de lista com vários elementos de somas variadas, incluindo negativos",
+   "entrada": {
+    "args": [
+     [
+      100,
+      -200,
+      3,
+      -12,
+      45,
+      0,
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     100,
+     -200,
+     0,
+     3,
+     -12,
+     -7,
+     45
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada por soma de dígitos permanece inalterada",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      10,
+      20
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     10,
+     20
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista em ordem inversa de soma de dígitos é reordenada corretamente",
+   "entrada": {
+    "args": [
+     [
+      99,
+      50,
+      10,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     10,
+     50,
+     99
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com um único negativo de dígito único",
+   "entrada": {
+    "args": [
+     [
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -3
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre negativo com dígitos reordenados e positivo: ordem original preservada",
+   "entrada": {
+    "args": [
+     [
+      -21,
+      12,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     -21,
+     12
+    ]
+   }
+  }
+ ]
+}

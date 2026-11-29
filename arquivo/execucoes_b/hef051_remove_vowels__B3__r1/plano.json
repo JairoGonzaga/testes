@@ -1,0 +1,361 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string simples com vogais minúsculas no meio e nas bordas",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'bcdf'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string composta apenas por vogais minúsculas resulta em vazio",
+   "entrada": {
+    "args": [
+     "aaaaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "mistura de maiúsculas e minúsculas: vogais de ambos os casos removidas, consoante maiúscula mantida",
+   "entrada": {
+    "args": [
+     "aaBAA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'B'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string sem nenhuma vogal permanece inalterada",
+   "entrada": {
+    "args": [
+     "zbcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'zbcd'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "quebra de linha é preservada e vogais dos dois lados são removidas",
+   "entrada": {
+    "args": [
+     "abcdef\nghijklm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'bcdf\\nghjklm'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "uma única vogal minúscula resulta em string vazia",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "uma única consoante permanece",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'b'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "uma única vogal maiúscula resulta em string vazia",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "todas as cinco vogais minúsculas juntas são removidas",
+   "entrada": {
+    "args": [
+     "aeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "todas as cinco vogais maiúsculas juntas são removidas",
+   "entrada": {
+    "args": [
+     "AEIOU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "vogais intercaladas com consoantes em ordem mista de caixa",
+   "entrada": {
+    "args": [
+     "HeLLo"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'HLL'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "espaços e pontuação são preservados ao remover vogais",
+   "entrada": {
+    "args": [
+     "ola, mundo!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'l, mnd!'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "dígitos e símbolos sem vogais permanecem inalterados",
+   "entrada": {
+    "args": [
+     "123-456"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'123-456'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "múltiplas quebras de linha com vogais em várias linhas",
+   "entrada": {
+    "args": [
+     "ab\nci\ndu"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'b\\nc\\nd'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "string de tamanho dois composta por vogal seguida de consoante",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'b'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "string de tamanho dois composta por consoante seguida de vogal",
+   "entrada": {
+    "args": [
+     "ba"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'b'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "vogal 'y' não é tratada como vogal e permanece",
+   "entrada": {
+    "args": [
+     "yy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'yy'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "caractere de espaço isolado permanece",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "' '",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "vogais acentuadas não são listadas entre as vogais e permanecem",
+   "entrada": {
+    "args": [
+     "á"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'á'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "palavra comum com vogais em posições variadas",
+   "entrada": {
+    "args": [
+     "Python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Pythn'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

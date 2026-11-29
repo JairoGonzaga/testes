@@ -1,0 +1,146 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 11,
+ "n_validos": 9,
+ "falsos_alarmes": 0.18181818181818182,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_quatro_elementos": "passed",
+  "test_gerado.py::test_r1_todos_valores_iguais": "passed",
+  "test_gerado.py::test_r1_lista_vazia": "passed",
+  "test_gerado.py::test_r1_um_unico_elemento": "passed",
+  "test_gerado.py::test_r1_dois_elementos_comeca_pelo_minimo": "passed",
+  "test_gerado.py::test_r1_tres_elementos_alterna_min_max": "passed",
+  "test_gerado.py::test_r1_ordem_original_nao_afeta_resultado": "passed",
+  "test_gerado.py::test_r1_valores_negativos": "passed",
+  "test_gerado.py::test_r1_valores_repetidos_misturados": "passed",
+  "test_gerado.py::test_r1_nao_modifica_lista_original": "failed",
+  "test_gerado.py::test_r1_resultado_contem_mesmos_elementos": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_nao_modifica_lista_original": "def test_r1_nao_modifica_lista_original():\n        # R1: a saída é uma nova lista ordenada conforme a regra\n        entrada = [1, 2, 3, 4]\n        strange_sort_list(entrada)\n>       assert entrada == [1, 2, 3, 4]\nE       assert [] == [1, 2, 3, 4]\nE         \nE         Right contains 4 more items, first extra item: 1\nE         Use -v to get more diff\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_r1_resultado_contem_mesmos_elementos": "def test_r1_resultado_contem_mesmos_elementos():\n        # R1: a reordenação não cria nem remove elementos\n        entrada = [10, -2, 7, 7, 0]\n        resultado = strange_sort_list(entrada)\n>       assert sorted(resultado) == sorted(entrada)\nE       assert [-2, 0, 7, 7, 10] == []\nE         \nE         Left contains 5 more items, first extra item: -2\nE         Use -v to get more diff\n\ntest_gerado.py:64: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_quatro_elementos": [
+   {
+    "lst": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_todos_valores_iguais": [
+   {
+    "lst": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_vazia": [
+   {
+    "lst": []
+   }
+  ],
+  "test_gerado.py::test_r1_um_unico_elemento": [
+   {
+    "lst": [
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_dois_elementos_comeca_pelo_minimo": [
+   {
+    "lst": [
+     9,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_tres_elementos_alterna_min_max": [
+   {
+    "lst": [
+     3,
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_original_nao_afeta_resultado": [
+   {
+    "lst": [
+     4,
+     3,
+     2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valores_negativos": [
+   {
+    "lst": [
+     -1,
+     -5,
+     0,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valores_repetidos_misturados": [
+   {
+    "lst": [
+     2,
+     2,
+     1,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nao_modifica_lista_original": [
+   {
+    "lst": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_contem_mesmos_elementos": [
+   {
+    "lst": [
+     10,
+     -2,
+     7,
+     7,
+     0
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 3,
+  "equivalentes": 0,
+  "mortos": 3,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

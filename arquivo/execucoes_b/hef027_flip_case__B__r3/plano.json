@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: letras maiúsculas viram minúsculas e minúsculas viram maiúsculas",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente com minúsculas deve ser convertida para maiúsculas",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente com maiúsculas deve ser convertida para minúsculas",
+   "entrada": {
+    "args": [
+     "XYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aplicar flip_case duas vezes deve devolver a string original (inversão é involutiva)",
+   "entrada": {
+    "args": [
+     "MiXeD cAsE"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "mIxEd CaSe"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve retornar string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único caractere minúsculo",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com um único caractere maiúsculo",
+   "entrada": {
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres que não são letras (dígitos, espaços, pontuação) devem permanecer inalterados",
+   "entrada": {
+    "args": [
+     "123 !?"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "123 !?"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de letras e não-letras: apenas as letras são invertidas",
+   "entrada": {
+    "args": [
+     "a1B2c3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A1b2C3"
+   }
+  }
+ ]
+}

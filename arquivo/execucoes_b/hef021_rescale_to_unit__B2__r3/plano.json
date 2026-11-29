@@ -1,0 +1,486 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista crescente de inteiros em float é reescalada para [0, 0.25, 0.5, 0.75, 1]",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mínimo de elementos: o menor vira 0 e o maior vira 1",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista decrescente: o menor (último) vira 0 e o maior (primeiro) vira 1, preservando a ordem original dos elementos",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      4.0,
+      3.0,
+      2.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     0.75,
+     0.5,
+     0.25,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos fora de ordem: a transformação linear é aplicada por posição, mantendo a ordem de entrada",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      1.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     0.0,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos: o mínimo negativo vira 0 e o máximo vira 1",
+   "entrada": {
+    "args": [
+     [
+      -3.0,
+      -1.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de negativos e positivos com valores não inteiros",
+   "entrada": {
+    "args": [
+     [
+      -2.5,
+      0.0,
+      2.5,
+      7.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.25,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entradas inteiras (não float) são aceitas e reescaladas da mesma forma",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários elementos intermediários com frações exatas: 0.1 em [0.1, 0.2, 0.4] corresponde a (0.2-0.1)/(0.4-0.1)=1/3 e 1 a 1.0",
+   "entrada": {
+    "args": [
+     [
+      0.1,
+      0.2,
+      0.4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.3333333333333333,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com elementos duplicados no mínimo e no máximo: cada ocorrência do mínimo vira 0 e do máximo vira 1",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0,
+      3.0,
+      3.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas posições iguais no mínimo e no máximo com um único valor intermediário em posição central",
+   "entrada": {
+    "args": [
+     [
+      4.0,
+      4.0,
+      6.0,
+      8.0,
+      8.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.0,
+     0.5,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior do escopo: o menor elemento sempre resulta em exatamente 0.0",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      0.5,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior do escopo: o maior elemento sempre resulta em exatamente 1.0 mesmo quando os valores são grandes",
+   "entrada": {
+    "args": [
+     [
+      1000000.0,
+      2000000.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas de dois elementos com valores muito próximos mas distintos ainda produzem 0 e 1",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0000001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos iguais (mínimo igual ao máximo): a transformação não está definida pela regra, portanto não há expectativa de retorno; o caso não é incluído",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores extremos de magnitude grande em float com o mesmo intervalo relativo",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "1e300"
+      },
+      {
+       "$expr": "2e300"
+      },
+      {
+       "$expr": "3e300"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Elementos muito pequenos e muito grandes no mesmo vetor, ambos extremos mapeados corretamente",
+   "entrada": {
+    "args": [
+     [
+      {
+       "$expr": "1e-300"
+      },
+      1.0,
+      {
+       "$expr": "1e300"
+      }
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa com passo constante: os valores reescalados formam progressão linear de 0 a 1",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vetor com um único valor intermediário entre mínimo e máximo negativos",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      -4.0,
+      -2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.0,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia viola a pré-condição de ao menos dois elementos definida pela regra R1",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com apenas um elemento viola a pré-condição de ao menos dois elementos definida pela regra R1",
+   "entrada": {
+    "args": [
+     [
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

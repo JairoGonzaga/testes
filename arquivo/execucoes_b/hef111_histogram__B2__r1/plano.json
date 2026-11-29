@@ -1,0 +1,412 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras todas distintas: todas devolvidas com contagem 1",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1,
+     "b": 1,
+     "c": 1
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Empate entre duas letras com maior repetição, ambas devolvidas",
+   "entrada": {
+    "args": [
+     "a b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras empatadas no máximo, a terceira com menos ocorrências é excluída",
+   "entrada": {
+    "args": [
+     "a b c a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única letra dominante devolvida com sua contagem",
+   "entrada": {
+    "args": [
+     "b b b b a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "b": 4
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna dicionário vazio",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {}
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra com uma ocorrência",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única letra repetida várias vezes",
+   "entrada": {
+    "args": [
+     "z z z z z z z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "z": 7
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três letras empatadas no máximo, todas devolvidas",
+   "entrada": {
+    "args": [
+     "a b c a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "b": 2,
+     "c": 2
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra máxima aparece no meio da sequência, demais menores excluídas",
+   "entrada": {
+    "args": [
+     "x y x z x y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "x": 3
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra com maior contagem no fim da sequência",
+   "entrada": {
+    "args": [
+     "a b a b c c c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "c": 3
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras com contagem 2 e uma com 1: apenas as de contagem máxima",
+   "entrada": {
+    "args": [
+     "q w q w e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "q": 2,
+     "w": 2
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras espaçadas por múltiplos espaços ainda contam corretamente",
+   "entrada": {
+    "args": [
+     "a  a   b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra com contagem maior que todas as demais, em sequência longa",
+   "entrada": {
+    "args": [
+     "a b c d e f g h a a a a a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 6
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras empatadas com contagem 3 entre várias outras",
+   "entrada": {
+    "args": [
+     "m n m n m n o p o"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "m": 3,
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todas as letras do alfabeto uma vez cada",
+   "entrada": {
+    "args": [
+     "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 1,
+     "b": 1,
+     "c": 1,
+     "d": 1,
+     "e": 1,
+     "f": 1,
+     "g": 1,
+     "h": 1,
+     "i": 1,
+     "j": 1,
+     "k": 1,
+     "l": 1,
+     "m": 1,
+     "n": 1,
+     "o": 1,
+     "p": 1,
+     "q": 1,
+     "r": 1,
+     "s": 1,
+     "t": 1,
+     "u": 1,
+     "v": 1,
+     "w": 1,
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate entre a menor e a maior letra do alfabeto",
+   "entrada": {
+    "args": [
+     "a z z a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2,
+     "z": 2
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois empates de contagem 1 em dois cenários distintos: string de duas letras iguais",
+   "entrada": {
+    "args": [
+     "k k"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "k": 2
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferença de contagem de um unitário: 2 vs 1 retorna apenas a de 2",
+   "entrada": {
+    "args": [
+     "a a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 2
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferença de contagem de um unitário: empate em 1 com todas as letras distintas, mesmo com a repetida ausente",
+   "entrada": {
+    "args": [
+     "p q r s"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "p": 1,
+     "q": 1,
+     "r": 1,
+     "s": 1
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência com alternância perfeita e empate de todas as letras",
+   "entrada": {
+    "args": [
+     "a b a b a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "a": 3,
+     "b": 3
+    }
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra dominante com contagem alta em sequência com muitas outras letras",
+   "entrada": {
+    "args": [
+     "d e f d g h d i j d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "d": 4
+    }
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (None) não é um texto válido de letras separadas por espaço",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

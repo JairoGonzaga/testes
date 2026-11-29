@@ -1,0 +1,411 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: uma string com 4 dígitos ímpares (1,3,5,7) gera a frase com 4 substituído em todas as posições",
+   "entrada": {
+    "args": [
+     [
+      "1234567"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 4n the str4ng 4 of the 4nput."
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com duas strings; a saída preserva a ordem e cada elemento usa sua própria contagem",
+   "entrada": {
+    "args": [
+     [
+      "3",
+      "11111111"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput.",
+     "the number of odd elements 8n the str8ng 8 of the 8nput."
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String composta somente por dígitos pares produz contagem 0",
+   "entrada": {
+    "args": [
+     [
+      "02468"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas o dígito 0 (par) resulta em contagem 0",
+   "entrada": {
+    "args": [
+     [
+      "0"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas o dígito 1 (ímpar) resulta em contagem 1",
+   "entrada": {
+    "args": [
+     [
+      "1"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput."
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígito 9 (ímpar) resulta em contagem 1",
+   "entrada": {
+    "args": [
+     [
+      "9"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput."
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos ímpares de 1 a 9 contam 5 ímpares",
+   "entrada": {
+    "args": [
+     [
+      "13579"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 5n the str5ng 5 of the 5nput."
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos pares de 0 a 8 contam 0 ímpares",
+   "entrada": {
+    "args": [
+     [
+      "02468"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos repetidos ímpares são contados individualmente (3 ímpares em 1 3 5 com repetições)",
+   "entrada": {
+    "args": [
+     [
+      "1115"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 4n the str4ng 4 of the 4nput."
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de pares e ímpares: contagem apenas dos ímpares (2 ímpares em 2 1 4 6 3)",
+   "entrada": {
+    "args": [
+     [
+      "21463"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 2n the str2ng 2 of the 2nput."
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com uma única string de vários dígitos ímpares repetidos",
+   "entrada": {
+    "args": [
+     [
+      "999999"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 6n the str6ng 6 of the 6nput."
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três strings diferentes mantêm a ordem e contagens independentes",
+   "entrada": {
+    "args": [
+     [
+      "2",
+      "13",
+      "246"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput.",
+     "the number of odd elements 2n the str2ng 2 of the 2nput.",
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com contagens diferentes geram saídas distintas na ordem da entrada",
+   "entrada": {
+    "args": [
+     [
+      "7",
+      "77",
+      "777"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput.",
+     "the number of odd elements 2n the str2ng 2 of the 2nput.",
+     "the number of odd elements 3n the str3ng 3 of the 3nput."
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cada substituição de i usa o mesmo número de ímpares (formato com 10 ímpares, dois dígitos)",
+   "entrada": {
+    "args": [
+     [
+      "1111111111"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 10n the str10ng 10 of the 10nput."
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia devolve lista vazia (nenhum elemento a processar)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira inferior: string de um único dígito par (0) resulta em 0 ímpares",
+   "entrada": {
+    "args": [
+     [
+      "8"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: string de um único dígito ímpar (1) resulta em 1 ímpar, lado oposto ao caso par",
+   "entrada": {
+    "args": [
+     [
+      "8",
+      "1"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput.",
+     "the number of odd elements 1n the str1ng 1 of the 1nput."
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: string longa de dígitos pares produz contagem 0 sem confundir com ausência de elementos",
+   "entrada": {
+    "args": [
+     [
+      "2222222222222222"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 0n the str0ng 0 of the 0nput."
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira com entrada de lista de tamanho 1 versus lista vazia: a saída tem exatamente um elemento",
+   "entrada": {
+    "args": [
+     [
+      "5"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 1n the str1ng 1 of the 1nput."
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com zeros à esquerda mantêm a contagem dos ímpares",
+   "entrada": {
+    "args": [
+     [
+      "0013"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 2n the str2ng 2 of the 2nput."
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo com dígitos alternados ímpares e pares: 5 ímpares em 1234567890 1 3 5 7 9",
+   "entrada": {
+    "args": [
+     [
+      "1234567890"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "the number of odd elements 5n the str5ng 5 of the 5nput."
+    ]
+   }
+  }
+ ]
+}

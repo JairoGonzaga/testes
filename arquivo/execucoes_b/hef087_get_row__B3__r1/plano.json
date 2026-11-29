@@ -1,0 +1,549 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: x=1 em matriz irregular com múltiplas ocorrências por linha, ordenação por linha ascendente e coluna descendente",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       1,
+       2,
+       3,
+       4,
+       1,
+       6
+      ],
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista externa vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com linhas vazias e linha de tamanho variável, x presente apenas na última linha na coluna 2",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(2, 2)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todas as linhas são vazias, nenhum x encontrado",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [],
+      []
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "x não existe em nenhuma posição da matriz",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Matriz com um único elemento igual a x",
+   "entrada": {
+    "args": [
+     [
+      [
+       7
+      ]
+     ],
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Matriz com um único elemento diferente de x",
+   "entrada": {
+    "args": [
+     [
+      [
+       7
+      ]
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "x aparece uma única vez no meio da matriz",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       5,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(1, 1)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação por linha ascendente: ocorrências em três linhas, retornadas na ordem de linha crescente",
+   "entrada": {
+    "args": [
+     [
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 1), (0, 0), (1, 1), (1, 0), (2, 1), (2, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação de colunas descendente dentro da mesma linha com x em todas as colunas",
+   "entrada": {
+    "args": [
+     [
+      [
+       4,
+       4,
+       4,
+       4
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 3), (0, 2), (0, 1), (0, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "x na primeira coluna e última coluna da mesma linha (ordem descendente: última antes da primeira)",
+   "entrada": {
+    "args": [
+     [
+      [
+       3,
+       0,
+       3
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 2), (0, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "x na primeira linha e na última linha, linhas intermediárias sem x",
+   "entrada": {
+    "args": [
+     [
+      [
+       9
+      ],
+      [
+       0
+      ],
+      [
+       9
+      ]
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 0), (2, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linhas de tamanhos diferentes contendo x em colunas distintas",
+   "entrada": {
+    "args": [
+     [
+      [
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 0), (1, 1), (2, 3), (2, 2)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor zero como x, com zeros espalhados",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 0), (1, 1)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor negativo como x",
+   "entrada": {
+    "args": [
+     [
+      [
+       -1,
+       2
+      ],
+      [
+       3,
+       -1
+      ]
+     ],
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 0), (1, 1)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "x com valor igual ao maior inteiro presente na matriz",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       5
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 1), (1, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "x é um inteiro maior que todos os elementos da matriz",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única linha com x repetido em posições não consecutivas",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       1,
+       2,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 4), (0, 2), (0, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Matriz com linha vazia no início e x presente em linha posterior",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [
+       6,
+       6
+      ]
+     ],
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(1, 1), (1, 0)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação combinada: várias linhas, algumas com múltiplas ocorrências de x",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       3,
+       1
+      ],
+      [
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[(0, 2), (0, 0), (1, 0), (2, 1)]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

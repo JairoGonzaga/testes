@@ -1,0 +1,462 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas listas vazias: ambas têm 0 caracteres, empate, retorna a primeira (vazia)",
+   "entrada": {
+    "args": [
+     [],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeira lista com menos caracteres totais (hi=2, admin=5 -> 7) que a segunda (hI+Hi=4); deve retornar a segunda",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "Hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['hI', 'Hi']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeira lista com menos caracteres totais (7) que a segunda (hi,hi,admin,project = 2+2+5+7=16); deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hi",
+      "hi",
+      "admin",
+      "project"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['hi', 'admin']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeira lista com mais caracteres (7) que a segunda (hI,hi,hi = 6); deve retornar a segunda",
+   "entrada": {
+    "args": [
+     [
+      "hi",
+      "admin"
+     ],
+     [
+      "hI",
+      "hi",
+      "hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['hI', 'hi', 'hi']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 1 caractere vs 5 caracteres; deve retornar a primeira lista",
+   "entrada": {
+    "args": [
+     [
+      "4"
+     ],
+     [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['4']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda lista vazia com primeira não vazia: primeira tem mais caracteres, deve retornar a segunda (vazia)",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeira lista vazia com segunda não vazia: primeira tem menos caracteres, deve retornar a primeira (vazia)",
+   "entrada": {
+    "args": [
+     [],
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate exato de caracteres com listas de tamanhos diferentes ('ab' = 2 vs 'a','b' = 2); deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate com uma diferença de 1 caractere no limite: total 3 vs 3 com strings distintas; deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     [
+      "x",
+      "yz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença mínima de 1 caractere, primeira menor (2 vs 3); deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Diferença mínima de 1 caractere, primeira maior (3 vs 2); deve retornar a segunda",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings vazias dentro das listas: ambas somam 0 caracteres, empate; deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings vazias contam como zero: ['', 'a'] (1) vs ['bb'] (2); deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ],
+     [
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['', 'a']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem é pelo total de caracteres e não pelo número de strings: ['abcdef'] (6) vs ['a','b','c','d','e'] (5); deve retornar a segunda",
+   "entrada": {
+    "args": [
+     [
+      "abcdef"
+     ],
+     [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a', 'b', 'c', 'd', 'e']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas com um único elemento de mesmo tamanho ('x' vs 'y'): empate, deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      "x"
+     ],
+     [
+      "y"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['x']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sensibilidade a maiúsculas não altera a contagem: 'HI' e 'hi' têm o mesmo tamanho; empate, deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      "HI"
+     ],
+     [
+      "hi"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['HI']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres especiais e espaços são contados: 'a b' (3) vs 'ab' (2); deve retornar a segunda",
+   "entrada": {
+    "args": [
+     [
+      "a b"
+     ],
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplas strings em ambas as listas com total menor à direita; deve retornar a segunda",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bb",
+      "ccc"
+     ],
+     [
+      "dddd",
+      "e"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['dddd', 'e']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Listas com números em string iguais em quantidade mas com mais elementos na segunda: ['1','2'] (2) vs ['1','2','3'] (3); deve retornar a primeira",
+   "entrada": {
+    "args": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "1",
+      "2",
+      "3"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['1', '2']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeira lista com um único caractere a mais que a segunda (4 vs 3); deve retornar a segunda",
+   "entrada": {
+    "args": [
+     [
+      "abcd"
+     ],
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

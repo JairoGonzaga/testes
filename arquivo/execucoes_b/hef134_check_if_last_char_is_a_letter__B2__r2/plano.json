@@ -1,0 +1,364 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Última letra isolada como palavra após espaço (exemplo 'apple pi e') deve retornar True",
+   "entrada": {
+    "args": [
+     "apple pi e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Última caractere é letra que faz parte de palavra ('apple pie') deve retornar False",
+   "entrada": {
+    "args": [
+     "apple pie"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Última letra após espaço final ('apple pi e ') deve retornar False, pois o último caractere é espaço",
+   "entrada": {
+    "args": [
+     "apple pi e "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "String vazia deve retornar False",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única letra isolada (sem nenhum espaço) é uma palavra completa, portanto a última letra não faz parte de palavra maior: deve retornar True",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra maiúscula isolada após espaço deve retornar True",
+   "entrada": {
+    "args": [
+     "hello Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra inteira com mais de uma letra no fim, sem espaço antes: deve retornar False",
+   "entrada": {
+    "args": [
+     "banana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Última letra de uma palavra maior que termina a frase após espaço ('xyz abc') deve retornar False",
+   "entrada": {
+    "args": [
+     "xyz abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Último caractere é dígito isolado após espaço: não é letra alfabética, deve retornar False",
+   "entrada": {
+    "args": [
+     "abc 1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Último caractere é dígito colado em palavra: não é letra, deve retornar False",
+   "entrada": {
+    "args": [
+     "abc1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Último caractere é pontuação após letra isolada: não é letra alfabética, deve retornar False",
+   "entrada": {
+    "args": [
+     "hello a."
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Último caractere é símbolo especial isolado após espaço: deve retornar False",
+   "entrada": {
+    "args": [
+     "hello !"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas um espaço: último caractere não é letra, deve retornar False",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Apenas um espaço seguido de letra isolada ' a' (letra precedida de espaço, nada antes): deve retornar True",
+   "entrada": {
+    "args": [
+     " a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Múltiplos espaços antes da letra isolada: deve retornar True",
+   "entrada": {
+    "args": [
+     "word    x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Múltiplos espaços no fim após letra isolada: último caractere é espaço, deve retornar False",
+   "entrada": {
+    "args": [
+     "word x   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere de tabulação no fim (não é letra): deve retornar False",
+   "entrada": {
+    "args": [
+     "word x\t"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Quebra de linha no fim (não é letra): deve retornar False",
+   "entrada": {
+    "args": [
+     "word x\n"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra isolada no fim com palavras à esquerda, separada por espaço: deve retornar True",
+   "entrada": {
+    "args": [
+     "one two three z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Última letra pertencente a palavra de duas letras ('ab cd'): deve retornar False",
+   "entrada": {
+    "args": [
+     "ab cd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra acentuada isolada após espaço é caractere alfabético: deve retornar True",
+   "entrada": {
+    "args": [
+     "texto é"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra acentuada colada a palavra ('café'): deve retornar False",
+   "entrada": {
+    "args": [
+     "café"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é string: deve levantar TypeError",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada inteira não é string: deve levantar TypeError",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

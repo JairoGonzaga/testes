@@ -1,0 +1,713 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 34,
+ "n_validos": 25,
+ "falsos_alarmes": 0.2647058823529412,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_grid_3x3_k3": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_grid_3x3_k1": "passed",
+  "test_gerado.py::test_r1_k_par_alterna_1_e_val_comecando_por_1": "passed",
+  "test_gerado.py::test_r1_k_impar_termina_com_1": "passed",
+  "test_gerado.py::test_r1_grid_2x2_k2": "passed",
+  "test_gerado.py::test_r1_grid_2x2_k3": "passed",
+  "test_gerado.py::test_r1_um_no_canto_superior_esquerdo_considera_direita_e_baixo": "failed",
+  "test_gerado.py::test_r1_um_no_canto_superior_direito_considera_esquerda_e_baixo": "failed",
+  "test_gerado.py::test_r1_um_no_canto_inferior_esquerdo_considera_cima_e_direita": "passed",
+  "test_gerado.py::test_r1_um_no_canto_inferior_direito_considera_cima_e_esquerda": "failed",
+  "test_gerado.py::test_r1_um_na_borda_superior_considera_esquerda_direita_e_baixo": "passed",
+  "test_gerado.py::test_r1_um_na_borda_inferior_considera_esquerda_direita_e_cima": "failed",
+  "test_gerado.py::test_r1_um_na_borda_esquerda_considera_cima_direita_e_baixo": "passed",
+  "test_gerado.py::test_r1_um_na_borda_direita_considera_cima_esquerda_e_baixo": "passed",
+  "test_gerado.py::test_r1_um_no_centro_considera_quatro_vizinhos": "failed",
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_de_cima": "failed",
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_de_baixo": "failed",
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_da_esquerda": "passed",
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_da_direita": "passed",
+  "test_gerado.py::test_r1_k_igual_a_1_retorna_somente_1": "passed",
+  "test_gerado.py::test_r1_k_igual_a_2_limite_inferior_de_comprimento_par": "passed",
+  "test_gerado.py::test_r1_k_grande_mantem_padrao_alternado": "passed",
+  "test_gerado.py::test_r1_grid_minimo_2x2": "passed",
+  "test_gerado.py::test_r1_grid_4x4_com_1_no_canto": "passed",
+  "test_gerado.py::test_r1_grid_4x4_com_1_no_centro": "failed",
+  "test_gerado.py::test_r1_grid_sem_valor_1_usa_sentinela_n_quadrado_mais_1": "passed",
+  "test_gerado.py::test_r1_grid_sem_valor_1_k_1_retorna_apenas_1": "passed",
+  "test_gerado.py::test_r1_k_zero_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_k_negativo_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_grid_vazia_com_k_positivo_gera_erro_de_indice": "passed",
+  "test_gerado.py::test_r1_grid_vazia_com_k_zero_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r1_grid_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_k_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_grid_nao_quadrada_com_1_na_ultima_linha_levanta_erro_de_indice": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_um_no_canto_superior_esquerdo_considera_direita_e_baixo": "def test_r1_um_no_canto_superior_esquerdo_considera_direita_e_baixo():\n        # 1 em (0,0): vizinhos 2 (direita) e 4 (baixo) -> min 2\n        grid = [[1, 9, 8], [4, 7, 6], [5, 3, 2]]\n>       assert minPath(grid, 2) == [1, 2]\nE       assert [1, 4] == [1, 2]\nE         \nE         At index 1 diff: 4 != 2\nE         Use -v to get more diff\n\ntest_gerado.py:48: AssertionError",
+  "test_gerado.py::test_r1_um_no_canto_superior_direito_considera_esquerda_e_baixo": "def test_r1_um_no_canto_superior_direito_considera_esquerda_e_baixo():\n        # 1 em (0,2): vizinhos 3 (esquerda) e 6 (baixo) -> min 3\n        grid = [[9, 8, 1], [4, 7, 6], [5, 3, 2]]\n>       assert minPath(grid, 2) == [1, 3]\nE       assert [1, 6] == [1, 3]\nE         \nE         At index 1 diff: 6 != 3\nE         Use -v to get more diff\n\ntest_gerado.py:54: AssertionError",
+  "test_gerado.py::test_r1_um_no_canto_inferior_direito_considera_cima_e_esquerda": "def test_r1_um_no_canto_inferior_direito_considera_cima_e_esquerda():\n        # 1 em (2,2): vizinhos 6 (cima) e 8 (esquerda) -> min 6\n        grid = [[9, 7, 5], [4, 3, 6], [8, 2, 1]]\n>       assert minPath(grid, 2) == [1, 6]\nE       assert [1, 2] == [1, 6]\nE         \nE         At index 1 diff: 2 != 6\nE         Use -v to get more diff\n\ntest_gerado.py:66: AssertionError",
+  "test_gerado.py::test_r1_um_na_borda_inferior_considera_esquerda_direita_e_cima": "def test_r1_um_na_borda_inferior_considera_esquerda_direita_e_cima():\n        # 1 em (2,1): vizinhos 8 (esq), 6 (dir), 5 (cima) -> min 5\n        grid = [[9, 3, 2], [4, 7, 5], [8, 1, 6]]\n>       assert minPath(grid, 2) == [1, 5]\nE       assert [1, 6] == [1, 5]\nE         \nE         At index 1 diff: 6 != 5\nE         Use -v to get more diff\n\ntest_gerado.py:78: AssertionError",
+  "test_gerado.py::test_r1_um_no_centro_considera_quatro_vizinhos": "def test_r1_um_no_centro_considera_quatro_vizinhos():\n        # 1 em (1,1): vizinhos 2, 3, 4, 5 -> min 2\n        grid = [[9, 3, 8], [4, 1, 5], [7, 6, 2]]\n>       assert minPath(grid, 2) == [1, 2]\nE       assert [1, 3] == [1, 2]\nE         \nE         At index 1 diff: 3 != 2\nE         Use -v to get more diff\n\ntest_gerado.py:96: AssertionError",
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_de_cima": "def test_r1_um_no_centro_com_minimo_no_vizinho_de_cima():\n        grid = [[2, 9, 8], [7, 1, 6], [5, 4, 3]]\n>       assert minPath(grid, 2) == [1, 2]\nE       assert [1, 4] == [1, 2]\nE         \nE         At index 1 diff: 4 != 2\nE         Use -v to get more diff\n\ntest_gerado.py:101: AssertionError",
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_de_baixo": "def test_r1_um_no_centro_com_minimo_no_vizinho_de_baixo():\n        grid = [[9, 8, 7], [6, 1, 5], [2, 4, 3]]\n>       assert minPath(grid, 2) == [1, 2]\nE       assert [1, 4] == [1, 2]\nE         \nE         At index 1 diff: 4 != 2\nE         Use -v to get more diff\n\ntest_gerado.py:106: AssertionError",
+  "test_gerado.py::test_r1_grid_4x4_com_1_no_centro": "def test_r1_grid_4x4_com_1_no_centro():\n        grid = [\n            [16, 15, 14, 13],\n            [12, 1, 10, 9],\n            [8, 7, 6, 5],\n            [4, 3, 2, 11],\n        ]\n>       assert minPath(grid, 3) == [1, 2, 1]\nE       assert [1, 7, 1] == [1, 2, 1]\nE         \nE         At index 1 diff: 7 != 2\nE         Use -v to get more diff\n\ntest_gerado.py:166: AssertionError",
+  "test_gerado.py::test_r1_grid_nao_quadrada_com_1_na_ultima_linha_levanta_erro_de_indice": "def test_r1_grid_nao_quadrada_com_1_na_ultima_linha_levanta_erro_de_indice():\n        # Linha de 1 elemento com 1 nas posições: acesso fora de limites nos vizinhos.\n        grid = [[2, 3, 4], [1, 5]]\n>       with pytest.raises(IndexError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE IndexError\n\ntest_gerado.py:225: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_grid_3x3_k3": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_grid_3x3_k1": [
+   {
+    "grid": [
+     [
+      5,
+      9,
+      3
+     ],
+     [
+      4,
+      1,
+      6
+     ],
+     [
+      7,
+      8,
+      2
+     ]
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_k_par_alterna_1_e_val_comecando_por_1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "k": 4
+   }
+  ],
+  "test_gerado.py::test_r1_k_impar_termina_com_1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "k": 5
+   }
+  ],
+  "test_gerado.py::test_r1_grid_2x2_k2": [
+   {
+    "grid": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_grid_2x2_k3": [
+   {
+    "grid": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_canto_superior_esquerdo_considera_direita_e_baixo": [
+   {
+    "grid": [
+     [
+      1,
+      9,
+      8
+     ],
+     [
+      4,
+      7,
+      6
+     ],
+     [
+      5,
+      3,
+      2
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_canto_superior_direito_considera_esquerda_e_baixo": [
+   {
+    "grid": [
+     [
+      9,
+      8,
+      1
+     ],
+     [
+      4,
+      7,
+      6
+     ],
+     [
+      5,
+      3,
+      2
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_canto_inferior_esquerdo_considera_cima_e_direita": [
+   {
+    "grid": [
+     [
+      9,
+      8,
+      6
+     ],
+     [
+      5,
+      7,
+      3
+     ],
+     [
+      1,
+      4,
+      2
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_canto_inferior_direito_considera_cima_e_esquerda": [
+   {
+    "grid": [
+     [
+      9,
+      7,
+      5
+     ],
+     [
+      4,
+      3,
+      6
+     ],
+     [
+      8,
+      2,
+      1
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_na_borda_superior_considera_esquerda_direita_e_baixo": [
+   {
+    "grid": [
+     [
+      9,
+      1,
+      8
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      2,
+      3
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_na_borda_inferior_considera_esquerda_direita_e_cima": [
+   {
+    "grid": [
+     [
+      9,
+      3,
+      2
+     ],
+     [
+      4,
+      7,
+      5
+     ],
+     [
+      8,
+      1,
+      6
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_na_borda_esquerda_considera_cima_direita_e_baixo": [
+   {
+    "grid": [
+     [
+      9,
+      4,
+      3
+     ],
+     [
+      1,
+      6,
+      5
+     ],
+     [
+      2,
+      7,
+      8
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_na_borda_direita_considera_cima_esquerda_e_baixo": [
+   {
+    "grid": [
+     [
+      9,
+      4,
+      3
+     ],
+     [
+      6,
+      5,
+      1
+     ],
+     [
+      7,
+      8,
+      2
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_centro_considera_quatro_vizinhos": [
+   {
+    "grid": [
+     [
+      9,
+      3,
+      8
+     ],
+     [
+      4,
+      1,
+      5
+     ],
+     [
+      7,
+      6,
+      2
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_de_cima": [
+   {
+    "grid": [
+     [
+      2,
+      9,
+      8
+     ],
+     [
+      7,
+      1,
+      6
+     ],
+     [
+      5,
+      4,
+      3
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_de_baixo": [
+   {
+    "grid": [
+     [
+      9,
+      8,
+      7
+     ],
+     [
+      6,
+      1,
+      5
+     ],
+     [
+      2,
+      4,
+      3
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_da_esquerda": [
+   {
+    "grid": [
+     [
+      9,
+      8,
+      7
+     ],
+     [
+      2,
+      1,
+      6
+     ],
+     [
+      5,
+      4,
+      3
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_um_no_centro_com_minimo_no_vizinho_da_direita": [
+   {
+    "grid": [
+     [
+      9,
+      8,
+      7
+     ],
+     [
+      6,
+      1,
+      2
+     ],
+     [
+      5,
+      4,
+      3
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_k_igual_a_1_retorna_somente_1": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_k_igual_a_2_limite_inferior_de_comprimento_par": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_k_grande_mantem_padrao_alternado": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 10
+   }
+  ],
+  "test_gerado.py::test_r1_grid_minimo_2x2": [
+   {
+    "grid": [
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_r1_grid_4x4_com_1_no_canto": [
+   {
+    "grid": [
+     [
+      1,
+      5,
+      9,
+      13
+     ],
+     [
+      2,
+      6,
+      10,
+      14
+     ],
+     [
+      3,
+      7,
+      11,
+      15
+     ],
+     [
+      4,
+      8,
+      12,
+      16
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_grid_4x4_com_1_no_centro": [
+   {
+    "grid": [
+     [
+      16,
+      15,
+      14,
+      13
+     ],
+     [
+      12,
+      1,
+      10,
+      9
+     ],
+     [
+      8,
+      7,
+      6,
+      5
+     ],
+     [
+      4,
+      3,
+      2,
+      11
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_r1_grid_sem_valor_1_usa_sentinela_n_quadrado_mais_1": [
+   {
+    "grid": [
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_grid_sem_valor_1_k_1_retorna_apenas_1": [
+   {
+    "grid": [
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_r1_k_zero_retorna_lista_vazia": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 0
+   }
+  ],
+  "test_gerado.py::test_r1_k_negativo_retorna_lista_vazia": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": -1
+   }
+  ],
+  "test_gerado.py::test_r1_grid_vazia_com_k_positivo_gera_erro_de_indice": [
+   {
+    "grid": [],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_grid_vazia_com_k_zero_retorna_lista_vazia": [
+   {
+    "grid": [],
+    "k": 0
+   }
+  ],
+  "test_gerado.py::test_r1_grid_none_levanta_type_error": [
+   {
+    "grid": null,
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_r1_k_none_levanta_type_error": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": null
+   }
+  ],
+  "test_gerado.py::test_r1_grid_nao_quadrada_com_1_na_ultima_linha_levanta_erro_de_indice": [
+   {
+    "grid": [
+     [
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "k": 2
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 28,
+  "equivalentes": 3,
+  "mortos": 24,
+  "sobreviventes": [
+   "m008"
+  ]
+ },
+ "mutation_score": 0.96
+}

@@ -1,0 +1,201 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: o par mais próximo é (2.0, 2.2), retornado em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.0,
+     2.2
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com elementos repetidos: o par mais próximo é (2.0, 2.0) (distância zero)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos: deve retornar esses dois elementos em ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Os dois elementos mais próximos estão no início e no fim da lista, independentemente da posição",
+   "entrada": {
+    "args": [
+     [
+      10.0,
+      50.0,
+      3.0,
+      99.0,
+      10.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10.0,
+     10.5
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos e positivos: o par mais próximo é (-0.5, -0.4), ordenado como (menor, maior)",
+   "entrada": {
+    "args": [
+     [
+      -3.0,
+      -0.5,
+      4.0,
+      -0.4,
+      7.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -0.5,
+     -0.4
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista desordenada: a ordem da saída deve ser (menor, maior) mesmo quando o par aparece em ordem inversa na entrada",
+   "entrada": {
+    "args": [
+     [
+      9.0,
+      1.0,
+      7.0,
+      1.2,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois elementos iguais na lista: o par retornado deve ser (x, x)",
+   "entrada": {
+    "args": [
+     [
+      7.5,
+      2.0,
+      7.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7.5,
+     7.5
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com menos de dois elementos (um único elemento) viola a precondição de comprimento mínimo",
+   "entrada": {
+    "args": [
+     [
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia viola a precondição de comprimento mínimo de dois elementos",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

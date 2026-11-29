@@ -1,0 +1,409 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com vírgulas seguidas de espaço",
+   "entrada": {
+    "args": [
+     "Hi, my name is John"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hi",
+     "my",
+     "name",
+     "is",
+     "John"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com seis palavras separadas por vírgula e espaço",
+   "entrada": {
+    "args": [
+     "One, two, three, four, five, six"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "One",
+     "two",
+     "three",
+     "four",
+     "five",
+     "six"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras separadas apenas por espaços",
+   "entrada": {
+    "args": [
+     "Hello world again"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world",
+     "again"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras separadas apenas por vírgulas, sem espaços",
+   "entrada": {
+    "args": [
+     "a,b,c,d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de vírgulas sem espaço e espaços simples",
+   "entrada": {
+    "args": [
+     "alpha,beta gamma,delta"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "alpha",
+     "beta",
+     "gamma",
+     "delta"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única palavra sem separadores",
+   "entrada": {
+    "args": [
+     "Python"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Python"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única palavra seguida de vírgula final",
+   "entrada": {
+    "args": [
+     "Python,"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Python"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas palavras, o mínimo de separação por vírgula",
+   "entrada": {
+    "args": [
+     "x,y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas palavras, o mínimo de separação por espaço",
+   "entrada": {
+    "args": [
+     "x y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de um único caractere",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de palavras com um único caractere cada",
+   "entrada": {
+    "args": [
+     "a, b, c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com letras maiúsculas e minúsculas preservadas",
+   "entrada": {
+    "args": [
+     "ABC, def, GhI"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ABC",
+     "def",
+     "GhI"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras contendo dígitos",
+   "entrada": {
+    "args": [
+     "abc1, 2def, 333"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc1",
+     "2def",
+     "333"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com caracteres acentuados preservados",
+   "entrada": {
+    "args": [
+     "café, pão, açúcar"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "café",
+     "pão",
+     "açúcar"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Muitas palavras separadas por vírgula e espaço",
+   "entrada": {
+    "args": [
+     "one, two, three, four, five, six, seven, eight, nine, ten"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five",
+     "six",
+     "seven",
+     "eight",
+     "nine",
+     "ten"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com hífen ou apóstrofo permanecem inteiras",
+   "entrada": {
+    "args": [
+     "well-known, don't, state-of-art"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "well-known",
+     "don't",
+     "state-of-art"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras que são nomes próprios em frase real",
+   "entrada": {
+    "args": [
+     "Maria, João, Ana"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Maria",
+     "João",
+     "Ana"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase com vírgula e espaço variados entre palavras",
+   "entrada": {
+    "args": [
+     "red,green blue, yellow"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "red",
+     "green",
+     "blue",
+     "yellow"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Retorno deve ser uma lista de strings",
+   "entrada": {
+    "args": [
+     "cat dog"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "cat",
+     "dog"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra repetida aparece repetida no resultado na mesma ordem",
+   "entrada": {
+    "args": [
+     "go, go, go"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "go",
+     "go",
+     "go"
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem original das palavras é preservada",
+   "entrada": {
+    "args": [
+     "zeta, alpha, mu"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "zeta",
+     "alpha",
+     "mu"
+    ]
+   }
+  }
+ ]
+}

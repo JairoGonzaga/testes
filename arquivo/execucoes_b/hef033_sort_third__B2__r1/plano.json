@@ -1,0 +1,568 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: lista já ordenada nas posições divisíveis por 3 permanece igual",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: índices 0,3,6 (5,4,2) ordenados para (2,4,5); demais índices inalterados",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      3,
+      4,
+      8,
+      9,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     6,
+     3,
+     4,
+     8,
+     9,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com um único elemento (índice 0 é divisível por 3) é retornada inalterada",
+   "entrada": {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com dois elementos: apenas índice 0 é divisível por 3, nada a ordenar, retorno idêntico",
+   "entrada": {
+    "args": [
+     [
+      9,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     9,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com três elementos: apenas índice 0 é divisível por 3, retorno idêntico mesmo fora de ordem",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com quatro elementos: índices 0 e 3 são divisíveis por 3 e devem ser trocados para ordem crescente",
+   "entrada": {
+    "args": [
+     [
+      4,
+      2,
+      3,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Posições não divisíveis por 3 (1,2,4,5) são mantidas exatamente, mesmo fora de ordem",
+   "entrada": {
+    "args": [
+     [
+      1,
+      9,
+      8,
+      2,
+      7,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     9,
+     8,
+     2,
+     7,
+     6
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores nas posições divisíveis por 3 são ordenados em ordem crescente (índices 0,3,6,9 com valores 9,7,5,3)",
+   "entrada": {
+    "args": [
+     [
+      9,
+      0,
+      0,
+      7,
+      0,
+      0,
+      5,
+      0,
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3,
+     0,
+     0,
+     5,
+     0,
+     0,
+     7,
+     0,
+     0,
+     9
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores repetidos nas posições divisíveis por 3 são ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      3,
+      1,
+      1,
+      3,
+      2,
+      2,
+      1,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     1,
+     1,
+     3,
+     2,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos nas posições divisíveis por 3 são ordenados corretamente",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5,
+      5,
+      -1,
+      5,
+      5,
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -7,
+     5,
+     5,
+     -1,
+     5,
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista já ordenada nas posições divisíveis por 3 e com demais posições em ordem arbitrária permanece igual",
+   "entrada": {
+    "args": [
+     [
+      1,
+      8,
+      8,
+      2,
+      3,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     8,
+     8,
+     2,
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista ordenada em ordem decrescente: posições divisíveis por 3 são reordenadas para crescente",
+   "entrada": {
+    "args": [
+     [
+      30,
+      0,
+      0,
+      20,
+      0,
+      0,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     10,
+     0,
+     0,
+     20,
+     0,
+     0,
+     30
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada não é modificada indevidamente: resultado tem mesmo tamanho que a entrada",
+   "entrada": {
+    "args": [
+     [
+      5,
+      6,
+      3,
+      4,
+      8,
+      9,
+      2,
+      1,
+      0,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2,
+     6,
+     3,
+     4,
+     8,
+     9,
+     5,
+     1,
+     0,
+     11
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com valores float nas posições divisíveis por 3 é ordenada",
+   "entrada": {
+    "args": [
+     [
+      2.5,
+      1.0,
+      0.5,
+      1.5,
+      3.0,
+      0.0,
+      0.1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.1,
+     1.0,
+     0.5,
+     1.5,
+     2.5,
+     0.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de strings: posições divisíveis por 3 são ordenadas lexicograficamente",
+   "entrada": {
+    "args": [
+     [
+      "c",
+      "x",
+      "y",
+      "b",
+      "z",
+      "w",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "x",
+     "y",
+     "b",
+     "z",
+     "w",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa (12 elementos) com índices 0,3,6,9 reordenados e demais preservados",
+   "entrada": {
+    "args": [
+     [
+      8,
+      1,
+      2,
+      6,
+      5,
+      4,
+      3,
+      7,
+      9,
+      0,
+      11,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     4,
+     6,
+     7,
+     8,
+     9,
+     11,
+     10
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os valores iguais: retorno idêntico à entrada",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente 3 posições divisíveis (índices 0,3,6) em lista de 7 elementos, ordenação do mínimo ao máximo",
+   "entrada": {
+    "args": [
+     [
+      3,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é lista (None) não é suportada: deve levantar exceção",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

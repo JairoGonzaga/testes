@@ -1,0 +1,233 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com espaços em branco é dividido em palavras pelo espaço (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "Hello world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quando há espaços, a divisão ocorre apenas por espaços, mesmo havendo vírgulas (vírgula não é separador nesse caso)",
+   "entrada": {
+    "args": [
+     "Hello, world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello,",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem espaços, mas com vírgulas, divide pelas vírgulas (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "Hello,world!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world!"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Várias vírgulas sem espaços geram uma lista com todas as partes",
+   "entrada": {
+    "args": [
+     "a,b,c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem espaços nem vírgulas, retorna a contagem de letras minúsculas de ordem ímpar no alfabeto (exemplo 'abcdef': a=0, c=2, e=4 são pares; b=1, d=3, f=5 são ímpares -> 3)",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem de minúsculas de ordem ímpar: 'bdfhj' (b=1, d=3, f=5, h=7, j=9 todos ímpares)",
+   "entrada": {
+    "args": [
+     "bdfhj"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Contagem com letras de ordem par apenas: 'acegi' (a=0, c=2, e=4, g=6, i=8) resulta em zero",
+   "entrada": {
+    "args": [
+     "acegi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'z' (ord 25, ímpar) deve ser contada como ímpar, valor limite superior do alfabeto",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'a' (ord 0, par) não deve ser contada, valor limite inferior do alfabeto",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Alfabeto completo: letras minúsculas de ordem ímpar são b,d,f,h,j,l,n,p,r,t,v,x,z = 13",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 13
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto com um único espaço divide em duas palavras (fronteira da separação por espaço)",
+   "entrada": {
+    "args": [
+     "a b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Texto com uma única vírgula, sem espaços, divide em duas partes",
+   "entrada": {
+    "args": [
+     "a,b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Cadeia vazia não contém espaços nem vírgulas; sem letras minúsculas, a contagem é zero",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas não são contadas na regra de contagem de minúsculas de ordem ímpar; 'ABC' não contém minúsculas",
+   "entrada": {
+    "args": [
+     "ABC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

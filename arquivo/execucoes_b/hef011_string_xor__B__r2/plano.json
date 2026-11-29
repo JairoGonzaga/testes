@@ -1,0 +1,164 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: XOR bit a bit de '010' e '110' resulta em '100'",
+   "entrada": {
+    "args": [
+     "010",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "100"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR de duas strings idênticas resulta em zeros de mesmo tamanho",
+   "entrada": {
+    "args": [
+     "1111",
+     "1111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0000"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com string composta apenas de zeros preserva a outra string",
+   "entrada": {
+    "args": [
+     "1011",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1011"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR de string com todos os bits 1 inverte todos os bits",
+   "entrada": {
+    "args": [
+     "1010",
+     "1111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0101"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR de '1' com '0' resulta em '1' (valor mínimo de bit único)",
+   "entrada": {
+    "args": [
+     "1",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR de '1' com '1' resulta em '0' (valor mínimo de bit único)",
+   "entrada": {
+    "args": [
+     "1",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas vazias resultam em string vazia",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings longas de mesmo tamanho são processadas corretamente",
+   "entrada": {
+    "args": [
+     "10101010101010101010",
+     "01010101010101010101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "11111111111111111111"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere diferente de 0 e 1 em 'a' não é aceito como entrada válida",
+   "entrada": {
+    "args": [
+     "012",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Caractere diferente de 0 e 1 em 'b' não é aceito como entrada válida",
+   "entrada": {
+    "args": [
+     "010",
+     "1a0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

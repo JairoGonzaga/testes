@@ -1,0 +1,392 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista não palindrômica com soma abaixo do limite deve retornar False (desbalanceada)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palindromo com soma acima do limite deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palindromo com soma abaixo do limite deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de um único elemento palindrômica com soma abaixo do limite deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      3
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palindromo com soma exatamente igual ao limite deve retornar True (limite inclusivo)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palindromo com soma uma unidade acima do limite deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ],
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um elemento com soma exatamente igual ao limite deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de um elemento com soma uma unidade acima do limite deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia é palindrômica e tem soma 0, abaixo de qualquer limite positivo, deve retornar True",
+   "entrada": {
+    "args": [
+     [],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia com limite 0: soma 0 é igual ao limite, deve retornar True",
+   "entrada": {
+    "args": [
+     [],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palindromo de tamanho par com soma abaixo do limite deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palindromo de tamanho par com soma acima do limite deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com dois elementos iguais (palindromo) com soma abaixo do limite deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com dois elementos diferentes (não palindromo) com soma abaixo do limite deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      4,
+      5
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista não palindrômica cuja soma também excede o limite deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palindromo com elementos de tamanho 5 e soma abaixo do limite deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      9,
+      2,
+      1
+     ],
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palindromo com elemento assimétrico no meio, soma dentro do limite, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      7,
+      0,
+      7
+     ],
+     14
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista quase palindrômica (apenas último elemento difere) com soma abaixo do limite deve retornar False",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      1,
+      3
+     ],
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palindromo com elementos zero e limite zero, soma zero, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palindromo com soma negativa de elementos e limite maior, deve retornar True",
+   "entrada": {
+    "args": [
+     [
+      -2,
+      5,
+      -2
+     ],
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

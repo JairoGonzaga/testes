@@ -1,0 +1,418 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 5 maçãs e 6 laranjas em 19 frutas, esperado 8 mangas",
+   "entrada": {
+    "args": [
+     "5 apples and 6 oranges",
+     19
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "8",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com zero maçãs: 0 maçãs e 1 laranja em 3 frutas, esperado 2 mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 1 oranges",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "2",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com cesta grande: 2 maçãs e 3 laranjas em 100 frutas, esperado 95 mangas",
+   "entrada": {
+    "args": [
+     "2 apples and 3 oranges",
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "95",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com muitas maçãs: 100 maçãs e 1 laranja em 120 frutas, esperado 19 mangas",
+   "entrada": {
+    "args": [
+     "100 apples and 1 oranges",
+     120
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "19",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pequeno caso simples: 1 maçã e 1 laranja em 5 frutas, esperado 3 mangas",
+   "entrada": {
+    "args": [
+     "1 apples and 1 oranges",
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números diferentes de maçãs e laranjas em cesta média: 3 maçãs e 7 laranjas em 15 frutas, esperado 5 mangas",
+   "entrada": {
+    "args": [
+     "3 apples and 7 oranges",
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem invertida (laranjas antes de maçãs), verificando que a string é interpretada pelos números: 4 laranjas e 2 maçãs em 10 frutas, esperado 4 mangas",
+   "entrada": {
+    "args": [
+     "2 apples and 4 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero maçãs e zero laranjas: todas as frutas são mangas, esperado n",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "7",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Total de frutas igual à soma de maçãs e laranjas: nenhuma manga, esperado 0",
+   "entrada": {
+    "args": [
+     "4 apples and 6 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma manga a mais que a soma de maçãs e laranjas: esperado 1",
+   "entrada": {
+    "args": [
+     "4 apples and 6 oranges",
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma fruta a menos que a soma: resultado negativo nas regras (n - maçãs - laranjas = -1), caso de fronteira do limite inferior do total",
+   "entrada": {
+    "args": [
+     "4 apples and 6 oranges",
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Maçãs apenas, sem laranjas, zero laranjas com n maior que maçãs: 5 maçãs e 0 laranjas em 8 frutas, esperado 3",
+   "entrada": {
+    "args": [
+     "5 apples and 0 oranges",
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "3",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Laranjas apenas, zero maçãs com total de uma fruta: 0 maçãs e 1 laranja em 1 fruta, esperado 0",
+   "entrada": {
+    "args": [
+     "0 apples and 1 oranges",
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de dois dígitos nas duas frutas: 12 maçãs e 13 laranjas em 30 frutas, esperado 5 mangas",
+   "entrada": {
+    "args": [
+     "12 apples and 13 oranges",
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com quantidades iguais de maçãs e laranjas: 2 maçãs e 2 laranjas em 9 frutas, esperado 5 mangas",
+   "entrada": {
+    "args": [
+     "2 apples and 2 oranges",
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Total grande com poucas frutas específicas: 1 maçã e 0 laranjas em 50 frutas, esperado 49 mangas",
+   "entrada": {
+    "args": [
+     "1 apples and 0 oranges",
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "49",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Total de frutas zero com maçãs e laranjas positivas: resultado seria negativo pela fórmula n - maçãs - laranjas",
+   "entrada": {
+    "args": [
+     "2 apples and 3 oranges",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-5",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com uma única laranja e muitas frutas: 0 maçãs e 1 laranja em 100 frutas, esperado 99 mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 1 oranges",
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "99",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso com quantidades moderadas e total maior: 7 maçãs e 8 laranjas em 40 frutas, esperado 25 mangas",
+   "entrada": {
+    "args": [
+     "7 apples and 8 oranges",
+     40
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "25",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caso de zero em ambas as frutas com total de uma fruta: esperado 1 manga",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "1",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maçãs maiores que laranjas em cesta pequena: 6 maçãs e 2 laranjas em 12 frutas, esperado 4 mangas",
+   "entrada": {
+    "args": [
+     "6 apples and 2 oranges",
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Laranjas maiores que maçãs em cesta pequena: 2 maçãs e 6 laranjas em 12 frutas, esperado 4 mangas",
+   "entrada": {
+    "args": [
+     "2 apples and 6 oranges",
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "4",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Número de frutas negativo, fora do domínio descrito pela assinatura (quantidade total de frutas não pode ser negativa)",
+   "entrada": {
+    "args": [
+     "1 apples and 1 oranges",
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "-7",
+    "retorno_tipo": "int",
+    "aprox": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 36,
+ "n_validos": 35,
+ "falsos_alarmes": 0.027777777777777776,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": "passed",
+  "test_gerado.py::test_r1_todos_os_digitos_de_um_a_nove_em_ordem_crescente": "passed",
+  "test_gerado.py::test_r1_todos_os_digitos_de_um_a_nove_em_ordem_decrescente": "passed",
+  "test_gerado.py::test_r1_ordem_de_saida_e_decrescente_pelo_valor": "passed",
+  "test_gerado.py::test_r1_elementos_repetidos_sao_preservados": "passed",
+  "test_gerado.py::test_r1_mistura_repetidos_e_distintos": "passed",
+  "test_gerado.py::test_r1_um_unico_elemento_valido": "passed",
+  "test_gerado.py::test_r1_resultado_e_lista": "passed",
+  "test_gerado.py::test_r1_nao_modifica_a_lista_de_entrada": "passed",
+  "test_gerado.py::test_r2_lista_vazia_retorna_lista_vazia": "passed",
+  "test_gerado.py::test_r2_lista_vazia_retorna_nova_lista_do_tipo_list": "passed",
+  "test_gerado.py::test_r3_exemplo_da_docstring_com_valores_estranhos": "passed",
+  "test_gerado.py::test_r3_zero_e_ignorado": "passed",
+  "test_gerado.py::test_r3_zero_misturado_com_validos": "passed",
+  "test_gerado.py::test_r3_negativos_sao_ignorados": "passed",
+  "test_gerado.py::test_r3_negativo_misturado_com_validos": "passed",
+  "test_gerado.py::test_r3_valor_dez_e_ignorado": "passed",
+  "test_gerado.py::test_r3_valores_grandes_sao_ignorados": "passed",
+  "test_gerado.py::test_r3_apenas_valores_invalidos_retorna_vazio": "passed",
+  "test_gerado.py::test_r3_limite_inferior_zero_fora_e_um_dentro": "passed",
+  "test_gerado.py::test_r3_limite_superior_nove_dentro_e_dez_fora": "passed",
+  "test_gerado.py::test_r3_limite_um_e_nove_ambos_validos": "passed",
+  "test_gerado.py::test_r3_limite_menos_um_fora": "passed",
+  "test_gerado.py::test_r3_float_com_valor_inteiro_equivalente_e_aceito": "passed",
+  "test_gerado.py::test_r3_float_nao_inteiro_e_ignorado": "passed",
+  "test_gerado.py::test_r3_string_e_ignorada": "passed",
+  "test_gerado.py::test_r3_none_e_ignorado": "passed",
+  "test_gerado.py::test_r3_bool_true_equivale_a_um": "passed",
+  "test_gerado.py::test_r3_bool_false_equivale_a_zero_e_e_ignorado": "passed",
+  "test_gerado.py::test_r3_mistura_de_tipos_validos_e_invalidos": "failed",
+  "test_gerado.py::test_entrada_none_levanta_type_error": "passed",
+  "test_gerado.py::test_entrada_inteiro_levanta_type_error": "passed",
+  "test_gerado.py::test_entrada_string_nao_levanta_erro_e_ignora_caracteres": "passed",
+  "test_gerado.py::test_entrada_tupla_funciona_como_iteravel": "passed",
+  "test_gerado.py::test_entrada_conjunto_funciona_como_iteravel": "passed",
+  "test_gerado.py::test_entrada_gerador_funciona_como_iteravel": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r3_mistura_de_tipos_validos_e_invalidos": "ive\", \"Four\", \"Three\", \"Two\", \"Two\", \"One\", \"One\"]\n    \n          If the array is empty, return an empty array:\n          arr = []\n          return []\n    \n          If the array has any strange number ignore it:\n          arr = [1, -1 , 55]\n                -> sort arr -> [-1, 1, 55]\n                -> reverse arr -> [55, 1, -1]\n          return = ['One']\n        \"\"\"\n        dic = {\n            1: \"One\",\n            2: \"Two\",\n            3: \"Three\",\n            4: \"Four\",\n            5: \"Five\",\n            6: \"Six\",\n            7: \"Seven\",\n            8: \"Eight\",\n            9: \"Nine\",\n        }\n>       sorted_arr = sorted(arr, reverse=True)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: '<' not supported between instances of 'NoneType' and 'float'\n\nalvo.py:36: TypeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_da_docstring": [
+   {
+    "arr": [
+     2,
+     1,
+     1,
+     4,
+     5,
+     8,
+     2,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_todos_os_digitos_de_um_a_nove_em_ordem_crescente": [
+   {
+    "arr": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_todos_os_digitos_de_um_a_nove_em_ordem_decrescente": [
+   {
+    "arr": [
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ordem_de_saida_e_decrescente_pelo_valor": [
+   {
+    "arr": [
+     3,
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_elementos_repetidos_sao_preservados": [
+   {
+    "arr": [
+     5,
+     5,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_mistura_repetidos_e_distintos": [
+   {
+    "arr": [
+     2,
+     1,
+     1,
+     4,
+     5,
+     8,
+     2,
+     3
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_um_unico_elemento_valido": [
+   {
+    "arr": [
+     7
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_e_lista": [
+   {
+    "arr": [
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_nao_modifica_a_lista_de_entrada": [
+   {
+    "arr": [
+     3,
+     1,
+     2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r2_lista_vazia_retorna_lista_vazia": [
+   {
+    "arr": []
+   }
+  ],
+  "test_gerado.py::test_r2_lista_vazia_retorna_nova_lista_do_tipo_list": [
+   {
+    "arr": []
+   }
+  ],
+  "test_gerado.py::test_r3_exemplo_da_docstring_com_valores_estranhos": [
+   {
+    "arr": [
+     1,
+     -1,
+     55
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_zero_e_ignorado": [
+   {
+    "arr": [
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_zero_misturado_com_validos": [
+   {
+    "arr": [
+     0,
+     1,
+     0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_negativos_sao_ignorados": [
+   {
+    "arr": [
+     -1,
+     -5,
+     -9
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_negativo_misturado_com_validos": [
+   {
+    "arr": [
+     -1,
+     3,
+     -2
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_valor_dez_e_ignorado": [
+   {
+    "arr": [
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_valores_grandes_sao_ignorados": [
+   {
+    "arr": [
+     55,
+     100,
+     999
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_apenas_valores_invalidos_retorna_vazio": [
+   {
+    "arr": [
+     0,
+     -1,
+     10,
+     55
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_limite_inferior_zero_fora_e_um_dentro": [
+   {
+    "arr": [
+     0,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_limite_superior_nove_dentro_e_dez_fora": [
+   {
+    "arr": [
+     9,
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_limite_um_e_nove_ambos_validos": [
+   {
+    "arr": [
+     1,
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_limite_menos_um_fora": [
+   {
+    "arr": [
+     -1,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_float_com_valor_inteiro_equivalente_e_aceito": [
+   {
+    "arr": [
+     2.0
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_float_nao_inteiro_e_ignorado": [
+   {
+    "arr": [
+     2.5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_string_e_ignorada": [
+   {
+    "arr": [
+     "1",
+     "2"
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_none_e_ignorado": [
+   {
+    "arr": [
+     null
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_bool_true_equivale_a_um": [
+   {
+    "arr": [
+     true
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_bool_false_equivale_a_zero_e_e_ignorado": [
+   {
+    "arr": [
+     false
+    ]
+   }
+  ],
+  "test_gerado.py::test_r3_mistura_de_tipos_validos_e_invalidos": [
+   {
+    "arr": [
+     1,
+     "2",
+     null,
+     3.0,
+     4.5,
+     -1
+    ]
+   }
+  ],
+  "test_gerado.py::test_entrada_none_levanta_type_error": [
+   {
+    "arr": null
+   }
+  ],
+  "test_gerado.py::test_entrada_inteiro_levanta_type_error": [
+   {
+    "arr": 5
+   }
+  ],
+  "test_gerado.py::test_entrada_string_nao_levanta_erro_e_ignora_caracteres": [
+   {
+    "arr": "123"
+   }
+  ],
+  "test_gerado.py::test_entrada_tupla_funciona_como_iteravel": [
+   {
+    "arr": [
+     2,
+     1
+    ]
+   }
+  ],
+  "test_gerado.py::test_entrada_conjunto_funciona_como_iteravel": [
+   {
+    "arr": "{3}"
+   }
+  ],
+  "test_gerado.py::test_entrada_gerador_funciona_como_iteravel": [
+   {
+    "arr": "<generator object test_entrada_gerador_funciona_como_iteravel.<locals>.<genexpr> at 0x0000017EE9184F40>"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 19,
+  "equivalentes": 4,
+  "mortos": 15,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

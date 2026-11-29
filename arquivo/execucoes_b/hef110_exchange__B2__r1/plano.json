@@ -1,0 +1,502 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: listas idênticas com elementos ímpares trocáveis por pares em lst2 retorna YES",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lst2 sem pares suficientes para cobrir os ímpares de lst1 retorna NO",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      5,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 já contém apenas pares; nenhuma troca é necessária, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      2,
+      4,
+      6
+     ],
+     [
+      1,
+      3,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 todos ímpares e lst2 todos pares: troca total possível, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5
+     ],
+     [
+      2,
+      4,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 todos ímpares e lst2 todos ímpares: não há pares para trocar, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5
+     ],
+     [
+      7,
+      9,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quantidade de ímpares em lst1 igual à de pares em lst2 (troca exata), retorna YES",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Há menos pares em lst2 do que ímpares em lst1, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pares extras em lst2 além do necessário não impedem a troca, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4,
+      6,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Troca não depende da posição dos elementos em lst2, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      4
+     ],
+     [
+      5,
+      7,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único ímpar em lst1 e um único par em lst2, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único ímpar em lst1 e lst2 sem pares, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho um com elemento par em lst1, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho um com elemento ímpar em lst1 e par em lst2, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     [
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho um com elemento ímpar em lst1 e ímpar em lst2, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      5
+     ],
+     [
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero é par: lst1 de zeros já é válida, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números negativos ímpares devem ser trocados, retorna YES com par disponível",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -3
+     ],
+     [
+      -2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Negativos ímpares sem pares disponíveis em lst2, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -3
+     ],
+     [
+      -5,
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores grandes pares e ímpares, retorna YES quando há troca suficiente",
+   "entrada": {
+    "args": [
+     [
+      1000001,
+      999999
+     ],
+     [
+      1000000,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 com ímpares em posições mistas e lst2 com pares suficientes, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1,
+      4,
+      3,
+      6
+     ],
+     [
+      8,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 com um ímpar a mais que os pares disponíveis em lst2, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      2
+     ],
+     [
+      4,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst2 com ímpares e pares misturados, somente pares contam para a troca, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lst1 vazia não é entrada válida; sem exceção definida nas regras, caso omitido",
+   "entrada": {
+    "args": [
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  }
+ ]
+}

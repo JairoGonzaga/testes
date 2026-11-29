@@ -1,0 +1,620 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: intervalos (1,2) e (2,3) intersectam em (2,2), comprimento 0, não é primo -> NO",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: (-1,1) e (0,4) intersectam em (0,1), comprimento 1, não é primo -> NO",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: (-3,-1) e (-5,5) intersectam em (-3,-1), comprimento 2, primo -> YES",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -1
+     ],
+     [
+      -5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: (1,3) e (2,4) intersectam em (2,3), comprimento 1, não é primo -> NO",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (1,4) com comprimento 3, primo -> YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,5) com comprimento 5, primo -> YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5
+     ],
+     [
+      -2,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,4) com comprimento 4, não primo -> NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      6
+     ],
+     [
+      -1,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,6) com comprimento 6, não primo -> NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      10
+     ],
+     [
+      -5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (2,4) com comprimento 2, primo -> YES",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      4
+     ],
+     [
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (10,17) com comprimento 7, primo -> YES",
+   "entrada": {
+    "args": [
+     [
+      5,
+      17
+     ],
+     [
+      10,
+      30
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (3,12) com comprimento 9, não primo -> NO",
+   "entrada": {
+    "args": [
+     [
+      3,
+      12
+     ],
+     [
+      0,
+      20
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um intervalo contido no outro: (2,4) em (0,10), comprimento 2, primo -> YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      10
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalos idênticos (1,4), comprimento 3, primo -> YES",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalos degenerados idênticos (5,5), comprimento 0, não primo -> NO",
+   "entrada": {
+    "args": [
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção com ponto único em comum (0,0) quando um termina e outro começa em 0 -> NO",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      0
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalos de extremos negativos com intersecção de comprimento 2 -> YES",
+   "entrada": {
+    "args": [
+     [
+      -8,
+      -2
+     ],
+     [
+      -4,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalos grandes com intersecção de comprimento 1 -> NO",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      2000
+     ],
+     [
+      1999,
+      3000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intervalos grandes com intersecção de comprimento 997 (primo) -> YES",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      2000
+     ],
+     [
+      1003,
+      3000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 1 da intersecção (menor valor positivo não primo) -> NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 2 (menor primo) -> YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 3 de um lado do limite (primo) -> YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimento 4 do outro lado do limite (não primo) -> NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      4
+     ],
+     [
+      -1,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção com comprimento 0 (apenas ponto em comum à direita) -> NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção com comprimento 0 (apenas ponto em comum à esquerda) -> NO",
+   "entrada": {
+    "args": [
+     [
+      2,
+      5
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção com comprimento 1 em intervalos de inteiros negativos (menos que o limite) -> NO",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -3
+     ],
+     [
+      -4,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C26",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Intervalos que não se intersectam (disjuntos à direita) -> NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      2
+     ],
+     [
+      5,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C27",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Intervalos que não se intersectam (disjuntos à esquerda) -> NO",
+   "entrada": {
+    "args": [
+     [
+      5,
+      9
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C28",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Intervalos disjuntos com valores negativos -> NO",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -6
+     ],
+     [
+      -5,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  }
+ ]
+}

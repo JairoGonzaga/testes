@@ -1,0 +1,554 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: intersecção (2,3) tem comprimento 1, não primo, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: intersecção (0,1) tem comprimento 1, não primo, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: intersecção (-3,-1) tem comprimento 2, primo, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      -3,
+      -1
+     ],
+     [
+      -5,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (1,3)∩(2,4) = (2,3), comprimento 1, retorna NO conforme o exemplo da docstring",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (1,4)∩(2,5) = (2,4), comprimento 2, primo, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,5)∩(1,4) = (1,4), comprimento 3, primo, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,4)∩(0,4) = (0,4), comprimento 4, não primo, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,6)∩(1,7) = (1,6), comprimento 5, primo, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,10)∩(2,9) = (2,9), comprimento 7, primo, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      10
+     ],
+     [
+      2,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,10)∩(3,6) = (3,6), comprimento 3, primo, retorna YES (um intervalo contido no outro)",
+   "entrada": {
+    "args": [
+     [
+      0,
+      10
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção (0,10)∩(1,5) = (1,5), comprimento 4, não primo, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos intervalos não altera o resultado: (2,5)∩(1,4) = (2,4), comprimento 2, primo, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      2,
+      5
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Intersecção de intervalos com extremos negativos: (-10,-2)∩(-7,-1) = (-7,-2), comprimento 5, primo, retorna YES",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      -2
+     ],
+     [
+      -7,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalos que se tocam em um único ponto: (1,2)∩(2,3) = (2,2), comprimento 0, não primo, retorna NO (também exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo degenerado de um ponto contido em outro: (3,3)∩(1,5) = (3,3), comprimento 0, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      3,
+      3
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois intervalos degenerados idênticos: (4,4)∩(4,4) = (4,4), comprimento 0, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalos disjuntos (sem intersecção): (1,2)∩(5,6), retorna NO conforme 'se não se intersectam, retornar NO'",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalos disjuntos com um à esquerda do outro com extremos negativos: (-6,-4)∩(-3,0), retorna NO",
+   "entrada": {
+    "args": [
+     [
+      -6,
+      -4
+     ],
+     [
+      -3,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intervalo degenerado de um ponto fora do outro intervalo: (7,7)∩(1,3), não há intersecção, retorna NO",
+   "entrada": {
+    "args": [
+     [
+      7,
+      7
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção de comprimento 2 (menor primo) com extremos que se sobrepõem parcialmente: (0,2)∩(0,5) = (0,2), retorna YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção de comprimento 1 (não primo, limite inferior dos comprimentos não primos positivos): (0,1)∩(0,1) = (0,1), retorna NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção de comprimento 0 quando um intervalo começa onde o outro termina com extremos negativos: (-5,-3)∩(-3,-1) = (-3,-3), retorna NO",
+   "entrada": {
+    "args": [
+     [
+      -5,
+      -3
+     ],
+     [
+      -3,
+      -1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção de comprimento 1 com extremos grandes positivos: (100,101)∩(100,200) = (100,101), retorna NO",
+   "entrada": {
+    "args": [
+     [
+      100,
+      101
+     ],
+     [
+      100,
+      200
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção de comprimento 97 (primo grande): (0,97)∩(0,200) = (0,97), retorna YES",
+   "entrada": {
+    "args": [
+     [
+      0,
+      97
+     ],
+     [
+      0,
+      200
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "YES"
+   }
+  },
+  {
+   "id": "C25",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Intersecção de comprimento 98 (composto, próximo de primo): (0,98)∩(0,200) = (0,98), retorna NO",
+   "entrada": {
+    "args": [
+     [
+      0,
+      98
+     ],
+     [
+      0,
+      200
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "NO"
+   }
+  }
+ ]
+}

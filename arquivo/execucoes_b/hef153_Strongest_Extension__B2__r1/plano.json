@@ -1,0 +1,399 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'SErviNGSliCes' tem força -1 e é a mais forte entre as três",
+   "entrada": {
+    "args": [
+     "Slices",
+     [
+      "SErviNGSliCes",
+      "Cheese",
+      "StuFfed"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Slices.SErviNGSliCes"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo do enunciado: 'AA' tem força 2 e é a mais forte entre ['AA', 'Be', 'CC']",
+   "entrada": {
+    "args": [
+     "my_class",
+     [
+      "AA",
+      "Be",
+      "CC"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "my_class.AA"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única extensão deve ser retornada como a mais forte",
+   "entrada": {
+    "args": [
+     "Foo",
+     [
+      "bar"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Foo.bar"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão com mais maiúsculas que minúsculas vence outra com força menor",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "abc",
+      "ABc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.ABc"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão composta só de maiúsculas (força = tamanho) vence extensões com minúsculas",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "abcdef",
+      "XYZ",
+      "Qq"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.XYZ"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão composta só de minúsculas tem força negativa e perde para qualquer outra",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "abc",
+      "a1"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.a1"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres que não são letras (dígitos, underscore) não contam para CAP nem SM",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "A_1_2_3",
+      "AB"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.A_1_2_3"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão com força maior no meio da lista é escolhida (não a primeira nem a última)",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "aa",
+      "BBBB",
+      "Cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.BBBB"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão com força positiva maior é escolhida frente a força zero",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "Ab",
+      "XY"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.XY"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nome da classe é concatenado literalmente com ponto e a extensão",
+   "entrada": {
+    "args": [
+     "Minha_Classe2",
+     [
+      "Ext"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Minha_Classe2.Ext"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força: retorna a primeira extensão da lista (ambas com força 0)",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "Ab",
+      "Cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.Ab"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força entre duas extensões de força -1: retorna a primeira",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "ab",
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.ab"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate no topo com uma extensão mais fraca no meio: retorna a primeira do empate",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "AAb",
+      "aaa",
+      "BBc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.AAb"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate entre a última e a penúltima: retorna a que vem primeiro na lista",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "zz",
+      "AA",
+      "BB"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.AA"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Força zero (CAP = SM) é diferente de força negativa: 'Aa' (0) vence 'aaa' (-3)",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "aaa",
+      "Aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.Aa"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Força exatamente +1 vence força 0",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "Aa",
+      "A"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.A"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão de uma só letra minúscula (força -1) contra vazio de maiúsculas",
+   "entrada": {
+    "args": [
+     "Cls",
+     [
+      "a",
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Cls.a"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nome de classe vazio ainda produz o formato ClassName.Extensao",
+   "entrada": {
+    "args": [
+     "",
+     [
+      "AB"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ".AB"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista de extensões vazia não define extensão mais forte",
+   "entrada": {
+    "args": [
+     "Cls",
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista de extensões ausente (None) não pode ser processada",
+   "entrada": {
+    "args": [
+     "Cls",
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Nome da classe não sendo string não pode ser usado na formatação esperada",
+   "entrada": {
+    "args": [
+     123,
+     [
+      "AB"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

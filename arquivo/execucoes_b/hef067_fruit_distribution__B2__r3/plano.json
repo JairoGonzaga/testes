@@ -1,0 +1,328 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 19 frutas, 5 maçãs e 6 laranjas resultam em 8 mangas",
+   "entrada": {
+    "args": [
+     "5 apples and 6 oranges",
+     19
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com zero maçãs: 3 frutas, 0 maçãs e 1 laranja resultam em 2 mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 1 oranges",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com total grande: 100 frutas, 2 maçãs e 3 laranjas resultam em 95 mangas",
+   "entrada": {
+    "args": [
+     "2 apples and 3 oranges",
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 95
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com muitas maçãs: 120 frutas, 100 maçãs e 1 laranja resultam em 19 mangas",
+   "entrada": {
+    "args": [
+     "100 apples and 1 oranges",
+     120
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 19
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero maçãs e zero laranjas: todas as frutas são mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Maçãs e laranjas iguais ao total: nenhuma manga",
+   "entrada": {
+    "args": [
+     "5 apples and 5 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas maçãs, sem laranjas, com mangas restantes",
+   "entrada": {
+    "args": [
+     "4 apples and 0 oranges",
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas laranjas, sem maçãs, com mangas restantes",
+   "entrada": {
+    "args": [
+     "0 apples and 7 oranges",
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um de cada fruta com total 3: uma manga restante",
+   "entrada": {
+    "args": [
+     "1 apples and 1 oranges",
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de um dígito com total 20: 9 mangas restantes",
+   "entrada": {
+    "args": [
+     "7 apples and 4 oranges",
+     20
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de dois dígitos em maçãs e laranjas com total 50: 25 mangas",
+   "entrada": {
+    "args": [
+     "15 apples and 10 oranges",
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 25
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quantidade de maçãs maior que a de laranjas com total 1000",
+   "entrada": {
+    "args": [
+     "300 apples and 200 oranges",
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 500
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quantidade de laranjas maior que a de maçãs com total 1000",
+   "entrada": {
+    "args": [
+     "200 apples and 300 oranges",
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 500
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem invertida no texto (laranjas antes de maçãs) com total 15",
+   "entrada": {
+    "args": [
+     "6 oranges and 2 apples",
+     15
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 7
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Total grande com valores pequenos: 10**6 frutas, 1 maçã e 1 laranja",
+   "entrada": {
+    "args": [
+     "1 apples and 1 oranges",
+     {
+      "$expr": "10**6"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**6 - 2"
+    }
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: total igual à soma das frutas (mangas = 0) com valores diferentes de zero",
+   "entrada": {
+    "args": [
+     "3 apples and 4 oranges",
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: uma unidade acima da soma das frutas gera uma manga",
+   "entrada": {
+    "args": [
+     "3 apples and 4 oranges",
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: uma unidade abaixo da soma das frutas resulta em manga negativa (aritmética direta)",
+   "entrada": {
+    "args": [
+     "3 apples and 4 oranges",
+     6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite com zero em tudo: total zero e sem frutas resulta em zero mangas",
+   "entrada": {
+    "args": [
+     "0 apples and 0 oranges",
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Total não inteiro (string) deve gerar erro de tipo na subtração",
+   "entrada": {
+    "args": [
+     "5 apples and 6 oranges",
+     "19"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

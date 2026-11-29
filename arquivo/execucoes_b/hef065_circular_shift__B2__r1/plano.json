@@ -1,0 +1,356 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: deslocamento de 1 em 12 retorna '21'",
+   "entrada": {
+    "args": [
+     12,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "21"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: deslocamento igual ao número de dígitos (2) em 12 retorna '12'",
+   "entrada": {
+    "args": [
+     12,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 0 mantém os dígitos na mesma ordem",
+   "entrada": {
+    "args": [
+     12,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 1 em número de três dígitos move o último dígito para a frente",
+   "entrada": {
+    "args": [
+     123,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "312"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 2 em número de três dígitos",
+   "entrada": {
+    "args": [
+     123,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "231"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 3 (igual ao número de dígitos) em 123 retorna os dígitos originais",
+   "entrada": {
+    "args": [
+     123,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "123"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 1 em número de quatro dígitos",
+   "entrada": {
+    "args": [
+     1234,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "4123"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 3 em número de quatro dígitos",
+   "entrada": {
+    "args": [
+     1234,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "2341"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um único dígito com deslocamento 0 retorna o próprio dígito",
+   "entrada": {
+    "args": [
+     7,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um único dígito com deslocamento igual ao número de dígitos (1)",
+   "entrada": {
+    "args": [
+     7,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 1 em número com dígitos repetidos",
+   "entrada": {
+    "args": [
+     1111,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1111"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com zero interno preservado no deslocamento",
+   "entrada": {
+    "args": [
+     105,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "510"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com zero final: deslocamento de 1 traz o zero para a frente",
+   "entrada": {
+    "args": [
+     120,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "012"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento igual ao número de dígitos (1) para número de um dígito, limite inferior do caso de inversão",
+   "entrada": {
+    "args": [
+     5,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "5"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento um acima do número de dígitos (3) em 123: dígitos invertidos",
+   "entrada": {
+    "args": [
+     123,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "321"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento igual ao número de dígitos menos um (2) em número de três dígitos",
+   "entrada": {
+    "args": [
+     123,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "231"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento muito maior que o número de dígitos: dígitos invertidos",
+   "entrada": {
+    "args": [
+     12,
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "21"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento de 2 em número de dois dígitos, limite: volta ao original",
+   "entrada": {
+    "args": [
+     98,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "98"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número grande com deslocamento de 1",
+   "entrada": {
+    "args": [
+     123456789,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "912345678"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número grande com deslocamento maior que o número de dígitos (9): dígitos invertidos",
+   "entrada": {
+    "args": [
+     123456789,
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "987654321"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de dois dígitos com deslocamento 1 invertendo os dígitos",
+   "entrada": {
+    "args": [
+     45,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "54"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Shift negativo não é definido pelas regras",
+   "entrada": {
+    "args": [
+     12,
+     -1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

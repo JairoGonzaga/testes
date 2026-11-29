@@ -1,0 +1,164 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com mesmo conjunto de caracteres (com repetições diferentes) devem retornar True, exemplo da docstring",
+   "entrada": {
+    "args": [
+     "eabcdzzzz",
+     "dddzzzzzzzddeddabc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra contém apenas os caracteres da primeira com repetições, deve retornar True",
+   "entrada": {
+    "args": [
+     "abcd",
+     "dddddddabc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "A relação é simétrica: a ordem dos argumentos não altera o resultado (True)",
+   "entrada": {
+    "args": [
+     "dddddddabc",
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Primeira palavra tem caractere 'e' ausente na segunda, deve retornar False",
+   "entrada": {
+    "args": [
+     "eabcd",
+     "dddddddabc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Segunda palavra tem caractere 'e' extra ausente na primeira, deve retornar False",
+   "entrada": {
+    "args": [
+     "abcd",
+     "dddddddabce"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesmos caracteres mas a segunda palavra possui 'e' ausente na primeira (conjuntos diferentes), deve retornar False",
+   "entrada": {
+    "args": [
+     "eabcdzzzz",
+     "dddzzzzzzzddddabc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Ambas as strings vazias possuem o mesmo conjunto (vazio) de caracteres, deve retornar True",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma string vazia e outra não vazia têm conjuntos diferentes, deve retornar False",
+   "entrada": {
+    "args": [
+     "",
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Uma única ocorrência do mesmo caractere em ambas, deve retornar True",
+   "entrada": {
+    "args": [
+     "a",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres iguais porém com quantidades distintas de repetição são considerados iguais, deve retornar True",
+   "entrada": {
+    "args": [
+     "aaa",
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

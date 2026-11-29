@@ -1,0 +1,174 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo retângulo 3-4-5 é válido e a área é 6.00",
+   "entrada": {
+    "args": [
+     3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6.0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lados que não formam triângulo (1+2<10) devem retornar -1",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Triângulo equilátero 2-2-2 tem área arredondada a 2 casas: sqrt(3) ≈ 1.73",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.73
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos lados não deve alterar o resultado (permutação de 3-4-5)",
+   "entrada": {
+    "args": [
+     5,
+     3,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma de dois lados igual ao terceiro (1+2=3) não forma triângulo válido (desigualdade estrita) — retorna -1",
+   "entrada": {
+    "args": [
+     1,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima do limite: 2+2>3 forma triângulo válido; área de 2-2-3 é ~1.98",
+   "entrada": {
+    "args": [
+     2,
+     2,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.98
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado zero não forma triângulo; soma dos outros dois (1+2) não supera o zero... caso degenerado: 0+1 não > 2, retorna -1",
+   "entrada": {
+    "args": [
+     0,
+     1,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lado negativo não forma triângulo válido e deve retornar -1",
+   "entrada": {
+    "args": [
+     -3,
+     4,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Todos os lados iguais a zero não formam triângulo; retorna -1",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Arredondamento a 2 casas decimais com lados decimais: 1.5-2.5-3.0 deve arredondar a área",
+   "entrada": {
+    "args": [
+     1.5,
+     2.5,
+     3.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.61
+   }
+  }
+ ]
+}

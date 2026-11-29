@@ -1,0 +1,364 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: XOR bit a bit de '010' e '110' resulta em '100'",
+   "entrada": {
+    "args": [
+     "010",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'100'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings idênticas de um único bit '0' (XOR dá '0')",
+   "entrada": {
+    "args": [
+     "0",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um bit '1' XOR um bit '1' resulta em '0'",
+   "entrada": {
+    "args": [
+     "1",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um bit '0' XOR um bit '1' resulta em '1'",
+   "entrada": {
+    "args": [
+     "0",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um bit '1' XOR um bit '0' resulta em '1' (simetria)",
+   "entrada": {
+    "args": [
+     "1",
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de 4 bits com todos os bits diferentes entre si",
+   "entrada": {
+    "args": [
+     "0000",
+     "1111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1111'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de 4 bits idênticas resultam em todos zeros",
+   "entrada": {
+    "args": [
+     "1010",
+     "1010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0000'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com string composta somente de zeros preserva a outra string",
+   "entrada": {
+    "args": [
+     "1011",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1011'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Padrão alternado '1010' XOR '0101' resulta em todos uns",
+   "entrada": {
+    "args": [
+     "1010",
+     "0101"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1111'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de 8 bits com padrão misto",
+   "entrada": {
+    "args": [
+     "11001010",
+     "10101100"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'01100110'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado do XOR deve ser string (tipo de retorno), verificando um caso simples '1100' XOR '1010'",
+   "entrada": {
+    "args": [
+     "1100",
+     "1010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0110'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings de 2 caracteres com ambos os bits iguais a 1",
+   "entrada": {
+    "args": [
+     "11",
+     "11"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'00'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings de tamanho 3 com um único bit diferente",
+   "entrada": {
+    "args": [
+     "111",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'001'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings longas de 16 bits com XOR de padrões complementares",
+   "entrada": {
+    "args": [
+     "1111000011110000",
+     "0000111100001111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1111111111111111'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings de tamanho 5 com início e fim diferentes",
+   "entrada": {
+    "args": [
+     "10001",
+     "01110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'11111'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comutatividade: XOR de '110' com '010' (inverso de C1)",
+   "entrada": {
+    "args": [
+     "110",
+     "010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'100'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com um bit em comum na posição final",
+   "entrada": {
+    "args": [
+     "1001",
+     "0011"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1010'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de 6 bits com todos os bits iguais a 1 e 0 alternados",
+   "entrada": {
+    "args": [
+     "111111",
+     "101010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'010101'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de 3 bits quaisquer para verificar bit a bit",
+   "entrada": {
+    "args": [
+     "101",
+     "011"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'110'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings de 4 bits com apenas o primeiro bit diferente",
+   "entrada": {
+    "args": [
+     "1000",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1000'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 21,
+ "n_validos": 17,
+ "falsos_alarmes": 0.19047619047619047,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "failed",
+  "test_gerado.py::test_c18_r1": "failed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c17_r1": "def test_c17_r1():\n        # [R1/normal] fib4(20) valor de referência calculado pela recorrência\n>       assert fib4(20) == 75271\nE       assert 73552 == 75271\nE        +  where 73552 = fib4(20)\n\ntest_gerado.py:92: AssertionError",
+  "test_gerado.py::test_c18_r1": "def test_c18_r1():\n        # [R1/normal] Verifica a recorrência para n grande (sem recursão) em fib4(30)\n>       assert fib4(30) == 16026548\nE       assert 52080824 == 16026548\nE        +  where 52080824 = fib4(30)\n\ntest_gerado.py:97: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/normal] Entrada grande: fib4(100) deve ser calculado sem recursão e retornar inteiro exato\n>       assert fib4(100) == 388117100528240832283\nE       assert 4647959998589498844128566416 == 388117100528240832283\nE        +  where 4647959998589498844128566416 = fib4(100)\n\ntest_gerado.py:102: AssertionError",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/invalida] Entrada negativa não é definida pelas regras da sequência\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:107: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "n": 0
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "n": 7
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "n": 8
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "n": 9
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "n": 10
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "n": 11
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "n": 12
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "n": 13
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "n": 14
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "n": 15
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "n": 20
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "n": 30
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "n": 100
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "n": -1
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "n": 2.5
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 18,
+  "equivalentes": 2,
+  "mortos": 16,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

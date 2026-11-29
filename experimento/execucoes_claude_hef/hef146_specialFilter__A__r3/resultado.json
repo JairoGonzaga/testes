@@ -1,0 +1,221 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 20,
+ "n_validos": 17,
+ "falsos_alarmes": 0.15,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_docstring_1": "passed",
+  "test_gerado.py::test_r1_exemplo_docstring_2": "passed",
+  "test_gerado.py::test_r1_valor_exatamente_10_nao_conta": "passed",
+  "test_gerado.py::test_r1_valor_11_conta": "passed",
+  "test_gerado.py::test_r1_valor_9_nao_conta_mesmo_com_digitos_impares": "passed",
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta": "passed",
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta": "passed",
+  "test_gerado.py::test_r1_ambos_digitos_pares_nao_conta": "passed",
+  "test_gerado.py::test_r1_digitos_ambos_impares_conta": "passed",
+  "test_gerado.py::test_r1_todos_digitos_impares_validos_conta": "passed",
+  "test_gerado.py::test_r1_digito_zero_como_ultimo_nao_conta": "passed",
+  "test_gerado.py::test_r1_negativo_com_digitos_impares_conta": "failed",
+  "test_gerado.py::test_r1_negativo_menor_que_menos_10_conta": "failed",
+  "test_gerado.py::test_r1_negativo_com_digito_par_nao_conta": "passed",
+  "test_gerado.py::test_r1_negativo_nao_conta_se_valor_absoluto_menor_que_10": "passed",
+  "test_gerado.py::test_r1_numero_de_um_digito_nunca_conta": "passed",
+  "test_gerado.py::test_r1_lista_vazia_retorna_zero": "passed",
+  "test_gerado.py::test_r1_nenhum_elemento_qualificado_retorna_zero": "passed",
+  "test_gerado.py::test_r1_todos_elementos_qualificados": "passed",
+  "test_gerado.py::test_r1_contagem_mista": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_negativo_com_digitos_impares_conta": "def test_r1_negativo_com_digitos_impares_conta():\n        # -13: |−13| = 13 > 10, primeiro 1 ímpar, último 3 ímpar\n>       assert specialFilter([-13]) == 1\nE       assert 0 == 1\nE        +  where 0 = specialFilter([-13])\n\ntest_gerado.py:72: AssertionError",
+  "test_gerado.py::test_r1_negativo_menor_que_menos_10_conta": "def test_r1_negativo_menor_que_menos_10_conta():\n        # -11: |−11| = 11 > 10, ambos dígitos ímpares\n>       assert specialFilter([-11]) == 1\nE       assert 0 == 1\nE        +  where 0 = specialFilter([-11])\n\ntest_gerado.py:77: AssertionError",
+  "test_gerado.py::test_r1_contagem_mista": "def test_r1_contagem_mista():\n        # 11 conta; 22 não (par); -33 conta; 4 não (<10); 100 não (último 0 par)\n>       assert specialFilter([11, 22, -33, 4, 100]) == 2\nE       assert 1 == 2\nE        +  where 1 = specialFilter([11, 22, -33, 4, 100])\n\ntest_gerado.py:113: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_docstring_1": [
+   {
+    "nums": [
+     15,
+     -73,
+     14,
+     -15
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_docstring_2": [
+   {
+    "nums": [
+     33,
+     -2,
+     -3,
+     45,
+     21,
+     109
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valor_exatamente_10_nao_conta": [
+   {
+    "nums": [
+     10
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valor_11_conta": [
+   {
+    "nums": [
+     11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_valor_9_nao_conta_mesmo_com_digitos_impares": [
+   {
+    "nums": [
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_primeiro_digito_par_nao_conta": [
+   {
+    "nums": [
+     21
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ultimo_digito_par_nao_conta": [
+   {
+    "nums": [
+     12
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_ambos_digitos_pares_nao_conta": [
+   {
+    "nums": [
+     24
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_digitos_ambos_impares_conta": [
+   {
+    "nums": [
+     19
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_todos_digitos_impares_validos_conta": [
+   {
+    "nums": [
+     11,
+     33,
+     55,
+     77,
+     99
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_digito_zero_como_ultimo_nao_conta": [
+   {
+    "nums": [
+     30
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negativo_com_digitos_impares_conta": [
+   {
+    "nums": [
+     -13
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negativo_menor_que_menos_10_conta": [
+   {
+    "nums": [
+     -11
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negativo_com_digito_par_nao_conta": [
+   {
+    "nums": [
+     -12
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_negativo_nao_conta_se_valor_absoluto_menor_que_10": [
+   {
+    "nums": [
+     -5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_numero_de_um_digito_nunca_conta": [
+   {
+    "nums": [
+     1,
+     3,
+     5,
+     7,
+     9
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_vazia_retorna_zero": [
+   {
+    "nums": []
+   }
+  ],
+  "test_gerado.py::test_r1_nenhum_elemento_qualificado_retorna_zero": [
+   {
+    "nums": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_todos_elementos_qualificados": [
+   {
+    "nums": [
+     11,
+     13,
+     15
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_contagem_mista": [
+   {
+    "nums": [
+     11,
+     22,
+     -33,
+     4,
+     100
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 15,
+  "equivalentes": 2,
+  "mortos": 13,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

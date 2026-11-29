@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem espaços é devolvida inalterada",
+   "entrada": {
+    "args": [
+     "Example"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único espaço é substituído por underscore",
+   "entrada": {
+    "args": [
+     "Example 1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example_1"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço inicial único vira underscore",
+   "entrada": {
+    "args": [
+     " Example 2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_Example_2"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Três espaços consecutivos (mais de 2) viram hífen",
+   "entrada": {
+    "args": [
+     " Example   3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_Example-3"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia é devolvida como string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas um espaço vira underscore",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "_"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois espaços entre palavras viram dois underscores (não mais de 2)",
+   "entrada": {
+    "args": [
+     "a  b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Múltiplos espaços isolados (cada um com um único espaço) são todos substituídos por underscore",
+   "entrada": {
+    "args": [
+     "a b c d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a_b_c_d"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço no final de uma string com um único espaço vira underscore",
+   "entrada": {
+    "args": [
+     "Example "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example_"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois espaços no início viram dois underscores",
+   "entrada": {
+    "args": [
+     "  Example"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "__Example"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior de 'mais de 2': exatamente 2 espaços consecutivos viram underscores (não hífen)",
+   "entrada": {
+    "args": [
+     "a  b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a__b"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite: 3 espaços consecutivos (primeiro valor acima do limite) viram hífen",
+   "entrada": {
+    "args": [
+     "a   b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quatro espaços consecutivos viram hífen",
+   "entrada": {
+    "args": [
+     "a    b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de espaços consecutivos é substituída inteiramente por um único hífen",
+   "entrada": {
+    "args": [
+     "a          b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de espaços consecutivos no início vira hífen",
+   "entrada": {
+    "args": [
+     "   Example"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "-Example"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência de espaços consecutivos no final vira hífen",
+   "entrada": {
+    "args": [
+     "Example   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Example-"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente espaços (mais de 2) são substituídos por um hífen",
+   "entrada": {
+    "args": [
+     "   "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "-"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Combinação de espaço simples, sequência de 2 e sequência de 3 na mesma string",
+   "entrada": {
+    "args": [
+     "a b  c   d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a_b__c-d"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços consecutivos misturados com palavras e múltiplos grupos acima do limite",
+   "entrada": {
+    "args": [
+     "x    y    z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "x-y-z"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Outros caracteres (letras, dígitos, pontuação) permanecem inalterados",
+   "entrada": {
+    "args": [
+     "a-b_c.d 1!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b_c.d_1!"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço isolado após hífen pré-existente é substituído por underscore",
+   "entrada": {
+    "args": [
+     "a- b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-_b"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (None) não é um texto válido",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

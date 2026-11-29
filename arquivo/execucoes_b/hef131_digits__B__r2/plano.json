@@ -1,0 +1,192 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro de um único dígito ímpar retorna o próprio dígito como produto",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro de um único dígito par retorna 0 pois não há dígitos ímpares",
+   "entrada": {
+    "args": [
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: produto dos dígitos ímpares 2,3,5 é 15, ignorando o dígito par 2",
+   "entrada": {
+    "args": [
+     235
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos ímpares: produto 1*3*5 = 15",
+   "entrada": {
+    "args": [
+     135
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 15
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os dígitos pares retornam 0",
+   "entrada": {
+    "args": [
+     2468
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos ímpares repetidos são multiplicados: 3*3*3 = 27",
+   "entrada": {
+    "args": [
+     333
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 27
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígito 1 é ímpar e neutro na multiplicação; 1*9 = 9",
+   "entrada": {
+    "args": [
+     19
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero à esquerda não existe; número com dígito par 0 no meio retorna 0 se não houver ímpar, e 0 é par, então 105 tem 1 e 5 ímpares: 5",
+   "entrada": {
+    "args": [
+     105
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número com dígitos ímpares e pares misturados onde o produto ímpar resulta em valor composto: 7 e 9 e 0 e 2 produzem 63",
+   "entrada": {
+    "args": [
+     7092
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 63
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro grande com todos os dígitos ímpares, verificando que o produto não sofre overflow",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "11111111111111111111"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro grande composto apenas de dígitos ímpares 9: produto 9^20",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "int('9'*20)"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "9**20"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro grande com um único dígito par no fim retorna 0",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "int('1'*25 + '0')"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,327 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: parte decimal de 3.5 deve ser 0.5",
+   "entrada": {
+    "args": [
+     3.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 1 e decimal 0.25",
+   "entrada": {
+    "args": [
+     1.25
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.25",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número inteiro positivo pequeno com parte decimal não nula",
+   "entrada": {
+    "args": [
+     7.75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.75",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com decimal 0.1 para verificar precisão de representação",
+   "entrada": {
+    "args": [
+     2.1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.10000000000000009",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número maior que 1 com decimal alto (0.9)",
+   "entrada": {
+    "args": [
+     4.9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.9000000000000004",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 10 e decimal 0.5",
+   "entrada": {
+    "args": [
+     10.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número fracionário puro menor que 1",
+   "entrada": {
+    "args": [
+     0.75
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.75",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com decimal exato 0.125 (potência de dois)",
+   "entrada": {
+    "args": [
+     5.125
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.125",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com várias casas decimais",
+   "entrada": {
+    "args": [
+     3.14159
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.14158999999999988",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com parte inteira 100 e decimal 0.01",
+   "entrada": {
+    "args": [
+     100.01
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.010000000000005116",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero: parte inteira e decimal são zero, resultado deve ser 0",
+   "entrada": {
+    "args": [
+     0.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Inteiro exato (sem parte decimal) deve resultar em 0",
+   "entrada": {
+    "args": [
+     5.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor muito próximo de um inteiro por baixo (decimal quase 1)",
+   "entrada": {
+    "args": [
+     2.999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.9990000000000001",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor logo acima de um inteiro (decimal pequeno)",
+   "entrada": {
+    "args": [
+     3.001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0009999999999998899",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Decimal mínimo representável positivo perto de zero",
+   "entrada": {
+    "args": [
+     0.001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.001",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número inteiro representado como float grande (sem decimal)",
+   "entrada": {
+    "args": [
+     1000.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.0",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número fracionário com decimal 0.6 e parte inteira 12",
+   "entrada": {
+    "args": [
+     12.6
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5999999999999996",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decimal 0.333 para checar parte decimal não arredondada",
+   "entrada": {
+    "args": [
+     8.333
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.3330000000000002",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com decimal 0.5 e parte inteira zero-ish de magnitude pequena",
+   "entrada": {
+    "args": [
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "0.5",
+    "retorno_tipo": "float",
+    "aprox": true
+   }
+  }
+ ]
+}

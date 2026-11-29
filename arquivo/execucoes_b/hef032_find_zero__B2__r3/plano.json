@@ -1,0 +1,428 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Polinômio linear f(x)=1+2x; zero em x=-0.5 (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -0.5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cúbico (x-1)(x-2)(x-3); deve retornar um dos zeros (exemplo da docstring retorna 1.0)",
+   "entrada": {
+    "args": [
+     [
+      -6,
+      11,
+      -6,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear f(x)=-4+2x; zero em x=2",
+   "entrada": {
+    "args": [
+     [
+      -4,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear f(x)=6-3x; zero em x=2",
+   "entrada": {
+    "args": [
+     [
+      6,
+      -3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear f(x)=10+5x; zero em x=-2",
+   "entrada": {
+    "args": [
+     [
+      10,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -2.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear f(x)=-1+4x; zero em x=0.25",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.25
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quadrático f(x)=x^2-1 (coeficientes [-1,0,1]); zeros ±1; deve retornar um deles",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quadrático f(x)=(x-2)(x-4)=8-6x+x^2; retorna um dos zeros 2 ou 4 (verifica-se 2.0)",
+   "entrada": {
+    "args": [
+     [
+      8,
+      -6,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cúbico f(x)=(x+1)(x-1)(x-2)=2-x-2x^2+x^3 (coeficientes [2,-1,-2,1]); retorna o zero -1.0",
+   "entrada": {
+    "args": [
+     [
+      2,
+      -1,
+      -2,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1.0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear com coeficiente líder não unitário f(x)=3+6x; zero em -0.5",
+   "entrada": {
+    "args": [
+     [
+      3,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -0.5
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear com coeficientes fracionários f(x)=1.5+0.5x; zero em -3",
+   "entrada": {
+    "args": [
+     [
+      1.5,
+      0.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -3.0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear com coeficiente constante negativo e líder positivo f(x)=-10+2x; zero em 5",
+   "entrada": {
+    "args": [
+     [
+      -10,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5.0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linear com termo constante zero f(x)=0+7x; zero em 0",
+   "entrada": {
+    "args": [
+     [
+      0,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Quadrático f(x)=x^2-4x+3=(x-1)(x-3); retorna um dos zeros (1.0)",
+   "entrada": {
+    "args": [
+     [
+      3,
+      -4,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cúbico f(x)=(x-1)(x-2)(x-3) com coeficientes escalados por 2 (mesmas raízes)",
+   "entrada": {
+    "args": [
+     [
+      -12,
+      22,
+      -12,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de duas posições com coeficiente líder pequeno e constante grande; zero em x=-1000",
+   "entrada": {
+    "args": [
+     [
+      1000,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1000.0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Linear com coeficiente líder 1 e constante 1; zero em -1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -1.0
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Linear com coeficiente líder muito pequeno; zero em x=1e6 (f(x)=-1e6+1x)",
+   "entrada": {
+    "args": [
+     [
+      -1000000,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1000000.0
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com último coeficiente não nulo e zeros intermediários (x^3 - 1 => coeficientes [-1,0,0,1]); zero em 1",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com número ímpar de coeficientes (3 elementos) não é aceita pela função, conforme R1 (espera-se rejeição)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista de 1 elemento (número ímpar de coeficientes) é rejeitada conforme R1",
+   "entrada": {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia (zero coeficientes, número par porém sem coeficiente líder não nulo) é rejeitada conforme R1",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista de 4 elementos cujo maior coeficiente não nulo está ausente (todos zeros) é rejeitada conforme R1",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

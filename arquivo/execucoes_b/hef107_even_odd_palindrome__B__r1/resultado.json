@@ -1,0 +1,132 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 11,
+ "n_validos": 0,
+ "falsos_alarmes": 1.0,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "failed",
+  "test_gerado.py::test_c2_r1": "failed",
+  "test_gerado.py::test_c3_r1": "failed",
+  "test_gerado.py::test_c4_r1": "failed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "failed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c1_r1": "def test_c1_r1():\n        # [R1/normal] Exemplo 1 da especificação: n=3 deve retornar (1, 2) — palíndromos 1, 2, 3 (1 par, 2 ímpares)\n>       assert even_odd_palindrome(3) == [1, 2]\nE       assert (1, 2) == [1, 2]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:12: AssertionError",
+  "test_gerado.py::test_c2_r1": "def test_c2_r1():\n        # [R1/normal] Exemplo 2 da especificação: n=12 deve retornar (4, 6) — palíndromos 1..9 e 11 (4 pares, 6 ímpares)\n>       assert even_odd_palindrome(12) == [4, 6]\nE       assert (4, 6) == [4, 6]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:17: AssertionError",
+  "test_gerado.py::test_c3_r1": "def test_c3_r1():\n        # [R1/fronteira] Menor valor válido n=1: único palíndromo é 1 (ímpar), resultado (0, 1)\n>       assert even_odd_palindrome(1) == [0, 1]\nE       assert (0, 1) == [0, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:22: AssertionError",
+  "test_gerado.py::test_c4_r1": "def test_c4_r1():\n        # [R1/fronteira] n=2 inclui o primeiro palíndromo par (2): palíndromos 1, 2 resultam em (1, 1)\n>       assert even_odd_palindrome(2) == [1, 1]\nE       assert (1, 1) == [1, 1]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:27: AssertionError",
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/fronteira] n=9 inclui todos os palíndromos de um dígito 1..9: 4 pares e 5 ímpares\n>       assert even_odd_palindrome(9) == [4, 5]\nE       assert (4, 5) == [4, 5]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/fronteira] n=10 não adiciona palíndromo novo (10 não é palíndromo), resultado igual ao de n=9: (4, 5)\n>       assert even_odd_palindrome(10) == [4, 5]\nE       assert (4, 5) == [4, 5]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/fronteira] n=11 inclui o palíndromo 11 (ímpar): resultado (4, 6)\n>       assert even_odd_palindrome(11) == [4, 6]\nE       assert (4, 6) == [4, 6]\nE         \nE         Use -v to get more diff\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/fronteira] Limite superior da especificação n=1000 (10^3): deve executar e retornar a contagem de palíndromos até 1000 (9 de um dígito + 9 de dois dígitos + 90 de três dígitos = 108 palíndromos; pares: 4+4+... )\n>       assert even_odd_palindrome(1000) == [63, 45]\nE       assert (48, 60) == [63, 45]\nE         \nE         At index 0 diff: 48 != 63\nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c9_r1": "def test_c9_r1():\n        # [R1/invalida] n=0 está fora do intervalo 1 <= n <= 10^3 definido pela Note 1; a função não deve aceitar a entrada\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:52: Failed",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/invalida] n negativo está fora do intervalo válido (Note 1)\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:58: Failed",
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/invalida] n=1001 está acima do limite superior 10^3 (Note 1)\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:64: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "n": 12
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "n": 9
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "n": 10
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "n": 11
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "n": 1000
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "n": 0
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "n": -5
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "n": 1001
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": null,
+ "defeitos": {
+  "d1_humanevalfix": false
+ },
+ "deteccao_defeitos": 0.0,
+ "mutantes": {
+  "total": 21,
+  "equivalentes": 0,
+  "mortos": 0,
+  "sobreviventes": [
+   "m001",
+   "m002",
+   "m003",
+   "m004",
+   "m005",
+   "m006",
+   "m007",
+   "m008",
+   "m009",
+   "m010",
+   "m011",
+   "m012",
+   "m013",
+   "m014",
+   "m015",
+   "m016",
+   "m017",
+   "m018",
+   "m019",
+   "m020",
+   "m021"
+  ]
+ },
+ "mutation_score": 0.0
+}

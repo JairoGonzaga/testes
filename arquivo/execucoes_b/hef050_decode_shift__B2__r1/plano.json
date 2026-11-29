@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica uma palavra simples codificada com encode_shift",
+   "entrada": {
+    "args": [
+     "ifmmp"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ebhhk"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'hello' codificado (encode_shift('hello') == 'mjqqt')",
+   "entrada": {
+    "args": [
+     "mjqqt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'abc' codificado",
+   "entrada": {
+    "args": [
+     "fgh"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'python' codificado",
+   "entrada": {
+    "args": [
+     "udymts"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "python"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'zebra' codificado",
+   "entrada": {
+    "args": [
+     "ejgwf"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zebra"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'abcdefghijklmnopqrstuvwxyz' codificado, cobrindo todo o alfabeto",
+   "entrada": {
+    "args": [
+     "fghijklmnopqrstuvwxyzabcde"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijklmnopqrstuvwxyz"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'a' codificada (f) decodifica para 'a'",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'z' codificada (e) decodifica para 'z' (limite de wrap-around)",
+   "entrada": {
+    "args": [
+     "e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'e' codificada (j) decodifica para 'e'",
+   "entrada": {
+    "args": [
+     "j"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "e"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'v' codificada (a) decodifica para 'v' (ponto de virada do wrap-around)",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "v"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'w' codificada (b) decodifica para 'w'",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "w"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'u' codificada (z) decodifica para 'u', limite inferior do wrap",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "letra 'b' codificada (g) decodifica para 'b'",
+   "entrada": {
+    "args": [
+     "g"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "b"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "string vazia decodifica para string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodificação preserva a ordem e repetição dos caracteres",
+   "entrada": {
+    "args": [
+     "ffff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaa"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'aaaaa' codificado (fffff)",
+   "entrada": {
+    "args": [
+     "fffff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaaa"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "round-trip: decodificar a saída de encode_shift('quick') retorna 'quick' (valor codificado: 'vznhp')",
+   "entrada": {
+    "args": [
+     "vznhp"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "quick"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica palavra com letras de meio do alfabeto",
+   "entrada": {
+    "args": [
+     "ymnx"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tical"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica 'teste' codificado",
+   "entrada": {
+    "args": [
+     "yjxyjw"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "teste"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "decodifica palavra longa codificada",
+   "entrada": {
+    "args": [
+     "ymnxfbnfrnsnsjw"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "testingtesting"
+   }
+  }
+ ]
+}

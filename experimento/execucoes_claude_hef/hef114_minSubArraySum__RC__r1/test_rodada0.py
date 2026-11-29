@@ -1,0 +1,121 @@
+import pytest
+from alvo import minSubArraySum
+
+
+# ---------------------------------------------------------------------------
+# R1 — Mínimo da soma de qualquer sub-array não vazio (exemplos da docstring)
+# ---------------------------------------------------------------------------
+
+def test_r1_exemplo_docstring_positivos_retorna_1():
+    assert minSubArraySum([2, 3, 4, 1, 2, 4]) == 1
+
+
+def test_r1_exemplo_docstring_todos_negativos_retorna_menos_6():
+    assert minSubArraySum([-1, -2, -3]) == -6
+
+
+# ---------------------------------------------------------------------------
+# R1 — Caminho: laço percorre elementos; s começa em 0 e é reiniciado quando < 0
+# ---------------------------------------------------------------------------
+
+
+
+def test_r1_unico_elemento_negativo():
+    assert minSubArraySum([-5]) == -5
+
+
+def test_r1_unico_zero():
+    # s = 0 (não < 0), max_sum = 0 -> fallback: max(-0) = 0 -> retorna -0 == 0
+    assert minSubArraySum([0]) == 0
+
+
+# ---------------------------------------------------------------------------
+# R1 — Caminho: if (s < 0) verdadeiro e falso (valores-limite)
+# ---------------------------------------------------------------------------
+
+def test_r1_s_exatamente_zero_nao_reseta_limite():
+    # s = -num; com num = 0, s = 0, condição s < 0 é falsa
+    assert minSubArraySum([0, 0, 0]) == 0
+
+
+def test_r1_s_igual_a_um_limite_positivo():
+    # num = -1 -> s = 1 (não < 0)
+    assert minSubArraySum([-1]) == -1
+
+
+def test_r1_s_igual_a_menos_um_dispara_reset():
+    # num = 1 -> s = -1 (< 0) -> reset para 0
+    assert minSubArraySum([1, -2]) == -2
+
+
+def test_r1_reset_em_meio_ao_array():
+    # Sub-array de menor soma é o último elemento negativo
+    assert minSubArraySum([1, 1, 1, -10]) == -10
+
+
+# ---------------------------------------------------------------------------
+# R1 — Caminho: max_sum atualizado por max(s, max_sum)
+# ---------------------------------------------------------------------------
+
+def test_r1_max_sum_atualizado_por_s_maior_que_anterior():
+    # Soma máxima de -num acumulada: sub-array [-3, -4] gera s = 7
+    assert minSubArraySum([-3, -4, 1]) == -7
+
+
+def test_r1_max_sum_nao_atualizado_quando_s_menor():
+    assert minSubArraySum([-5, 2, 2]) == -5
+
+
+
+
+def test_r1_max_sum_zero_dispara_fallback_com_negativos():
+    assert minSubArraySum([-1, -2, -3]) == -6
+
+
+
+
+# ---------------------------------------------------------------------------
+# R1 — Caminho: if max_sum == 0 verdadeiro e falso (valores-limite)
+# ---------------------------------------------------------------------------
+
+def test_r1_max_sum_diferente_de_zero_nao_usa_fallback():
+    # max_sum > 0 -> fallback não é executado
+    assert minSubArraySum([-2, -3]) == -5
+
+
+def test_r1_max_sum_igual_a_zero_usa_fallback():
+    assert minSubArraySum([2, -2]) == -2
+
+
+# ---------------------------------------------------------------------------
+# R1 — Caminho: retorno min_sum = -max_sum
+# ---------------------------------------------------------------------------
+
+def test_r1_retorno_negacao_de_max_sum():
+    assert minSubArraySum([-7]) == -7
+
+
+
+
+# ---------------------------------------------------------------------------
+# R1 — Entradas inválidas / de borda
+# ---------------------------------------------------------------------------
+
+def test_r1_lista_vazia_levanta_value_error():
+    # max() sobre gerador vazio no fallback levanta ValueError
+    with pytest.raises(ValueError):
+        minSubArraySum([])
+
+
+def test_r1_none_levanta_type_error():
+    with pytest.raises(TypeError):
+        minSubArraySum(None)
+
+
+def test_r1_elemento_nao_numerico_levanta_type_error():
+    with pytest.raises(TypeError):
+        minSubArraySum([1, "a", 3])
+
+
+def test_r1_float_aceito_retorna_valor_numerico():
+    assert minSubArraySum([2.5, -1.0]) == -1.0

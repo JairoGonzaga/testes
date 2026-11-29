@@ -1,0 +1,256 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia de entrada retorna lista vazia, independentemente do substring",
+   "entrada": {
+    "args": [
+     [],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Filtra mantendo apenas as strings que contêm o substring 'a', preservando a ordem original",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bacd",
+      "cde",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "bacd",
+     "array"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma string contém o substring, retornando lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bacd",
+      "cde"
+     ],
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings contêm o substring, retornando todas na mesma ordem",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bacd",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "bacd",
+     "array"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Correspondência é por substring (contém), não por igualdade ou prefixo: 'cd' aparece no meio de 'bacd'",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bacd",
+      "cde"
+     ],
+     "cd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "bacd"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring vazio é contido em toda string, logo todas as strings são retornadas",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "",
+      "x"
+     ],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "",
+     "x"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de entrada com uma única string que contém o substring",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de entrada com uma única string que não contém o substring",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ],
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring igual à string inteira deve casar",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "xyz"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring maior que a string não casa",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comparação é sensível a maiúsculas e minúsculas: 'A' não casa com 'abc'",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ABC"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings duplicadas que casam são preservadas na saída",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "a",
+      "b"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "a"
+    ]
+   }
+  }
+ ]
+}

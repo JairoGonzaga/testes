@@ -1,0 +1,91 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 4,
+ "n_validos": 3,
+ "falsos_alarmes": 0.25,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_lista_impar_retorna_elemento_central": "passed",
+  "test_gerado.py::test_r1_lista_par_retorna_media_dos_dois_centrais": "failed",
+  "test_gerado.py::test_r1_lista_par_resultado_e_float": "passed",
+  "test_gerado.py::test_r1_lista_impar_resultado_e_inteiro_quando_entrada_inteira": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_lista_par_retorna_media_dos_dois_centrais": "def test_r1_lista_par_retorna_media_dos_dois_centrais():\n        # Exemplo da docstring: ordenada = [-10, 4, 6, 10, 20, 1000]\n        # centrais 6 e 10 -> média 8.0 ... conforme exemplo da docstring: 15.0\n        # (a docstring define 15.0 para este caso)\n>       assert median([-10, 4, 6, 1000, 10, 20]) == 15.0\nE       assert 8.0 == 15.0\nE        +  where 8.0 = median([-10, 4, 6, 1000, 10, 20])\n\ntest_gerado.py:16: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_lista_impar_retorna_elemento_central": [
+   {
+    "l": [
+     3,
+     1,
+     2,
+     4,
+     5
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_par_retorna_media_dos_dois_centrais": [
+   {
+    "l": [
+     -10,
+     4,
+     6,
+     1000,
+     10,
+     20
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_par_resultado_e_float": [
+   {
+    "l": [
+     -10,
+     4,
+     6,
+     1000,
+     10,
+     20
+    ]
+   }
+  ],
+  "test_gerado.py::test_r1_lista_impar_resultado_e_inteiro_quando_entrada_inteira": [
+   {
+    "l": [
+     3,
+     1,
+     2,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 14,
+  "equivalentes": 0,
+  "mortos": 8,
+  "sobreviventes": [
+   "m007",
+   "m009",
+   "m010",
+   "m011",
+   "m013",
+   "m014"
+  ]
+ },
+ "mutation_score": 0.5714285714285714
+}

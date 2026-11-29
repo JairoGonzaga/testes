@@ -1,0 +1,139 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: letras maiúsculas viram minúsculas e minúsculas viram maiúsculas",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente com minúsculas deve ser convertida para maiúsculas",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String somente com maiúsculas deve ser convertida para minúsculas",
+   "entrada": {
+    "args": [
+     "XYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aplicar flip_case duas vezes deve devolver a string original para letras ASCII",
+   "entrada": {
+    "args": [
+     "MiXeD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "mIxEd"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia deve devolver string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere minúsculo deve ser convertido para maiúsculo",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere maiúsculo deve ser convertido para minúsculo",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (dígitos, espaços, pontuação) devem permanecer inalterados",
+   "entrada": {
+    "args": [
+     "a1 B-2!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A1 b-2!"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente caracteres não alfabéticos devem ser devolvidos sem alteração",
+   "entrada": {
+    "args": [
+     "123 !?"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "123 !?"
+   }
+  }
+ ]
+}

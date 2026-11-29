@@ -1,0 +1,229 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'SErviNGSliCes' tem força -1 e é a mais forte entre as extensões dadas",
+   "entrada": {
+    "args": [
+     "Slices",
+     [
+      "SErviNGSliCes",
+      "Cheese",
+      "StuFfed"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Slices.SErviNGSliCes"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com lista de três extensões: 'AA' (força 2) é a mais forte frente a 'Be' (força -1) e 'CC' (força 2), empate resolvido pela primeira ocorrência",
+   "entrada": {
+    "args": [
+     "my_class",
+     [
+      "AA",
+      "Be",
+      "CC"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "my_class.AA"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão com mais maiúsculas que minúsculas vence extensões com menos diferença",
+   "entrada": {
+    "args": [
+     "Foo",
+     [
+      "abc",
+      "ABcd",
+      "A"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Foo.A"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Força é CAP - SM: extensão só com maiúsculas tem força positiva e vence extensão com minúsculas",
+   "entrada": {
+    "args": [
+     "Bar",
+     [
+      "xyz",
+      "QWE"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Bar.QWE"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Extensão só com minúsculas tem força negativa e é escolhida se for a única",
+   "entrada": {
+    "args": [
+     "Baz",
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Baz.abc"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força entre duas extensões: deve ser escolhida a que aparece primeiro na lista",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "Ab",
+      "Cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.Ab"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Empate de força com ordem invertida: a primeira da lista (Cd) deve ser escolhida",
+   "entrada": {
+    "args": [
+     "K",
+     [
+      "Cd",
+      "Ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "K.Cd"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão de um único caractere maiúsculo, sem outras opções",
+   "entrada": {
+    "args": [
+     "Solo",
+     [
+      "A"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Solo.A"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma única extensão composta somente de minúsculas (força negativa) ainda é retornada",
+   "entrada": {
+    "args": [
+     "Solo",
+     [
+      "abcdef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Solo.abcdef"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensões de mesma força com maiúsculas e minúsculas diferentes: 'Ab' (0) e 'AAbb' (0) empatam, vence a primeira",
+   "entrada": {
+    "args": [
+     "M",
+     [
+      "AAbb",
+      "Ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "M.AAbb"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Extensão contendo caracteres não alfabéticos: apenas letras maiúsculas e minúsculas contam para a força",
+   "entrada": {
+    "args": [
+     "N",
+     [
+      "A1_2",
+      "B"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "N.A1_2"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de extensões vazia: não há extensão a escolher",
+   "entrada": {
+    "args": [
+     "Empty",
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

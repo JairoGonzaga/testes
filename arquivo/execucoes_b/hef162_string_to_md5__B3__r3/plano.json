@@ -1,0 +1,293 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: 'Hello world' gera o hash MD5 conhecido",
+   "entrada": {
+    "args": [
+     "Hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'3e25960a79dbc69b674cd4ec67a72c62'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String de um único caractere",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0cc175b9c0f1b6a831c399e269772661'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com apenas espaço (não é vazia)",
+   "entrada": {
+    "args": [
+     " "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'7215ee9c7d9dc229d2921a40e899ec5f'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra curta comum",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'900150983cd24fb0d6963f7d28e17f72'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números em formato de string",
+   "entrada": {
+    "args": [
+     "12345"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'827ccb0eea8a706c4c34a16891f84e7b'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com caracteres especiais",
+   "entrada": {
+    "args": [
+     "a!b@c#"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'6ebd61d52ee810f87ac866c6bfa933d3'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com acentuação (UTF-8)",
+   "entrada": {
+    "args": [
+     "ação"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ce762a2c8073e0b6ad5d9bc99283af67'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Diferença de caixa altera o hash",
+   "entrada": {
+    "args": [
+     "hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'5eb63bbbe01eeed093cb22bb8f5acdc3'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaço no final altera o hash",
+   "entrada": {
+    "args": [
+     "Hello world "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'fdcefb049629490d96f0fb14c0a2b2a9'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Texto com quebra de linha",
+   "entrada": {
+    "args": [
+     "linha1\nlinha2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'7e32570356d3889f5fb41d64399faa04'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com tabulação",
+   "entrada": {
+    "args": [
+     "a\tb"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'6f7f0b434651658d5d07ec3764180020'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Frase um pouco mais longa",
+   "entrada": {
+    "args": [
+     "The quick brown fox"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'a2004f37730b9445670a738fa0fc9ee5'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada passada como keyword argument 'text'",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "text": "Hello world"
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "'3e25960a79dbc69b674cd4ec67a72c62'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira entre vazio e não vazio: string de um caractere já gera hash",
+   "entrada": {
+    "args": [
+     "0"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'cfcd208495d565ef66e7dff9f98764da'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia (limite da regra): deve retornar None",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "None",
+    "retorno_tipo": "NoneType",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois espaços (próximo do vazio, não vazio)",
+   "entrada": {
+    "args": [
+     "  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'23b58def11b45727d3351702515f86af'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String com apenas uma quebra de linha (não vazia)",
+   "entrada": {
+    "args": [
+     "\n"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'68b329da9893e34099c7d8ad5cb9c940'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

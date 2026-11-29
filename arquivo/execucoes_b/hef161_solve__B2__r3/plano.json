@@ -1,0 +1,364 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String apenas com dígitos não contém letras, portanto deve ser invertida",
+   "entrada": {
+    "args": [
+     "1234"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "4321"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras minúsculas devem ser convertidas para maiúsculas",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AB"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não-letra permanecem; letras têm o case invertido",
+   "entrada": {
+    "args": [
+     "#a@C"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "#A@c"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas devem ser convertidas para minúsculas",
+   "entrada": {
+    "args": [
+     "AB"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de maiúsculas e minúsculas: todas invertidas",
+   "entrada": {
+    "args": [
+     "aBcDeF"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AbCdEf"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra única minúscula é convertida para maiúscula",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letra única maiúscula é convertida para minúscula",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços e pontuação são mantidos enquanto letras são invertidas",
+   "entrada": {
+    "args": [
+     "Hello, World!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO, wORLD!"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Símbolos especiais sem letras: string não contém letras, deve ser invertida",
+   "entrada": {
+    "args": [
+     "#@!$"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "$!@#"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos misturados com letras: apenas letras mudam de case, dígitos permanecem",
+   "entrada": {
+    "args": [
+     "a1B2c3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A1b2C3"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços entre letras são mantidos e letras invertidas",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A B C"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem letras com espaços deve ser invertida, incluindo espaços",
+   "entrada": {
+    "args": [
+     "12 34"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "43 21"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de um único caractere não-letra: não há letras, deve ser invertida (resultado igual)",
+   "entrada": {
+    "args": [
+     "#"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "#"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String de um único dígito sem letras: invertida (resultado igual)",
+   "entrada": {
+    "args": [
+     "7"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém letras e é invertida, resultando em string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira logo abaixo do limite de letras: letra 'a' presente em string de não-letras faz o case ser invertido e não reverter",
+   "entrada": {
+    "args": [
+     "12a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12A"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: string com exatamente uma letra entre não-letras é apenas case-invertida, não revertida",
+   "entrada": {
+    "args": [
+     "1a2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1A2"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: string sem letras de comprimento par é revertida inteiramente",
+   "entrada": {
+    "args": [
+     "ab12"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AB12"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Fronteira: string sem letras de comprimento ímpar é revertida inteiramente",
+   "entrada": {
+    "args": [
+     "123"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "321"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres acentuados ou não-ASCII com letra: case é invertido",
+   "entrada": {
+    "args": [
+     "é"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "É"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String longa sem letras é revertida corretamente",
+   "entrada": {
+    "args": [
+     "0123456789"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "9876543210"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as letras em maiúsculas com símbolos: apenas case invertido, símbolos preservados",
+   "entrada": {
+    "args": [
+     "A-B-C"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a-b-c"
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não-string (inteiro) deve gerar erro de tipo",
+   "entrada": {
+    "args": [
+     1234
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é string e deve gerar erro",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

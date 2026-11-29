@@ -1,0 +1,412 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: N=1000, soma dos dígitos = 1, resultado '1'",
+   "entrada": {
+    "args": [
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: N=150, soma dos dígitos = 6, resultado '110'",
+   "entrada": {
+    "args": [
+     150
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'110'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: N=147, soma dos dígitos = 12, resultado '1100'",
+   "entrada": {
+    "args": [
+     147
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1100'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior N=0, soma dos dígitos = 0",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'0'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior N=10000, soma dos dígitos = 1",
+   "entrada": {
+    "args": [
+     10000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo acima do limite inferior: N=1, soma = 1",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Logo abaixo do limite superior: N=9999, soma = 36 ('100100')",
+   "entrada": {
+    "args": [
+     9999
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'100100'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único dígito pequeno: N=5, soma = 5 ('101')",
+   "entrada": {
+    "args": [
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'101'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma dos dígitos igual a 2: N=11, resultado '10'",
+   "entrada": {
+    "args": [
+     11
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'10'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma dos dígitos igual a 3: N=21, resultado '11'",
+   "entrada": {
+    "args": [
+     21
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'11'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma dos dígitos potência de dois: N=8, soma = 8 ('1000')",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1000'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com todos os dígitos iguais: N=111, soma = 3 ('11')",
+   "entrada": {
+    "args": [
+     111
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'11'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígito zero intermediário: N=101, soma = 2 ('10')",
+   "entrada": {
+    "args": [
+     101
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'10'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dígitos 9 em sequência: N=99, soma = 18 ('10010')",
+   "entrada": {
+    "args": [
+     99
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'10010'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de dois dígitos variados: N=42, soma = 6 ('110')",
+   "entrada": {
+    "args": [
+     42
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'110'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma resultando em potência de dois: N=1234, soma = 10 ('1010')",
+   "entrada": {
+    "args": [
+     1234
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1010'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígitos mistos: N=2020, soma = 4 ('100')",
+   "entrada": {
+    "args": [
+     2020
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'100'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma de dígitos grande com quatro dígitos: N=5555, soma = 20 ('10100')",
+   "entrada": {
+    "args": [
+     5555
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'10100'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 10: soma = 1 ('1')",
+   "entrada": {
+    "args": [
+     10
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 100: soma = 1 ('1')",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 7: soma = 7 ('111')",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'111'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 3000: soma = 3 ('11')",
+   "entrada": {
+    "args": [
+     3000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'11'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número 9000: soma = 9 ('1001')",
+   "entrada": {
+    "args": [
+     9000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1001'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "N acima do limite superior (10001), fora do domínio das regras",
+   "entrada": {
+    "args": [
+     10001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'10'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

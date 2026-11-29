@@ -1,0 +1,391 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "lista vazia retorna lista vazia",
+   "entrada": {
+    "args": [
+     [],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "exemplo da docstring: filtra strings que começam com 'a'",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bcd",
+      "cde",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc', 'array']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "nenhuma string começa com o prefixo",
+   "entrada": {
+    "args": [
+     [
+      "bcd",
+      "cde"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "todas as strings começam com o prefixo",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "abc",
+      "abd"
+     ],
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'abc', 'abd']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "prefixo multi-caractere filtra corretamente",
+   "entrada": {
+    "args": [
+     [
+      "apple",
+      "apricot",
+      "banana",
+      "app"
+     ],
+     "ap"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['apple', 'apricot', 'app']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "preserva a ordem original dos elementos",
+   "entrada": {
+    "args": [
+     [
+      "xa",
+      "ab",
+      "ac",
+      "ya",
+      "ad"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'ac', 'ad']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "diferença de maiúsculas/minúsculas afeta o casamento do prefixo",
+   "entrada": {
+    "args": [
+     [
+      "Apple",
+      "apple",
+      "APPLE"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['apple']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "prefixo presente no meio da string não conta",
+   "entrada": {
+    "args": [
+     [
+      "banana",
+      "cabana",
+      "a"
+     ],
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "strings duplicadas que casam são mantidas",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "ab",
+      "cd"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['ab', 'ab']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "chamada com argumentos nomeados",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "strings": [
+      "abc",
+      "bcd",
+      "array"
+     ],
+     "prefix": "a"
+    }
+   },
+   "esperado": {
+    "retorno_codigo": "['abc', 'array']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "prefixo vazio: todas as strings começam com ''",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bcd",
+      ""
+     ],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc', 'bcd', '']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "string vazia só casa com prefixo vazio",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "prefixo igual à string inteira casa",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['abc']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "prefixo mais longo que a string não casa",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "abc"
+     ],
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "um caractere a mais no prefixo deixa de casar",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "abc"
+     ],
+     "abx"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "lista com um único elemento que casa",
+   "entrada": {
+    "args": [
+     [
+      "a"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['a']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "lista com um único elemento que não casa",
+   "entrada": {
+    "args": [
+     [
+      "b"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "[]",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "caracteres não ASCII como prefixo",
+   "entrada": {
+    "args": [
+     [
+      "éclair",
+      "eco",
+      "abc"
+     ],
+     "é"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "['éclair']",
+    "retorno_tipo": "list",
+    "aprox": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+def maximum(arr, k):
+    """
+    Return a sorted list of length k with the maximum k numbers in arr.
+    """
+    if k == 0:
+        return []
+    return sorted(sorted(arr)[-k:])

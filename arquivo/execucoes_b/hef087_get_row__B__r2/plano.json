@@ -1,0 +1,331 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: x=1 em matriz irregular; coordenadas ordenadas por linha ascendente e, dentro de cada linha, por coluna descendente",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       1,
+       2,
+       3,
+       4,
+       1,
+       6
+      ],
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       1
+      ]
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia de entrada retorna lista vazia (exemplo 2 da docstring)",
+   "entrada": {
+    "args": [
+     [],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Linhas vazias são ignoradas e as coordenadas usam o índice real da linha (exemplo 3 da docstring)",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor x não presente em nenhuma linha retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     9
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Matriz contendo apenas linhas vazias retorna lista vazia",
+   "entrada": {
+    "args": [
+     [
+      [],
+      [],
+      []
+     ],
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor presente apenas na primeira coluna de uma linha: coordenada (linha, 0) é retornada",
+   "entrada": {
+    "args": [
+     [
+      [
+       5,
+       1,
+       2
+      ],
+      [
+       3,
+       4,
+       5
+      ]
+     ],
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação por linha ascendente mesmo quando o valor ocorre em várias linhas fora de ordem de posição",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       7
+      ],
+      [
+       7,
+       0
+      ],
+      [
+       0,
+       0,
+       7
+      ]
+     ],
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dentro de uma mesma linha, colunas são ordenadas em ordem decrescente",
+   "entrada": {
+    "args": [
+     [
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma única linha contendo um único elemento que é o valor procurado",
+   "entrada": {
+    "args": [
+     [
+      [
+       4
+      ]
+     ],
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor x igual a zero é tratado como qualquer outro inteiro",
+   "entrada": {
+    "args": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

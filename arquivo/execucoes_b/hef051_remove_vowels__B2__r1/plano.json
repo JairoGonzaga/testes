@@ -1,0 +1,304 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remove vogais minúsculas de 'abcdef' e preserva consoantes",
+   "entrada": {
+    "args": [
+     "abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bcdf"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remove vogais em string com quebra de linha, preservando a quebra",
+   "entrada": {
+    "args": [
+     "abcdef\nghijklm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bcdf\nghjklm"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String composta só de vogais minúsculas resulta em string vazia",
+   "entrada": {
+    "args": [
+     "aaaaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remove vogais maiúsculas e minúsculas, mantendo a consoante maiúscula",
+   "entrada": {
+    "args": [
+     "aaBAA"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "B"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem vogais é retornada inalterada",
+   "entrada": {
+    "args": [
+     "zbcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zbcd"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remove todas as vogais minúsculas (a, e, i, o, u) de uma palavra",
+   "entrada": {
+    "args": [
+     "aeiou"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remove todas as vogais maiúsculas (A, E, I, O, U)",
+   "entrada": {
+    "args": [
+     "AEIOU"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Remove vogais maiúsculas e minúsculas misturadas",
+   "entrada": {
+    "args": [
+     "AbEcIdOfUg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bcdfg"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva a ordem original das consoantes restantes",
+   "entrada": {
+    "args": [
+     "programacao"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "prgrmcc"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva espaços e pontuação ao remover vogais",
+   "entrada": {
+    "args": [
+     "Ola, mundo!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "L, mnd!"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva dígitos ao remover vogais",
+   "entrada": {
+    "args": [
+     "a1e2i3o4u5"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12345"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Preserva caracteres de tabulação e quebras de linha múltiplas",
+   "entrada": {
+    "args": [
+     "ab\n\tcd\nef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "b\n\tcd\nf"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada de um único caractere consoante é retornada inalterada",
+   "entrada": {
+    "args": [
+     "b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "b"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de um único caractere vogal minúscula resulta em string vazia",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de um único caractere vogal maiúscula resulta em string vazia",
+   "entrada": {
+    "args": [
+     "E"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de um único caractere consoante maiúscula é retornada inalterada",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "Z"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não-ASCII que não são vogais latinas básicas são preservados",
+   "entrada": {
+    "args": [
+     "xyz ção"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz ç"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vogais repetidas entre consoantes são todas removidas",
+   "entrada": {
+    "args": [
+     "bababa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bbb"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de vogais, consoantes e espaços no início e fim",
+   "entrada": {
+    "args": [
+     "  hello world  "
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "  hll wrld  "
+   }
+  }
+ ]
+}

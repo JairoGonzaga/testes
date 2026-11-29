@@ -1,0 +1,175 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 21,
+ "n_validos": 20,
+ "falsos_alarmes": 0.047619047619047616,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_n_igual_a_1_retorna_1": "passed",
+  "test_gerado.py::test_r1_limite_inferior_n_igual_a_2_retorna_18": "passed",
+  "test_gerado.py::test_r1_n_igual_a_3_retorna_180": "passed",
+  "test_gerado.py::test_r1_n_igual_a_4_retorna_1800": "passed",
+  "test_gerado.py::test_r1_n_igual_a_5_retorna_18000": "passed",
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[2-18]": "passed",
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[3-180]": "passed",
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[4-1800]": "passed",
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[5-18000]": "passed",
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[6-180000]": "passed",
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[7-1800000]": "passed",
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[8-18000000]": "passed",
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[10-180000000000]": "failed",
+  "test_gerado.py::test_r1_n_grande_mantem_formula_exata": "passed",
+  "test_gerado.py::test_r1_limite_entre_1_e_2_muda_de_ramo": "passed",
+  "test_gerado.py::test_r1_resultado_e_inteiro": "passed",
+  "test_gerado.py::test_r1_n_zero_retorna_18_dividido_por_100_comportamento_atual": "passed",
+  "test_gerado.py::test_r1_n_negativo_retorna_float_comportamento_atual": "passed",
+  "test_gerado.py::test_r1_n_nao_inteiro_levanta_erro_de_tipo": "passed",
+  "test_gerado.py::test_r1_n_nao_numerico_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_n_none_levanta_type_error": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[10-180000000000]": "n = 10, esperado = 180000000000\n\n    @pytest.mark.parametrize(\n        \"n, esperado\",\n        [\n            (2, 18),\n            (3, 180),\n            (4, 1800),\n            (5, 18000),\n            (6, 180000),\n            (7, 1800000),\n            (8, 18000000),\n            (10, 180000000000 // 10 * 10),  # 18 * 10**8\n        ],\n    )\n    def test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1(n, esperado):\n        # Caminho do retorno final, verificando a fórmula para vários valores\n>       assert starts_one_ends(n) == esperado\nE       assert 1800000000 == 180000000000\nE        +  where 1800000000 = starts_one_ends(10)\n\ntest_gerado.py:51: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_n_igual_a_1_retorna_1": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_r1_limite_inferior_n_igual_a_2_retorna_18": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_r1_n_igual_a_3_retorna_180": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_n_igual_a_4_retorna_1800": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_n_igual_a_5_retorna_18000": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[2-18]": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[3-180]": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[4-1800]": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[5-18000]": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[6-180000]": [
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[7-1800000]": [
+   {
+    "n": 7
+   }
+  ],
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[8-18000000]": [
+   {
+    "n": 8
+   }
+  ],
+  "test_gerado.py::test_r1_formula_18_vezes_potencia_de_10_para_n_maior_que_1[10-180000000000]": [
+   {
+    "n": 10
+   }
+  ],
+  "test_gerado.py::test_r1_n_grande_mantem_formula_exata": [
+   {
+    "n": 50
+   }
+  ],
+  "test_gerado.py::test_r1_limite_entre_1_e_2_muda_de_ramo": [
+   {
+    "n": 1
+   },
+   {
+    "n": 2
+   },
+   {
+    "n": 2
+   },
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_e_inteiro": [
+   {
+    "n": 1
+   },
+   {
+    "n": 2
+   },
+   {
+    "n": 6
+   }
+  ],
+  "test_gerado.py::test_r1_n_zero_retorna_18_dividido_por_100_comportamento_atual": [
+   {
+    "n": 0
+   }
+  ],
+  "test_gerado.py::test_r1_n_negativo_retorna_float_comportamento_atual": [
+   {
+    "n": -1
+   }
+  ],
+  "test_gerado.py::test_r1_n_nao_inteiro_levanta_erro_de_tipo": [
+   {
+    "n": 2.0
+   }
+  ],
+  "test_gerado.py::test_r1_n_nao_numerico_levanta_type_error": [
+   {
+    "n": "3"
+   }
+  ],
+  "test_gerado.py::test_r1_n_none_levanta_type_error": [
+   {
+    "n": null
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 0,
+  "mortos": 9,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

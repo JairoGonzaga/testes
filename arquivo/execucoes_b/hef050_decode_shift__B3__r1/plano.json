@@ -1,0 +1,361 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string simples 'fghij' (encode de 'abcde')",
+   "entrada": {
+    "args": [
+     "fghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abcde'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar palavra curta 'mjqqt' (encode de 'hello')",
+   "entrada": {
+    "args": [
+     "mjqqt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'hello'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar um único caractere 'f' (encode de 'a')",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'a'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string com todas as letras do alfabeto codificadas",
+   "entrada": {
+    "args": [
+     "klmnopqrstuvwxyzabcdefghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'fghijklmnopqrstuvwxyzabcde'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra 'z' codificada como 'e' decodifica para 'z' (maior letra)",
+   "entrada": {
+    "args": [
+     "e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'z'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere 'a' (início do intervalo cíclico) sem wrap-around na codificação",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'v'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere 'z' como entrada (fim do intervalo cíclico)",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'u'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letras 'u' a 'z' na entrada decodificam com wrap-around para 'p'..'u'",
+   "entrada": {
+    "args": [
+     "uvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'pqrstu'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string com letras repetidas",
+   "entrada": {
+    "args": [
+     "aaaaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'vvvvv'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar palavra 'ijjjj' (encode de 'deeee')",
+   "entrada": {
+    "args": [
+     "ijjjj"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'deeee'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string com todas as letras iguais 'zzz'",
+   "entrada": {
+    "args": [
+     "zzz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'uuu'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string mista de letras de início e fim do alfabeto 'fz'",
+   "entrada": {
+    "args": [
+     "fz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'au'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar palavra curta 'ymnx' (encode de 'test')",
+   "entrada": {
+    "args": [
+     "ymnx"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'this'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar palavra 'fgh' sem wrap-around",
+   "entrada": {
+    "args": [
+     "fgh"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'abc'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string com 'a' codificado como 'f' seguido de 'b' como 'g'",
+   "entrada": {
+    "args": [
+     "fg"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'ab'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string longa de letras aleatórias pequena 'mnopq'",
+   "entrada": {
+    "args": [
+     "mnopq"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'hijkl'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com caractere maiúsculo fora do domínio de encode_shift (sem regra definida; apenas verifica que não é aceito como 'a..z' sem comportamento)",
+   "entrada": {
+    "args": [
+     "F"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'u'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com espaço fora do intervalo a..z",
+   "entrada": {
+    "args": [
+     "f g"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'aib'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com dígito fora do intervalo a..z",
+   "entrada": {
+    "args": [
+     "f1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'az'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string 'kkkkk' (encode de 'fffff')",
+   "entrada": {
+    "args": [
+     "kkkkk"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'fffff'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}

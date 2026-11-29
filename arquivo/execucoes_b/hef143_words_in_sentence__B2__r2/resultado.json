@@ -1,0 +1,172 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 22,
+ "n_validos": 15,
+ "falsos_alarmes": 0.3181818181818182,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "failed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "failed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "passed",
+  "test_gerado.py::test_c22_r1": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c5_r1": "def test_c5_r1():\n        # [R1/normal] Nenhuma palavra com comprimento primo resulta em string vazia\n>       assert words_in_sentence('four five six') == ''\nE       AssertionError: assert 'six' == ''\nE         \nE         + six\n\ntest_gerado.py:32: AssertionError",
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] Todas as palavras com comprimento primo são mantidas na ordem original\n>       assert words_in_sentence('ab cde fg hij') == 'ab cde fg'\nE       AssertionError: assert 'ab cde fg hij' == 'ab cde fg'\nE         \nE         - ab cde fg\nE         + ab cde fg hij\nE         ?          ++++\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/normal] A ordem original é preservada mesmo quando palavras longas e curtas se alternam\n>       assert words_in_sentence('hello hi world it') == 'hi it'\nE       AssertionError: assert 'hello hi world it' == 'hi it'\nE         \nE         - hi it\nE         + hello hi world it\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/normal] Comprimento 5 (primo) é aceito\n>       assert words_in_sentence('hello world') == 'hello'\nE       AssertionError: assert 'hello world' == 'hello'\nE         \nE         - hello\nE         + hello world\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c18_r1": "def test_c18_r1():\n        # [R1/fronteira] Sentença de 100 caracteres com palavra de comprimento primo 97 e separador: 'a'*97 + ' ' + 'b'*2 (total 100)\n>       assert words_in_sentence('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bb') == 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bb'\nE       AssertionError: assert 'bb' == 'aaaaaaaaaaaa...aaaaaaaaaa bb'\nE         \nE         - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bb\nE         + bb\n\ntest_gerado.py:97: AssertionError",
+  "test_gerado.py::test_c19_r1": "def test_c19_r1():\n        # [R1/fronteira] Sentença no limite superior de 100 caracteres com palavras de comprimentos variados\n>       assert words_in_sentence('ab cd efg hijk lmnop qrstuvwxyz abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopq') == 'ab cd efg lmnop abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopq'\nE       AssertionError: assert 'ab cd efg lmnop' == 'ab cd efg lm...efghijklmnopq'\nE         \nE         - ab cd efg lmnop abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopq\nE         + ab cd efg lmnop\n\ntest_gerado.py:102: AssertionError",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/normal] Palavras de comprimento 2 e 3 (menores primos) são aceitas, 4 não\n>       assert words_in_sentence('one two three four five six') == 'two three five'\nE       AssertionError: assert 'one two three six' == 'two three five'\nE         \nE         - two three five\nE         + one two three six\n\ntest_gerado.py:107: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "sentence": "This is a test"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "sentence": "lets go for swimming"
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "sentence": "abc"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "sentence": "abcd"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "sentence": "four five six"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "sentence": "ab cde fg hij"
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "sentence": "hello hi world it"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "sentence": "ab ab xyz xyz"
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "sentence": "Ab cD efg"
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "sentence": "hello world"
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "sentence": "abcdefg abcdef"
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "sentence": "a bb ccc"
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "sentence": "abcdefghijk ab"
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "sentence": "abcdefghi abcdefghijklm"
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "sentence": "a"
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "sentence": "ab"
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "sentence": "a"
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "sentence": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bb"
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "sentence": "ab cd efg hijk lmnop qrstuvwxyz abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopq"
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "sentence": "one two three four five six"
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "sentence": "abcd xy abcdef zzz qqqq ii"
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "sentence": "THIS Is A TEST"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 15,
+  "equivalentes": 3,
+  "mortos": 12,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

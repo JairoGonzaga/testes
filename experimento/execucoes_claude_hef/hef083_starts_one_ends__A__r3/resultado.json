@@ -1,0 +1,104 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 10,
+ "n_validos": 2,
+ "falsos_alarmes": 0.8,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_n1_retorna_1": "passed",
+  "test_gerado.py::test_r1_n2_retorna_19": "passed",
+  "test_gerado.py::test_r1_n3_formula": "failed",
+  "test_gerado.py::test_r1_n4_formula": "failed",
+  "test_gerado.py::test_r1_n5_formula": "failed",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[2]": "failed",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[3]": "failed",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[4]": "failed",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[5]": "failed",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[6]": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_n3_formula": "def test_r1_n3_formula():\n        # Para n = 3: 2*10^2 - 10^1 = 200 - 10 = 190\n>       assert starts_one_ends(3) == 190\nE       assert 180 == 190\nE        +  where 180 = starts_one_ends(3)\n\ntest_gerado.py:31: AssertionError",
+  "test_gerado.py::test_r1_n4_formula": "def test_r1_n4_formula():\n        # Para n = 4: 2*10^3 - 10^2 = 2000 - 100 = 1900\n>       assert starts_one_ends(4) == 1900\nE       assert 1800 == 1900\nE        +  where 1800 = starts_one_ends(4)\n\ntest_gerado.py:36: AssertionError",
+  "test_gerado.py::test_r1_n5_formula": "def test_r1_n5_formula():\n        # Para n = 5: 2*10^4 - 10^3 = 20000 - 1000 = 19000\n>       assert starts_one_ends(5) == 19000\nE       assert 18000 == 19000\nE        +  where 18000 = starts_one_ends(5)\n\ntest_gerado.py:41: AssertionError",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[2]": "n = 2\n\n    @pytest.mark.parametrize(\"n\", [2, 3, 4, 5, 6])\n    def test_r1_formula_geral_para_n_maior_ou_igual_a_2(n):\n        # Fórmula geral derivada da regra: 2*10^(n-1) - 10^(n-2)\n        esperado = 2 * 10 ** (n - 1) - 10 ** (n - 2)\n>       assert starts_one_ends(n) == esperado\nE       assert 18 == 19\nE        +  where 18 = starts_one_ends(2)\n\ntest_gerado.py:48: AssertionError",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[3]": "n = 3\n\n    @pytest.mark.parametrize(\"n\", [2, 3, 4, 5, 6])\n    def test_r1_formula_geral_para_n_maior_ou_igual_a_2(n):\n        # Fórmula geral derivada da regra: 2*10^(n-1) - 10^(n-2)\n        esperado = 2 * 10 ** (n - 1) - 10 ** (n - 2)\n>       assert starts_one_ends(n) == esperado\nE       assert 180 == 190\nE        +  where 180 = starts_one_ends(3)\n\ntest_gerado.py:48: AssertionError",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[4]": "n = 4\n\n    @pytest.mark.parametrize(\"n\", [2, 3, 4, 5, 6])\n    def test_r1_formula_geral_para_n_maior_ou_igual_a_2(n):\n        # Fórmula geral derivada da regra: 2*10^(n-1) - 10^(n-2)\n        esperado = 2 * 10 ** (n - 1) - 10 ** (n - 2)\n>       assert starts_one_ends(n) == esperado\nE       assert 1800 == 1900\nE        +  where 1800 = starts_one_ends(4)\n\ntest_gerado.py:48: AssertionError",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[5]": "n = 5\n\n    @pytest.mark.parametrize(\"n\", [2, 3, 4, 5, 6])\n    def test_r1_formula_geral_para_n_maior_ou_igual_a_2(n):\n        # Fórmula geral derivada da regra: 2*10^(n-1) - 10^(n-2)\n        esperado = 2 * 10 ** (n - 1) - 10 ** (n - 2)\n>       assert starts_one_ends(n) == esperado\nE       assert 18000 == 19000\nE        +  where 18000 = starts_one_ends(5)\n\ntest_gerado.py:48: AssertionError",
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[6]": "n = 6\n\n    @pytest.mark.parametrize(\"n\", [2, 3, 4, 5, 6])\n    def test_r1_formula_geral_para_n_maior_ou_igual_a_2(n):\n        # Fórmula geral derivada da regra: 2*10^(n-1) - 10^(n-2)\n        esperado = 2 * 10 ** (n - 1) - 10 ** (n - 2)\n>       assert starts_one_ends(n) == esperado\nE       assert 180000 == 190000\nE        +  where 180000 = starts_one_ends(6)\n\ntest_gerado.py:48: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_n1_retorna_1": [
+   {
+    "n": 1
+   }
+  ],
+  "test_gerado.py::test_r1_n2_retorna_19": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_r1_n3_formula": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_n4_formula": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_n5_formula": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[2]": [
+   {
+    "n": 2
+   }
+  ],
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[3]": [
+   {
+    "n": 3
+   }
+  ],
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[4]": [
+   {
+    "n": 4
+   }
+  ],
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[5]": [
+   {
+    "n": 5
+   }
+  ],
+  "test_gerado.py::test_r1_formula_geral_para_n_maior_ou_igual_a_2[6]": [
+   {
+    "n": 6
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 9,
+  "equivalentes": 0,
+  "mortos": 7,
+  "sobreviventes": [
+   "m005",
+   "m009"
+  ]
+ },
+ "mutation_score": 0.7777777777777778
+}

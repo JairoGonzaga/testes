@@ -1,0 +1,264 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia de entrada deve retornar lista vazia, independentemente do substring",
+   "entrada": {
+    "args": [
+     [],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Filtra apenas as strings que contêm o substring, preservando a ordem original",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bacd",
+      "cde",
+      "array"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "bacd",
+     "array"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma string contém o substring: deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "bacd",
+      "cde"
+     ],
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as strings contêm o substring: deve retornar todas, na mesma ordem",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "ba",
+      "cab"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "ba",
+     "cab"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Substring pode ocorrer em qualquer posição da string (início, meio, fim)",
+   "entrada": {
+    "args": [
+     [
+      "xabc",
+      "abcx",
+      "xaby",
+      "xyz"
+     ],
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xabc",
+     "abcx",
+     "xaby"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "A comparação é por substring exato: diferença de maiúsculas/minúsculas não casa",
+   "entrada": {
+    "args": [
+     [
+      "Abc",
+      "abc"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring vazio está contido em qualquer string, então todas as strings devem ser retornadas",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "",
+      "x"
+     ],
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc",
+     "",
+     "x"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia dentro da lista só é selecionada se o substring for vazio",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a",
+      "b"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring igual à string inteira deve selecioná-la",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "ab"
+     ],
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Substring maior que a string não pode estar contido nela",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "abc"
+     ],
+     "abcd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com uma única string que contém o substring",
+   "entrada": {
+    "args": [
+     [
+      "hello"
+     ],
+     "ell"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "hello"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Strings repetidas na entrada devem aparecer repetidas no resultado, na mesma ordem",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "b",
+      "aa"
+     ],
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "aa"
+    ]
+   }
+  }
+ ]
+}

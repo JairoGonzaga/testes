@@ -1,0 +1,346 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: par mais próximo (2.0, 2.2) no meio da lista, retornado em ordem crescente",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1.0, 2.0, 3.0, 4.0, 5.0, 2.2]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(2.0, 2.2)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: valores repetidos devem gerar o par (2.0, 2.0)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1.0, 2.0, 3.0, 4.0, 5.0, 2.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(2.0, 2.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos (tamanho mínimo válido)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1.0, 9.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 9.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com exatamente dois elementos já em ordem decrescente: o retorno deve estar em ordem (menor, maior)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[9.0, 1.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 9.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo está no início da lista",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1.0, 1.1, 5.0, 9.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 1.1)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo está no final da lista",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1.0, 5.0, 9.0, 9.5]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(9.0, 9.5)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista desordenada: o par mais próximo não é adjacente na entrada",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[10.0, 1.0, 7.0, 3.0, 20.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 3.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos com par mais próximo cruzando zero ou entre negativos",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[-5.0, -1.0, -1.2, 4.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-1.2, -1.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo envolvendo um negativo e um positivo pequenos",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[-0.3, 10.0, 0.2, 7.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(-0.3, 0.2)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números de ponto flutuante com diferenças muito pequenas",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[0.001, 0.5, 0.0015, 2.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0.001, 0.0015)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero como um dos elementos do par mais próximo",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[0.0, 0.05, 3.0, 8.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(0.0, 0.05)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Todos os elementos iguais: qualquer par idêntico é válido",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[4.0, 4.0, 4.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(4.0, 4.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números inteiros passados como float, com par mais próximo único",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[100.0, 3.0, 50.0, 4.0, 90.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(3.0, 4.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vários pares com a mesma distância mínima de 1: deve retornar um deles em ordem crescente",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1.0, 2.0, 3.0, 4.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1.0, 2.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista maior com par mais próximo perto do centro",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 25.5, 60.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(25.5, 30.0)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas ocorrências do mesmo valor duplicado em posições distantes",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[7.5, 1.0, 3.0, 7.5, 9.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(7.5, 7.5)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par mais próximo com valores grandes e diferença pequena",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[1000.0, 2000.0, 1000.5]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(1000.0, 1000.5)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores com mesma parte inteira e frações distintas, par mais próximo no meio",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "[2.1, 2.9, 2.45, 8.0]"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "(2.1, 2.45)",
+    "retorno_tipo": "tuple",
+    "aprox": true
+   }
+  }
+ ]
+}

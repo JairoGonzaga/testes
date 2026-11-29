@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: ordena três números em palavras",
+   "entrada": {
+    "args": [
+     "three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one three five"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada com um único número retorna o próprio número",
+   "entrada": {
+    "args": [
+     "five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "five"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação completa de todos os dígitos em ordem inversa",
+   "entrada": {
+    "args": [
+     "nine eight seven six five four three two one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three four five six seven eight nine"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Já ordenada: a saída deve ser igual à entrada",
+   "entrada": {
+    "args": [
+     "zero one two three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two three"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras repetidas devem ser mantidas e agrupadas em ordem",
+   "entrada": {
+    "args": [
+     "three one three one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one one three three"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação com zero como menor valor",
+   "entrada": {
+    "args": [
+     "eight zero five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero five eight"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação com nove como maior valor",
+   "entrada": {
+    "args": [
+     "nine two seven"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "two seven nine"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas palavras iguais retornam as duas na mesma ordem",
+   "entrada": {
+    "args": [
+     "four four"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "four four"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Par de palavras fora de ordem é trocado",
+   "entrada": {
+    "args": [
+     "two one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one two"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitas repetições de vários valores",
+   "entrada": {
+    "args": [
+     "seven two seven two seven zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero two two seven seven seven"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação de palavras de tamanhos diferentes pela ordem numérica e não alfabética",
+   "entrada": {
+    "args": [
+     "eight four one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "one four eight"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência alternada de valores baixos e altos",
+   "entrada": {
+    "args": [
+     "nine zero eight one seven two"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one two seven eight nine"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Cada palavra válida isolada é retornada sem alteração",
+   "entrada": {
+    "args": [
+     "six"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "six"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor valor válido 'zero' ao lado do maior 'nine'",
+   "entrada": {
+    "args": [
+     "nine zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero nine"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par com valores vizinhos 'eight' e 'nine' ordenados corretamente",
+   "entrada": {
+    "args": [
+     "nine eight"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "eight nine"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par com valores vizinhos 'zero' e 'one' ordenados corretamente",
+   "entrada": {
+    "args": [
+     "one zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero one"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas o valor mínimo 'zero' repetido",
+   "entrada": {
+    "args": [
+     "zero zero zero"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "zero zero zero"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas o valor máximo 'nine' repetido",
+   "entrada": {
+    "args": [
+     "nine nine nine"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "nine nine nine"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Palavra fora do conjunto válido ('ten') não deve ser aceita",
+   "entrada": {
+    "args": [
+     "three ten one"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada com um valor inválido isolado ('eleven')",
+   "entrada": {
+    "args": [
+     "eleven"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Dígito numérico em vez de palavra não é válido",
+   "entrada": {
+    "args": [
+     "3 one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Palavra com letras maiúsculas não pertence ao conjunto válido",
+   "entrada": {
+    "args": [
+     "Three one five"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

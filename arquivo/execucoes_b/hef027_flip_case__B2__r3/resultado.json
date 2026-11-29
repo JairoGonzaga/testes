@@ -1,0 +1,168 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 22,
+ "n_validos": 19,
+ "falsos_alarmes": 0.13636363636363635,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "failed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "passed",
+  "test_gerado.py::test_c20_r1": "passed",
+  "test_gerado.py::test_c21_r1": "failed",
+  "test_gerado.py::test_c22_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c10_r1": "def test_c10_r1():\n        # [R1/normal] Aplicar a função duas vezes restaura a string original (idempotência da inversão dupla)\n>       assert flip_case('MiXeD case') == 'MiXeD case'\nE       AssertionError: assert 'mIxEd CASE' == 'MiXeD case'\nE         \nE         - MiXeD case\nE         + mIxEd CASE\n\ntest_gerado.py:57: AssertionError",
+  "test_gerado.py::test_c21_r1": " [R1/invalida] Entrada que não é string (inteiro) não é suportada pela assinatura\n        with pytest.raises(TypeError):\n>           flip_case(123)\n\ntest_gerado.py:113: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nstring = 123\n\n    def flip_case(string: str) -> str:\n        \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n        >>> flip_case('Hello')\n        'hELLO'\n        \"\"\"\n>       return string.swapcase()\n               ^^^^^^^^^^^^^^^\nE       AttributeError: 'int' object has no attribute 'swapcase'\n\nalvo.py:9: AttributeError",
+  "test_gerado.py::test_c22_r1": "est_c22_r1():\n        # [R1/invalida] Entrada None não é uma string válida\n        with pytest.raises(TypeError):\n>           flip_case(None)\n\ntest_gerado.py:119: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nstring = None\n\n    def flip_case(string: str) -> str:\n        \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n        >>> flip_case('Hello')\n        'hELLO'\n        \"\"\"\n>       return string.swapcase()\n               ^^^^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'swapcase'\n\nalvo.py:9: AttributeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "string": "Hello"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "string": "abc"
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "string": "XYZ"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "string": "aBc"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "string": "PyThOn"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "string": "Hello World"
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "string": "a1b2-C3!"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "string": "café"
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "string": "ÉCOLE"
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "string": "MiXeD case"
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "string": "   "
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "string": "12345"
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "string": "a"
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "string": "Z"
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "string": ""
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "string": "a"
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "string": "z"
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "string": "A"
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "string": "Z"
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "string": "@[`{"
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "string": 123
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "string": null
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 0,
+  "equivalentes": 0,
+  "mortos": 0,
+  "sobreviventes": []
+ },
+ "mutation_score": null
+}

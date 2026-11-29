@@ -1,0 +1,174 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dos números é igual à soma dos outros dois (z = x + y), todos inteiros; deve retornar True",
+   "entrada": {
+    "args": [
+     5,
+     2,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um dos números é igual à soma dos outros dois com um negativo (x = y + z); deve retornar True",
+   "entrada": {
+    "args": [
+     3,
+     -2,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum número é igual à soma dos outros dois, todos inteiros; deve retornar False",
+   "entrada": {
+    "args": [
+     3,
+     2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Um número não inteiro (float 3.6) impede o retorno True mesmo havendo soma válida em inteiros; deve retornar False",
+   "entrada": {
+    "args": [
+     3.6,
+     -2.2,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Soma igual a zero com inteiros (x = y + z com y = z = 0 ou similar): 0, 0, 0 satisfaz z = x + y",
+   "entrada": {
+    "args": [
+     0,
+     0,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Números inteiros grandes que satisfazem a igualdade (x + y = z) deve retornar True",
+   "entrada": {
+    "args": [
+     10,
+     20,
+     30
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um número inteiro e outro float iguais à soma (2 + 3.0 = 5 não basta, pois 3.0 não é inteiro); deve retornar False",
+   "entrada": {
+    "args": [
+     2,
+     3.0,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Números inteiros com a soma satisfeita mas um deles é float com parte fracionária nula em posição de soma; deve retornar False",
+   "entrada": {
+    "args": [
+     1,
+     2.5,
+     3.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada do tipo string em vez de número não satisfaz a condição de inteiros; deve retornar False",
+   "entrada": {
+    "args": [
+     "5",
+     2,
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os valores negativos inteiros, com um igual à soma dos outros dois (-5 = -2 + -3); deve retornar True",
+   "entrada": {
+    "args": [
+     -5,
+     -2,
+     -3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": true
+   }
+  }
+ ]
+}

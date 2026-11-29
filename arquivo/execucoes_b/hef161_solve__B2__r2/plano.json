@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String apenas com dígitos não contém letras: deve ser invertida",
+   "entrada": {
+    "args": [
+     "1234"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "4321"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras minúsculas são convertidas para maiúsculas (caso único)",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AB"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não-letra são mantidos; letras têm o caso invertido",
+   "entrada": {
+    "args": [
+     "#a@C"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "#A@c"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas são convertidas para minúsculas",
+   "entrada": {
+    "args": [
+     "ABC"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de maiúsculas e minúsculas tem o caso invertido em cada letra",
+   "entrada": {
+    "args": [
+     "aBcD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AbCd"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras com inversão de caso, mantendo dígitos e símbolos nas mesmas posições",
+   "entrada": {
+    "args": [
+     "a1B2c3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A1b2C3"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços são caracteres não-letra e devem ser mantidos",
+   "entrada": {
+    "args": [
+     "a b c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A B C"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Apenas símbolos (sem letras) implicam inversão da string",
+   "entrada": {
+    "args": [
+     "#@!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "!@#"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String sem letras com espaços é invertida inteiramente, incluindo espaços",
+   "entrada": {
+    "args": [
+     "1 2 3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "3 2 1"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sem letras, a string deve ser invertida (palíndromo permanece igual)",
+   "entrada": {
+    "args": [
+     "12321"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12321"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra minúscula (menor caso com letra) tem caso invertido",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Única letra maiúscula tem caso invertido",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Único caractere não-letra: sem letras, a string é invertida (resultado igual)",
+   "entrada": {
+    "args": [
+     "5"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "5"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia não contém letras e, invertida, continua vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra de fronteira 'a' (início do intervalo minúsculo) e 'z' (fim) são invertidas",
+   "entrada": {
+    "args": [
+     "az"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AZ"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letras de fronteira 'A' e 'Z' (intervalo maiúsculo) são invertidas",
+   "entrada": {
+    "args": [
+     "AZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "az"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres logo abaixo de 'A' ('@') e logo acima de 'Z' ('[') não são letras e são mantidos; sem letras, invertidos",
+   "entrada": {
+    "args": [
+     "@["
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "[@"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caracteres logo abaixo de 'a' ('`') e logo acima de 'z' ('{') não são letras; combinados com letra, são mantidos e a letra tem caso invertido",
+   "entrada": {
+    "args": [
+     "`a{"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "`A{"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caso exemplo com maiúsculas e não-letras intercalados",
+   "entrada": {
+    "args": [
+     "Hello, World!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO, wORLD!"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras acentuadas/não-ASCII: caso invertido conforme convenção de letras de Unicode",
+   "entrada": {
+    "args": [
+     "é"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "É"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Sequência longa de letras minúsculas tem todos os caracteres com caso invertido",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com letras no meio e no fim mantém posições dos não-letras",
+   "entrada": {
+    "args": [
+     "x9Y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "X9y"
+   }
+  }
+ ]
+}

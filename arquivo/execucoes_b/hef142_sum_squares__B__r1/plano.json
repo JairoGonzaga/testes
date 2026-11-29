@@ -1,0 +1,144 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista [1,2,3]; índice 0 é múltiplo de 3 (1^2=1), índices 1 e 2 não são múltiplos de 3 nem de 4 (sem alteração); soma = 1+2+3 = 6",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: nenhuma entrada a processar, soma é 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com negativos: [-1,-5,2,-1,-5]; índice 0 -> (-1)^2=1; índice 3 (múltiplo de 3, não de 4... índice 3 é múltiplo de 3) -> (-1)^2=1; índice 4 é múltiplo de 4 e não de 3 -> (-5)^3=-125; soma = 1+(-5)+2+1+(-125) = -126",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -5,
+      2,
+      -1,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -126
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Índice 0 é múltiplo de 3 e de 4 simultaneamente; a regra de elevar ao quadrado (múltiplo de 3) prevalece, pois cubo só se aplica a múltiplos de 4 que não são múltiplos de 3. Lista [2]: 2^2=4",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 4 (múltiplo de 4, não de 3) é cubado; demais índices (1,2,3) não são alterados exceto o índice 3, que é múltiplo de 3 e é elevado ao quadrado. Lista [0,0,0,0,2]: índice 3 -> 0^2=0; índice 4 -> 2^3=8; soma = 8",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 6 é múltiplo de 3 (não de 4): elevado ao quadrado; índice 8 é múltiplo de 4 e de não-3... 8 não é múltiplo de 3, logo cubado. Lista de 9 zeros exceto posições 6 e 8 iguais a 2: 2^2 + 2^3 = 4 + 8 = 12",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entradas que não são múltiplos de 3 nem de 4 não são alteradas: índices 1,2,5 mantêm valores; lista [10,20,30,40,50,60]: índice 0 (10^2=100), índice 3 (40^2=1600), índice 4 (50^3=125000), índice 5 (60 é índice 5, não múltiplo de 3 nem 4... 5 não é múltiplo de 3 nem 4, logo não alterado: 60); índices 1 e 2 não alterados: 20 e 30 -- índice 2 não é múltiplo de 3 nem 4, então 30 permanece. Soma = 100 + 20 + 30 + 1600 + 125000 + 60 = 126810",
+   "entrada": {
+    "args": [
+     [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 126810
+   }
+  }
+ ]
+}

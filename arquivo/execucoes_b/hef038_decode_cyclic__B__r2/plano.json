@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica string codificada com encode_cyclic de tamanho múltiplo de 3 ('abc' -> 'bca' -> 'abc')",
+   "entrada": {
+    "args": [
+     "bca"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abc"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodifica string de múltiplos grupos completos de três caracteres",
+   "entrada": {
+    "args": [
+     "bcaefd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdef"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia decodifica para string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere (grupo incompleto) permanece inalterado",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois caracteres (grupo incompleto) permanecem inalterados",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo completo seguido de grupo incompleto de 1 caractere: apenas o grupo completo é revertido",
+   "entrada": {
+    "args": [
+     "bcaz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcz"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Grupo completo seguido de grupo incompleto de 2 caracteres",
+   "entrada": {
+    "args": [
+     "bcaxy"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcxy"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres repetidos dentro de um grupo são revertidos corretamente",
+   "entrada": {
+    "args": [
+     "aaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaa"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres não alfabéticos (espaços e dígitos) são tratados como os demais",
+   "entrada": {
+    "args": [
+     "2 1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12 "
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificação de string codificada com encode_cyclic preserva o texto original (round-trip)",
+   "entrada": {
+    "args": [
+     "bcaefdgihk"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghk"
+   }
+  }
+ ]
+}

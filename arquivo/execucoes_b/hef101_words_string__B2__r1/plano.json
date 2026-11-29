@@ -1,0 +1,410 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras separadas por vírgula e espaço (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "Hi, my name is John"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hi",
+     "my",
+     "name",
+     "is",
+     "John"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Seis palavras separadas por vírgula e espaço (exemplo da docstring)",
+   "entrada": {
+    "args": [
+     "One, two, three, four, five, six"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "One",
+     "two",
+     "three",
+     "four",
+     "five",
+     "six"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras separadas apenas por espaços",
+   "entrada": {
+    "args": [
+     "Hello world again"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello",
+     "world",
+     "again"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras separadas apenas por vírgulas (sem espaços)",
+   "entrada": {
+    "args": [
+     "alpha,beta,gamma"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "alpha",
+     "beta",
+     "gamma"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única palavra, sem separadores",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Hello"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas palavras separadas por um único espaço",
+   "entrada": {
+    "args": [
+     "one two"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "one",
+     "two"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas palavras separadas por uma única vírgula",
+   "entrada": {
+    "args": [
+     "one,two"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "one",
+     "two"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Vírgula seguida de espaço como separador misto com espaços simples",
+   "entrada": {
+    "args": [
+     "a, b c, d"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com letras maiúsculas e minúsculas são preservadas",
+   "entrada": {
+    "args": [
+     "Python, JAVA, rust"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Python",
+     "JAVA",
+     "rust"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras contendo dígitos são mantidas como estão",
+   "entrada": {
+    "args": [
+     "abc1, 2def, x3y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abc1",
+     "2def",
+     "x3y"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com hífen ou apóstrofo são mantidas inteiras (apenas vírgula e espaço separam)",
+   "entrada": {
+    "args": [
+     "well-known, don't stop"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "well-known",
+     "don't",
+     "stop"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras com acentos são preservadas",
+   "entrada": {
+    "args": [
+     "café, pão, açúcar"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "café",
+     "pão",
+     "açúcar"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Muitas palavras separadas por vírgula e espaço mantêm a ordem original",
+   "entrada": {
+    "args": [
+     "z, y, x, w, v, u, t"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "z",
+     "y",
+     "x",
+     "w",
+     "v",
+     "u",
+     "t"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras repetidas são todas retornadas, na ordem em que aparecem",
+   "entrada": {
+    "args": [
+     "go, go, stop, go"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "go",
+     "go",
+     "stop",
+     "go"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de um único caractere",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "a"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada composta somente por um separador de vírgula seguido de espaço, sem palavras (retorno vazio ou separadores descartados conforme regra de separação)",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de tamanho mínimo: uma palavra de dois caracteres",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra única longa sem separadores é retornada inteira",
+   "entrada": {
+    "args": [
+     "supercalifragilisticexpialidocious"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "supercalifragilisticexpialidocious"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas palavras separadas por vírgula e espaço, no limite mínimo de separação dupla",
+   "entrada": {
+    "args": [
+     "x, y"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavras separadas por espaços múltiplos consecutivos não geram palavras vazias",
+   "entrada": {
+    "args": [
+     "one  two   three"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "one",
+     "two",
+     "three"
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada que não é string (inteiro) deve gerar erro",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "AttributeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None deve gerar erro",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "AttributeError"
+   }
+  }
+ ]
+}

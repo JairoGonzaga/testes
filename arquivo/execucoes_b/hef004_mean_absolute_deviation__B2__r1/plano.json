@@ -1,0 +1,390 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: MAD de [1,2,3,4] é 1.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único elemento: diferença para a média é zero",
+   "entrada": {
+    "args": [
+     [
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos iguais: desvio absoluto médio é zero",
+   "entrada": {
+    "args": [
+     [
+      7.0,
+      7.0,
+      7.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois elementos: média 2, desvios 1 e 1, MAD = 1.0",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois elementos distantes: média 0, desvios 5 e 5, MAD = 5.0",
+   "entrada": {
+    "args": [
+     [
+      -5.0,
+      5.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 5.0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores inteiros de entrada: [1,2,3,4,5] tem média 3 e MAD = (2+1+0+1+2)/5 = 1.2",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.2
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores negativos: [-1,-2,-3,-4] tem média -2.5 e MAD = 1.0",
+   "entrada": {
+    "args": [
+     [
+      -1.0,
+      -2.0,
+      -3.0,
+      -4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de negativos e positivos: [-3,-1,1,3] tem média 0 e MAD = 2.0",
+   "entrada": {
+    "args": [
+     [
+      -3.0,
+      -1.0,
+      1.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores fracionários: [0.5, 1.5, 2.5] tem média 1.5 e MAD = 2/3",
+   "entrada": {
+    "args": [
+     [
+      0.5,
+      1.5,
+      2.5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2/3"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Assimetria: [1,1,1,10] tem média 3.25 e MAD = (2.25*3 + 6.75)/4 = 3.375",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0,
+      1.0,
+      10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3.375
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem dos elementos não altera o resultado (mesmo conjunto invertido)",
+   "entrada": {
+    "args": [
+     [
+      4.0,
+      3.0,
+      2.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números grandes: [1e6, 2e6, 3e6] tem média 2e6 e MAD = 2e6/3",
+   "entrada": {
+    "args": [
+     [
+      1000000.0,
+      2000000.0,
+      3000000.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2000000.0/3"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números muito pequenos: [1e-6, 3e-6] tem média 2e-6 e MAD = 1e-6",
+   "entrada": {
+    "args": [
+     [
+      1e-06,
+      3e-06
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1e-06
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com repetições: [1,1,2,2] tem média 1.5 e MAD = 0.5",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com zero e valores: [0,0,0,4] tem média 1 e MAD = (1+1+1+3)/4 = 1.5",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      4.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.5
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Duas entradas idênticas: menor lista não trivial com MAD zero",
+   "entrada": {
+    "args": [
+     [
+      2.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Dois elementos próximos: [0.0, 0.001] tem MAD = 0.0005",
+   "entrada": {
+    "args": [
+     [
+      0.0,
+      0.001
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.0005
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Resultado é sempre não negativo: MAD de [-10, 0, 10] é 20/3",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      0.0,
+      10.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "20/3"
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos com decimais longos: [1.1, 2.2, 3.3] tem média 2.2 e MAD = 2.2/3",
+   "entrada": {
+    "args": [
+     [
+      1.1,
+      2.2,
+      3.3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "2.2/3"
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia: a média não é definida, o que sinaliza entrada inválida",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ZeroDivisionError"
+   }
+  }
+ ]
+}

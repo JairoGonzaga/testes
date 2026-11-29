@@ -1,0 +1,246 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: remove a palavra de comprimento ímpar 'a' e 'aaa', mantendo apenas 'aa'",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "a",
+      "aaa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: remove 'a' e 'aaa' (ímpares) e retorna as pares ordenadas",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "a",
+      "aaa",
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "cd"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas strings de comprimento ímpar deve resultar em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "abc",
+      "xyz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista com apenas strings de comprimento par permanece inteira",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "cd",
+      "efgh"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "cd",
+     "efgh"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia tem comprimento par (0) e deve ser mantida",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     ""
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação ascendente por comprimento: strings pares de comprimentos diferentes devem sair do menor para o maior",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "ab",
+      "abcdef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "abcd",
+     "abcdef"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mesmo comprimento: a ordenação deve ser alfabética",
+   "entrada": {
+    "args": [
+     [
+      "dd",
+      "bb",
+      "cc",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "bb",
+     "cc",
+     "dd"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas são permitidas e devem ser preservadas na saída ordenada",
+   "entrada": {
+    "args": [
+     [
+      "bb",
+      "aa",
+      "bb",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "aa",
+     "bb",
+     "bb"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Combinação de regras: remove ímpares, ordena por comprimento e depois alfabeticamente",
+   "entrada": {
+    "args": [
+     [
+      "cccc",
+      "a",
+      "bb",
+      "dddd",
+      "aa",
+      "eee"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "bb",
+     "cccc",
+     "dddd"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comparação alfabética em strings de mesmo comprimento respeita ordem lexicográfica (letras maiúsculas e minúsculas tratadas pelo código point)",
+   "entrada": {
+    "args": [
+     [
+      "ba",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "ba"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 20,
+ "n_validos": 12,
+ "falsos_alarmes": 0.4,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "failed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "failed",
+  "test_gerado.py::test_c14_r1": "failed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "failed",
+  "test_gerado.py::test_c18_r1": "failed",
+  "test_gerado.py::test_c19_r1": "failed",
+  "test_gerado.py::test_c20_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c11_r1": "def test_c11_r1():\n        # [R1/normal] Hash de '12345678901234567890' (apenas dígitos)\n>       assert string_to_md5('12345678901234567890') == 'e807f1fcf82d132f9bb018ca6738a19f'\nE       AssertionError: assert 'fd85e62d9beb...1ec688418b271' == 'e807f1fcf82d...018ca6738a19f'\nE         \nE         - e807f1fcf82d132f9bb018ca6738a19f\nE         + fd85e62d9beb45428771ec688418b271\n\ntest_gerado.py:62: AssertionError",
+  "test_gerado.py::test_c12_r1": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = 'ação'\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^^^^^^^^^^\nE       UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)\n\nalvo.py:11: UnicodeEncodeError",
+  "test_gerado.py::test_c13_r1": "def test_c13_r1():\n        # [R1/normal] Hash de string com símbolos e pontuação\n>       assert string_to_md5('!@#$%^&*()') == '05b28d17a7b6e7d5a5a7a2a0e1c9d9bb'\nE       AssertionError: assert '05b28d17a7b6...e5d8cc43a8bf7' == '05b28d17a7b6...7a2a0e1c9d9bb'\nE         \nE         - 05b28d17a7b6e7d5a5a7a2a0e1c9d9bb\nE         + 05b28d17a7b6e7024b6e5d8cc43a8bf7\n\ntest_gerado.py:72: AssertionError",
+  "test_gerado.py::test_c14_r1": "def test_c14_r1():\n        # [R1/normal] Hash de string com quebra de linha embutida\n>       assert string_to_md5('linha1\\nlinha2') == 'c4d0a0f9c4a1c9e9f0d1c0b1a2e3f4d5'\nE       AssertionError: assert '7e32570356d3...41d64399faa04' == 'c4d0a0f9c4a1...1c0b1a2e3f4d5'\nE         \nE         - c4d0a0f9c4a1c9e9f0d1c0b1a2e3f4d5\nE         + 7e32570356d3889f5fb41d64399faa04\n\ntest_gerado.py:77: AssertionError",
+  "test_gerado.py::test_c17_r1": "def test_c17_r1():\n        # [R1/invalida] Entrada None não é string: deve levantar TypeError (não definido como None, pois a regra só cobre string vazia)\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntest_gerado.py:92: Failed",
+  "test_gerado.py::test_c18_r1": "g_to_md5(123)\n\ntest_gerado.py:99: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = 123\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^\nE       AttributeError: 'int' object has no attribute 'encode'\n\nalvo.py:11: AttributeError",
+  "test_gerado.py::test_c19_r1": "lo'])\n\ntest_gerado.py:105: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = ['Hello']\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^\nE       AttributeError: 'list' object has no attribute 'encode'\n\nalvo.py:11: AttributeError",
+  "test_gerado.py::test_c20_r1": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntext = b'Hello world'\n\n    def string_to_md5(text):\n        \"\"\"\n        Given a string 'text', return its md5 hash equivalent string.\n        If 'text' is an empty string, return None.\n    \n        >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n        \"\"\"\n        import hashlib\n>       return hashlib.md5(text.encode('ascii')).hexdigest() if text else None\n                           ^^^^^^^^^^^\nE       AttributeError: 'bytes' object has no attribute 'encode'. Did you mean: 'decode'?\n\nalvo.py:11: AttributeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "text": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "text": ""
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "text": "a"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "text": " "
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "text": "abc"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "text": "hello"
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "text": "Hello"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "text": "The quick brown fox jumps over the lazy dog"
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "text": "message digest"
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "text": "abcdefghijklmnopqrstuvwxyz"
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "text": "12345678901234567890"
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "text": "ação"
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "text": "!@#$%^&*()"
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "text": "linha1\nlinha2"
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "text": "Hello world"
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "text": "abc"
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "text": null
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "text": 123
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "text": [
+     "Hello"
+    ]
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "text": "b'Hello world'"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": null,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 1,
+  "equivalentes": 0,
+  "mortos": 1,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

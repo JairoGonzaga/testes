@@ -1,0 +1,175 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: lista [1,2,3]; índice 0 (múltiplo de 3) é elevado ao quadrado, índice 1 e 2 permanecem; soma = 1 + 2 + 9 = 6",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista vazia: nenhuma entrada, soma resulta em 0",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com negativos: índices 0 e 3 são múltiplos de 3 (quadrado), índice 4 é múltiplo de 4 e não de 3 (cubo), índices 1 e 2 mantidos; (-1)^2 + (-5) + 2 + (-1)^2 + (-5)^3 = 1 - 5 + 2 + 1 - 125 = -126",
+   "entrada": {
+    "args": [
+     [
+      -1,
+      -5,
+      2,
+      -1,
+      -5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -126
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índice 0 é múltiplo de 3 e de 4 simultaneamente; a regra de cubo só se aplica a múltiplos de 4 que NÃO são múltiplos de 3, logo deve ser elevado ao quadrado: 3^2 = 9",
+   "entrada": {
+    "args": [
+     [
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 9
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Índice 4 é múltiplo de 4 e não de 3: deve ser cubado. Lista de 5 zeros com valor 2 na posição 4: apenas a posição 4 contribui, 2^3 = 8",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Índice 3 é múltiplo de 3 (quadrado, não cubo): valor 2 na posição 3 contribui 2^2 = 4",
+   "entrada": {
+    "args": [
+     [
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Índices que não são múltiplos de 3 nem de 4 (1, 2, 5) não são alterados; lista [0,7,8,0,0,9] com índices 0 e 3 zerados: contribuição apenas de 7+8+9 = 24 no índice 1,2,5 mais quadrados nos índices 0 e 3 (zeros) = 24",
+   "entrada": {
+    "args": [
+     [
+      0,
+      7,
+      8,
+      0,
+      0,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 24
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento negativo na posição 0 (múltiplo de 3): (-4)^2 = 16",
+   "entrada": {
+    "args": [
+     [
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 16
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos fora de índices múltiplos de 3 ou 4 não são alterados: lista [1,10,100] somente índice 0 é elevado ao quadrado (1), índices 1 e 2 mantidos (10 e 100): total 111",
+   "entrada": {
+    "args": [
+     [
+      1,
+      10,
+      100
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 111
+   }
+  }
+ ]
+}

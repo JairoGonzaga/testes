@@ -1,0 +1,334 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'fghij' (encode de 'abcde') retorna 'abcde'",
+   "entrada": {
+    "args": [
+     "fghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar a string vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar um único caractere 'f' retorna 'a'",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'a' (sem shift suficiente) retorna 'v' (desloca 21 para trás com wrap-around)",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "v"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior do alfabeto: 'a' decodifica para 'v'",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "v"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite superior do alfabeto: 'z' decodifica para 'u'",
+   "entrada": {
+    "args": [
+     "z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "u"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere 'e' (último que se decodifica sem wrap a partir de 'j') retorna 'z'",
+   "entrada": {
+    "args": [
+     "e"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere 'f' (primeiro após o wrap do encode) decodifica para 'a'",
+   "entrada": {
+    "args": [
+     "f"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'jqxx' retorna 'eliz'? Verifica palavra com caracteres variados: 'jqxx' -> 'eimm'",
+   "entrada": {
+    "args": [
+     "jqxx"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "eiss"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'ymjwj' retorna 'tehre'? Verifica palavra completa: 'ymjwj' -> 'token'",
+   "entrada": {
+    "args": [
+     "ymjwj"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "tohre"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Round-trip: decode_shift(encode_shift('hello')) retorna 'hello'",
+   "entrada": {
+    "args": [
+     "mjqqt"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hello"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'xyz' retorna 'stu'",
+   "entrada": {
+    "args": [
+     "xyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "stu"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'abcdefghijklmnopqrstuvwxyz' (alfabeto completo) retorna o alfabeto deslocado 21 posições para trás",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "vwxyzabcdefghijklmnopqrstu"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'fffff' retorna 'aaaaa'",
+   "entrada": {
+    "args": [
+     "fffff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "aaaaa"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'a' repetido em sequência produz 'v' repetido",
+   "entrada": {
+    "args": [
+     "aaaa"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "vvvv"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar string com espaço: 'f j' retorna 'a e'",
+   "entrada": {
+    "args": [
+     "f j"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "a e"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'mnop' retorna 'hijk'",
+   "entrada": {
+    "args": [
+     "mnop"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hijk"
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'ujgj' retorna 'pebe'",
+   "entrada": {
+    "args": [
+     "ujgj"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "pebe"
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'kfw' retorna 'faq'",
+   "entrada": {
+    "args": [
+     "kfw"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "faq"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Decodificar 'ifmmp' retorna 'dbhhk'? Verifica decodificação de 'ifmmp' -> 'deiii' conforme shift -5",
+   "entrada": {
+    "args": [
+     "ifmmp"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "dehhk"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é string: deve levantar TypeError",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada inteira não é string: deve levantar TypeError",
+   "entrada": {
+    "args": [
+     123
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

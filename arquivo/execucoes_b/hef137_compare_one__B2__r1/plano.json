@@ -1,0 +1,392 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro menor contra float maior: retorna o float maior no tipo original",
+   "entrada": {
+    "args": [
+     1,
+     2.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2.5
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro maior contra float menor: retorna o inteiro maior no tipo original",
+   "entrada": {
+    "args": [
+     3,
+     2.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Int contra string com vírgula decimal maior: retorna a string original",
+   "entrada": {
+    "args": [
+     1,
+     "2,3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "2,3"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com vírgula contra string sem separador: retorna a string maior no tipo original",
+   "entrada": {
+    "args": [
+     "5,1",
+     "6"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "6"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com vírgula maior contra string inteira menor",
+   "entrada": {
+    "args": [
+     "6,5",
+     "6"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "6,5"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com ponto decimal como representação real: retorna a string maior",
+   "entrada": {
+    "args": [
+     "2.7",
+     "2.5"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "2.7"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com ponto decimal contra string com vírgula: compara valores reais e retorna a maior string",
+   "entrada": {
+    "args": [
+     "1.5",
+     "1,6"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1,6"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois inteiros diferentes: retorna o maior",
+   "entrada": {
+    "args": [
+     10,
+     4
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 10
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois floats diferentes: retorna o maior",
+   "entrada": {
+    "args": [
+     0.25,
+     0.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0.5
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Dois inteiros negativos: retorna o maior (menos negativo)",
+   "entrada": {
+    "args": [
+     -7,
+     -3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -3
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Float negativo contra inteiro positivo: retorna o positivo",
+   "entrada": {
+    "args": [
+     -1.5,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas strings com ponto decimal diferentes: retorna a string maior",
+   "entrada": {
+    "args": [
+     "0.9",
+     "0.10"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0.9"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Float contra string com vírgula maior: retorna a string",
+   "entrada": {
+    "args": [
+     4.2,
+     "4,3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "4,3"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com vírgula contra int menor: retorna a string com vírgula",
+   "entrada": {
+    "args": [
+     "12,5",
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12,5"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro maior contra string menor com vírgula: retorna o inteiro",
+   "entrada": {
+    "args": [
+     20,
+     "19,9"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 20
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Zero contra valor negativo muito pequeno: retorna zero",
+   "entrada": {
+    "args": [
+     0,
+     -0.0001
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores quase iguais (diferença mínima) como floats: retorna o maior",
+   "entrada": {
+    "args": [
+     1.0000001,
+     1.0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1.0000001
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores iguais como inteiros: retorna None",
+   "entrada": {
+    "args": [
+     5,
+     5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valores iguais como floats: retorna None",
+   "entrada": {
+    "args": [
+     2.5,
+     2.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Igualdade entre float e string com vírgula equivalente: retorna None",
+   "entrada": {
+    "args": [
+     2.5,
+     "2,5"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Igualdade entre inteiro e string equivalente: retorna None",
+   "entrada": {
+    "args": [
+     1,
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Igualdade entre strings com vírgula e ponto equivalentes: retorna None",
+   "entrada": {
+    "args": [
+     "3,5",
+     "3.5"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C23",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Igualdade entre strings idênticas: retorna None",
+   "entrada": {
+    "args": [
+     "7,25",
+     "7,25"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": null
+   }
+  },
+  {
+   "id": "C24",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Inteiro grande contra float menor: retorna o inteiro grande",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**30"
+     },
+     1.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "10**30"
+    }
+   }
+  }
+ ]
+}

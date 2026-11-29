@@ -1,0 +1,340 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da especificação: 'This is a test' -> apenas 'is' (comprimento 2 é primo; 'This' 4, 'a' 1, 'test' 4 não são primos)",
+   "entrada": {
+    "args": [
+     "This is a test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "is"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da especificação: 'lets go for swimming' -> 'go for' (comprimentos 3, 2 e 3 são primos; 'lets' 4 e 'swimming' 8 não)",
+   "entrada": {
+    "args": [
+     "lets go for swimming"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "go for"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única palavra de comprimento primo (3) é devolvida sem espaços extras",
+   "entrada": {
+    "args": [
+     "cat"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "cat"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Uma única palavra de comprimento não primo (4) resulta em string vazia",
+   "entrada": {
+    "args": [
+     "test"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhuma palavra com comprimento primo: todos os comprimentos são 1, 4, 6 ou 8 -> string vazia",
+   "entrada": {
+    "args": [
+     "a test hello world"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras com comprimento primo são mantidas na ordem original",
+   "entrada": {
+    "args": [
+     "ab cde fg hij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab cde fg hij"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "A ordem original das palavras é preservada mesmo quando a palavra mais longa vem primeiro",
+   "entrada": {
+    "args": [
+     "abcdefg xy abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefg xy abc"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras repetidas são mantidas quando possuem comprimento primo",
+   "entrada": {
+    "args": [
+     "ab ab xyz ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab ab xyz ab"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de palavras primas e não primas no início, meio e fim da frase",
+   "entrada": {
+    "args": [
+     "abcd ef ghijk lmnop qr"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ef ghijk qr"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 5 (primo) é aceito; palavras de comprimento 4 e 6 são descartadas",
+   "entrada": {
+    "args": [
+     "abcde abcd abcdef"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcde"
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 7 (primo) é aceito; comprimento 9 (composto) é descartado",
+   "entrada": {
+    "args": [
+     "abcdefg abcdefghi"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefg"
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 11 (primo) é aceito; comprimento 10 é descartado",
+   "entrada": {
+    "args": [
+     "abcdefghijk abcdefghij"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijk"
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Comprimento 13 (primo) é aceito",
+   "entrada": {
+    "args": [
+     "abcdefghijklm"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijklm"
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: comprimento 1 não é primo e a palavra deve ser descartada",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Menor primo (2) é aceito, dos dois lados do limite com o comprimento 1",
+   "entrada": {
+    "args": [
+     "a ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de tamanho máximo (100 caracteres): palavra prima de comprimento 97 seguida de ' b' (comprimento 1, descartada)",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "'a' * 97 + ' b'"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": {
+     "$expr": "'a' * 97"
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de 100 caracteres com uma única palavra de comprimento 100 (composto) -> string vazia",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "'a' * 100"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entrada de tamanho mínimo: uma única letra, comprimento 1, resulta em string vazia",
+   "entrada": {
+    "args": [
+     "x"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras maiúsculas e minúsculas são tratadas igualmente na contagem de comprimento",
+   "entrada": {
+    "args": [
+     "ABC def GHIJ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC def"
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de comprimento 2 consecutivas são todas mantidas, separadas por um espaço",
+   "entrada": {
+    "args": [
+     "ab cd ef gh"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ab cd ef gh"
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra de comprimento primo grande (23) é aceita",
+   "entrada": {
+    "args": [
+     "abcdefghijklmnopqrstuvw"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "abcdefghijklmnopqrstuvw"
+   }
+  },
+  {
+   "id": "C22",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de comprimento 1 intercaladas com palavras primas são descartadas e a ordem é mantida",
+   "entrada": {
+    "args": [
+     "a bb c ddd e fff"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "bb ddd fff"
+   }
+  }
+ ]
+}

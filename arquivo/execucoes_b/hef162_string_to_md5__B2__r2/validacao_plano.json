@@ -1,0 +1,17 @@
+[
+ {
+  "chamada": 1,
+  "casos_validos": 16,
+  "erros": [
+   "caso C9: $expr chama função não permitida: \"len(string_to_md5('qualquer texto'))\"",
+   "caso C15: $expr chama função não permitida: \"__import__('hashlib').md5(('a' * 1000).encode('utf-8')).hexdigest()\"",
+   "caso C16: $expr chama função não permitida: \"__import__('hashlib').md5('!@#$%^&*()'.encode('utf-8')).hexdigest()\"",
+   "caso C18: $expr chama função não permitida: \"__import__('hashlib').md5('linha1\\\\nlinha2'.encode('utf-8')).hexdigest()\""
+  ]
+ },
+ {
+  "chamada": 2,
+  "casos_validos": 20,
+  "erros": []
+ }
+]

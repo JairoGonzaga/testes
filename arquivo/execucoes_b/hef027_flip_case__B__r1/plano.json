@@ -1,0 +1,154 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: letras maiúsculas e minúsculas são invertidas",
+   "entrada": {
+    "args": [
+     "Hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hELLO"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String apenas com letras minúsculas deve virar maiúsculas",
+   "entrada": {
+    "args": [
+     "abc"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "ABC"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String apenas com letras maiúsculas deve virar minúsculas",
+   "entrada": {
+    "args": [
+     "XYZ"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "xyz"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Alternância de caixa em sequência mista",
+   "entrada": {
+    "args": [
+     "aBcDeF"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "AbCdEf"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia retorna string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere único minúsculo é convertido para maiúsculo",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Caractere único maiúsculo é convertido para minúsculo",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "z"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Caracteres que não são letras (dígitos, espaços, pontuação) permanecem inalterados",
+   "entrada": {
+    "args": [
+     "a1 B2!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "A1 b2!"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String composta somente por caracteres não alfabéticos permanece igual",
+   "entrada": {
+    "args": [
+     "123 !?"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "123 !?"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Aplicar a função duas vezes restitui a string original",
+   "entrada": {
+    "args": [
+     "HeLLo WoRLd"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "hEllO wOrlD"
+   }
+  }
+ ]
+}

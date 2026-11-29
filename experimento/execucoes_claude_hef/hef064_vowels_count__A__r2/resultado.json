@@ -1,0 +1,143 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 15,
+ "n_validos": 13,
+ "falsos_alarmes": 0.13333333333333333,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_docstring_example_abcde": "passed",
+  "test_gerado.py::test_r1_docstring_example_acedy_uppercase": "passed",
+  "test_gerado.py::test_r1_empty_string_returns_zero": "failed",
+  "test_gerado.py::test_r1_no_vowels_returns_zero": "passed",
+  "test_gerado.py::test_r1_all_five_vowels": "passed",
+  "test_gerado.py::test_r1_all_vowels_uppercase": "passed",
+  "test_gerado.py::test_r1_mixed_case_vowels": "passed",
+  "test_gerado.py::test_r1_repeated_vowels_are_all_counted": "passed",
+  "test_gerado.py::test_r1_y_at_end_is_counted_lowercase": "passed",
+  "test_gerado.py::test_r1_y_at_end_is_counted_uppercase": "passed",
+  "test_gerado.py::test_r1_y_not_at_end_is_not_counted": "passed",
+  "test_gerado.py::test_r1_y_only_at_end_with_other_vowels": "passed",
+  "test_gerado.py::test_r1_word_with_y_middle_and_end": "failed",
+  "test_gerado.py::test_r1_single_consonant_returns_zero": "passed",
+  "test_gerado.py::test_r1_single_vowel_returns_one": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_empty_string_returns_zero": "eturn _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ns = ''\n\n    def vowels_count(s):\n        \"\"\"Write a function vowels_count which takes a string representing\n        a word as input and returns the number of vowels in the string.\n        Vowels in this case are 'a', 'e', 'i', 'o', 'u'. Here, 'y' is also a\n        vowel, but only when it is at the end of the given word.\n    \n        Example:\n        >>> vowels_count(\"abcde\")\n        2\n        >>> vowels_count(\"ACEDY\")\n        3\n        \"\"\"\n        vowels = \"aeiouAEIOU\"\n        n_vowels = sum(c in vowels for c in s)\n>       if s[-1] == 'y' or s[-1] == 'Y':\n           ^^^^^\nE       IndexError: string index out of range\n\nalvo.py:21: IndexError",
+  "test_gerado.py::test_r1_word_with_y_middle_and_end": "def test_r1_word_with_y_middle_and_end():\n        # 'y' no meio não conta, 'y' final conta.\n>       assert vowels_count(\"yesterday\") == 3  # 'e', 'a', 'y' final\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert 4 == 3\nE        +  where 4 = vowels_count('yesterday')\n\ntest_gerado.py:71: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_docstring_example_abcde": [
+   {
+    "s": "abcde"
+   }
+  ],
+  "test_gerado.py::test_r1_docstring_example_acedy_uppercase": [
+   {
+    "s": "ACEDY"
+   }
+  ],
+  "test_gerado.py::test_r1_empty_string_returns_zero": [
+   {
+    "s": ""
+   }
+  ],
+  "test_gerado.py::test_r1_no_vowels_returns_zero": [
+   {
+    "s": "bcdfg"
+   }
+  ],
+  "test_gerado.py::test_r1_all_five_vowels": [
+   {
+    "s": "aeiou"
+   }
+  ],
+  "test_gerado.py::test_r1_all_vowels_uppercase": [
+   {
+    "s": "AEIOU"
+   }
+  ],
+  "test_gerado.py::test_r1_mixed_case_vowels": [
+   {
+    "s": "AeIoU"
+   }
+  ],
+  "test_gerado.py::test_r1_repeated_vowels_are_all_counted": [
+   {
+    "s": "banana"
+   }
+  ],
+  "test_gerado.py::test_r1_y_at_end_is_counted_lowercase": [
+   {
+    "s": "y"
+   },
+   {
+    "s": "sky"
+   }
+  ],
+  "test_gerado.py::test_r1_y_at_end_is_counted_uppercase": [
+   {
+    "s": "Y"
+   },
+   {
+    "s": "SKY"
+   }
+  ],
+  "test_gerado.py::test_r1_y_not_at_end_is_not_counted": [
+   {
+    "s": "yes"
+   },
+   {
+    "s": "myth"
+   },
+   {
+    "s": "yyy"
+   }
+  ],
+  "test_gerado.py::test_r1_y_only_at_end_with_other_vowels": [
+   {
+    "s": "ayy"
+   },
+   {
+    "s": "aey"
+   }
+  ],
+  "test_gerado.py::test_r1_word_with_y_middle_and_end": [
+   {
+    "s": "yesterday"
+   }
+  ],
+  "test_gerado.py::test_r1_single_consonant_returns_zero": [
+   {
+    "s": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_single_vowel_returns_one": [
+   {
+    "s": "a"
+   },
+   {
+    "s": "E"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 12,
+  "equivalentes": 2,
+  "mortos": 10,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

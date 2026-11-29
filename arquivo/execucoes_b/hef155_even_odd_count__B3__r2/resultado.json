@@ -1,0 +1,173 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 23,
+ "n_validos": 21,
+ "falsos_alarmes": 0.08695652173913043,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "passed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "passed",
+  "test_gerado.py::test_c20_r1": "passed",
+  "test_gerado.py::test_c21_r1": "passed",
+  "test_gerado.py::test_c22_r1": "passed",
+  "test_gerado.py::test_c23_r1": "failed",
+  "test_gerado.py::test_c24_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c23_r1": "            ^^^^^^^^^^^^^^^^^^^^\n\ntest_gerado.py:159: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nnum = 12.5\n\n    def even_odd_count(num):\n        \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n    \n         Example:\n            even_odd_count(-12) ==> (1, 1)\n            even_odd_count(123) ==> (1, 2)\n        \"\"\"\n        even_count = 0\n        odd_count = 0\n        for i in str(abs(num)):\n>           if int(i)%2==0:\n               ^^^^^^\nE           ValueError: invalid literal for int() with base 10: '.'\n\nalvo.py:13: ValueError",
+  "test_gerado.py::test_c24_r1": ">       r = even_odd_count('123')\n            ^^^^^^^^^^^^^^^^^^^^^\n\ntest_gerado.py:166: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nconftest.py:44: in _espiao\n    return _original(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nnum = '123'\n\n    def even_odd_count(num):\n        \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n    \n         Example:\n            even_odd_count(-12) ==> (1, 1)\n            even_odd_count(123) ==> (1, 2)\n        \"\"\"\n        even_count = 0\n        odd_count = 0\n>       for i in str(abs(num)):\n                     ^^^^^^^^\nE       TypeError: bad operand type for abs(): 'str'\n\nalvo.py:12: TypeError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "num": -12
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "num": 123
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "num": 4
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "num": 7
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "num": 2468
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "num": 1357
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "num": -24
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "num": -5
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "num": 10
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "num": 0
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "num": 1000
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "num": 1111
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "num": 98765
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "num": 99
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "num": 9
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "num": 1
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "num": -1
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "num": -101
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "num": 30
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "num": 100
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "num": 999
+   }
+  ],
+  "test_gerado.py::test_c23_r1": [
+   {
+    "num": 12.5
+   }
+  ],
+  "test_gerado.py::test_c24_r1": [
+   {
+    "num": "123"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 10,
+  "equivalentes": 0,
+  "mortos": 10,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

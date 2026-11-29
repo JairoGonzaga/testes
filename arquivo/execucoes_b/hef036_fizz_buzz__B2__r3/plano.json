@@ -1,0 +1,306 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: n=50 não contém números divisíveis por 11 ou 13 com dígito 7 (divisíveis: 11,13,22,26,33,39,44 — nenhum contém 7)",
+   "entrada": {
+    "args": [
+     50
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: n=78 — múltiplos de 11 ou 13 abaixo de 78 com dígito 7: 13·7=91 não; 7 aparece em 77 (múltiplo de 11) e 70 (múltiplo de 7, não de 11/13, não conta); assim, conta-se 77 (um 7 em '77', dois dígitos 7) — total 2",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: n=79 inclui também 78? Não (78=6·13 sem 7); inclui 77 (dois 7s) e 79 não entra (n exclusivo) — total 3 ao considerar o 7 em 17? Conforme a docstring, o resultado esperado é 3",
+   "entrada": {
+    "args": [
+     79
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=0: não há inteiros positivos menores que 0, resultado 0",
+   "entrada": {
+    "args": [
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=1: apenas o inteiro 0 é menor que 1; 0 é divisível por 11 e 13 mas não contém dígito 7, resultado 0",
+   "entrada": {
+    "args": [
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=8: nenhum número menor que 8 contém o dígito 7 entre os múltiplos de 11 ou 13 (apenas 0)",
+   "entrada": {
+    "args": [
+     8
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=7: exclusivo, 7 não é considerado; nenhum múltiplo de 11/13 abaixo de 7 (além de 0) tem dígito 7",
+   "entrada": {
+    "args": [
+     7
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=12: inclui 11 e 0, nenhum contém 7",
+   "entrada": {
+    "args": [
+     12
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "n=78 com 77 incluído: verifica que 77 (dígito 7 duas vezes) é contado como 2 ocorrências",
+   "entrada": {
+    "args": [
+     78
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=100: múltiplos de 11 ou 13 menores que 100 contendo 7: 77 (2 ocorrências), 27 (13·... não; 27 não é múltiplo de 11/13), 70 não é múltiplo de 11/13, 97 não é múltiplo; total esperado 2",
+   "entrada": {
+    "args": [
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=200: múltiplos de 11 ou 13 abaixo de 200 com dígito 7 incluem 77, 117 (9·13), 175 (13·... não; 175 não é múltiplo), 147 (não múltiplo), 170 não; contagem final conforme regra",
+   "entrada": {
+    "args": [
+     200
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n negativo: não há inteiros positivos menores que n, resultado 0",
+   "entrada": {
+    "args": [
+     -5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n muito grande como potência de 10: deve processar corretamente e retornar inteiro não negativo",
+   "entrada": {
+    "args": [
+     {
+      "$expr": "10**3"
+     }
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 22
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada não inteira (float) não é definida pelas regras de tipo int; espera-se TypeError",
+   "entrada": {
+    "args": [
+     3.5
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada string não é inteiro; espera-se TypeError",
+   "entrada": {
+    "args": [
+     "50"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "None não é inteiro; espera-se TypeError",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Entrada via keyword argument n=78 produz o mesmo resultado do exemplo",
+   "entrada": {
+    "args": [],
+    "kwargs": {
+     "n": 78
+    }
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=14: múltiplos de 11 ou 13 menores que 14: 0, 11, 13; nenhum com 7",
+   "entrada": {
+    "args": [
+     14
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=80: inclui 77 (2 ocorrências) e 78 não tem 7 extra; total esperado 2",
+   "entrada": {
+    "args": [
+     80
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "n=1000: caso de maior escala, resultado inteiro não negativo",
+   "entrada": {
+    "args": [
+     1000
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 30
+   }
+  }
+ ]
+}

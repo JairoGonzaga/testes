@@ -1,0 +1,496 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 22,
+ "n_validos": 17,
+ "falsos_alarmes": 0.22727272727272727,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "passed",
+  "test_gerado.py::test_c7_r1": "passed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "failed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "passed",
+  "test_gerado.py::test_c20_r1": "failed",
+  "test_gerado.py::test_c21_r1": "failed",
+  "test_gerado.py::test_c22_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/normal] Grid 3x3 com k=2: 1 no centro, vizinhos 2,4,6,8; o menor vizinho é 2\n>       assert minPath([[9, 8, 7], [6, 1, 5], [4, 3, 2]], 2) == [1, 2]\nE       assert [1, 3] == [1, 2]\nE         \nE         At index 1 diff: 3 != 2\nE         Use -v to get more diff\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c12_r1": "def test_c12_r1():\n        # [R1/normal] Grid 3x3 com 1 no canto superior direito e k=3: caminho começa em 1 e segue o menor vizinho\n>       assert minPath([[1, 9, 8], [7, 6, 5], [4, 3, 2]], 3) == [1, 8, 1]\nE       assert [1, 7, 1] == [1, 8, 1]\nE         \nE         At index 1 diff: 7 != 8\nE         Use -v to get more diff\n\ntest_gerado.py:67: AssertionError",
+  "test_gerado.py::test_c20_r1": "def test_c20_r1():\n        # [R1/fronteira] Grid 3x3 com 1 no centro e k=3: o caminho começa em 1 (o menor valor), mesmo sendo o centro\n>       assert minPath([[9, 8, 7], [6, 1, 5], [4, 3, 2]], 3) == [1, 2, 1]\nE       assert [1, 3, 1] == [1, 2, 1]\nE         \nE         At index 1 diff: 3 != 2\nE         Use -v to get more diff\n\ntest_gerado.py:107: AssertionError",
+  "test_gerado.py::test_c21_r1": "def test_c21_r1():\n        # [R1/invalida] Caminho de tamanho k=0 não é positivo, viola a especificação de k como inteiro positivo\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:112: Failed",
+  "test_gerado.py::test_c22_r1": "def test_c22_r1():\n        # [R1/invalida] k negativo não é inteiro positivo, viola a especificação\n>       with pytest.raises(ValueError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntest_gerado.py:118: Failed"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "grid": [
+     [
+      5,
+      9,
+      3
+     ],
+     [
+      4,
+      1,
+      6
+     ],
+     [
+      7,
+      8,
+      2
+     ]
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 4
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "grid": [
+     [
+      4,
+      3
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "grid": [
+     [
+      9,
+      8,
+      7
+     ],
+     [
+      6,
+      1,
+      5
+     ],
+     [
+      4,
+      3,
+      2
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "k": 4
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "k": 5
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "grid": [
+     [
+      1,
+      9,
+      8
+     ],
+     [
+      7,
+      6,
+      5
+     ],
+     [
+      4,
+      3,
+      2
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      5,
+      6,
+      7,
+      8
+     ],
+     [
+      9,
+      10,
+      11,
+      12
+     ],
+     [
+      13,
+      14,
+      15,
+      16
+     ]
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      5,
+      6,
+      7,
+      8
+     ],
+     [
+      9,
+      10,
+      11,
+      12
+     ],
+     [
+      13,
+      14,
+      15,
+      16
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "grid": [
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "grid": [
+     [
+      1,
+      3,
+      9
+     ],
+     [
+      8,
+      7,
+      6
+     ],
+     [
+      5,
+      4,
+      2
+     ]
+    ],
+    "k": 2
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 5
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "grid": [
+     [
+      4,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "k": 1
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "k": 6
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "grid": [
+     [
+      9,
+      8,
+      7
+     ],
+     [
+      6,
+      1,
+      5
+     ],
+     [
+      4,
+      3,
+      2
+     ]
+    ],
+    "k": 3
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 0
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": -1
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 28,
+  "equivalentes": 3,
+  "mortos": 22,
+  "sobreviventes": [
+   "m006",
+   "m007",
+   "m018"
+  ]
+ },
+ "mutation_score": 0.88
+}

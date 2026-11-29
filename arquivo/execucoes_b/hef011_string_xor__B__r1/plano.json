@@ -1,0 +1,132 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: XOR bit a bit de '010' e '110' resulta em '100'",
+   "entrada": {
+    "args": [
+     "010",
+     "110"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "100"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR de duas strings idênticas resulta em zeros de mesmo comprimento",
+   "entrada": {
+    "args": [
+     "1011",
+     "1011"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0000"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com string composta apenas por zeros mantém a outra string inalterada",
+   "entrada": {
+    "args": [
+     "1101",
+     "0000"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1101"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR com string composta apenas por uns inverte todos os bits da outra",
+   "entrada": {
+    "args": [
+     "1010",
+     "1111"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0101"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "XOR é comutativo: a^b e b^a produzem o mesmo resultado",
+   "entrada": {
+    "args": [
+     "1100",
+     "1010"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0110"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas de um único bit, caso 0 XOR 1",
+   "entrada": {
+    "args": [
+     "0",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "1"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas de um único bit, caso 1 XOR 1",
+   "entrada": {
+    "args": [
+     "1",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "0"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Entradas vazias resultam em string vazia",
+   "entrada": {
+    "args": [
+     "",
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: [15, -73, 14, -15] — 15 (1 e 5 ímpares, >10) e -73 (|-73|: 7 e 3 ímpares, >10) contam; 14 tem último dígito par; -15 não é >10. Esperado 1 apenas se -73 não contar: pela regra o valor é avaliado como número, -73 não é >10, logo apenas 15 conta.",
+   "entrada": {
+    "args": [
+     [
+      15,
+      -73,
+      14,
+      -15
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: [33, -2, -3, 45, 21, 109] — 33 e 45 e 21 e 109 têm primeiro e último dígitos ímpares e são >10 só para 33, 45, 21, 109; esperado 2 conforme docstring.",
+   "entrada": {
+    "args": [
+     [
+      33,
+      -2,
+      -3,
+      45,
+      21,
+      109
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia não possui elementos que satisfaçam a condição, retorno 0.",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Um único elemento que satisfaz a condição: 11 (>10, primeiro e último dígitos 1 e 1 ímpares).",
+   "entrada": {
+    "args": [
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum elemento satisfaz: todos são <=10.",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor exatamente 10 não é maior que 10; primeiro e último dígito são 1 e 0 (0 par) — não conta.",
+   "entrada": {
+    "args": [
+     [
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 11 logo acima do limite de 10: >10 e dígitos 1 e 1 ímpares — conta.",
+   "entrada": {
+    "args": [
+     [
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Valor 9 é ímpar nos dígitos mas não é >10 — não conta.",
+   "entrada": {
+    "args": [
+     [
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primeiro dígito ímpar (1) e último dígito par (2) em 12 — não conta.",
+   "entrada": {
+    "args": [
+     [
+      12
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Primeiro dígito par (2) e último ímpar (3) em 23 — não conta.",
+   "entrada": {
+    "args": [
+     [
+      23
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um só dígito ímpar com valor >10 é impossível; verifica dois dígitos ímpares 13 (1 e 3) — conta.",
+   "entrada": {
+    "args": [
+     [
+      13
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com primeiro e último dígitos ímpares e três dígitos, 135 — conta.",
+   "entrada": {
+    "args": [
+     [
+      135
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com dígito do meio par mas extremos ímpares, 141 (1 e 1 ímpares, >10) — conta, pois só extremos importam.",
+   "entrada": {
+    "args": [
+     [
+      141
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número com extremos pares e meio ímpar, 282 — não conta.",
+   "entrada": {
+    "args": [
+     [
+      282
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativos: -19 tem |valor| 19 >10 e dígitos 1 e 9 ímpares — pela regra de números maiores que 10, -19 não é >10, portanto não conta.",
+   "entrada": {
+    "args": [
+     [
+      -19
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista mista: 17, 18, 19, 20 — apenas 17 (1 e 7 ímpares, >10) e 19 (1 e 9 ímpares, >10) contam.",
+   "entrada": {
+    "args": [
+     [
+      17,
+      18,
+      19,
+      20
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Repetição de elementos válidos conta cada ocorrência: [11, 11, 11] resulta em 3.",
+   "entrada": {
+    "args": [
+     [
+      11,
+      11,
+      11
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos satisfazem: [33, 55, 77, 99] resulta em 4.",
+   "entrada": {
+    "args": [
+     [
+      33,
+      55,
+      77,
+      99
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valor grande 999999 com extremos ímpares e >10 — conta.",
+   "entrada": {
+    "args": [
+     [
+      999999
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 1
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Entrada None não é uma lista de números; a função deve falhar ao iterar.",
+   "entrada": {
+    "args": [
+     null
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "TypeError"
+   }
+  }
+ ]
+}

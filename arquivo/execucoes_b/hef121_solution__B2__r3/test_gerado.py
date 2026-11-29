@@ -1,0 +1,108 @@
+"""Testes gerados pela condição B2 (agente v2) para hef121_solution."""
+
+import math
+
+import pytest
+
+from alvo import solution
+
+
+def test_c1_r1():
+    # [R1/normal] Exemplo da docstring: elementos ímpares em posições pares (índices 0 e 2): 5 e 7 somam 12
+    assert solution([5, 8, 7, 1]) == 12
+
+
+def test_c2_r1():
+    # [R1/normal] Exemplo da docstring: todos ímpares, posições pares 0,2,4 somam 3+3+3
+    assert solution([3, 3, 3, 3, 3]) == 9
+
+
+def test_c3_r1():
+    # [R1/normal] Exemplo da docstring: nenhum ímpar em posição par (30 par, 24 par), resultado 0
+    assert solution([30, 13, 24, 321]) == 0
+
+
+def test_c4_r1():
+    # [R1/fronteira] Lista com um único elemento ímpar na posição 0 (posição par)
+    assert solution([7]) == 7
+
+
+def test_c5_r1():
+    # [R1/fronteira] Lista com um único elemento par na posição 0: nenhum ímpar em posição par
+    assert solution([4]) == 0
+
+
+def test_c6_r1():
+    # [R1/fronteira] Lista com dois elementos, ímpar apenas na posição 1 (ímpar): não deve ser somado
+    assert solution([4, 9]) == 0
+
+
+def test_c7_r1():
+    # [R1/fronteira] Lista com dois elementos, ímpar na posição 0 (par) e par na posição 1
+    assert solution([9, 4]) == 9
+
+
+def test_c8_r1():
+    # [R1/normal] Ímpar na posição 0 e ímpar na posição 1: só a posição 0 conta
+    assert solution([1, 3]) == 1
+
+
+def test_c9_r1():
+    # [R1/normal] Apenas o último elemento (posição par, índice 4) é ímpar
+    assert solution([2, 2, 2, 2, 5]) == 5
+
+
+def test_c10_r1():
+    # [R1/normal] Ímpares apenas em posições ímpares (índices 1 e 3): resultado 0
+    assert solution([2, 1, 4, 3, 6]) == 0
+
+
+def test_c11_r1():
+    # [R1/normal] Lista com números negativos ímpares em posições pares
+    assert solution([-3, 2, -5, 4]) == -8
+
+
+def test_c12_r1():
+    # [R1/normal] Zero em posição par não contribui; ímpares em posições pares somam
+    assert solution([0, 1, 0, 1, 9]) == 9
+
+
+def test_c13_r1():
+    # [R1/normal] Lista de comprimento par com ímpares em todas as posições pares
+    assert solution([1, 2, 3, 4, 5, 6]) == 9
+
+
+def test_c14_r1():
+    # [R1/normal] Lista de comprimento par sem ímpares em posições pares, mas com ímpares nas ímpares
+    assert solution([2, 3, 4, 5]) == 0
+
+
+def test_c15_r1():
+    # [R1/normal] Valores grandes ímpares em posições pares
+    assert solution([999, 0, 1001]) == 2000
+
+
+def test_c16_r1():
+    # [R1/normal] Todos os elementos são pares: resultado 0
+    assert solution([2, 4, 6, 8]) == 0
+
+
+def test_c17_r1():
+    # [R1/normal] Lista de comprimento 6 com ímpares mistos em posições pares e ímpares
+    assert solution([11, 1, 13, 1, 15, 1]) == 39
+
+
+def test_c18_r1():
+    # [R1/normal] Sequência 1..10: ímpares em posições pares são 1, 3, 5, 7, 9
+    assert solution([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 25
+
+
+def test_c19_r1():
+    # [R1/invalida] Lista vazia viola a pré-condição de lista não vazia
+    with pytest.raises(Exception):
+        solution([])
+
+
+def test_c20_r1():
+    # [R1/normal] Lista de um único elemento par resulta 0 (fronteira de tamanho com par)
+    assert solution([0]) == 0

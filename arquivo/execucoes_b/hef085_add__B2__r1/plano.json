@@ -1,0 +1,437 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: pares em índices ímpares ([4,2,6,7]) -> apenas 2 (índice 1)",
+   "entrada": {
+    "args": [
+     [
+      4,
+      2,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento (índice 0, par): nenhum índice ímpar -> 0",
+   "entrada": {
+    "args": [
+     [
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de dois elementos com par no índice ímpar -> soma só do índice 1",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 2
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de dois elementos com ímpar no índice ímpar -> 0",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos em índices ímpares são pares -> soma de todos os índices ímpares",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Nenhum elemento em índice ímpar é par -> 0",
+   "entrada": {
+    "args": [
+     [
+      2,
+      1,
+      4,
+      3,
+      6,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Elementos pares em índices pares devem ser ignorados",
+   "entrada": {
+    "args": [
+     [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura: índices ímpares pares 2 e 6 somam 8; índices pares ignorados",
+   "entrada": {
+    "args": [
+     [
+      10,
+      2,
+      9,
+      6,
+      7,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Zero em índice ímpar é par e deve ser somado (sem efeito na soma)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      0,
+      1,
+      4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos pares em índices ímpares devem ser somados",
+   "entrada": {
+    "args": [
+     [
+      1,
+      -2,
+      3,
+      -4,
+      5,
+      -6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": -12
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Negativos ímpares em índices ímpares não contam; pares positivos contam",
+   "entrada": {
+    "args": [
+     [
+      0,
+      -3,
+      0,
+      8,
+      0,
+      -7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 8
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Soma resultando em zero com pares positivo e negativo em índices ímpares",
+   "entrada": {
+    "args": [
+     [
+      0,
+      4,
+      0,
+      -4
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de vários pares em índices ímpares com ímpares intercalados",
+   "entrada": {
+    "args": [
+     [
+      5,
+      8,
+      7,
+      10,
+      9,
+      12,
+      11,
+      14
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 44
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores grandes pares em índices ímpares",
+   "entrada": {
+    "args": [
+     [
+      0,
+      1000,
+      0,
+      2000
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 3000
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista não vazia com índice ímpar mínimo (índice 1) como único par",
+   "entrada": {
+    "args": [
+     [
+      3,
+      4,
+      5
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 4
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todos os elementos ímpares -> 0",
+   "entrada": {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7,
+      9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 0
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de comprimento ímpar: último índice é par e é ignorado",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de comprimento par com pares em todos os índices ímpares e ímpares nos pares",
+   "entrada": {
+    "args": [
+     [
+      1,
+      4,
+      3,
+      8
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 12
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Pares repetidos em índices ímpares são somados individualmente",
+   "entrada": {
+    "args": [
+     [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 6
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista longa com padrão alternado (índices ímpares pares 2,4,6,8,10)",
+   "entrada": {
+    "args": [
+     [
+      1,
+      2,
+      1,
+      4,
+      1,
+      6,
+      1,
+      8,
+      1,
+      10
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": 30
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista vazia viola a pré-condição de lista não vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "Exception"
+   }
+  }
+ ]
+}

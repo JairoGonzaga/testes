@@ -1,0 +1,148 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 1 posição em um número de 2 dígitos inverte os dígitos conforme o exemplo da docstring",
+   "entrada": {
+    "args": [
+     12,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "21"
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento igual ao número de dígitos (2) retorna os dígitos na mesma ordem, conforme o exemplo da docstring",
+   "entrada": {
+    "args": [
+     12,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "12"
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 1 posição em um número de 3 dígitos move o último dígito para a frente",
+   "entrada": {
+    "args": [
+     123,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "312"
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Deslocamento de 2 posições em um número de 3 dígitos rotaciona os dígitos corretamente",
+   "entrada": {
+    "args": [
+     123,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "231"
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento de 0 posições mantém os dígitos originais",
+   "entrada": {
+    "args": [
+     123,
+     0
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "123"
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento maior que o número de dígitos (shift > quantidade de dígitos) retorna os dígitos invertidos",
+   "entrada": {
+    "args": [
+     12,
+     3
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "21"
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Deslocamento muito maior que o número de dígitos retorna os dígitos invertidos",
+   "entrada": {
+    "args": [
+     123,
+     100
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "321"
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Número de um único dígito com deslocamento maior que 1 (shift > quantidade de dígitos) retorna os dígitos invertidos, que é o próprio dígito",
+   "entrada": {
+    "args": [
+     7,
+     2
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7"
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Número de um único dígito com deslocamento 1 retorna o próprio dígito como string",
+   "entrada": {
+    "args": [
+     7,
+     1
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": "7"
+   }
+  }
+ ]
+}

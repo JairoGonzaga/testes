@@ -1,0 +1,222 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring: o par mais próximo é (2.0, 2.2), retornado em ordem (menor, maior)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.2
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.0,
+     2.2
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo da docstring com valores repetidos: par de elementos iguais (2.0, 2.0) é o mais próximo (distância zero)",
+   "entrada": {
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com exatamente dois elementos: deve retornar esses dois elementos ordenados (menor, maior)",
+   "entrada": {
+    "args": [
+     [
+      5.0,
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     1.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "O menor e o maior elementos da lista são o par mais próximo: deve ser retornado em ordem crescente, independentemente da posição na entrada",
+   "entrada": {
+    "args": [
+     [
+      10.0,
+      0.5,
+      3.0,
+      7.0,
+      0.7
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.5,
+     0.7
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Números negativos e positivos: o par mais próximo deve ser identificado corretamente",
+   "entrada": {
+    "args": [
+     [
+      -10.0,
+      -3.0,
+      4.0,
+      -2.9,
+      8.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     -3.0,
+     -2.9
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Lista de tamanho mínimo com dois elementos iguais: retorna o par (x, x)",
+   "entrada": {
+    "args": [
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par mais próximo formado por elementos em posições extremas (primeiro e último) da lista, em ordem invertida na entrada",
+   "entrada": {
+    "args": [
+     [
+      2.5,
+      100.0,
+      -50.0,
+      2.6
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     2.5,
+     2.6
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Valores fracionários muito próximos entre si: o par com menor diferença é identificado",
+   "entrada": {
+    "args": [
+     [
+      0.1,
+      0.30001,
+      0.3,
+      0.9
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     0.3,
+     0.30001
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com menos de dois elementos (vazia) está fora do domínio definido pela regra (comprimento mínimo de dois)",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "invalida",
+   "descricao": "Lista com apenas um elemento está fora do domínio definido pela regra (comprimento mínimo de dois)",
+   "entrada": {
+    "args": [
+     [
+      1.0
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "excecao": "ValueError"
+   }
+  }
+ ]
+}

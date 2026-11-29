@@ -1,0 +1,294 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 37,
+ "n_validos": 35,
+ "falsos_alarmes": 0.05405405405405406,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_exemplo_abcd_abd_false": "passed",
+  "test_gerado.py::test_r1_exemplo_hello_ell_true": "passed",
+  "test_gerado.py::test_r1_exemplo_whassup_psus_false": "passed",
+  "test_gerado.py::test_r1_exemplo_abab_baa_true": "passed",
+  "test_gerado.py::test_r1_exemplo_efef_eeff_false": "passed",
+  "test_gerado.py::test_r1_exemplo_himenss_simen_true": "passed",
+  "test_gerado.py::test_r1_a_menor_que_b_retorna_false": "passed",
+  "test_gerado.py::test_r1_a_um_caractere_menor_que_b_retorna_false": "passed",
+  "test_gerado.py::test_r1_mesmo_tamanho_iguais_true": "passed",
+  "test_gerado.py::test_r1_mesmo_tamanho_rotacao_true": "passed",
+  "test_gerado.py::test_r1_mesmo_tamanho_rotacao_outra_true": "passed",
+  "test_gerado.py::test_r1_mesmo_tamanho_diferentes_false": "passed",
+  "test_gerado.py::test_r1_mesmo_tamanho_anagrama_nao_rotacao_false": "passed",
+  "test_gerado.py::test_r1_b_vazio_retorna_true": "passed",
+  "test_gerado.py::test_r1_ambos_vazios_retorna_true": "passed",
+  "test_gerado.py::test_r1_a_vazio_b_nao_vazio_retorna_false": "passed",
+  "test_gerado.py::test_r1_um_caractere_iguais_true": "passed",
+  "test_gerado.py::test_r1_um_caractere_diferentes_false": "passed",
+  "test_gerado.py::test_r1_match_no_inicio_true": "passed",
+  "test_gerado.py::test_r1_match_no_meio_true": "passed",
+  "test_gerado.py::test_r1_match_no_fim_true": "passed",
+  "test_gerado.py::test_r1_rotacao_j_zero_original_true": "passed",
+  "test_gerado.py::test_r1_rotacao_j_intermediario_true": "passed",
+  "test_gerado.py::test_r1_rotacao_ultima_true": "passed",
+  "test_gerado.py::test_r1_padrao_repetido_true": "passed",
+  "test_gerado.py::test_r1_padrao_repetido_com_rotacao_true": "passed",
+  "test_gerado.py::test_r1_nao_encontrado_com_repeticao_false": "passed",
+  "test_gerado.py::test_r1_case_sensitive_false": "passed",
+  "test_gerado.py::test_r1_case_sensitive_mesma_caixa_true": "passed",
+  "test_gerado.py::test_r1_espacos_tratados_como_caracteres_true": "failed",
+  "test_gerado.py::test_r1_digitos_true": "failed",
+  "test_gerado.py::test_r1_unicode_true": "passed",
+  "test_gerado.py::test_r1_unicode_false": "passed",
+  "test_gerado.py::test_r1_b_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_a_none_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_a_inteiro_levanta_type_error": "passed",
+  "test_gerado.py::test_r1_b_inteiro_levanta_type_error": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_espacos_tratados_como_caracteres_true": "def test_r1_espacos_tratados_como_caracteres_true():\n>       assert cycpattern_check(\"a b c\", \" ca\") is True\nE       AssertionError: assert False is True\nE        +  where False = cycpattern_check('a b c', ' ca')\n\ntest_gerado.py:165: AssertionError",
+  "test_gerado.py::test_r1_digitos_true": "def test_r1_digitos_true():\n>       assert cycpattern_check(\"12345\", \"451\") is True\nE       AssertionError: assert False is True\nE        +  where False = cycpattern_check('12345', '451')\n\ntest_gerado.py:169: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_exemplo_abcd_abd_false": [
+   {
+    "a": "abcd",
+    "b": "abd"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_hello_ell_true": [
+   {
+    "a": "hello",
+    "b": "ell"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_whassup_psus_false": [
+   {
+    "a": "whassup",
+    "b": "psus"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_abab_baa_true": [
+   {
+    "a": "abab",
+    "b": "baa"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_efef_eeff_false": [
+   {
+    "a": "efef",
+    "b": "eeff"
+   }
+  ],
+  "test_gerado.py::test_r1_exemplo_himenss_simen_true": [
+   {
+    "a": "himenss",
+    "b": "simen"
+   }
+  ],
+  "test_gerado.py::test_r1_a_menor_que_b_retorna_false": [
+   {
+    "a": "ab",
+    "b": "abcd"
+   }
+  ],
+  "test_gerado.py::test_r1_a_um_caractere_menor_que_b_retorna_false": [
+   {
+    "a": "abc",
+    "b": "abcd"
+   }
+  ],
+  "test_gerado.py::test_r1_mesmo_tamanho_iguais_true": [
+   {
+    "a": "abc",
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_mesmo_tamanho_rotacao_true": [
+   {
+    "a": "abc",
+    "b": "bca"
+   }
+  ],
+  "test_gerado.py::test_r1_mesmo_tamanho_rotacao_outra_true": [
+   {
+    "a": "abc",
+    "b": "cab"
+   }
+  ],
+  "test_gerado.py::test_r1_mesmo_tamanho_diferentes_false": [
+   {
+    "a": "abc",
+    "b": "abd"
+   }
+  ],
+  "test_gerado.py::test_r1_mesmo_tamanho_anagrama_nao_rotacao_false": [
+   {
+    "a": "abc",
+    "b": "acb"
+   }
+  ],
+  "test_gerado.py::test_r1_b_vazio_retorna_true": [
+   {
+    "a": "abc",
+    "b": ""
+   }
+  ],
+  "test_gerado.py::test_r1_ambos_vazios_retorna_true": [
+   {
+    "a": "",
+    "b": ""
+   }
+  ],
+  "test_gerado.py::test_r1_a_vazio_b_nao_vazio_retorna_false": [
+   {
+    "a": "",
+    "b": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_um_caractere_iguais_true": [
+   {
+    "a": "a",
+    "b": "a"
+   }
+  ],
+  "test_gerado.py::test_r1_um_caractere_diferentes_false": [
+   {
+    "a": "a",
+    "b": "b"
+   }
+  ],
+  "test_gerado.py::test_r1_match_no_inicio_true": [
+   {
+    "a": "abcxyz",
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_match_no_meio_true": [
+   {
+    "a": "xxabcxx",
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_match_no_fim_true": [
+   {
+    "a": "xyzabc",
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_rotacao_j_zero_original_true": [
+   {
+    "a": "xxbcaxx",
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_rotacao_j_intermediario_true": [
+   {
+    "a": "xxcabxx",
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_rotacao_ultima_true": [
+   {
+    "a": "xxbcxx",
+    "b": "bcx"
+   }
+  ],
+  "test_gerado.py::test_r1_padrao_repetido_true": [
+   {
+    "a": "aaaa",
+    "b": "aa"
+   }
+  ],
+  "test_gerado.py::test_r1_padrao_repetido_com_rotacao_true": [
+   {
+    "a": "abab",
+    "b": "aba"
+   }
+  ],
+  "test_gerado.py::test_r1_nao_encontrado_com_repeticao_false": [
+   {
+    "a": "aaaa",
+    "b": "ab"
+   }
+  ],
+  "test_gerado.py::test_r1_case_sensitive_false": [
+   {
+    "a": "ABC",
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_case_sensitive_mesma_caixa_true": [
+   {
+    "a": "ABC",
+    "b": "BCA"
+   }
+  ],
+  "test_gerado.py::test_r1_espacos_tratados_como_caracteres_true": [
+   {
+    "a": "a b c",
+    "b": " ca"
+   }
+  ],
+  "test_gerado.py::test_r1_digitos_true": [
+   {
+    "a": "12345",
+    "b": "451"
+   }
+  ],
+  "test_gerado.py::test_r1_unicode_true": [
+   {
+    "a": "açúcar",
+    "b": "úca"
+   }
+  ],
+  "test_gerado.py::test_r1_unicode_false": [
+   {
+    "a": "açúcar",
+    "b": "xyz"
+   }
+  ],
+  "test_gerado.py::test_r1_b_none_levanta_type_error": [
+   {
+    "a": "abc",
+    "b": null
+   }
+  ],
+  "test_gerado.py::test_r1_a_none_levanta_type_error": [
+   {
+    "a": null,
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_a_inteiro_levanta_type_error": [
+   {
+    "a": 123,
+    "b": "abc"
+   }
+  ],
+  "test_gerado.py::test_r1_b_inteiro_levanta_type_error": [
+   {
+    "a": "abc",
+    "b": 1
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 11,
+  "equivalentes": 4,
+  "mortos": 7,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

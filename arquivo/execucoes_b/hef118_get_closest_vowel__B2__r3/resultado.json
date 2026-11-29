@@ -1,0 +1,172 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 22,
+ "n_validos": 18,
+ "falsos_alarmes": 0.18181818181818182,
+ "testes_referencia": {
+  "test_gerado.py::test_c1_r1": "passed",
+  "test_gerado.py::test_c2_r1": "passed",
+  "test_gerado.py::test_c3_r1": "passed",
+  "test_gerado.py::test_c4_r1": "passed",
+  "test_gerado.py::test_c5_r1": "passed",
+  "test_gerado.py::test_c6_r1": "failed",
+  "test_gerado.py::test_c7_r1": "failed",
+  "test_gerado.py::test_c8_r1": "failed",
+  "test_gerado.py::test_c9_r1": "passed",
+  "test_gerado.py::test_c10_r1": "passed",
+  "test_gerado.py::test_c11_r1": "passed",
+  "test_gerado.py::test_c12_r1": "passed",
+  "test_gerado.py::test_c13_r1": "passed",
+  "test_gerado.py::test_c14_r1": "passed",
+  "test_gerado.py::test_c15_r1": "passed",
+  "test_gerado.py::test_c16_r1": "passed",
+  "test_gerado.py::test_c17_r1": "passed",
+  "test_gerado.py::test_c18_r1": "passed",
+  "test_gerado.py::test_c19_r1": "passed",
+  "test_gerado.py::test_c20_r1": "passed",
+  "test_gerado.py::test_c21_r1": "passed",
+  "test_gerado.py::test_c22_r1": "failed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_c6_r1": "def test_c6_r1():\n        # [R1/normal] Deve retornar a vogal mais à direita quando há mais de uma candidata entre consoantes\n>       assert get_closest_vowel('bamboo') == 'o'\nE       AssertionError: assert 'a' == 'o'\nE         \nE         - o\nE         + a\n\ntest_gerado.py:37: AssertionError",
+  "test_gerado.py::test_c7_r1": "def test_c7_r1():\n        # [R1/normal] Vogal entre consoantes mais à direita, com vogais anteriores também entre consoantes\n>       assert get_closest_vowel('strengthen') == ''\nE       AssertionError: assert 'e' == ''\nE         \nE         + e\n\ntest_gerado.py:42: AssertionError",
+  "test_gerado.py::test_c8_r1": "def test_c8_r1():\n        # [R1/normal] Vogal 'e' entre 'l' e 'p' no lado direito, ignorando vogais à esquerda\n>       assert get_closest_vowel('alpe') == 'e'\nE       AssertionError: assert '' == 'e'\nE         \nE         - e\n\ntest_gerado.py:47: AssertionError",
+  "test_gerado.py::test_c22_r1": "def test_c22_r1():\n        # [R1/normal] Vogal entre consoantes após sequência de vogais consecutivas à direita: a vogal isolada entre consoantes é retornada\n>       assert get_closest_vowel('aabbeecc') == 'e'\nE       AssertionError: assert '' == 'e'\nE         \nE         - e\n\ntest_gerado.py:117: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_c1_r1": [
+   {
+    "word": "yogurt"
+   }
+  ],
+  "test_gerado.py::test_c2_r1": [
+   {
+    "word": "FULL"
+   }
+  ],
+  "test_gerado.py::test_c3_r1": [
+   {
+    "word": "quick"
+   }
+  ],
+  "test_gerado.py::test_c4_r1": [
+   {
+    "word": "ab"
+   }
+  ],
+  "test_gerado.py::test_c5_r1": [
+   {
+    "word": "bad"
+   }
+  ],
+  "test_gerado.py::test_c6_r1": [
+   {
+    "word": "bamboo"
+   }
+  ],
+  "test_gerado.py::test_c7_r1": [
+   {
+    "word": "strengthen"
+   }
+  ],
+  "test_gerado.py::test_c8_r1": [
+   {
+    "word": "alpe"
+   }
+  ],
+  "test_gerado.py::test_c9_r1": [
+   {
+    "word": "ring"
+   }
+  ],
+  "test_gerado.py::test_c10_r1": [
+   {
+    "word": "bOb"
+   }
+  ],
+  "test_gerado.py::test_c11_r1": [
+   {
+    "word": "BAt"
+   }
+  ],
+  "test_gerado.py::test_c12_r1": [
+   {
+    "word": "apple"
+   }
+  ],
+  "test_gerado.py::test_c13_r1": [
+   {
+    "word": "abc"
+   }
+  ],
+  "test_gerado.py::test_c14_r1": [
+   {
+    "word": "bca"
+   }
+  ],
+  "test_gerado.py::test_c15_r1": [
+   {
+    "word": "bab"
+   }
+  ],
+  "test_gerado.py::test_c16_r1": [
+   {
+    "word": "abe"
+   }
+  ],
+  "test_gerado.py::test_c17_r1": [
+   {
+    "word": "b"
+   }
+  ],
+  "test_gerado.py::test_c18_r1": [
+   {
+    "word": "a"
+   }
+  ],
+  "test_gerado.py::test_c19_r1": [
+   {
+    "word": ""
+   }
+  ],
+  "test_gerado.py::test_c20_r1": [
+   {
+    "word": "aeiou"
+   }
+  ],
+  "test_gerado.py::test_c21_r1": [
+   {
+    "word": "bcdfg"
+   }
+  ],
+  "test_gerado.py::test_c22_r1": [
+   {
+    "word": "aabbeecc"
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 26,
+  "equivalentes": 5,
+  "mortos": 19,
+  "sobreviventes": [
+   "m005",
+   "m007"
+  ]
+ },
+ "mutation_score": 0.9047619047619048
+}

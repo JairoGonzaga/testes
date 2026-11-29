@@ -1,0 +1,23 @@
+[
+ {
+  "chamada": 1,
+  "casos_validos": 12,
+  "erros": [
+   "caso C8: $expr chama função não permitida: \"__import__('hashlib').md5('ação'.encode('utf-8')).hexdigest()\"",
+   "caso C9: $expr chama função não permitida: \"__import__('hashlib').md5('!@#$%^&*()'.encode('utf-8')).hexdigest()\"",
+   "caso C10: $expr chama função não permitida: \"__import__('hashlib').md5('linha1\\\\nlinha2'.encode('utf-8')).hexdigest()\"",
+   "caso C12: $expr chama função não permitida: \"__import__('hashlib').md5(b'ab').hexdigest()\"",
+   "caso C13: $expr chama função não permitida: \"__import__('hashlib').md5(b'hello world').hexdigest()\"",
+   "caso C14: $expr chama função não permitida: \"__import__('hashlib').md5(b'x').hexdigest()\"",
+   "caso C15: $expr chama função não permitida: \"__import__('hashlib').md5(b'   ').hexdigest()\"",
+   "caso C16: $expr chama função não permitida: \"__import__('hashlib').md5(('a'*1000).encode('utf-8')).hexdigest()\"",
+   "caso C19: $expr chama função não permitida: \"__import__('hashlib').md5('\\\\t \\\\t'.encode('utf-8')).hexdigest()\"",
+   "caso C20: $expr chama função não permitida: \"__import__('hashlib').md5('coração'.encode('utf-8')).hexdigest()\""
+  ]
+ },
+ {
+  "chamada": 2,
+  "casos_validos": 22,
+  "erros": []
+ }
+]

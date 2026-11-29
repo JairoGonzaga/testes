@@ -1,0 +1,17 @@
+def move_one_ball(arr):
+    """Return True if some number of right shifts sorts arr in non-decreasing order.
+
+    An empty array returns True. Elements are guaranteed to be unique.
+    """
+    n = len(arr)
+    if n == 0:
+        return True
+
+    # Count "descents": positions where a value is greater than its successor
+    # (circularly). A rotation of a sorted array has at most one descent.
+    descents = 0
+    for i in range(n):
+        if arr[i] > arr[(i + 1) % n]:
+            descents += 1
+
+    return descents <= 1

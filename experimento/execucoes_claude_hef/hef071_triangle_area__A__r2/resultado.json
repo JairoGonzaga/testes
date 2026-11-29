@@ -1,0 +1,132 @@
+{
+ "utilizavel": true,
+ "motivo": null,
+ "n_testes": 11,
+ "n_validos": 10,
+ "falsos_alarmes": 0.09090909090909091,
+ "testes_referencia": {
+  "test_gerado.py::test_r1_triangulo_valido_exemplo_3_4_5": "passed",
+  "test_gerado.py::test_r1_triangulo_invalido_exemplo_1_2_10": "passed",
+  "test_gerado.py::test_r1_arredondamento_duas_casas_decimais": "passed",
+  "test_gerado.py::test_r1_resultado_arredondado_para_duas_casas": "passed",
+  "test_gerado.py::test_r1_triangulo_valido_com_lados_nao_inteiros": "passed",
+  "test_gerado.py::test_r1_limite_soma_igual_ao_terceiro_lado_nao_e_valido": "passed",
+  "test_gerado.py::test_r1_limite_soma_levemente_maior_que_terceiro_lado_e_valido": "failed",
+  "test_gerado.py::test_r1_limite_lado_zero_nao_e_valido": "passed",
+  "test_gerado.py::test_r1_triangulo_invalido_um_lado_muito_grande": "passed",
+  "test_gerado.py::test_r1_triangulo_invalido_ordem_dos_lados_nao_altera_resultado": "passed",
+  "test_gerado.py::test_r1_triangulo_valido_ordem_dos_lados_nao_altera_resultado": "passed"
+ },
+ "mensagens_referencia": {
+  "test_gerado.py::test_r1_limite_soma_levemente_maior_que_terceiro_lado_e_valido": "def test_r1_limite_soma_levemente_maior_que_terceiro_lado_e_valido():\n        # 1 + 2 > 2.999: válido; triângulo quase degenerado tem área pequena\n        resultado = triangle_area(1, 2, 2.999)\n        assert resultado != -1\n>       assert resultado == pytest.approx(0.0, abs=0.01)\nE       assert 0.05 == 0.0 ± 0.01\nE         \nE         comparison failed\nE         Obtained: 0.05\nE         Expected: 0.0 ± 0.01\n\ntest_gerado.py:44: AssertionError"
+ },
+ "chamadas_por_teste": {
+  "test_gerado.py::test_r1_triangulo_valido_exemplo_3_4_5": [
+   {
+    "a": 3,
+    "b": 4,
+    "c": 5
+   }
+  ],
+  "test_gerado.py::test_r1_triangulo_invalido_exemplo_1_2_10": [
+   {
+    "a": 1,
+    "b": 2,
+    "c": 10
+   }
+  ],
+  "test_gerado.py::test_r1_arredondamento_duas_casas_decimais": [
+   {
+    "a": 2,
+    "b": 2,
+    "c": 2
+   }
+  ],
+  "test_gerado.py::test_r1_resultado_arredondado_para_duas_casas": [
+   {
+    "a": 3,
+    "b": 3,
+    "c": 3
+   }
+  ],
+  "test_gerado.py::test_r1_triangulo_valido_com_lados_nao_inteiros": [
+   {
+    "a": 1.5,
+    "b": 2,
+    "c": 2.5
+   }
+  ],
+  "test_gerado.py::test_r1_limite_soma_igual_ao_terceiro_lado_nao_e_valido": [
+   {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   }
+  ],
+  "test_gerado.py::test_r1_limite_soma_levemente_maior_que_terceiro_lado_e_valido": [
+   {
+    "a": 1,
+    "b": 2,
+    "c": 2.999
+   }
+  ],
+  "test_gerado.py::test_r1_limite_lado_zero_nao_e_valido": [
+   {
+    "a": 0,
+    "b": 3,
+    "c": 3
+   }
+  ],
+  "test_gerado.py::test_r1_triangulo_invalido_um_lado_muito_grande": [
+   {
+    "a": 2,
+    "b": 3,
+    "c": 10
+   }
+  ],
+  "test_gerado.py::test_r1_triangulo_invalido_ordem_dos_lados_nao_altera_resultado": [
+   {
+    "a": 10,
+    "b": 2,
+    "c": 3
+   },
+   {
+    "a": 3,
+    "b": 10,
+    "c": 2
+   }
+  ],
+  "test_gerado.py::test_r1_triangulo_valido_ordem_dos_lados_nao_altera_resultado": [
+   {
+    "a": 5,
+    "b": 3,
+    "c": 4
+   },
+   {
+    "a": 4,
+    "b": 5,
+    "c": 3
+   }
+  ]
+ },
+ "fronteiras": {
+  "total": 0,
+  "cobertas": [],
+  "nao_cobertas": [],
+  "taxa": null
+ },
+ "cobertura_fronteiras": null,
+ "cobertura_ramos": 1.0,
+ "cobertura_linhas": 1.0,
+ "defeitos": {
+  "d1_humanevalfix": true
+ },
+ "deteccao_defeitos": 1.0,
+ "mutantes": {
+  "total": 20,
+  "equivalentes": 2,
+  "mortos": 18,
+  "sobreviventes": []
+ },
+ "mutation_score": 1.0
+}

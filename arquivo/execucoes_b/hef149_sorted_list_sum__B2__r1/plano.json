@@ -1,0 +1,446 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 1 da docstring: remove palavras de comprimento ímpar e retorna as restantes ordenadas",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "a",
+      "aaa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Exemplo 2 da docstring: ordenação ascendente por comprimento e remoção dos ímpares",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "a",
+      "aaa",
+      "cd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "cd"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista vazia deve retornar lista vazia",
+   "entrada": {
+    "args": [
+     []
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras de comprimento ímpar são removidas, resultando em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "abc",
+      "xyz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Todas as palavras de comprimento par são mantidas",
+   "entrada": {
+    "args": [
+     [
+      "ab",
+      "cd",
+      "ef"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "cd",
+     "ef"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavras de mesmo comprimento devem ser ordenadas alfabeticamente",
+   "entrada": {
+    "args": [
+     [
+      "dd",
+      "ba",
+      "ca",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "ba",
+     "ca",
+     "dd"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação ascendente por comprimento com palavras de comprimentos pares variados",
+   "entrada": {
+    "args": [
+     [
+      "abcd",
+      "ab",
+      "xxxxxx",
+      "zz"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "zz",
+     "abcd",
+     "xxxxxx"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas são mantidas no resultado",
+   "entrada": {
+    "args": [
+     [
+      "aa",
+      "aa",
+      "b"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "aa"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duplicatas de comprimento par são mantidas e ordenadas",
+   "entrada": {
+    "args": [
+     [
+      "cd",
+      "ab",
+      "cd",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab",
+     "ab",
+     "cd",
+     "cd"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordem original não influencia o resultado final",
+   "entrada": {
+    "args": [
+     [
+      "xxxx",
+      "aa",
+      "bbbb",
+      "cc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "cc",
+     "bbbb",
+     "xxxx"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento de comprimento par é retornada intacta",
+   "entrada": {
+    "args": [
+     [
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com um único elemento de comprimento ímpar resulta em lista vazia",
+   "entrada": {
+    "args": [
+     [
+      "abc"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": []
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Palavra de comprimento zero (string vazia) é par e deve ser mantida",
+   "entrada": {
+    "args": [
+     [
+      "",
+      "a",
+      "ab"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "",
+     "ab"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Limite inferior: comprimento 1 (ímpar) é removido e comprimento 2 (par) é mantido",
+   "entrada": {
+    "args": [
+     [
+      "a",
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "bb"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Comprimentos adjacentes 3 (ímpar) e 4 (par): apenas o de comprimento par permanece",
+   "entrada": {
+    "args": [
+     [
+      "abc",
+      "abcd"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "abcd"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com caracteres especiais e espaços contam como caracteres para o comprimento",
+   "entrada": {
+    "args": [
+     [
+      "a b",
+      "!!",
+      "x y z w"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "!!",
+     "x y z w"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Ordenação alfabética é feita pela ordem lexicográfica dentro do mesmo comprimento",
+   "entrada": {
+    "args": [
+     [
+      "zz",
+      "aa",
+      "mm",
+      "bb"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "aa",
+     "bb",
+     "mm",
+     "zz"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista com muitos comprimentos pares e ímpares misturados",
+   "entrada": {
+    "args": [
+     [
+      "aaaa",
+      "b",
+      "cc",
+      "ddd",
+      "eeeeee",
+      "ff",
+      "g"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "cc",
+     "ff",
+     "aaaa",
+     "eeeeee"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Strings com letras maiúsculas e minúsculas são ordenadas pela ordem lexicográfica padrão",
+   "entrada": {
+    "args": [
+     [
+      "Bb",
+      "Aa",
+      "aa"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "Aa",
+     "Bb",
+     "aa"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Lista de comprimento par com todas as palavras iguais é mantida inteira",
+   "entrada": {
+    "args": [
+     [
+      "xy",
+      "xy",
+      "xy"
+     ]
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno": [
+     "xy",
+     "xy",
+     "xy"
+    ]
+   }
+  }
+ ]
+}

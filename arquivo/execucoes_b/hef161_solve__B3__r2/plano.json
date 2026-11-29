@@ -1,0 +1,361 @@
+{
+ "casos": [
+  {
+   "id": "C1",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String apenas com dígitos, sem letras: deve ser invertida",
+   "entrada": {
+    "args": [
+     "1234"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'4321'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C2",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Duas letras minúsculas: ambas devem virar maiúsculas",
+   "entrada": {
+    "args": [
+     "ab"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'AB'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C3",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Mistura de símbolos, letra minúscula e maiúscula: só as letras trocam de caixa",
+   "entrada": {
+    "args": [
+     "#a@C"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'#A@c'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C4",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única letra minúscula entre dígitos: inverte caixa e mantém os dígitos",
+   "entrada": {
+    "args": [
+     "1a2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1A2'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C5",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Única letra maiúscula entre dígitos: vira minúscula",
+   "entrada": {
+    "args": [
+     "1A2"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'1a2'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C6",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra toda minúscula: deve virar toda maiúscula",
+   "entrada": {
+    "args": [
+     "hello"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'HELLO'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C7",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Palavra toda maiúscula: deve virar toda minúscula",
+   "entrada": {
+    "args": [
+     "WORLD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'world'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C8",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras alternadas em caixa: cada uma inverte independentemente",
+   "entrada": {
+    "args": [
+     "aBcD"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'AbCd'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C9",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Símbolos e espaços puros, sem letras: deve inverter a string inteira",
+   "entrada": {
+    "args": [
+     "a b!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'A B!'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C10",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Somente símbolos sem letras: deve ser invertida",
+   "entrada": {
+    "args": [
+     "#@!"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'!@#'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C11",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "String com letras e dígitos misturados: letras invertem caixa, dígitos permanecem",
+   "entrada": {
+    "args": [
+     "a1B2c3"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'A1b2C3'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C12",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Letras com símbolos ao redor: símbolos intactos",
+   "entrada": {
+    "args": [
+     "*x*Y*"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'*X*y*'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C13",
+   "regra": "R1",
+   "tipo": "normal",
+   "descricao": "Espaços separando letras: espaços mantidos, letras invertidas",
+   "entrada": {
+    "args": [
+     "a B c"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'A b C'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C14",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere letra minúscula: deve virar maiúscula",
+   "entrada": {
+    "args": [
+     "a"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'A'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C15",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere letra maiúscula: deve virar minúscula",
+   "entrada": {
+    "args": [
+     "Z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'z'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C16",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Um único caractere não-letra: sem letras, deve ser invertido (trivialmente igual)",
+   "entrada": {
+    "args": [
+     "7"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'7'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C17",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "String vazia: sem letras, a inversão resulta em string vazia",
+   "entrada": {
+    "args": [
+     ""
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "''",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C18",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra no início e no fim, símbolos no meio: apenas as letras mudam de caixa",
+   "entrada": {
+    "args": [
+     "a#b"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'A#B'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C19",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra no último caractere apenas: troca de caixa só nele",
+   "entrada": {
+    "args": [
+     "12z"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'12Z'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C20",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Letra no primeiro caractere apenas: troca de caixa só nele",
+   "entrada": {
+    "args": [
+     "q34"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'Q34'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  },
+  {
+   "id": "C21",
+   "regra": "R1",
+   "tipo": "fronteira",
+   "descricao": "Par de dígitos sem letras: inversão da string",
+   "entrada": {
+    "args": [
+     "12"
+    ],
+    "kwargs": {}
+   },
+   "esperado": {
+    "retorno_codigo": "'21'",
+    "retorno_tipo": "str",
+    "aprox": false
+   }
+  }
+ ]
+}
