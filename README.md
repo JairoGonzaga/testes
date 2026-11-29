@@ -55,7 +55,9 @@ experimento/
   execucoes_claude_hef_2x2/  execuções AF, RS, RC0
 preparo/               scripts que montaram as tarefas a partir do HumanEvalFix
 resultados/            saídas de analisar_2x2.py
+benchmark/             SWT-Bench + TestGenEval adaptados ao projeto (veja benchmark/)
 arquivo/               condições B/B2/B3 e versões antigas (veja arquivo/README.md)
+  versao_inicial/      primeira versão do repositório (rodada com Opus, PLANO.md)
 ```
 
 Cada execução fica em `<tarefa>__<condição>__r<n>/` com `meta.json` (modelo, tokens, tempo, status),

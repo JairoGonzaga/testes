@@ -35,9 +35,13 @@ Tabelas completas, diferenças pareadas (Wilcoxon + Holm) e gráficos:
 2. Use `gerar_6_condicoes.py` no lugar de `../experimento/gerar.py` (copie para `../experimento/`).
 3. `--condicoes A,B,B2,B3,RA,RC`.
 
-As execuções brutas de B/B2/B3 ficam em `execucoes_b/` (quando incluídas).
+As execuções brutas de B/B2/B3 ficam em `execucoes_b/`.
 
 ## Outros arquivos
+
+- `versao_inicial/`: o conteúdo da raiz do repositório antes da reorganização (scripts, `funcoes/`,
+  `nucleo/`, `PLANO.md`, README e as pastas `execucoes_opus/`, `respostas_opus/`, `resultados_opus/`).
+  O histórico dos commits antigos continua no git.
 
 - `gerar.py.antes_b3`, `gerar.py.antes_regressao`, `rodada_geral.py.antes_b3`: versões anteriores dos scripts.
 - `analisar.py`, `analisar_v6.py`, `analisar_geral.py`, `comparar_b3_r1.py`, `revisao.py`: análises
